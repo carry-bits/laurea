@@ -1,4 +1,4 @@
-# 3AM School
+# Laurea
 
 ## Pre-requisites
 
