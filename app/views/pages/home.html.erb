@@ -1,5 +1,11 @@
 <h1>Laurea</h1>
 
-<% if user_signed_in? %>
-  <%= button_to t('LOGOUT'), destroy_user_session_path, method: :delete %>
-<% end %>
+<div  class='flex space-x-4'>
+	<br>
+	<% if user_signed_in? %>
+		<%= button_to t('LOGOUT'), destroy_user_session_path, method: :delete %>
+	<% else %>
+		<%= link_to t('ENTRAR'), new_user_session_path %>
+		<%= link_to t('CADASTRAR'), new_user_registration_path %>
+	<% end %>
+</div>
