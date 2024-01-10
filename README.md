@@ -1,24 +1,45 @@
-# README
+# Laurea
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+## Pre-requisites
 
-Things you may want to cover:
+* Docker
+* Ruby 3.3.0
+* Rails 7.1.2
 
-* Ruby version
+## Environment variables
 
-* System dependencies
+Create a `.env` based on `.env.sample`
 
-* Configuration
+```
+$ cp .env.sample .env
+```
 
-* Database creation
+## Login to Amazon ECR
 
-* Database initialization
+```
+aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 786440620920.dkr.ecr.us-east-1.amazonaws.com
+```
 
-* How to run the test suite
+## Run with Docker
 
-* Services (job queues, cache servers, search engines, etc.)
+```
+$ docker compose up
+```
 
-* Deployment instructions
+## Create the database
 
-* ...
+```
+$ docker exec -it <DOCKER_CONTAINER_ID> bin/rails db:create
+```
+
+## Run migrations
+
+```
+$ docker exec -it <DOCKER_CONTAINER_ID> bin/rails db:migrate
+```
+
+## Running tests locally
+
+```
+$ bin/rails test:all
+```
