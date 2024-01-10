@@ -1,0 +1,22 @@
+version: 0.2
+phases:
+  pre_build:
+    commands:
+      - echo Logging in to Amazon ECR...
+      - aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 786440620920.dkr.ecr.us-east-1.amazonaws.com
+  build:
+    commands:
+      - echo Build started on `date`
+      - echo Building the Docker image...
+      - echo $CODEBUILD_RESOLVED_SOURCE_VERSION
+      - docker build -t 786440620920.dkr.ecr.us-east-1.amazonaws.com/laurea/web:$CODEBUILD_RESOLVED_SOURCE_VERSION -t 786440620920.dkr.ecr.us-east-1.amazonaws.com/laurea/web:latest .
+  post_build:
+    commands:
+      - echo Build completed on `date`
+      - echo Pushing the Docker image...
+      - docker push 786440620920.dkr.ecr.us-east-1.amazonaws.com/laurea/web:$CODEBUILD_RESOLVED_SOURCE_VERSION
+      - docker push 786440620920.dkr.ecr.us-east-1.amazonaws.com/laurea/web:latest
+      - printf "[{\"name\":\"web\",\"imageUri\":\"786440620920.dkr.ecr.us-east-1.amazonaws.com/laurea/web:$CODEBUILD_RESOLVED_SOURCE_VERSION\"}]" > laurea-web.json
+artifacts:
+  files:
+    - laurea-web.json
