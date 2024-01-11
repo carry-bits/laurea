@@ -129,7 +129,7 @@ Devise.setup do |config|
   # config.pepper = '4a7b8cf5cad70fd4ae421d24f58ad33395845ced0e88a8f424cb760e7fa650989dffc8869d83e5c62608d2b8de713eca7b71b99c4034dcb6cdd08c00c7592e12'
 
   # Send a notification to the original email when the user's email is changed.
-  # config.send_email_changed_notification = true
+  # config.send_email_changed_notification = false
 
   # Send a notification email when the user's password is changed.
   # config.send_password_change_notification = true

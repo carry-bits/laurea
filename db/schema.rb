@@ -15,8 +15,8 @@ ActiveRecord::Schema[7.1].define(version: 2024_01_08_151705) do
   enable_extension "plpgsql"
 
   create_table "users", force: :cascade do |t|
-    t.string "email", default: "", null: false
-    t.string "encrypted_password", default: "", null: false
+    t.string "email", null: false
+    t.string "encrypted_password", null: false
     t.string "full_name", null: false
     t.string "uid"
     t.string "avatar_url"
