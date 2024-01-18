@@ -1,0 +1,6 @@
+<div>
+  <%= @question.content %>
+</div>
+
+<%= link_to 'Editar questão', edit_admin_question_path %>
+<%= button_to 'Excluir questão', admin_question_path(@question), method: :delete, data: { confirm: 'Tem certeza?' } %>

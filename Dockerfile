@@ -1,5 +1,7 @@
 FROM --platform=linux/amd64 786440620920.dkr.ecr.us-east-1.amazonaws.com/ruby:3.3.0
 
+RUN apt-get update -y && apt-get install -y libvips
+
 WORKDIR /app
 COPY ./Gemfile* ./
 RUN bundle install
