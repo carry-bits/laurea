@@ -1,6 +1,5 @@
 module Admin
   class QuestionsController < ApplicationController
-    before_action :require_admin
     before_action :set_question, only: %i[show edit update destroy]
 
     def index
@@ -44,12 +43,6 @@ module Admin
     end
 
     private
-
-    def require_admin
-      return if user_signed_in? && current_user.admin?
-
-      redirect_to root_path
-    end
 
     def set_question
       @question = Question.find(params[:id])
