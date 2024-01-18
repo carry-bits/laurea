@@ -17,7 +17,7 @@ module Admin
     def create
       @question = Question.new(question_params)
 
-      if @question.save!
+      if @question.save
         redirect_to admin_question_path(@question)
       else
         render :new, status: :unprocessable_entity
