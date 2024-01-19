@@ -36,7 +36,8 @@ module Admin
       @question = Question.find(params[:question_id])
       @tag = @question.tags.find(params[:id])
       @tag.destroy
-      redirect_to admin_question_path(@question)
+
+      redirect_to admin_question_path(@question), status: :see_other
     end
 
     private

@@ -1,8 +1,8 @@
 <div class='p-4'>
-	<p><%= tag.key %></p>
-	<p><%= tag.value %></p>
-	<p class='text-sm'>
-		<%= link_to "Deletar Tag", admin_question_tag_path(tag.taggable_id, tag), data: {turbo_method: :delete, turbo_confirm: "Tem certeza?"}%>
-	</p>
+  <p><%= tag.key %></p>
+  <p><%= tag.value %></p>
+  <p class='text-sm'>
+    <%= link_to "Deletar Tag", admin_question_tag_path(tag.taggable_id, tag), data: {turbo_method: :delete, turbo_confirm: "Tem certeza?"}%>
+  </p>
 </div>
 
