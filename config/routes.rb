@@ -12,6 +12,8 @@ Rails.application.routes.draw do
   root 'pages#home'
 
   namespace :admin do
-    resources :questions
+    resources :questions do
+      resources :tags
+    end
   end
 end

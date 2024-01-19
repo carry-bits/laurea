@@ -4,3 +4,25 @@
 
 <%= link_to 'Editar questão', edit_admin_question_path %>
 <%= button_to 'Excluir questão', admin_question_path(@question), method: :delete, data: { confirm: 'Tem certeza?' } %>
+
+<h2>Tags</h2>
+<%= render @question.tags %>
+
+<h2>Criando uma tag:</h2>
+
+<%= form_with(model: [:admin, @question, Tag.new]) do |form| %>
+  <div>
+    <%= form.label :key %>
+    <%= form.text_field :key %>
+  </div>
+
+  <div>
+    <%= form.label :value %>
+    <%= form.text_field :value %>
+  </div>
+
+  <div>
+    <%= form.submit 'Criar Tags' %>
+  </div>
+<% end %>
+
