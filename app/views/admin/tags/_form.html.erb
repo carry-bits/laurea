@@ -1,0 +1,17 @@
+<h2>Criando uma tag:</h2>
+
+<%= form_with(model: [:admin, @question, Tag.new]) do |form| %>
+  <div>
+    <%= form.label :key %>
+    <%= form.text_field :key %>
+  </div>
+
+  <div>
+    <%= form.label :value %>
+    <%= form.text_field :value %>
+  </div>
+
+  <div class='text-sm'>
+    <%= form.submit 'Criar Tags' %>
+  </div>
+<% end %>

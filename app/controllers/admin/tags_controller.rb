@@ -1,6 +1,6 @@
 module Admin
   class TagsController < ApplicationController
-    before_action :set_tag, only: %i[show edit update destroy]
+    before_action :set_tag, only: %i[show edit update]
 
     def index
       @tags = Tag.all
@@ -33,9 +33,10 @@ module Admin
     end
 
     def destroy
+      @question = Question.find(params[:question_id])
+      @tag = @question.tags.find(params[:id])
       @tag.destroy
-
-      redirect_to new_admin_question_path
+      redirect_to admin_question_path(@question)
     end
 
     private
