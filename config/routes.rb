@@ -14,6 +14,7 @@ Rails.application.routes.draw do
   namespace :admin do
     resources :questions do
       resources :tags
+      resources :choices
     end
   end
 end
