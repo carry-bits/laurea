@@ -1,0 +1,15 @@
+<%= form_with(model: [:admin, @question, Choice.new]) do |form| %>
+  <div class="field">
+    <%= form.label :content %>
+    <%= form.rich_text_area :content %>
+  </div>
+
+  <div>
+    <%= form.label :correct, "É a resposta correta?" %>
+    <%= form.check_box :correct %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>
