@@ -1,6 +1,19 @@
-<div>
+<div class='p-4'>
   <%= @question.content %>
+  <p class='text-sm'>
+    <%= link_to 'Editar questão', edit_admin_question_path %>
+  </p>
+  <p class='text-sm'>
+    <%= link_to "Excluir questão", admin_question_path(@question), data: {turbo_method: :delete, turbo_confirm: "Tem certeza?"}%>
+  </p>
 </div>
 
-<%= link_to 'Editar questão', edit_admin_question_path %>
-<%= button_to 'Excluir questão', admin_question_path(@question), method: :delete, data: { confirm: 'Tem certeza?' } %>
+<div class='p-4'>
+  <h2>Tags</h2>
+  <%= render @question.tags %>
+</div>
+
+<div class='p-4'>
+  <%= render 'admin/tags/form' %>
+</div>
+
