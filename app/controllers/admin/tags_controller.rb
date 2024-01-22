@@ -6,9 +6,7 @@ module Admin
       @tags = Tag.all
     end
 
-    def show
-      @tag
-    end
+    def show; end
 
     def new
       @tag = Tag.new
@@ -20,9 +18,7 @@ module Admin
       redirect_to admin_question_path(@question)
     end
 
-    def edit
-      @tag
-    end
+    def edit; end
 
     def update
       if @tag.update(tag)
