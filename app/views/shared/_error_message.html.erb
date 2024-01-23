@@ -1,0 +1,7 @@
+<% if resource.errors[field].any? %>
+  <div>
+    <p>
+      <%= <%= resource.errors[field].first %>
+    </p>
+  </div>
+<% end %>

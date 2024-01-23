@@ -14,7 +14,10 @@ module Admin
 
     def create
       @question = Question.find(params[:question_id])
-      @choice = @question.choices.create(choice_params)
+      @choice = @question.choices.new(choice_params)
+
+      flash[:error] = 'Erro ao criar a resposta.' unless @choice.save
+
       redirect_to admin_question_path(@question)
     end
 
@@ -31,9 +34,10 @@ module Admin
     def destroy
       @question = Question.find(params[:question_id])
       @choice = @question.choices.find(params[:id])
-      @choice.destroy
 
-      redirect_to admin_question_path(@question), status: :see_other
+      flash[:error] = 'Erro ao deletar a resposta.' unless @choice.destroy
+
+      redirect_to admin_question_path(@question)
     end
 
     private

@@ -51,7 +51,7 @@ ActiveRecord::Schema[7.1].define(version: 2024_01_22_121829) do
 
   create_table "choices", force: :cascade do |t|
     t.boolean "correct"
-    t.integer "question_id", null: false
+    t.integer "question_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["question_id"], name: "index_choices_on_question_id"

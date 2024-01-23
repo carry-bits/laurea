@@ -37,8 +37,7 @@
           },
         ]
       } %>
-      <p class="notice"><%= notice %></p>
-      <p class="alert"><%= flash[:alert] %></p>
+      <%= render 'shared/flash_message' %>
       <%= yield %>
     </main>
   </body>
