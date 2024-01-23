@@ -5,27 +5,11 @@ jobs:
   test:
     name: Minitest
     runs-on: ubuntu-latest
-    services:
-      postgres:
-        image: postgres:latest
-        env:
-          POSTGRES_PASSWORD: postgres
-        ports:
-          - 5432:5432
-        options:
-          --health-cmd pg_isready
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
-    env:
-      DATABASE_URL: postgres://postgres:postgres@localhost:5432
     steps:
       - name: Checkout code
         uses: actions/checkout@v2
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
-      - name: Install Postgres client dependencies
-        run: sudo apt-get install libpq-dev
       - name: Gem cache
         id: cache-bundle
         uses: actions/cache@v2
