@@ -6,12 +6,36 @@
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
     <%= stylesheet_link_tag "tailwind", "inter-font", "data-turbo-track": "reload" %>
-
+    <%= stylesheet_link_tag "material_design/application", "material_design/navigation", "material_design/typography", "data-turbo-track": "reload" %>
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
   <body>
+    <%= render "material_design/navigation/navigation_drawer", locals: {
+      headline: "Digitalpag",
+      sections: [
+        {
+          header: "Section Header",
+          nav_items: [
+            {
+              icon: '',
+              label: 'Administradores',
+              active: true,
+              badge_label: '100+',
+              href: '/admins'
+            },
+            {
+              icon: '',
+              label: 'Contas Bancárias',
+              active: false,
+              badge_label: '100+',
+              href: '/bank_accounts'
+            }
+          ]
+        },
+      ]
+    } %>
     <main>
       <p class="notice"><%= notice %></p>
       <p class="alert"><%= flash[:alert] %></p>
