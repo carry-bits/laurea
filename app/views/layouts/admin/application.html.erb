@@ -12,31 +12,31 @@
   </head>
 
   <body>
-    <%= render "material_design/navigation/navigation_drawer", locals: {
-      headline: "Laurea",
-      sections: [
-        {
-          header: "Section Header",
-          nav_items: [
-            {
-              icon: '',
-              label: 'Administradores',
-              active: true,
-              badge_label: '100+',
-              href: '/admins'
-            },
-            {
-              icon: '',
-              label: 'Contas Bancárias',
-              active: false,
-              badge_label: '100+',
-              href: '/bank_accounts'
-            }
-          ]
-        },
-      ]
-    } %>
-    <main>
+    <main class="container flex">
+      <%= render "material_design/navigation/navigation_drawer", locals: {
+        headline: "Laurea",
+        sections: [
+          {
+            header: "Section Header",
+            nav_items: [
+              {
+                icon: '',
+                label: 'Questões',
+                active: true,
+                badge_label: '100+',
+                href: '/admin/questions'
+              },
+              {
+                icon: '',
+                label: 'Criar questão',
+                active: false,
+                badge_label: '100+',
+                href: '/admin/questions/new'
+              }
+            ]
+          },
+        ]
+      } %>
       <p class="notice"><%= notice %></p>
       <p class="alert"><%= flash[:alert] %></p>
       <%= yield %>
