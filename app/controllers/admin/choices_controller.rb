@@ -1,10 +1,10 @@
 module Admin
   class ChoicesController < ApplicationController
     before_action :set_choice, only: %i[show edit update]
-    before_action :set_question, only: %i[new create destroy]
+    before_action :set_question, only: %i[index new create destroy]
 
     def index
-      @choices = Choice.all
+      @choices = @question.choices
     end
 
     def show; end

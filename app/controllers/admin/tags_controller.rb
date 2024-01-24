@@ -1,10 +1,10 @@
 module Admin
   class TagsController < ApplicationController
     before_action :set_tag, only: %i[show edit update]
-    before_action :set_question, only: %i[new create destroy]
+    before_action :set_question, only: %i[index new create destroy]
 
     def index
-      @tags = Tag.all
+      @tags = @question.tags
     end
 
     def show; end
