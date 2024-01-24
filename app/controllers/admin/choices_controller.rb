@@ -1,6 +1,7 @@
 module Admin
   class ChoicesController < ApplicationController
     before_action :set_choice, only: %i[show edit update]
+    before_action :set_question, only: %i[new create destroy]
 
     def index
       @choices = Choice.all
@@ -9,12 +10,10 @@ module Admin
     def show; end
 
     def new
-      @question = Question.find(params[:question_id])
       @choice = Choice.new
     end
 
     def create
-      @question = Question.find(params[:question_id])
       @choice = @question.choices.new(choice_params)
 
       if @choice.save
@@ -35,7 +34,6 @@ module Admin
     end
 
     def destroy
-      @question = Question.find(params[:question_id])
       @choice = @question.choices.find(params[:id])
       @choice.destroy
 
@@ -43,6 +41,10 @@ module Admin
     end
 
     private
+
+    def set_question
+      @question = Question.find(params[:question_id])
+    end
 
     def set_choice
       @choice = Choice.find(params[:id])

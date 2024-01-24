@@ -1,6 +1,7 @@
 module Admin
   class TagsController < ApplicationController
     before_action :set_tag, only: %i[show edit update]
+    before_action :set_question, only: %i[new create destroy]
 
     def index
       @tags = Tag.all
@@ -9,12 +10,10 @@ module Admin
     def show; end
 
     def new
-      @question = Question.find(params[:question_id])
       @tag = Tag.new
     end
 
     def create
-      @question = Question.find(params[:question_id])
       @tag = @question.tags.new(tag_params)
 
       if @tag.save
@@ -35,7 +34,6 @@ module Admin
     end
 
     def destroy
-      @question = Question.find(params[:question_id])
       @tag = @question.tags.find(params[:id])
       @tag.destroy
 
@@ -43,6 +41,10 @@ module Admin
     end
 
     private
+
+    def set_question
+      @question = Question.find(params[:question_id])
+    end
 
     def set_tag
       @tag = Tag.find(params[:id])
