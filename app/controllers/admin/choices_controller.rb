@@ -9,6 +9,7 @@ module Admin
     def show; end
 
     def new
+      @question = Question.find(params[:question_id])
       @choice = Choice.new
     end
 
@@ -16,9 +17,11 @@ module Admin
       @question = Question.find(params[:question_id])
       @choice = @question.choices.new(choice_params)
 
-      flash[:error] = 'Erro ao criar a resposta.' unless @choice.save
-
-      redirect_to admin_question_path(@question)
+      if @choice.save
+        redirect_to admin_question_path(@question)
+      else
+        render :new, status: :unprocessable_entity
+      end
     end
 
     def edit; end
@@ -34,10 +37,9 @@ module Admin
     def destroy
       @question = Question.find(params[:question_id])
       @choice = @question.choices.find(params[:id])
+      @choice.destroy
 
-      flash[:error] = 'Erro ao deletar a resposta.' unless @choice.destroy
-
-      redirect_to admin_question_path(@question)
+      redirect_to admin_question_path(@question), status: :see_other
     end
 
     private

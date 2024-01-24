@@ -1,7 +1,12 @@
-<%= form_with(model: [:admin, @question, Choice.new]) do |form| %>
+<%= form_with(model: [@question, @choice], url: admin_question_choices_path(@question)) do |form| %>
   <div class="field">
     <%= form.label :content %>
     <%= form.rich_text_area :content %>
+    <% @choice.errors.full_messages_for(:content).each do |message| %>
+      <div>
+        <%= message %>
+      </div>
+    <% end %>
   </div>
 
   <div>

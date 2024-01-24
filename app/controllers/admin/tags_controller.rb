@@ -9,13 +9,19 @@ module Admin
     def show; end
 
     def new
+      @question = Question.find(params[:question_id])
       @tag = Tag.new
     end
 
     def create
       @question = Question.find(params[:question_id])
-      @tag = @question.tags.create(tag_params)
-      redirect_to admin_question_path(@question)
+      @tag = @question.tags.new(tag_params)
+
+      if @tag.save
+        redirect_to admin_question_path(@question)
+      else
+        render :new, status: :unprocessable_entity
+      end
     end
 
     def edit; end
