@@ -1,9 +1,10 @@
 module Admin
   class TagsController < ApplicationController
     before_action :set_tag, only: %i[show edit update]
+    before_action :set_question, only: %i[index new create destroy]
 
     def index
-      @tags = Tag.all
+      @tags = @question.tags
     end
 
     def show; end
@@ -13,9 +14,13 @@ module Admin
     end
 
     def create
-      @question = Question.find(params[:question_id])
-      @tag = @question.tags.create(tag_params)
-      redirect_to admin_question_path(@question)
+      @tag = @question.tags.new(tag_params)
+
+      if @tag.save
+        redirect_to admin_question_path(@question)
+      else
+        render :new, status: :unprocessable_entity
+      end
     end
 
     def edit; end
@@ -29,7 +34,6 @@ module Admin
     end
 
     def destroy
-      @question = Question.find(params[:question_id])
       @tag = @question.tags.find(params[:id])
       @tag.destroy
 
@@ -37,6 +41,10 @@ module Admin
     end
 
     private
+
+    def set_question
+      @question = Question.find(params[:question_id])
+    end
 
     def set_tag
       @tag = Tag.find(params[:id])

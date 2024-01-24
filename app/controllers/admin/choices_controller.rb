@@ -1,0 +1,57 @@
+module Admin
+  class ChoicesController < ApplicationController
+    before_action :set_choice, only: %i[show edit update]
+    before_action :set_question, only: %i[index new create destroy]
+
+    def index
+      @choices = @question.choices
+    end
+
+    def show; end
+
+    def new
+      @choice = Choice.new
+    end
+
+    def create
+      @choice = @question.choices.new(choice_params)
+
+      if @choice.save
+        redirect_to admin_question_path(@question)
+      else
+        render :new, status: :unprocessable_entity
+      end
+    end
+
+    def edit; end
+
+    def update
+      if @choice.update(choice)
+        redirect_to admin_question_path(@choice)
+      else
+        render :edit, status: :unprocessable_entity
+      end
+    end
+
+    def destroy
+      @choice = @question.choices.find(params[:id])
+      @choice.destroy
+
+      redirect_to admin_question_path(@question), status: :see_other
+    end
+
+    private
+
+    def set_question
+      @question = Question.find(params[:question_id])
+    end
+
+    def set_choice
+      @choice = Choice.find(params[:id])
+    end
+
+    def choice_params
+      params.require(:choice).permit(:content, :correct)
+    end
+  end
+end

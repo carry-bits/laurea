@@ -2,6 +2,11 @@
   <div class="field">
     <%= form.label :content %>
     <%= form.rich_text_area :content %>
+    <% @question.errors.full_messages_for(:content).each do |message| %>
+      <div>
+        <%= message %>
+      </div>
+    <% end %>
   </div>
 
   <div>

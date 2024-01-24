@@ -1,14 +1,22 @@
-<h2>Criando uma tag:</h2>
-
-<%= form_with(model: [:admin, @question, Tag.new]) do |form| %>
+<%= form_with(model: [@question, @tag], url: admin_question_tags_path(@question)) do |form| %>
   <div>
     <%= form.label :key %>
     <%= form.text_field :key %>
+    <% @tag.errors.full_messages_for(:key).each do |message| %>
+      <div>
+        <%= message %>
+      </div>
+    <% end %>
   </div>
 
   <div>
     <%= form.label :value %>
     <%= form.text_field :value %>
+    <% @tag.errors.full_messages_for(:value).each do |message| %>
+      <div>
+        <%= message %>
+      </div>
+    <% end %>
   </div>
 
   <div class='text-sm'>
