@@ -7,11 +7,11 @@
     <div class='space-y-4 my-6'>
       <div class="relative">
         <%= f.label :email, class:'input__label' %>
-        <%= f.email_field :email, autofocus: true, autocomplete: "email", value: (resource.pending_reconfirmation? ? resource.unconfirmed_email : resource.email), class:'input__text', placeholder: 'Digite seu email' %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email", value: (resource.pending_reconfirmation? ? resource.unconfirmed_email : resource.email), class:'input__text', placeholder: I18n.t('devise.confirmations.new.enter_email') %>
       </div>
 
       <div class="actions">
-        <%= f.submit "Resend confirmation instructions", class: 'button button--filled' %>
+        <%= f.submit I18n.t('devise.confirmations.new.resend_confirmation_instructions'), class: 'button button--filled' %>
       </div>
     </div>
   <% end %>

@@ -5,12 +5,12 @@
     <div class='space-y-4 my-6'>
       <div class="relative">
         <%= f.label :email, class:'input__label' %>
-        <%= f.email_field :email, autofocus: true, autocomplete: "email", class:'input__text', placeholder: 'Digite um e-mail válido' %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email", class:'input__text', placeholder: I18n.t('devise.sessions.new.enter_valid_email') %>
       </div>
 
       <div class="relative">
         <%= f.label :password, class:'input__label' %>
-        <%= f.password_field :password, autocomplete: "current-password", class:'input__text', placeholder: 'Digite sua senha' %>
+        <%= f.password_field :password, autocomplete: "current-password", class:'input__text', placeholder: I18n.t('devise.sessions.new.enter_valid_password') %>
       </div>
 
       <% if devise_mapping.rememberable? %>
@@ -21,7 +21,7 @@
       <% end %>
 
       <div class="actions">
-        <%= f.submit "Entrar", class: 'button button--filled' %>
+        <%= f.submit  I18n.t('devise.sessions.new.sign_in'), class: 'button button--filled' %>
       </div>
     </div>
   <% end %>

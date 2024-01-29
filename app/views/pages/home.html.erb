@@ -6,8 +6,8 @@
     <% if user_signed_in? %>
       <%= button_to t('LOGOUT'), destroy_user_session_path, method: :delete %>
     <% else %>
-      <%= link_to t('ENTRAR'), new_user_session_path %>
-      <%= link_to t('CADASTRAR'), new_user_registration_path %>
+      <%= link_to I18n.t('devise.sessions.new.sign_in'), new_user_session_path, class: 'link' %>
+      <%= link_to I18n.t('devise.registrations.new.sign_up'), new_user_registration_path, class: 'link' %>
     <% end %>
   </div>
 </div>
