@@ -35,6 +35,10 @@
     @apply text-light-on-surface-variant dark:text-dark-on-surface-variant;
   }
 
+  .input__supporting_text {
+    @apply text-light-on-surface-variant text-xs dark:text-dark-on-surface-variant;
+  }
+
   .button {
     @apply px-6 py-2 flex justify-center rounded-lg cursor-pointer rounded-full;
   }
