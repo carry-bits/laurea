@@ -54,7 +54,9 @@ pt-BR:
         change_my_password: Alterar minha senha
         change_your_password: Alterar sua senha
         confirm_new_password: Confirme sua nova senha
+        enter_password: Digite sua nova senha
         new_password: Nova senha
+        re_enter_password: Digite sua senha novamente
       new:
         enter_email: Digite seu e-mail
         title: Esqueceu sua senha?

@@ -54,7 +54,9 @@ en:
         change_my_password: Change my password
         change_your_password: Change your password
         confirm_new_password: Confirm new password
+        enter_password: Enter your new password
         new_password: New password
+        re_enter_password: Re-enter your password
       new:
         enter_email: Enter your e-mail
         title: Forgot your password?
