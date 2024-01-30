@@ -1,32 +1,32 @@
-<div class='background flex flex-col items-center justify-center w-full min-h-screen p-4 md:p-16'>
-  <h1 class='title'>LAUREA</h1>
+<div class="background flex flex-col items-center justify-center w-full min-h-screen p-4 md:p-16">
+  <h1 class="title">LAUREA</h1>
 
   <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
-    <div class='space-y-4 my-6'>
+    <div class="space-y-4 my-6">
       <div class="relative">
-        <%= f.label :email, class:'input__label' %>
-        <%= f.email_field :email, autofocus: true, autocomplete: "email", class:'input__text', placeholder: I18n.t('devise.sessions.new.enter_valid_email') %>
+        <%= f.label :email, class: "input__label" %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "input__text", placeholder: t(".enter_valid_email") %>
       </div>
 
       <div class="relative">
-        <%= f.label :password, class:'input__label' %>
-        <%= f.password_field :password, autocomplete: "current-password", class:'input__text', placeholder: I18n.t('devise.sessions.new.enter_valid_password') %>
+        <%= f.label :password, class: "input__label" %>
+        <%= f.password_field :password, autocomplete: "current-password", class: "input__text", placeholder: t(".enter_valid_password") %>
       </div>
 
       <% if devise_mapping.rememberable? %>
-        <div class='gap-3'>
-          <%= f.check_box :remember_me, class: 'input__checkbox' %>
-          <%= f.label :remember_me, class:'input__checkbox__label' %>
+        <div class="gap-3">
+          <%= f.check_box :remember_me, class: "input__checkbox" %>
+          <%= f.label :remember_me, class: "input__checkbox__label" %>
         </div>
       <% end %>
 
       <div class="actions">
-        <%= f.submit  I18n.t('devise.sessions.new.sign_in'), class: 'button button--filled' %>
+        <%= f.submit t(".sign_in"), class: "button button--filled" %>
       </div>
     </div>
   <% end %>
 
-  <div class='w-full text-center space-y-4'>
+  <div class="w-full text-center space-y-4">
     <%= render "devise/shared/links" %>
   </div>
 </div>

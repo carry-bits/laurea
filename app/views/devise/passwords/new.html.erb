@@ -1,22 +1,22 @@
-<div class='background flex flex-col items-center justify-center w-full min-h-screen p-4 md:p-16'>
-  <h1 class='title'>LAUREA</h1>
+<div class="background flex flex-col items-center justify-center w-full min-h-screen p-4 md:p-16">
+  <h1 class="title">LAUREA</h1>
 
   <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post }) do |f| %>
     <%= render "devise/shared/error_messages", resource: resource %>
 
-    <div class='space-y-4 my-6'>
+    <div class="space-y-4 my-6">
       <div class="relative">
-        <%= f.label :email, class:'input__label' %>
-        <%= f.email_field :email, autofocus: true, autocomplete: "email", class:'input__text', placeholder: I18n.t('devise.passwords.new.enter_email') %>
+        <%= f.label :email, class: "input__label" %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "input__text", placeholder: t(".enter_email") %>
       </div>
 
       <div class="actions">
-        <%= f.submit I18n.t('devise.passwords.new.send_me_reset_password_instructions'), class: 'button button--filled' %>
+        <%= f.submit t(".send_me_reset_password_instructions"), class: "button button--filled" %>
       </div>
     </div>
   <% end %>
 
-  <div class='w-full text-center space-y-4'>
+  <div class="w-full text-center space-y-4">
     <%= render "devise/shared/links" %>
   </div>
 </div>
