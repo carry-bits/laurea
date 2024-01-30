@@ -1,5 +1,5 @@
 <div class="p-4">
-  <%= turbo_frame_tag "tags" do %>
+  <%= turbo_frame_tag dom_id(tag) do %>
     <p><%= tag.key %></p>
     <p><%= tag.value %></p>
     <p class="text-sm">
