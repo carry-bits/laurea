@@ -1,10 +1,11 @@
-<div class="p-4">
-  <%= turbo_frame_tag dom_id(tag) do %>
-    <p><%= tag.key %></p>
-    <p><%= tag.value %></p>
-    <p class="text-sm">
-      <%= link_to "Deletar Tag", admin_question_tag_path(tag.taggable_id, tag), data: {turbo_method: :delete, turbo_confirm: "Tem certeza que deseja deletar essa tag?"}%>
-    </p>
-  <% end %>
-</div>
-
+<%= turbo_frame_tag dom_id(tag) do %>
+  <div class="p-4">
+    <div id="<%= dom_id tag %>">
+      <p><%= tag.key %></p>
+      <p><%= tag.value %></p>
+      <p class="text-sm">
+        <%= link_to "Deletar Tag", admin_question_tag_path(tag.taggable_id, tag), data: {turbo_method: :delete, turbo_confirm: "Tem certeza que deseja deletar essa tag?"}%>
+      </p>
+    </div>
+  </div>
+<% end %>

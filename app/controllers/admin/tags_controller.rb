@@ -40,7 +40,10 @@ module Admin
       @tag = @question.tags.find(params[:id])
       @tag.destroy
 
-      redirect_to admin_question_path(@question), status: :see_other
+      respond_to do |format|
+        format.turbo_stream
+        format.html { redirect_to admin_question_path(@question), status: :see_other }
+      end
     end
 
     private
