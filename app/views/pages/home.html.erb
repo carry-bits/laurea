@@ -1,11 +1,13 @@
-<h1>Laurea</h1>
+<div class='background w-full min-h-screen p-4 md:p-16'>
+  <h1 class='title'>LAUREA</h1>
 
-<div class='flex space-x-4'>
-  <br>
-  <% if user_signed_in? %>
-    <%= button_to t('LOGOUT'), destroy_user_session_path, method: :delete %>
-  <% else %>
-    <%= link_to t('ENTRAR'), new_user_session_path %>
-    <%= link_to t('CADASTRAR'), new_user_registration_path %>
-  <% end %>
+  <div class='flex space-x-4'>
+    <br>
+    <% if user_signed_in? %>
+      <%= button_to t('LOGOUT'), destroy_user_session_path, method: :delete %>
+    <% else %>
+      <%= link_to I18n.t('devise.sessions.new.sign_in'), new_user_session_path, class: 'link' %>
+      <%= link_to I18n.t('devise.registrations.new.sign_up'), new_user_registration_path, class: 'link' %>
+    <% end %>
+  </div>
 </div>

@@ -2,12 +2,60 @@
 @tailwind components;
 @tailwind utilities;
 
-/*
-
 @layer components {
-  .btn-primary {
-    @apply py-2 px-4 bg-blue-200;
+  .background {
+    @apply bg-light-background dark:bg-dark-background;
+  }
+
+  .typography__headline {
+    @apply text-2xl sm:text-[32px];
+  }
+
+  .input__text {
+    @apply rounded border-light-outline bg-light-background w-80 h-14 dark:border-dark-outline dark:bg-dark-background;
+  }
+
+  .input__text:focus {
+    @apply focus:ring-light-primary focus:ring-2 focus:ring-inset border-light-primary focus:dark:ring-dark-primary dark:border-dark-primary;
+  }
+
+  .input__label {
+    @apply text-light-outline text-xs absolute -top-2 left-2 inline-block px-2 bg-light-background dark:text-dark-outline dark:bg-dark-background;
+  }
+
+  .input__text::placeholder {
+    @apply text-light-on-surface-variant text-base dark:text-dark-on-surface-variant;
+  }
+
+  .input__checkbox {
+    @apply h-4 w-4 rounded text-light-primary focus:ring-0 focus:ring-offset-0 border-stone-600 bg-white/20 dark:text-dark-primary;
+  }
+
+  .input__checkbox__label {
+    @apply text-light-on-surface-variant dark:text-dark-on-surface-variant;
+  }
+
+  .input__supporting_text {
+    @apply text-light-on-surface-variant text-xs dark:text-dark-on-surface-variant;
+  }
+
+  .button {
+    @apply px-6 py-2 flex justify-center rounded-lg cursor-pointer rounded-full;
+  }
+
+  .button--filled {
+    @apply bg-light-primary dark:bg-dark-primary text-light-on-primary px-6 py-2.5 w-80 h-14 dark:text-dark-on-primary;
+  }
+
+  .link {
+    @apply text-light-primary space-y-4 dark:text-dark-primary;
+  }
+
+  .title {
+    @apply typography__headline text-light-primary text-center p-16 dark:text-dark-primary;
+  }
+
+  .subtitle {
+    @apply text-light-primary dark:text-dark-primary text-base;
   }
 }
-
-*/
