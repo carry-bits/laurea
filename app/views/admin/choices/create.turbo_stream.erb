@@ -1,2 +1,6 @@
 <%= turbo_stream.append "choices", @choice %>
-<%= turbo_stream.remove "choice" %>
+<%= turbo_stream.replace "new_choice" do %>
+  <%= turbo_frame_tag "new_choice", class: "flex" do %>
+    <%= link_to "Criar Respostas", new_admin_question_choice_path(@question) %>
+  <% end %>
+<% end %>
