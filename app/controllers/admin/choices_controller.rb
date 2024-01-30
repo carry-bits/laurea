@@ -16,10 +16,13 @@ module Admin
     def create
       @choice = @question.choices.new(choice_params)
 
-      if @choice.save
-        redirect_to admin_question_path(@question)
-      else
-        render :new, status: :unprocessable_entity
+      respond_to do |format|
+        if @choice.save
+          format.turbo_stream
+          format.html { redirect_to admin_question_path(@question) }
+        else
+          format.html { render :new, status: :unprocessable_entity }
+        end
       end
     end
 

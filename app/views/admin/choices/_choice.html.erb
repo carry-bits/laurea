@@ -1,8 +1,10 @@
 <div class='p-4'>
-  <p><%= choice.content %></p>
-  <p><%= choice.correct %></p>
+  <%= turbo_frame_tag 'choices' do %>
+    <p><%= choice.content %></p>
+    <p><%= choice.correct %></p>
 
-  <p class='text-sm'>
-    <%= link_to "Excluir Resposta", admin_question_choice_path(choice.question, choice), data: {turbo_method: :delete, turbo_confirm: "Tem certeza que deseja deletar essa resposta?"}%>
-  </p>
+    <p class='text-sm'>
+      <%= link_to "Excluir Resposta", admin_question_choice_path(choice.question, choice), data: {turbo_method: :delete, turbo_confirm: "Tem certeza que deseja deletar essa resposta?"}%>
+    </p>
+  <% end %>
 </div>
