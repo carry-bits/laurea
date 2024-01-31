@@ -5,7 +5,7 @@
       <p><%= choice.correct %></p>
 
       <p class="text-sm">
-        <%= link_to "Excluir Resposta", admin_question_choice_path(choice.question, choice), data: {turbo_method: :delete, turbo_confirm: "Tem certeza que deseja deletar essa resposta?"}%>
+        <%= link_to t(".delete"), admin_question_choice_path(choice.question, choice), data: {turbo_method: :delete, turbo_confirm: "Tem certeza que deseja deletar essa resposta?"}%>
       </p>
     </div>
   </div>
