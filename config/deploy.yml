@@ -8,8 +8,8 @@ image: laurea
 servers:
   - 54.224.192.62
 
-# volumes:
-#   - '/var/lib/storage:/rails/storage'
+volumes:
+  - 'storage:/rails/storage'
 
 # Credentials for your image host.
 registry:
