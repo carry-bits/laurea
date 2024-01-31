@@ -4,7 +4,7 @@ class User < ApplicationRecord
 
   validates :full_name, presence: true
 
-  has_many :submissions
+  has_many :submissions, dependent: :destroy
 
   def admin?
     email.include?('@carrybits.com')
