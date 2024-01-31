@@ -16,10 +16,13 @@ module Admin
     def create
       @tag = @question.tags.new(tag_params)
 
-      if @tag.save
-        redirect_to admin_question_path(@question)
-      else
-        render :new, status: :unprocessable_entity
+      respond_to do |format|
+        if @tag.save
+          format.turbo_stream
+          format.html { redirect_to admin_question_path(@question) }
+        else
+          format.html { render :new, status: :unprocessable_entity }
+        end
       end
     end
 
@@ -37,7 +40,10 @@ module Admin
       @tag = @question.tags.find(params[:id])
       @tag.destroy
 
-      redirect_to admin_question_path(@question), status: :see_other
+      respond_to do |format|
+        format.turbo_stream
+        format.html { redirect_to admin_question_path(@question), status: :see_other }
+      end
     end
 
     private

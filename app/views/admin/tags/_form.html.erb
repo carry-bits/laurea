@@ -19,7 +19,9 @@
     <% end %>
   </div>
 
-  <div class='text-sm'>
-    <%= form.submit 'Criar Tags' %>
+  <div class="text-sm">
+    <%= form.submit %>
   </div>
+
+  <%= link_to t(".cancel"), admin_question_path(@question)%>
 <% end %>

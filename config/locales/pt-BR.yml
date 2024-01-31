@@ -136,3 +136,19 @@ pt-BR:
       taken: já está em uso
       invalid: é inválido(a)
       too_short: muito curto(a)
+  admin:
+    choices:
+      new:
+        cancel: Cancelar
+      show:
+        delete: Deletar
+    questions:
+      new:
+        cancel: Cancel
+      show:
+        delete: Deletar
+    tags:
+      new:
+        cancel: Cancel
+      show:
+        delete: Deletar

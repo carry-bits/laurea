@@ -1,5 +1,5 @@
 <div>
-  <h1>Criando Tag</h1>
-
-  <%= render "form" %>
+  <%= turbo_frame_tag "new_tag" do %>
+    <%= render "form" %>
+  <% end %>
 </div>
