@@ -5,9 +5,7 @@ class SubmissionsController < ApplicationController
     @submissions = Submission.all
   end
 
-  def show
-    @submission
-  end
+  def show; end
 
   def new
     @submission = Submission.new
