@@ -10,7 +10,7 @@ class SubmissionsController < ApplicationController
   end
 
   def new
-    @submission = Question.new
+    @submission = Submission.new
   end
 
   def create
