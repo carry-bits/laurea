@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2024_01_22_121829) do
+ActiveRecord::Schema[7.1].define(version: 2024_02_01_142721) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -50,16 +50,34 @@ ActiveRecord::Schema[7.1].define(version: 2024_01_22_121829) do
   end
 
   create_table "choices", force: :cascade do |t|
-    t.boolean "correct"
     t.integer "question_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "score"
     t.index ["question_id"], name: "index_choices_on_question_id"
+  end
+
+  create_table "choices_submissions", force: :cascade do |t|
+    t.integer "choice_id"
+    t.integer "submission_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["choice_id"], name: "index_choices_submissions_on_choice_id"
+    t.index ["submission_id"], name: "index_choices_submissions_on_submission_id"
   end
 
   create_table "questions", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "submissions", force: :cascade do |t|
+    t.integer "question_id"
+    t.integer "user_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["question_id"], name: "index_submissions_on_question_id"
+    t.index ["user_id"], name: "index_submissions_on_user_id"
   end
 
   create_table "tags", force: :cascade do |t|
@@ -105,4 +123,6 @@ ActiveRecord::Schema[7.1].define(version: 2024_01_22_121829) do
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "choices", "questions"
+  add_foreign_key "submissions", "questions"
+  add_foreign_key "submissions", "users"
 end

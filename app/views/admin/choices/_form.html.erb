@@ -10,8 +10,13 @@
   </div>
 
   <div>
-    <%= form.label :correct, "É a resposta correta?" %>
-    <%= form.check_box :correct %>
+    <%= form.label :score %>
+    <%= form.text_field :score %>
+    <% @choice.errors.full_messages_for(:score).each do |message| %>
+      <div>
+        <%= message %>
+      </div>
+    <% end %>
   </div>
 
   <div>

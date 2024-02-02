@@ -2,7 +2,6 @@
   <div class="p-4">
     <div id="<%= dom_id choice %>">
       <p><%= choice.content %></p>
-      <p><%= choice.correct %></p>
 
       <p class="text-sm">
         <%= link_to t(".delete"), admin_question_choice_path(choice.question, choice), data: {turbo_method: :delete, turbo_confirm: "Tem certeza que deseja deletar essa resposta?"}%>
