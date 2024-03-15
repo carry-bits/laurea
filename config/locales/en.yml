@@ -71,13 +71,19 @@ en:
       destroyed: Bye! Your account has been successfully cancelled. We hope to see you again soon.
       edit:
         are_you_sure: Are you sure you want to cancel your account?
+        back: Back
+        blank_space: (leave blank if you don't want to change it)
         cancel_my_account: Cancel my account
-        currently_waiting_confirmation_for_email: 'Currently waiting confirmation for: %{email}'
-        leave_blank_if_you_don_t_want_to_change_it: leave blank if you don't want to change it
-        title: Edit profile
+        characters_minimum: Minimum of 8 characters
+        current_password: Current Password
+        email_confirmation: 'Currently waiting for: %{email}'
+        email: Email
+        password_confirmation: Password Confirmation
+        password_to_confirm: Enter your password to confirm
+        password: Password
+        title: Edit Profile
         unhappy: Unhappy?
         update: Update
-        we_need_your_current_password_to_confirm_your_changes: we need your current password to confirm your changes
       new:
         enter_email: Enter your e-mail
         enter_full_name: Enter your full name
@@ -95,10 +101,11 @@ en:
     sessions:
       already_signed_out: Signed out successfully.
       new:
-        title: Login
-        sign_in: Login
         enter_valid_email: Enter a valid email
         enter_valid_password: Enter a valid password
+        remember_me: Remember me
+        sign_in: Login
+        title: Login
       signed_in: Signed in successfully.
       signed_out: Signed out
       title: Logout
@@ -152,3 +159,6 @@ en:
         cancel: Cancel
       show:
         delete: Delete
+  pages:
+    home:
+      logout: Logout

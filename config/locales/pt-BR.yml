@@ -70,21 +70,21 @@ pt-BR:
     registrations:
       destroyed: Adeus! A sua conta foi cancelada com sucesso. Esperamos vê-lo novamente em breve.
       edit:
-        title: "Editar Perfil"
-        email: "Email"
-        password: "Senha"
-        password_confirmation: "Confirmação de Senha"
-        current_password: "Senha Atual"
-        characters_minimum: Mínimo de 8 caracteres
         are_you_sure: Tem certeza de que deseja cancelar sua conta?
-        cancel_my_account: "Cancelar minha conta"
-        currently_waiting_confirmation_for_email: 'No momento esperando por: %{email}'
-        leave_blank_if_you_don_t_want_to_change_it: (deixe em branco caso não queira alterá-la)
+        back: Voltar
+        blank_space: (deixe em branco caso não queira alterá-la)
+        cancel_my_account: Cancelar minha conta
+        characters_minimum: Mínimo de 8 caracteres
+        current_password: Senha Atual
+        email_confirmation: 'No momento esperando por: %{email}'
+        email: Email
+        password_confirmation: Confirmação de Senha
+        password_to_confirm: Digite sua senha para confirmar
+        password: Senha
+        title: Editar Perfil
         title: Editar perfil
         unhappy: Não está contente?
         update: Atualizar
-        we_need_your_current_password_to_confirm_your_changes: Precisamos da sua senha atual para confirmar suas mudanças
-        back: "Voltar"
       new:
         enter_email: Digite seu e-mail
         enter_full_name: Digite seu nome completo
@@ -102,10 +102,11 @@ pt-BR:
     sessions:
       already_signed_out: Logout efetuado com sucesso.
       new:
-        sign_in: Entrar
-        title: Entrar
         enter_valid_email: Digite um email válido
         enter_valid_password: Digite uma senha válida
+        remember_me: Lembrar desta conta
+        sign_in: Entrar
+        title: Entrar
       signed_in: Login efetuado com sucesso.
       signed_out: Logout efetuado com sucesso.
       sign_out: Sair
@@ -144,6 +145,10 @@ pt-BR:
       taken: já está em uso
       invalid: é inválido(a)
       too_short: muito curto(a)
+  activerecord:
+    attributes:
+      user:
+        password: Senha
   admin:
     choices:
       new:
@@ -160,3 +165,6 @@ pt-BR:
         cancel: Cancel
       show:
         delete: Deletar
+  pages:
+    home:
+      logout: Sair

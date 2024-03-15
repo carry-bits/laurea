@@ -11,7 +11,7 @@ module Laurea
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 7.1
 
-    # Configuração da internacionalização para português brasileiro
+    # Set default locale to :pt
     config.i18n.default_locale = :'pt-BR'
     
     # Please, add to the `ignore` list any other `lib` subdirectories that do
