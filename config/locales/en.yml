@@ -19,11 +19,11 @@ en:
       unauthenticated: You need to sign in or sign up before continuing.
       unconfirmed: You have to confirm your email address before continuing.
     mailer:
+        confirmation_instructions:
         action: Confirm my account
         greeting: Welcome %{recipient}!
         instruction: 'You can confirm your account email through the link below:'
         subject: Confirmation instructions
-      confirmation_instructions:
       email_changed:
         greeting: Hello %{recipient}!
         message_unconfirmed: We're contacting you to notify you that your email is being changed to %{email}.
