@@ -1,9 +1,13 @@
 <div class="navigation-drawer" data-navigation-target="navigationDrawer">
-  <%= render "material_design/navigation/navigation_drawer/headline", locals: { headline: locals[:headline] } %>
-  <% locals[:sections].each do |section| %>
-    <%= render "material_design/navigation/navigation_drawer/section_header", locals: { section_header: section[:header] } %>
-    <% section[:nav_items].each do |nav_item| %>
-      <%= render "material_design/navigation/navigation_drawer/nav_item", locals: { nav_item: nav_item } %>
+  <div class='flex flex-col items-center space-y-1'>
+    <%= render "navigation/navigation_rail/menu", locals: {menu: locals[:menu]} %>
+    <%= render "navigation/navigation_rail/fab", locals: { fab: locals[:fab] }%>
+  </div>
+  <div class='space-y-3'>
+    <% locals[:sections].each do |section| %>
+      <% section[:nav_items].each do |nav_item| %>
+        <%= render "navigation/navigation_rail/nav_item", locals: { nav_item: nav_item } %>
+      <% end %>
     <% end %>
-  <% end %>
+  </div>
 </div>
