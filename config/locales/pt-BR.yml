@@ -4,8 +4,8 @@ pt-BR:
       confirmed: A sua conta foi confirmada com sucesso.
       new:
         enter_email: Digite seu e-mail
-        title: Reenviar instruções de confirmação
         resend_confirmation_instructions: Reenviar instruções de confirmação
+        title: Reenviar instruções de confirmação
       send_instructions: Dentro de minutos, você receberá um email com as instruções de confirmação da sua conta.
       send_paranoid_instructions: Se o seu e-mail existir em nosso banco de dados, você receberá um email com instruções sobre como confirmar sua conta em alguns minutos.
     failure:
@@ -26,8 +26,8 @@ pt-BR:
         subject: Instruções de confirmação
       email_changed:
         greeting: Olá %{recipient}!
-        message_unconfirmed: Estamos entrando em contato para notificá-lo de que seu e-mail está sendo alterado para %{email}.
         message: Estamos entrando em contato para notificá-lo de que seu e-mail está sendo alterado para %{email}.
+        message_unconfirmed: Estamos entrando em contato para notificá-lo de que seu e-mail está sendo alterado para %{email}.
         subject: E-mail alterado
       password_change:
         greeting: Olá %{recipient}!
@@ -52,8 +52,8 @@ pt-BR:
     passwords:
       edit:
         change_my_password: Alterar minha senha
-        change_your_password: Alterar sua senha
         confirm_new_password: Confirme sua nova senha
+        change_your_password: Alterar sua senha
         enter_password: Digite sua nova senha
         new_password: Nova senha
         re_enter_password: Digite sua senha novamente
@@ -65,8 +65,8 @@ pt-BR:
       no_token: Você não pode acessar esta página sem estar logado. Se você veio de um email de redefinição de senha, por favor certifique-se de ter digitado a URL corretamente.
       send_instructions: Dentro de minutos, você receberá um e-mail com as instruções de redefinição da sua senha.
       send_paranoid_instructions: Se o seu email existir em nosso banco de dados, você receberá um email com um link para recuperação da senha.
-      updated_not_active: Sua senha foi alterada com sucesso.
       updated: A sua senha foi alterada com sucesso. Você está autenticado.
+      updated_not_active: Sua senha foi alterada com sucesso.
     registrations:
       destroyed: Adeus! A sua conta foi cancelada com sucesso. Esperamos vê-lo novamente em breve.
       edit:
@@ -76,13 +76,12 @@ pt-BR:
         cancel_my_account: Cancelar minha conta
         characters_minimum: Mínimo de 8 caracteres
         current_password: Senha Atual
-        email_confirmation: 'No momento esperando por: %{email}'
         email: Email
+        email_confirmation: 'No momento esperando por: %{email}'
+        password: Senha
         password_confirmation: Confirmação de Senha
         password_to_confirm: Digite sua senha para confirmar
-        password: Senha
         title: Editar perfil
-        title: Editar Perfil
         unhappy: Não está contente?
         update: Atualizar
       new:
@@ -92,13 +91,13 @@ pt-BR:
         re_enter_password: Digite sua senha novamente
         sign_up: Inscrever-se!
         title: Cadastrar nova conta
+      signed_up: Bem vindo! Você realizou seu registro com sucesso.
       signed_up_but_inactive: Você se inscreveu com sucesso, porém nós não podemos autenticá-lo porque sua conta ainda não foi ativada.
       signed_up_but_locked: Você se inscreveu com sucesso. Porém nós não podemos autenticá-lo porque sua conta está bloqueada.
       signed_up_but_unconfirmed: Uma mensagem com um link de confirmação foi enviada para o seu e-mail. Por favor, acesse o link para ativar sua conta.
-      signed_up: Bem vindo! Você realizou seu registro com sucesso.
       update_needs_confirmation: Sua conta foi atualizada com sucesso, mas nós precisamos verificar o novo endereço de email. Por favor, verifique seu e-mail e clique no link de confirmação para finalizar confirmando o seu novo e-mail.
-      updated_but_not_signed_in: Sua conta foi atualizada com sucesso, uma vez que sua senha foi alterada será necessário realizar o login novamente.
       updated: A sua conta foi atualizada com sucesso.
+      updated_but_not_signed_in: Sua conta foi atualizada com sucesso, uma vez que sua senha foi alterada será necessário realizar o login novamente.
     sessions:
       already_signed_out: Logout efetuado com sucesso.
       new:
@@ -117,8 +116,8 @@ pt-BR:
         didn_t_receive_confirmation_instructions: Não recebeu instruções de confirmação?
         didn_t_receive_unlock_instructions: Não recebeu instruções de desbloqueio?
         forgot_your_password: Esqueceu sua senha?
-        sign_in_with_provider: Entrar com Google
         sign_in: Já tem uma conta?
+        sign_in_with_provider: Entrar com Google
         sign_up: Criar nova conta
       minimum_password_length:
         one: 'Mínimo de %{count} caractere'
