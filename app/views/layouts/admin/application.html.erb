@@ -13,21 +13,21 @@
 
   <body>
     <main class="container flex">
-      <%= render "material_design/navigation/navigation_drawer", locals: {
+      <%= render "navigation/navigation_rail", locals: {
         headline: "Laurea",
         sections: [
           {
             header: "Section Header",
             nav_items: [
               {
-                icon: '',
+                icon: 'quiz',
                 label: 'Questões',
                 active: true,
                 badge_label: '100+',
                 href: '/admin/questions'
               },
               {
-                icon: '',
+                icon: 'quiz',
                 label: 'Criar questão',
                 active: false,
                 badge_label: '100+',
