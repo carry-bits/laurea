@@ -15,31 +15,31 @@
     <main class="container flex">
       <%= render "navigation/navigation_rail", locals: {
         logo: {
-          src: 'https://cdn-icons-png.flaticon.com/512/362/362599.png'
+          src: "https://cdn-icons-png.flaticon.com/512/362/362599.png"
         },
-        alignment: 'middle',
+        alignment: "middle",
         bottom_action: {
-          icon: 'logout',
-          label: 'Sair',
-          href: '/users/sign_out',
-          method: 'delete'
+          icon: "logout",
+          label: "Sair",
+          href: "/users/sign_out",
+          method: "delete"
         },
         sections: [
           {
             nav_items: [
               {
-                icon: 'quiz',
-                label: 'Questões',
+                icon: "quiz",
+                label: "Questões",
                 active: true,
-                badge_label: '100+',
-                href: '/admin/questions'
+                badge_label: "100+",
+                href: "/admin/questions"
               },
               {
-                icon: 'assignment',
-                label: 'Simulados',
+                icon: "assignment",
+                label: "Simulados",
                 active: false,
-                badge_label: '100+',
-                href: '/admin/questions/new'
+                badge_label: "100+",
+                href: "/admin/questions/new"
               }
             ]
           },
