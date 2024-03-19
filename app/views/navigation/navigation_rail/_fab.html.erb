@@ -1,3 +1,5 @@
-<div class="navigation-rail__fab">
-<%= render "material_design/icons/icon", locals: { icon: locals[:fab][:icon], size: 24 } %>
-</div>
+<% if locals[:fab] %>
+  <%= button_to locals[:fab][:href], class: "navigation-rail__fab" do %>
+    <%= render "material_design/icons/icon", locals: { icon: locals[:fab][:icon], size: 24 } %>
+  <% end %>
+<% end %>

@@ -14,8 +14,18 @@
   <body>
     <main class="container flex">
       <%= render "navigation/navigation_rail", locals: {
-        fab: {icon: 'search'},
+        logo: {
+          src: 'https://cdn-icons-png.flaticon.com/512/362/362599.png'
+        },
         menu: true,
+        fab: {icon: 'search', href:''},
+        alignment: 'middle',
+        bottom_action: {
+          icon: 'logout',
+          label: 'Sair',
+          href: '/users/sign_out',
+          method: 'delete'
+        },
         sections: [
           {
             nav_items: [
@@ -27,8 +37,8 @@
                 href: '/admin/questions'
               },
               {
-                icon: 'quiz',
-                label: 'Criar questão',
+                icon: 'assignment',
+                label: 'Simulados',
                 active: false,
                 badge_label: '100+',
                 href: '/admin/questions/new'

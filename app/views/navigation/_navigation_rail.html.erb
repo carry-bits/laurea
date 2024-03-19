@@ -1,13 +1,15 @@
-<div class="navigation-drawer" data-navigation-target="navigationDrawer">
+<div class="navigation-rail" data-navigation-target="navigationRail">
   <div class='flex flex-col items-center space-y-1'>
-    <%= render "navigation/navigation_rail/menu", locals: {menu: locals[:menu]} %>
+    <%= render "navigation/navigation_rail/menu", locals: { menu: locals[:menu] } %>
     <%= render "navigation/navigation_rail/fab", locals: { fab: locals[:fab] }%>
+    <%= render "navigation/navigation_rail/logo", locals: { logo: locals[:logo] } %>
   </div>
-  <div class='space-y-3'>
+  <div class="space-y-3 h-fit grow flex flex-col <%= locals[:alignment] == 'top' ? 'pt-10' : locals[:alignment] == 'middle' ? 'justify-center' : locals[:alignment] == 'bottom' ? 'justify-end pb-10' : 'pt-10' %>">
     <% locals[:sections].each do |section| %>
       <% section[:nav_items].each do |nav_item| %>
         <%= render "navigation/navigation_rail/nav_item", locals: { nav_item: nav_item } %>
       <% end %>
     <% end %>
   </div>
+  <%= render "navigation/navigation_rail/bottom_action", locals: { bottom_action: locals[:bottom_action]} %>
 </div>
