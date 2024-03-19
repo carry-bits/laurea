@@ -75,7 +75,7 @@
   width: 56px;
   border-radius: 16px;
   align-self: stretch;
-  margin: 0px 12px 0px 12px;
+  margin: auto
 }
 
 .navigation-rail__nav_item_icon:hover {
