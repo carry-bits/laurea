@@ -16,7 +16,7 @@
       <% if devise_mapping.rememberable? %>
         <div class="gap-3">
           <%= f.check_box :remember_me, class: "input__checkbox" %>
-          <%= f.label :remember_me, class: "input__checkbox__label" %>
+          <%= f.label :remember_me, t('.remember_me'), class: "input__checkbox__label" %>
         </div>
       <% end %>
 
