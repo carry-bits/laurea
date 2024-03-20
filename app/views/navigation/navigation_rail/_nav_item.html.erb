@@ -1,10 +1,8 @@
-<% nav_item = locals[:nav_item]%>
-
-<%= link_to nav_item[:href], data: { "turbo-method": nav_item[:data_turbo_method] }, class: "navigation-rail__nav_item" do %>
-    <div class="<%= class_names("navigation-rail__nav_item_icon", { active: request.fullpath.start_with?(nav_item[:href]) }) %>">
-      <%= render "material_design/icons/icon", locals: { size: 24, icon: nav_item[:icon] } %>
+<%= link_to locals[:nav_item][:href], data: { "turbo-method": locals[:nav_item][:data_turbo_method] }, class: "navigation-rail__nav_item" do %>
+    <div class="<%= class_names("navigation-rail__nav_item_icon", { active: request.fullpath.start_with?(locals[:nav_item][:href]) }) %>">
+      <%= render "material_design/icons/icon", locals: { size: 24, icon: locals[:nav_item][:icon] } %>
     </div>
-    <p class="typography__label-medium text-center <%= class_names("navigation-rail__nav_item_label", { active: request.fullpath.start_with?(nav_item[:href]) }) %>">
-      <%= nav_item[:label] %>
+    <p class="typography__label-medium text-center <%= class_names("navigation-rail__nav_item_label", { active: request.fullpath.start_with?(locals[:nav_item][:href]) }) %>">
+      <%= locals[:nav_item][:label] %>
     </p>
 <% end %>
