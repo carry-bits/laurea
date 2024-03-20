@@ -1,5 +1,5 @@
 class Question < ApplicationRecord
-  validates :content, presence: true
+  validates :content, :label, presence: true
 
   has_rich_text :content
 

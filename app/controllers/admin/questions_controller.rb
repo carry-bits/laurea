@@ -49,7 +49,7 @@ module Admin
     end
 
     def question_params
-      params.require(:question).permit(:content)
+      params.require(:question).permit(:label, :content)
     end
   end
 end

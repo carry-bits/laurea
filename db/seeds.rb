@@ -10,7 +10,7 @@
 user = User.create!(email: 'mariana.trancoso@carrybits.com', full_name: 'Mariana Negrão Trancoso', password: '12345678')
 user.confirm
 
-question = Question.create!(content: 'How much is 2 + 2?')
+question = Question.create!(label:"Basic Sum", content: 'How much is 2 + 2?')
 
 choice_one = Choice.create!(content: '4', question_id: question.id, score: 1)
 

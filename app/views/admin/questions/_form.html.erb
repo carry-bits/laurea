@@ -1,5 +1,7 @@
 <%= form_with model: [:admin, @question] do |form| %>
   <div class="field">
+    <%=form.label :label %>
+    <%=form.text_field :label %>
     <%= form.label :content %>
     <%= form.rich_text_area :content %>
     <% @question.errors.full_messages_for(:content).each do |message| %>
