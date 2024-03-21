@@ -75,11 +75,11 @@ pt-BR:
         blank_space: (deixe em branco caso não queira alterá-la)
         cancel_my_account: Cancelar minha conta
         characters_minimum: Mínimo de 8 caracteres
-        current_password: Senha Atual
+        current_password: Senha atual
         email: Email
         email_confirmation: 'No momento esperando por: %{email}'
         password: Senha
-        password_confirmation: Confirmação de Senha
+        password_confirmation: Confirmação de senha
         password_to_confirm: Digite sua senha para confirmar
         title: Editar perfil
         unhappy: Não está contente?
