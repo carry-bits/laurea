@@ -1,0 +1,10 @@
+<% if locals[:bottom_action] %>
+  <%= button_to locals[:bottom_action][:href], method:locals[:bottom_action][:method], data: { "turbo-method": locals[:bottom_action][:data_turbo_method] }, class: "navigation-rail__nav_item" do %>
+    <div class="navigation-rail__nav_item_icon">
+      <%= render "material_design/icons/icon", locals: { size: 24, icon: locals[:bottom_action][:icon] } %>
+    </div>
+    <p class="typography__label-medium text-center <%= class_names("navigation-rail__nav_item_label", { active: request.fullpath.start_with?(locals[:bottom_action][:href]) }) %>">
+      <%= locals[:bottom_action][:label] %>
+    </p>
+  <% end %>
+<% end %>
