@@ -5,7 +5,7 @@ pt-BR:
       new:
         enter_email: Digite seu e-mail
         title: Reenviar instruções de confirmação
-        resend_confirmation_instructions: Reenviar instruções de confirmação
+        resend_confirmation_instructions: Reenviar
       send_instructions: Dentro de minutos, você receberá um email com as instruções de confirmação da sua conta.
       send_paranoid_instructions: Se o seu e-mail existir em nosso banco de dados, você receberá um email com instruções sobre como confirmar sua conta em alguns minutos.
     failure:
@@ -56,11 +56,12 @@ pt-BR:
         confirm_new_password: Confirme sua nova senha
         enter_password: Digite sua nova senha
         new_password: Nova senha
+        password_confirmation: Confirme sua senha
         re_enter_password: Digite sua senha novamente
       new:
         enter_email: Digite seu e-mail
         forgot_your_password: Esqueceu sua senha?
-        send_me_reset_password_instructions: Enviar instruções para redefinição
+        send_reset_password: Enviar instruções de redefinição
         title: Esqueceu sua senha?
       no_token: Você não pode acessar esta página sem estar logado. Se você veio de um email de redefinição de senha, por favor certifique-se de ter digitado a URL corretamente.
       send_instructions: Dentro de minutos, você receberá um e-mail com as instruções de redefinição da sua senha.
@@ -76,9 +77,10 @@ pt-BR:
         cancel_my_account: Cancelar minha conta
         characters_minimum: Mínimo de 8 caracteres
         current_password: Senha Atual
+        email: E-mail
         email_confirmation: 'No momento esperando por: %{email}'
-        email: Email
-        password_confirmation: Confirmação de Senha
+        full_name: Nome Completo
+        password_confirmation: Confirme sua Senha
         password_to_confirm: Digite sua senha para confirmar
         password: Senha
         title: Editar perfil
@@ -89,8 +91,9 @@ pt-BR:
         enter_email: Digite seu e-mail
         enter_full_name: Digite seu nome completo
         enter_password: Digite sua senha
-        re_enter_password: Digite sua senha novamente
-        sign_up: Inscrever-se!
+        full_name: Nome Completo
+        re_enter_password: Digite novamente sua senha
+        sign_up: Cadastrar
         title: Cadastrar nova conta
       signed_up_but_inactive: Você se inscreveu com sucesso, porém nós não podemos autenticá-lo porque sua conta ainda não foi ativada.
       signed_up_but_locked: Você se inscreveu com sucesso. Porém nós não podemos autenticá-lo porque sua conta está bloqueada.
@@ -102,6 +105,7 @@ pt-BR:
     sessions:
       already_signed_out: Logout efetuado com sucesso.
       new:
+        already_have_account: Já tem uma conta?
         enter_valid_email: Digite um email válido
         enter_valid_password: Digite uma senha válida
         remember_me: Lembrar desta conta
@@ -126,7 +130,7 @@ pt-BR:
     unlocks:
       new:
         enter_email: Digite seu e-mail
-        resend_unlock_instructions: Reenviar instruções de desbloqueio
+        resend_unlock_instructions: Reenviar
         title: Reenviar instruções de desbloqueio
       send_instructions: Dentro de minutos, você receberá um e-mail com instruções de desbloqueio da sua conta.
       send_paranoid_instructions: Se sua conta existir em nosso banco de dados, você receberá em breve um e-mail com instruções para desbloquear ela.

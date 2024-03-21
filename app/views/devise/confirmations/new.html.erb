@@ -1,22 +1,23 @@
 <div class="background flex flex-col items-center justify-center w-full min-h-screen p-4 md:p-16">
-  <h1 class="title">LAUREA</h1>
+  <h1 class="title">Laurea</h1>
 
   <%= form_for(resource, as: resource_name, url: confirmation_path(resource_name), html: { method: :post }) do |f| %>
     <%= render "devise/shared/error_messages", resource: resource %>
+    <p class="subtitle w-full"><%= t(".title") %></p>
 
-    <div class="space-y-4 my-6">
+    <div class="flex-col items-center space-y-4 my-6">
       <div class="relative">
         <%= f.label :email, class: "input__label" %>
-        <%= f.email_field :email, autofocus: true, autocomplete: "email", value: (resource.pending_reconfirmation? ? resource.unconfirmed_email : resource.email), class: "input__text", placeholder: t(".enter_email") %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email", value: (resource.pending_reconfirmation? ? resource.unconfirmed_email : resource.email), class: "input__text w-full", placeholder: t(".enter_email") %>
       </div>
 
       <div class="actions">
-        <%= f.submit t(".resend_confirmation_instructions"), class: "button button--filled" %>
+        <%= f.submit t(".resend_confirmation_instructions"), class: "button button--filled w-full" %>
       </div>
     </div>
   <% end %>
 
   <div class="w-full text-center space-y-4">
-    <%= render "devise/shared/links" %>
+    <%= link_to t("devise.sessions.new.already_have_account"), new_user_session_path, class: "link" %><br />
   </div>
 </div>

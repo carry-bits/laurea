@@ -5,7 +5,7 @@ en:
       new:
         enter_email: Enter your e-mail
         resend_confirmation_instructions: Resend confirmation instructions
-        title: Resend confirmation instructions
+        title: Resend
       send_instructions: You will receive an email with instructions for how to confirm your email address in a few minutes.
       send_paranoid_instructions: If your email address exists in our database, you will receive an email with instructions for how to confirm your email address in a few minutes.
     failure:
@@ -23,7 +23,7 @@ en:
         greeting: Welcome %{recipient}!
         instruction: 'You can confirm your account email through the link below:'
         subject: Confirmation instructions
-      confirmation_instructions:
+    confirmation_instructions:
       email_changed:
         greeting: Hello %{recipient}!
         message_unconfirmed: We're contacting you to notify you that your email is being changed to %{email}.
@@ -56,11 +56,12 @@ en:
         confirm_new_password: Confirm new password
         enter_password: Enter your new password
         new_password: New password
+        password_confirmation: Password Confirmation
         re_enter_password: Re-enter your password
       new:
         enter_email: Enter your e-mail
         forgot_your_password: Forgot your password?
-        send_me_reset_password_instructions: Send me reset password instructions
+        send_reset_password: Send me reset password instructions
         title: Forgot your password?
       no_token: You can't access this page without coming from a password reset email. If you do come from a password reset email, please make sure you used the full URL provided.
       send_instructions: You will receive an email with instructions on how to reset your password in a few minutes.
@@ -76,8 +77,9 @@ en:
         cancel_my_account: Cancel my account
         characters_minimum: Minimum of 8 characters
         current_password: Current Password
-        email_confirmation: 'Currently waiting for: %{email}'
         email: Email
+        email_confirmation: 'Currently waiting for: %{email}'
+        full_name: Full Name
         password_confirmation: Password Confirmation
         password_to_confirm: Enter your password to confirm
         password: Password
@@ -88,6 +90,7 @@ en:
         enter_email: Enter your e-mail
         enter_full_name: Enter your full name
         enter_password: Enter your password
+        full_name: Full Name
         re_enter_password: Re-enter your password
         sign_up: Sign up
         title: Sign up
@@ -101,6 +104,7 @@ en:
     sessions:
       already_signed_out: Signed out successfully.
       new:
+        already_have_account: Already Have An Account?
         enter_valid_email: Enter a valid email
         enter_valid_password: Enter a valid password
         remember_me: Remember me
@@ -124,7 +128,7 @@ en:
     unlocks:
       new:
         enter_email: Enter your e-mail
-        resend_unlock_instructions: Resend unlocks instructions
+        resend_unlock_instructions: Resend
         title: Resend unlock instructions
       send_instructions: You will receive an email with instructions for how to unlock your account in a few minutes.
       send_paranoid_instructions: If your account exists, you will receive an email with instructions for how to unlock it in a few minutes.
