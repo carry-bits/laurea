@@ -52,8 +52,8 @@ pt-BR:
     passwords:
       edit:
         change_my_password: Alterar minha senha
-        confirm_new_password: Confirme sua nova senha
         change_your_password: Alterar sua senha
+        confirm_new_password: Confirme sua nova senha
         enter_password: Digite sua nova senha
         new_password: Nova senha
         re_enter_password: Digite sua senha novamente
