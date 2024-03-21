@@ -13,25 +13,33 @@
 
   <body>
     <main class="container flex">
-      <%= render "material_design/navigation/navigation_drawer", locals: {
-        headline: "Laurea",
+      <%= render "navigation/navigation_rail", locals: {
+        logo: {
+          src: "https://cdn-icons-png.flaticon.com/512/362/362599.png"
+        },
+        alignment: "middle",
+        bottom_action: {
+          icon: "logout",
+          label: "Sair",
+          href: "/users/sign_out",
+          method: "delete"
+        },
         sections: [
           {
-            header: "Section Header",
             nav_items: [
               {
-                icon: '',
-                label: 'Questões',
+                icon: "quiz",
+                label: "Questões",
                 active: true,
-                badge_label: '100+',
-                href: '/admin/questions'
+                badge_label: "100+",
+                href: "/admin/questions"
               },
               {
-                icon: '',
-                label: 'Criar questão',
+                icon: "assignment",
+                label: "Simulados",
                 active: false,
-                badge_label: '100+',
-                href: '/admin/questions/new'
+                badge_label: "100+",
+                href: "/admin/questions/new"
               }
             ]
           },
