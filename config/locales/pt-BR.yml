@@ -4,8 +4,8 @@ pt-BR:
       confirmed: A sua conta foi confirmada com sucesso.
       new:
         enter_email: Digite seu e-mail
+        resend_confirmation_instructions: Reenviar instruções de confirmação
         title: Reenviar instruções de confirmação
-        resend_confirmation_instructions: Reenviar
       send_instructions: Dentro de minutos, você receberá um email com as instruções de confirmação da sua conta.
       send_paranoid_instructions: Se o seu e-mail existir em nosso banco de dados, você receberá um email com instruções sobre como confirmar sua conta em alguns minutos.
     failure:
@@ -76,15 +76,14 @@ pt-BR:
         blank_space: (deixe em branco caso não queira alterá-la)
         cancel_my_account: Cancelar minha conta
         characters_minimum: Mínimo de 8 caracteres
-        current_password: Senha Atual
-        email: E-mail
+        current_password: Senha atual
+        email: Email
         email_confirmation: 'No momento esperando por: %{email}'
         full_name: Nome Completo
-        password_confirmation: Confirme sua Senha
-        password_to_confirm: Digite sua senha para confirmar
         password: Senha
+        password_confirmation: Confirmação de senha
+        password_to_confirm: Digite sua senha para confirmar
         title: Editar perfil
-        title: Editar Perfil
         unhappy: Não está contente?
         update: Atualizar
       new:
@@ -95,10 +94,10 @@ pt-BR:
         re_enter_password: Digite novamente sua senha
         sign_up: Cadastrar
         title: Cadastrar nova conta
+      signed_up: Bem vindo! Você realizou seu registro com sucesso.
       signed_up_but_inactive: Você se inscreveu com sucesso, porém nós não podemos autenticá-lo porque sua conta ainda não foi ativada.
       signed_up_but_locked: Você se inscreveu com sucesso. Porém nós não podemos autenticá-lo porque sua conta está bloqueada.
       signed_up_but_unconfirmed: Uma mensagem com um link de confirmação foi enviada para o seu e-mail. Por favor, acesse o link para ativar sua conta.
-      signed_up: Bem vindo! Você realizou seu registro com sucesso.
       update_needs_confirmation: Sua conta foi atualizada com sucesso, mas nós precisamos verificar o novo endereço de email. Por favor, verifique seu e-mail e clique no link de confirmação para finalizar confirmando o seu novo e-mail.
       updated_but_not_signed_in: Sua conta foi atualizada com sucesso, uma vez que sua senha foi alterada será necessário realizar o login novamente.
       updated: A sua conta foi atualizada com sucesso.
