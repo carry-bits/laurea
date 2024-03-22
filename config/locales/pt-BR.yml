@@ -4,8 +4,8 @@ pt-BR:
       confirmed: A sua conta foi confirmada com sucesso.
       new:
         enter_email: Digite seu e-mail
-        title: Reenviar instruções de confirmação
         resend_confirmation_instructions: Reenviar instruções de confirmação
+        title: Reenviar instruções de confirmação
       send_instructions: Dentro de minutos, você receberá um email com as instruções de confirmação da sua conta.
       send_paranoid_instructions: Se o seu e-mail existir em nosso banco de dados, você receberá um email com instruções sobre como confirmar sua conta em alguns minutos.
     failure:
@@ -59,9 +59,9 @@ pt-BR:
         re_enter_password: Digite sua senha novamente
       new:
         enter_email: Digite seu e-mail
-        title: Esqueceu sua senha?
         forgot_your_password: Esqueceu sua senha?
         send_me_reset_password_instructions: Enviar instruções para redefinição
+        title: Esqueceu sua senha?
       no_token: Você não pode acessar esta página sem estar logado. Se você veio de um email de redefinição de senha, por favor certifique-se de ter digitado a URL corretamente.
       send_instructions: Dentro de minutos, você receberá um e-mail com as instruções de redefinição da sua senha.
       send_paranoid_instructions: Se o seu email existir em nosso banco de dados, você receberá um email com um link para recuperação da senha.
@@ -75,13 +75,12 @@ pt-BR:
         blank_space: (deixe em branco caso não queira alterá-la)
         cancel_my_account: Cancelar minha conta
         characters_minimum: Mínimo de 8 caracteres
-        current_password: Senha Atual
-        email_confirmation: 'No momento esperando por: %{email}'
+        current_password: Senha atual
         email: Email
-        password_confirmation: Confirmação de Senha
-        password_to_confirm: Digite sua senha para confirmar
+        email_confirmation: 'No momento esperando por: %{email}'
         password: Senha
-        title: Editar Perfil
+        password_confirmation: Confirmação de senha
+        password_to_confirm: Digite sua senha para confirmar
         title: Editar perfil
         unhappy: Não está contente?
         update: Atualizar
@@ -107,9 +106,9 @@ pt-BR:
         remember_me: Lembrar desta conta
         sign_in: Entrar
         title: Entrar
+      sign_out: Sair
       signed_in: Login efetuado com sucesso.
       signed_out: Logout efetuado com sucesso.
-      sign_out: Sair
       title: Sair
     shared:
       links:
@@ -126,8 +125,8 @@ pt-BR:
     unlocks:
       new:
         enter_email: Digite seu e-mail
-        title: Reenviar instruções de desbloqueio
         resend_unlock_instructions: Reenviar instruções de desbloqueio
+        title: Reenviar instruções de desbloqueio
       send_instructions: Dentro de minutos, você receberá um e-mail com instruções de desbloqueio da sua conta.
       send_paranoid_instructions: Se sua conta existir em nosso banco de dados, você receberá em breve um e-mail com instruções para desbloquear ela.
       unlocked: A sua conta foi desbloqueada com sucesso. Efetue login para continuar.
@@ -142,8 +141,8 @@ pt-BR:
         one: 'Não foi possível salvar %{resource}: 1 erro'
         other: 'Não foi possível salvar %{resource}: %{count} erros.'
       blank: não pode ficar em branco
-      taken: já está em uso
       invalid: é inválido(a)
+      taken: já está em uso
       too_short: muito curto(a)
   activerecord:
     attributes:

@@ -4,8 +4,8 @@ en:
       confirmed: Your email address has been successfully confirmed.
       new:
         enter_email: Enter your e-mail
-        title: Resend confirmation instructions
         resend_confirmation_instructions: Resend confirmation instructions
+        title: Resend confirmation instructions
       send_instructions: You will receive an email with instructions for how to confirm your email address in a few minutes.
       send_paranoid_instructions: If your email address exists in our database, you will receive an email with instructions for how to confirm your email address in a few minutes.
     failure:
@@ -59,9 +59,9 @@ en:
         re_enter_password: Re-enter your password
       new:
         enter_email: Enter your e-mail
-        title: Forgot your password?
         forgot_your_password: Forgot your password?
         send_me_reset_password_instructions: Send me reset password instructions
+        title: Forgot your password?
       no_token: You can't access this page without coming from a password reset email. If you do come from a password reset email, please make sure you used the full URL provided.
       send_instructions: You will receive an email with instructions on how to reset your password in a few minutes.
       send_paranoid_instructions: If your email address exists in our database, you will receive a password recovery link at your email address in a few minutes.
@@ -76,12 +76,12 @@ en:
         cancel_my_account: Cancel my account
         characters_minimum: Minimum of 8 characters
         current_password: Current Password
-        email_confirmation: 'Currently waiting for: %{email}'
         email: Email
-        password_confirmation: Password Confirmation
-        password_to_confirm: Enter your password to confirm
+        email_confirmation: 'Currently waiting for: %{email}'
         password: Password
-        title: Edit Profile
+        password_confirmation: Password confirmation
+        password_to_confirm: Enter your password to confirm
+        title: Edit profile
         unhappy: Unhappy?
         update: Update
       new:
@@ -89,8 +89,8 @@ en:
         enter_full_name: Enter your full name
         enter_password: Enter your password
         re_enter_password: Re-enter your password
-        title: Sign up
         sign_up: Sign up
+        title: Sign up
       signed_up: Welcome! You have signed up successfully.
       signed_up_but_inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
       signed_up_but_locked: You have signed up successfully. However, we could not sign you in because your account is locked.
@@ -124,8 +124,8 @@ en:
     unlocks:
       new:
         enter_email: Enter your e-mail
-        title: Resend unlock instructions
         resend_unlock_instructions: Resend unlocks instructions
+        title: Resend unlock instructions
       send_instructions: You will receive an email with instructions for how to unlock your account in a few minutes.
       send_paranoid_instructions: If your account exists, you will receive an email with instructions for how to unlock it in a few minutes.
       unlocked: Your account has been unlocked successfully. Please sign in to continue.
@@ -140,8 +140,8 @@ en:
         one: '1 error prohibited this %{resource} from being saved:'
         other: '%{count} errors prohibited this %{resource} from being saved:'
       blank: can't be blank
-      taken: is already taken
       invalid: is invalid
+      taken: is already taken
       too_short: too short
   admin:
     choices:
