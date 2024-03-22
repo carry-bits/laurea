@@ -26,8 +26,8 @@ pt-BR:
         subject: Instruções de confirmação
       email_changed:
         greeting: Olá %{recipient}!
-        message_unconfirmed: Estamos entrando em contato para notificá-lo de que seu e-mail está sendo alterado para %{email}.
         message: Estamos entrando em contato para notificá-lo de que seu e-mail está sendo alterado para %{email}.
+        message_unconfirmed: Estamos entrando em contato para notificá-lo de que seu e-mail está sendo alterado para %{email}.
         subject: E-mail alterado
       password_change:
         greeting: Olá %{recipient}!
@@ -99,8 +99,8 @@ pt-BR:
       signed_up_but_locked: Você se inscreveu com sucesso. Porém nós não podemos autenticá-lo porque sua conta está bloqueada.
       signed_up_but_unconfirmed: Uma mensagem com um link de confirmação foi enviada para o seu e-mail. Por favor, acesse o link para ativar sua conta.
       update_needs_confirmation: Sua conta foi atualizada com sucesso, mas nós precisamos verificar o novo endereço de email. Por favor, verifique seu e-mail e clique no link de confirmação para finalizar confirmando o seu novo e-mail.
-      updated_but_not_signed_in: Sua conta foi atualizada com sucesso, uma vez que sua senha foi alterada será necessário realizar o login novamente.
       updated: A sua conta foi atualizada com sucesso.
+      updated_but_not_signed_in: Sua conta foi atualizada com sucesso, uma vez que sua senha foi alterada será necessário realizar o login novamente.
     sessions:
       already_signed_out: Logout efetuado com sucesso.
       new:
@@ -120,8 +120,8 @@ pt-BR:
         didn_t_receive_confirmation_instructions: Não recebeu instruções de confirmação?
         didn_t_receive_unlock_instructions: Não recebeu instruções de desbloqueio?
         forgot_your_password: Esqueceu sua senha?
-        sign_in_with_provider: Entrar com Google
         sign_in: Já tem uma conta?
+        sign_in_with_provider: Entrar com Google
         sign_up: Criar nova conta
       minimum_password_length:
         one: 'Mínimo de %{count} caractere'
