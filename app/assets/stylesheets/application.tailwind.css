@@ -52,7 +52,7 @@
   }
 
   .title {
-    @apply typography__headline text-light-primary text-center p-16 dark:text-dark-primary text-4xl;
+    @apply typography__headline text-light-primary text-center p-16 dark:text-dark-primary;
   }
 
   .subtitle {
