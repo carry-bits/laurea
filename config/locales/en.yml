@@ -79,7 +79,7 @@ en:
         current_password: Current Password
         email: Email
         email_confirmation: 'Currently waiting for: %{email}'
-        full_name: Full Name
+        full_name: Full name
         password: Password
         password_confirmation: Password confirmation
         password_to_confirm: Enter your password to confirm
@@ -104,7 +104,7 @@ en:
     sessions:
       already_signed_out: Signed out successfully.
       new:
-        already_have_account: Already Have An Account?
+        already_have_account: Already have an account?
         enter_valid_email: Enter a valid email
         enter_valid_password: Enter a valid password
         remember_me: Remember me
@@ -147,6 +147,11 @@ en:
       invalid: is invalid
       taken: is already taken
       too_short: too short
+  activerecord:
+    attributes:
+      user:
+        full_name: Nome completo
+        password: Senha
   admin:
     choices:
       new:

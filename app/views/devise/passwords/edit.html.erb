@@ -8,7 +8,7 @@
     <div class="space-y-4 my-6">
       <div class="relative">
       <%= f.label :password, class: "input__label"%>
-      <%= f.password_field :password, autocomplete: "new-password", class: "input__text", placeholder: t(".enter_password") %>
+      <%= f.password_field :password, autocomplete: "new-password", class: "input__text w-80", placeholder: t(".enter_password") %>
         <% if @minimum_password_length %>
           <p class="input__supporting_text" style="margin-left: 8px"><%= t("devise.shared.minimum_password_length.other", count: @minimum_password_length) %><p>
         <% end %>
@@ -16,7 +16,7 @@
 
       <div class="relative">
         <%= f.label :password_confirmation, class: "input__label" %>
-        <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "input__text", placeholder: t(".re_enter_password") %>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "input__text w-80", placeholder: t(".re_enter_password") %>
       </div>
 
       <div class="actions">

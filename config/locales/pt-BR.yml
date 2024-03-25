@@ -79,7 +79,7 @@ pt-BR:
         current_password: Senha atual
         email: Email
         email_confirmation: 'No momento esperando por: %{email}'
-        full_name: Nome Completo
+        full_name: Nome completo
         password: Senha
         password_confirmation: Confirmação de senha
         password_to_confirm: Digite sua senha para confirmar
@@ -151,6 +151,7 @@ pt-BR:
   activerecord:
     attributes:
       user:
+        full_name: Nome completo
         password: Senha
   admin:
     choices:
