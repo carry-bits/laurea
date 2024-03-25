@@ -66,8 +66,8 @@ pt-BR:
       no_token: Você não pode acessar esta página sem estar logado. Se você veio de um email de redefinição de senha, por favor certifique-se de ter digitado a URL corretamente.
       send_instructions: Dentro de minutos, você receberá um e-mail com as instruções de redefinição da sua senha.
       send_paranoid_instructions: Se o seu email existir em nosso banco de dados, você receberá um email com um link para recuperação da senha.
-      updated_not_active: Sua senha foi alterada com sucesso.
       updated: A sua senha foi alterada com sucesso. Você está autenticado.
+      updated_not_active: Sua senha foi alterada com sucesso.
     registrations:
       destroyed: Adeus! A sua conta foi cancelada com sucesso. Esperamos vê-lo novamente em breve.
       edit:
@@ -90,7 +90,7 @@ pt-BR:
         enter_email: Digite seu e-mail
         enter_full_name: Digite seu nome completo
         enter_password: Digite sua senha
-        full_name: Nome Completo
+        full_name: Nome completo
         re_enter_password: Digite novamente sua senha
         sign_up: Cadastrar
         title: Cadastrar nova conta
