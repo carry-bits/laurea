@@ -57,7 +57,7 @@ module Admin
     end
 
     def tag_params
-      params.require(:tag).permit(:key, :value)
+      params.require(:tag).permit(:tag_key, :tag_value)
     end
   end
 end
