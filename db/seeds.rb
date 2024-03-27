@@ -24,10 +24,8 @@ tag_value_one = TagValue.create!(value: "2024")
 
 tag_value_two = TagValue.create!(value: "math")
 
-tag_one = question.tags.new(tag_key: tag_key_one, tag_value: tag_value_one)
-tag_one.save!
+tag_one = question.tags.create!(tag_key_id: tag_key_one.id, tag_value_id: tag_value_one.id)
 
-tag_two = question.tags.new(tag_key: tag_key_two, tag_value: tag_value_two)
-tag_two.save!
+tag_two = question.tags.create!(tag_key_id: tag_key_two.id, tag_value_id: tag_value_two.id)
 
 submission_one = Submission.create!(question_id: question.id, user_id: user.id, choice_ids: [1, 2])

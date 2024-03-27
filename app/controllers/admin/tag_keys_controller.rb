@@ -1,5 +1,6 @@
 module Admin
   class TagKeysController < ApplicationController
+    before_action :set_tag_key, only: %i[show edit update destroy]
 
     def index
       @tag_keys = TagKey.all
@@ -27,7 +28,7 @@ module Admin
     def edit; end
 
     def update
-      if @tag_key.update(tag_key)
+      if @tag_key.update(tag_key_params)
         redirect_to admin_question_path(@tag_key)
       else
         render :edit, status: :unprocessable_entity
@@ -35,7 +36,6 @@ module Admin
     end
 
     def destroy
-      @tag_key = TagKey.find(params[:id])
       @tag_key.destroy
 
       respond_to do |format|
@@ -46,6 +46,9 @@ module Admin
 
     private
 
+    def set_tag_key
+      @tag_key = TagKey.find(params[:id] || params[:tag_key_id])
+    end
 
     def tag_key_params
       params.require(:tag_key).permit(:key)

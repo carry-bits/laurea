@@ -1,5 +1,6 @@
 module Admin
-  class TagsController < ApplicationController
+  class TagValuesController < ApplicationController
+    before_action :set_tag_value, only: %i[ show edit update destroy]
 
     def index
       @tag_values = TagValue.all
@@ -27,7 +28,7 @@ module Admin
     def edit; end
 
     def update
-      if @tag_value.update(tag_value)
+      if @tag_value.update(tag_value_params)
         redirect_to admin_question_path(@tag_value)
       else
         render :edit, status: :unprocessable_entity
@@ -35,7 +36,6 @@ module Admin
     end
 
     def destroy
-      @tag_value = TagValue.find(params[:id])
       @tag_value.destroy
 
       respond_to do |format|
@@ -46,8 +46,12 @@ module Admin
 
     private
 
-    def tag_params
-      params.require(:tag_value).permit(:key, :value)
+    def set_tag_value
+      @tag_value = TagValue.find(params[:id] || params[:tag_value_id])
+    end
+
+    def tag_value_params
+      params.require(:tag_value).permit(:value)
     end
   end
 end
