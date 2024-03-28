@@ -12,7 +12,7 @@
   }
 
   .input__text {
-    @apply rounded border-light-outline bg-light-background w-full h-14 dark:border-dark-outline dark:bg-dark-background;
+    @apply border rounded border-light-outline bg-light-background w-full h-14 dark:border-dark-outline dark:bg-dark-background;
   }
 
   .input__text:focus {
