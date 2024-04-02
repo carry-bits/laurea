@@ -1,0 +1,12 @@
+<div class='h-full w-full absolute shadow-md bg-light-surface-container-high rounded py-2 px-3' data-select-target='<%= locals[:data][:select_target] %>'>
+ <div>
+  <ul class='space-y-4'>
+    <% locals[:items].each do |item| %>
+      <li>
+        <input type="radio" id="item.id" name="tag-key" />
+        <label for="item.id"><%= item.key %><%= item.id %></label>
+      </li>
+    <% end %>
+  </ul>
+ </div>
+</div>

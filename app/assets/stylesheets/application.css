@@ -21,7 +21,7 @@
   --md-sys-light-on-error: 255 255 255;
   --md-sys-light-error-container: 255 218 214;
   --md-sys-light-on-error-container: 65 0 2;
-  --md-sys-light-background: 250 250 238;
+  --md-sys-light-background: 250, 250, 238;
   --md-sys-light-on-background: 26 28 22;
   --md-sys-light-surface: 250 250 238;
   --md-sys-light-on-surface: 26, 28, 22;
