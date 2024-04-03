@@ -2,9 +2,9 @@ import { Controller } from "@hotwired/stimulus";
 import { useClickOutside, useTransition } from "stimulus-use";
 
 export default class extends Controller {
-  static targets = ["dropdownContent", "active", "chevron"];
-  static values = { open: Boolean };
-  static classes = ["opened"];
+  static targets = ["dropdownContent", "active", "chevron", "menu_item"];
+  static values = { open: Boolean, tag: String };
+  // static classes = ["opened"];
 
   connect() {
     useTransition(this, {
@@ -37,17 +37,19 @@ export default class extends Controller {
     } else {
       this.closeDropdown();
     }
+
+    console.log("aaaaa", this.menu_itemTarget.value);
   }
 
   openDropdown() {
     this.enter();
-    this.activeTarget.classList.add(this.openedClass);
+    // this.activeTarget.classList.add(this.openedClass);
     // this.chevronTarget.classList.remove("rotate-180");
   }
 
   closeDropdown() {
     this.leave();
-    this.activeTarget.classList.remove(this.openedClass);
+    // this.activeTarget.classList.remove(this.openedClass);
     // this.chevronTarget.classList.add("rotate-180");
   }
 }

@@ -1,0 +1,12 @@
+<div class='menu-list' data-select-target='<%= locals[:data][:select_target] %>'>
+ <div>
+  <ul role="listbox" id="select-dropdown">
+    <% locals[:items].each do |item| %>
+      <li>
+        <input type="radio" id="<%=item.id %>" name="tag_key" data-select-target='menu_item'/>
+        <label for="<%=item.id %>"><%= item.key %></label>
+      </li>
+    <% end %>
+  </ul>
+ </div>
+</div>

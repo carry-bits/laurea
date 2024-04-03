@@ -1,0 +1,72 @@
+.menu-list {
+  position: absolute;
+  width: 100%;
+  box-shadow:
+    0 1px 2px 0 rgba(0, 0, 0, 0.3),
+    0 2px 6px 2px rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+  padding: 8px 0px;
+  overflow-y: auto;
+
+  @media (prefers-color-scheme: light) {
+    background: rgb(var(--md-sys-light-surface-container));
+  }
+
+  @media (prefers-color-scheme: dark) {
+    background: rgb(var(--md-sys-dark-surface-container));
+  }
+}
+
+.menu-list li {
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.menu-list li label {
+  width: 100%;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+.menu-list::-webkit-scrollbar {
+  width: 7px;
+}
+.menu-list::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 25px;
+}
+
+.menu-list::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 25px;
+}
+
+.menu-list li:hover,
+.menu-list input:checked ~ label {
+  @media (prefers-color-scheme: light) {
+    background: rgb(var(--md-sys-light-on-surface) / var(--md-sys-light-state-hover-state-layer-opacity));
+  }
+  @media (prefers-color-scheme: dark) {
+    background: rgb(var(--md-sys-dark-on-surface) / var(--md-sys-dark-state-hover-state-layer-opacity));
+  }
+}
+
+.menu-list input:focus ~ label {
+  @media (prefers-color-scheme: light) {
+    background: rgb(var(--md-sys-light-surface-container-highest));
+  }
+
+  @media (prefers-color-scheme: dark) {
+    background: rgb(var(--md-sys-dark-surface-container-highest));
+  }
+}
+
+.menu-list input[type="radio"] {
+  position: absolute;
+  left: 0;
+  opacity: 0;
+}
+

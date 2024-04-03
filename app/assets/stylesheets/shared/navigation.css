@@ -80,10 +80,10 @@
 
 .navigation-rail__nav_item_icon:hover {
   @media (prefers-color-scheme: light) {
-    background: rgba(var(--md-sys-light-on-surface), 0.08);
+    background: rgb(var(--md-sys-light-on-surface) / var(--md-sys-light-state-hover-state-layer-opacity))
   }
   @media (prefers-color-scheme: dark) {
-    background: rgba(var(--md-sys-dark-on-surface), 0.08);
+    background: rgb(var(--md-sys-dark-on-surface) / var(--md-sys-dark-state-hover-state-layer-opacity))
   }
 }
 

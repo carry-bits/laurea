@@ -2,6 +2,8 @@
   <label for='test2' class='absolute flex dark:bg-dark-background h-fit w-full px-3'>
     <div class='bg-light-background px-1 text-xs'>Teste label</div>
   </label>
-  <button class="appearance-none border rounded border-light-outline h-14 bg-transparent mt-2 w-full" id='test2' data-select-target='active' data-action='focus->select#toggleDropdown'>
-  <%= render "shared/menu_item/menu_item",  locals: { data: { select_target: "dropdownContent" }, items: locals[:items]} %>
+  <button class="border rounded border-light-outline h-14 mt-2 w-full" id='test2' data-select-target='active' data-action='focus->select#toggleDropdown'>
+    <div data-select-target='display'>Selecione uma opção</div>
+  </button>
+  <%= render "shared/menu_list/menu_list",  locals: { data: { select_target: "dropdownContent" }, items: locals[:items]} %>
 </div>
