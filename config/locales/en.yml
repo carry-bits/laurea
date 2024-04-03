@@ -152,6 +152,9 @@ en:
       user:
         full_name: Full name
         password: Senha
+      question:
+        content: Content
+        title: Title
   admin:
     choices:
       new:
@@ -161,8 +164,14 @@ en:
     questions:
       new:
         cancel: Cancel
+        create_question: Create question
       show:
         delete: Delete
+      form:
+        cancel: Cancel
+        content: Content
+        create_question: Create question
+        title: Title
     tags:
       new:
         cancel: Cancel
