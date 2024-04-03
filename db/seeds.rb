@@ -16,10 +16,16 @@ choice_one = Choice.create!(content: "4", question_id: question.id, score: 1)
 
 choice_two = Choice.create!(content: "5", question_id: question.id, score: 0)
 
-tag_one = question.tags.new(key: "year", value: "2024")
-tag_one.save!
+tag_key_one = TagKey.create!(key: "year")
 
-tag_two = question.tags.new(key: "subject", value: "math")
-tag_two.save!
+tag_key_two = TagKey.create!(key: "subject")
+
+tag_value_one = TagValue.create!(value: "2024")
+
+tag_value_two = TagValue.create!(value: "math")
+
+tag_one = question.tags.create!(tag_key_id: tag_key_one.id, tag_value_id: tag_value_one.id)
+
+tag_two = question.tags.create!(tag_key_id: tag_key_two.id, tag_value_id: tag_value_two.id)
 
 submission_one = Submission.create!(question_id: question.id, user_id: user.id, choice_ids: [1, 2])
