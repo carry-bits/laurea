@@ -12,8 +12,8 @@
  * images in galleries will be squished by the max-width: 33%; rule.
 */
 .trix-button--icon-code,
-.trix-button--icon-undo,
-.trix-button--icon-redo {
+.trix-button--icon-redo,
+.trix-button--icon-undo {
   display: none;
 }
 
@@ -89,17 +89,17 @@ trix-editor:focus {
   border: none !important;
 }
 
+.trix-button--icon-attach::before,
 .trix-button--icon-bold::before,
-.trix-button--icon-italic::before,
-.trix-button--icon-link::before,
-.trix-button--icon-strike::before,
-.trix-button--icon-heading-1::before,
 .trix-button--icon-bullet-list::before,
 .trix-button--icon-decrease-nesting-level::before,
+.trix-button--icon-heading-1::before,
 .trix-button--icon-increase-nesting-level::before,
-.trix-button--icon-attach::before,
+.trix-button--icon-italic::before,
+.trix-button--icon-link::before,
+.trix-button--icon-number-list::before,
 .trix-button--icon-quote::before,
-.trix-button--icon-number-list::before {
+.trix-button--icon-strike::before {
   background-image: none !important;
 }
 
