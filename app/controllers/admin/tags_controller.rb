@@ -11,6 +11,8 @@ module Admin
 
     def new
       @tag = Tag.new
+      @tag.build_tag_key
+      @tag.build_tag_value
     end
 
     def create
@@ -57,7 +59,7 @@ module Admin
     end
 
     def tag_params
-      params.require(:tag).permit(:tag_key_id, :tag_value_id)
+      params.require(:tag).permit(:tag_key_id, :tag_value_id, tag_key_attributes: [:id, :key], tag_value_attributes: [:id, :value])
     end
   end
 end
