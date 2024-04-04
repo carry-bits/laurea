@@ -11,6 +11,12 @@
  * <action-text-attachment> element we wrap around attachments. Otherwise,
  * images in galleries will be squished by the max-width: 33%; rule.
 */
+.trix-button--icon-code,
+.trix-button--icon-undo,
+.trix-button--icon-redo {
+  display: none;
+}
+
 .trix-content .attachment-gallery>action-text-attachment,
 .trix-content .attachment-gallery>.attachment {
   flex: 1 0 33%;
@@ -36,7 +42,16 @@ trix-toolbar {
 }
 
 trix-toolbar .trix-button-group {
-  border: none
+  border: 1px solid;
+
+  @media (prefers-color-scheme: light) {
+    border-color: rgb(var(--md-sys-light-on-surface));
+  }
+
+  @media (prefers-color-scheme: dark) {
+    border-color: rgb(var(--md-sys-dark-on-surface));
+  }
+
 }
 
 trix-editor {
@@ -71,7 +86,21 @@ trix-editor:focus {
 }
 
 .trix-button {
-  background-color: transparent !important;
+  border: none !important;
+}
+
+.trix-button--icon-bold::before,
+.trix-button--icon-italic::before,
+.trix-button--icon-link::before,
+.trix-button--icon-strike::before,
+.trix-button--icon-heading-1::before,
+.trix-button--icon-bullet-list::before,
+.trix-button--icon-decrease-nesting-level::before,
+.trix-button--icon-increase-nesting-level::before,
+.trix-button--icon-attach::before,
+.trix-button--icon-quote::before,
+.trix-button--icon-number-list::before {
+  background-image: none !important;
 }
 
 .trix-button:hover {
@@ -87,13 +116,6 @@ trix-editor:focus {
 }
 
 @media (prefers-color-scheme: dark) {
-  .trix-button {
-    background-color: rgb(var(--md-sys-dark-secondary)) !important;
-  }
-
-  .trix-button:hover {
-    background-color: rgb(var(--md-sys-dark-secondary)) !important;
-  }
 
   .trix-button.trix-active,
   .trix-button.trix-active:hover {
@@ -101,12 +123,31 @@ trix-editor:focus {
   }
 }
 
+svg {
+  height: 100%;
+  float: left;
+}
+
 .ql-stroke {
   @media (prefers-color-scheme: light) {
-    stroke: rgb(var(--md-sys-light-on-surface));
+    stroke: rgb(var(--md-sys-light-on-surface)) !important;
   }
 
   @media (prefers-color-scheme: dark) {
-    stroke: rgb(var(--md-sys-light-on-surface));
+    stroke: rgb(var(--md-sys-dark-on-surface)) !important;
+  }
+}
+
+.ql-thin {
+  stroke-width: 1;
+}
+
+.ql-fill {
+  @media (prefers-color-scheme: light) {
+    fill: rgb(var(--md-sys-light-on-surface)) !important;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    fill: rgb(var(--md-sys-dark-on-surface)) !important;
   }
 }

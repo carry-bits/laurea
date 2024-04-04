@@ -15,7 +15,7 @@
       <div class="relative flex-col">
         <%= form.label :content, class: "input__label" do %>
         <% end %>
-        <%= form.rich_text_area :content %>
+        <%= form.rich_text_area :content, data: { controller: "trix" } %>
         <% @question.errors.full_messages_for(:content).each do |message| %>
           <div class="error-message">
             <%= message %>
