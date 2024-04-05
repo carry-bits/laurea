@@ -33,8 +33,8 @@
 }
 
 .trix-content action-text-attachment .attachment {
-  padding: 0 !important;
-  max-width: 100% !important;
+  padding: 0;
+  max-width: 100%;
 }
 
 trix-toolbar {
@@ -104,7 +104,7 @@ trix-editor:focus {
 }
 
 .trix-button:hover {
-  background-color: rgb(var(--md-sys-light-primary)) !important;
+  background-color: rgb(var(--md-sys-light-primary));
 }
 
 @media (prefers-color-scheme: light) {
@@ -130,11 +130,11 @@ svg {
 
 .ql-stroke {
   @media (prefers-color-scheme: light) {
-    stroke: rgb(var(--md-sys-light-on-surface)) !important;
+    stroke: rgb(var(--md-sys-light-on-surface));
   }
 
   @media (prefers-color-scheme: dark) {
-    stroke: rgb(var(--md-sys-dark-on-surface)) !important;
+    stroke: rgb(var(--md-sys-dark-on-surface));
   }
 }
 
@@ -144,10 +144,10 @@ svg {
 
 .ql-fill {
   @media (prefers-color-scheme: light) {
-    fill: rgb(var(--md-sys-light-on-surface)) !important;
+    fill: rgb(var(--md-sys-light-on-surface));
   }
 
   @media (prefers-color-scheme: dark) {
-    fill: rgb(var(--md-sys-dark-on-surface)) !important;
+    fill: rgb(var(--md-sys-dark-on-surface));
   }
 }
