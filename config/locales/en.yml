@@ -147,6 +147,10 @@ en:
       invalid: is invalid
       taken: is already taken
       too_short: too short
+  helpers:
+    submit:
+      create: "Create %{model}"
+      update: Save changes
   activerecord:
     attributes:
       user:
@@ -155,6 +159,10 @@ en:
       question:
         content: Content
         title: Title
+    models:
+      question:
+        one: Question
+        other: Questions    
   admin:
     choices:
       new:

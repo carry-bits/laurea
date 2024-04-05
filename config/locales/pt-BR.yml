@@ -148,6 +148,10 @@ pt-BR:
       invalid: é inválido(a)
       taken: já está em uso
       too_short: muito curto(a)
+  helpers:
+    submit:
+      create: "Criar %{model}"
+      update: Salvar alterações
   activerecord:
     attributes:
       user:
@@ -156,6 +160,10 @@ pt-BR:
       question:
         content: Conteúdo
         title: Título
+    models:
+      question:
+        one: Questão
+        other: Questões
   admin:
     choices:
       new:
