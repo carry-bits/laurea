@@ -11,6 +11,10 @@
     @apply text-2xl sm:text-[32px];
   }
 
+  .error-message {
+    @apply text-light-error dark:text-dark-error text-sm;
+  }
+
   .input__text {
     @apply rounded border-light-outline bg-light-background w-full h-14 dark:border-dark-outline dark:bg-dark-background;
   }
@@ -47,6 +51,10 @@
     @apply bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary;
   }
 
+  .button--outlined {
+    @apply border border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary;
+  }
+
   .link {
     @apply text-light-primary space-y-4 dark:text-dark-primary;
   }
@@ -57,5 +65,9 @@
 
   .subtitle {
     @apply text-light-primary dark:text-dark-primary text-xl text-center;
+  }
+
+  .hr {
+    @apply border border-light-primary dark:border-dark-primary;
   }
 }

@@ -1,19 +1,33 @@
 <%= form_with model: [:admin, @question] do |form| %>
-  <div class="field">
-    <div class="flex flex-col">
-      <%= form.label :title %>
-      <%= form.text_field :title %>
-    </div>
-    <%= form.label :content %>
-    <%= form.rich_text_area :content %>
-    <% @question.errors.full_messages_for(:content).each do |message| %>
-      <div>
-        <%= message %>
+  <div class="space-y-8 mt-8">
+    <div class="space-y-8">
+      <div class="relative flex-col">
+        <%= form.label :title, class:"input__label" do %>
+          <%= t(".title") %>
+        <% end %>
+        <%= form.text_field :title, class:"input__text" %>
+        <% @question.errors.full_messages_for(:title).each do |message| %>
+          <div class= "error-message">
+            <%= message %>
+          </div>
+        <% end %>
       </div>
-    <% end %>
-  </div>
+      <div class="relative flex-col">
+        <%= form.label :content, class: "input__label" do %>
+        <% end %>
+        <%= form.rich_text_area :content, data: { controller: "trix" } %>
+        <% @question.errors.full_messages_for(:content).each do |message| %>
+          <div class="error-message">
+            <%= message %>
+          </div>
+        <% end %>
+      </div>
+    </div>
 
-  <div>
-    <%= form.submit %>
+    <div class="actions space-x-3" style="display: flex; justify-content: flex-end">
+      <%= link_to t(".cancel"), admin_questions_path, class: "button button--outlined" %>
+      <%= form.submit class: "button button--filled" %>
+    </div>
   </div>
-<% end %>
+<% end %> 
+

@@ -4,7 +4,7 @@ pt-BR:
       confirmed: A sua conta foi confirmada com sucesso.
       new:
         enter_email: Digite seu e-mail
-        resend_confirmation_instructions: Reenviar instruções de confirmação
+        resend_confirmation_instructions: Reenviar
         title: Reenviar instruções de confirmação
       send_instructions: Dentro de minutos, você receberá um email com as instruções de confirmação da sua conta.
       send_paranoid_instructions: Se o seu e-mail existir em nosso banco de dados, você receberá um email com instruções sobre como confirmar sua conta em alguns minutos.
@@ -148,11 +148,22 @@ pt-BR:
       invalid: é inválido(a)
       taken: já está em uso
       too_short: muito curto(a)
+  helpers:
+    submit:
+      create: "Criar %{model}"
+      update: Salvar alterações
   activerecord:
     attributes:
       user:
         full_name: Nome completo
         password: Senha
+      question:
+        content: Conteúdo
+        title: Título
+    models:
+      question:
+        one: Questão
+        other: Questões
   admin:
     choices:
       new:
@@ -161,9 +172,18 @@ pt-BR:
         delete: Deletar
     questions:
       new:
-        cancel: Cancel
+        cancel: Cancelar
+        create_question: Criar questão
       show:
         delete: Deletar
+      form:
+        cancel: Cancelar
+        content: Conteúdo
+        create_question: Criar questão
+        title: Título
+        errors:
+          content: Conteúdo não pode ficar em branco
+          title: Título não pode ficar em branco
     tags:
       new:
         cancel: Cancel

@@ -4,8 +4,8 @@ en:
       confirmed: Your email address has been successfully confirmed.
       new:
         enter_email: Enter your e-mail
-        resend_confirmation_instructions: Resend confirmation instructions
-        title: Resend
+        resend_confirmation_instructions: Resend 
+        title: Resend confirmation instructions
       send_instructions: You will receive an email with instructions for how to confirm your email address in a few minutes.
       send_paranoid_instructions: If your email address exists in our database, you will receive an email with instructions for how to confirm your email address in a few minutes.
     failure:
@@ -147,11 +147,22 @@ en:
       invalid: is invalid
       taken: is already taken
       too_short: too short
+  helpers:
+    submit:
+      create: "Create %{model}"
+      update: Save changes
   activerecord:
     attributes:
       user:
         full_name: Full name
         password: Senha
+      question:
+        content: Content
+        title: Title
+    models:
+      question:
+        one: Question
+        other: Questions    
   admin:
     choices:
       new:
@@ -161,8 +172,14 @@ en:
     questions:
       new:
         cancel: Cancel
+        create_question: Create question
       show:
         delete: Delete
+      form:
+        cancel: Cancel
+        content: Content
+        create_question: Create question
+        title: Title
     tags:
       new:
         cancel: Cancel
