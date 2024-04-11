@@ -14,15 +14,18 @@
     <h2>Respostas</h2>
     <%= render @question.choices %>
   <% end %>
+
   <%= turbo_frame_tag "new_choice" do %>
     <div class="p-4">
       <%= link_to "Criar Respostas", new_admin_question_choice_path(@question) %>
     </div>
   <% end %>
+
   <%= turbo_frame_tag "tags" do %>
     <h2>Tags</h2>
     <%= render @question.tags %>
   <% end %>
+  
   <%= turbo_frame_tag "new_tag" do %>
     <div class="p-4">
       <%= link_to "Criar Tags", new_admin_question_tag_path(@question) %>
