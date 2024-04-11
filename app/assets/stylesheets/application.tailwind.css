@@ -20,7 +20,7 @@
   }
 
   .card--filled {
-    @apply rounded-xl bg-light-secondary-container dark:bg-dark-secondary-container
+    @apply rounded-xl bg-light-secondary-container dark:bg-dark-secondary-container;
   }
 
   .error-message {

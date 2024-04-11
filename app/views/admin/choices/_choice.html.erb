@@ -1,7 +1,12 @@
 <%= turbo_frame_tag dom_id(choice) do %>
-  <div class="p-4">
+  <div class="flex border border-light-outline-variant dark:border-dark-outline-variant w-full p-4 rounded-lg">
     <div id="<%= dom_id choice %>">
-      <div class="flex"><%= choice.identifier %>) <%= choice.content %></div>
+      <div class="flex space-x-2.5">
+        <div class='flex items-center justify-center h-7 w-7 shrink-0 bg-light-primary dark:bg-dark-primary rounded-full text-sm text-light-on-primary dark:text-dark-on-primary'>
+          <%= choice.identifier %>
+        </div>
+        <%= choice.content %>
+        </div>
       <p class="text-sm">
         <%= link_to t(".delete"), admin_question_choice_path(choice.question, choice), data: {turbo_method: :delete, turbo_confirm: "Tem certeza que deseja deletar essa resposta?"}%>
       </p>
