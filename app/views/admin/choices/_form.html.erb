@@ -1,4 +1,15 @@
 <%= form_with(model: [@question, @choice], url: admin_question_choices_path(@question)) do |form| %>
+
+  <div>
+    <%= form.label :identifier %>
+    <%= form.text_field :identifier %>
+    <% @choice.errors.full_messages_for(:identifier).each do |message| %>
+      <div>
+        <%= message %>
+      </div>
+    <% end %>
+  </div>
+
   <div class="field">
     <%= form.label :content %>
     <%= form.rich_text_area :content %>

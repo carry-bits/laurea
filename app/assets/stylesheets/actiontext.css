@@ -24,6 +24,10 @@
   max-width: 33%;
 }
 
+.trix-content h6 {
+  font-size: 12px;
+}
+
 .trix-content .attachment-gallery.attachment-gallery--2>action-text-attachment,
 .trix-content .attachment-gallery.attachment-gallery--2>.attachment,
 .trix-content .attachment-gallery.attachment-gallery--4>action-text-attachment,
@@ -51,7 +55,6 @@ trix-toolbar .trix-button-group {
   @media (prefers-color-scheme: dark) {
     border-color: rgb(var(--md-sys-dark-on-surface));
   }
-
 }
 
 trix-editor {
