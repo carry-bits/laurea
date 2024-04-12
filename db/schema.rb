@@ -54,7 +54,7 @@ ActiveRecord::Schema[7.1].define(version: 2024_04_10_164409) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "score"
-    t.string "identifier"
+    t.string "identifier", null: false
     t.index ["question_id"], name: "index_choices_on_question_id"
   end
 

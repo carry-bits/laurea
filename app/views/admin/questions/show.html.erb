@@ -25,7 +25,7 @@
     <h2>Tags</h2>
     <%= render @question.tags %>
   <% end %>
-  
+
   <%= turbo_frame_tag "new_tag" do %>
     <div class="p-4">
       <%= link_to "Criar Tags", new_admin_question_tag_path(@question) %>
