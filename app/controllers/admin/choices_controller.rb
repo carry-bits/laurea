@@ -57,7 +57,7 @@ module Admin
     end
 
     def choice_params
-      params.require(:choice).permit(:content, :score)
+      params.require(:choice).permit(:content, :score, :identifier)
     end
   end
 end

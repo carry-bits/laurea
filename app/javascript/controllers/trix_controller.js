@@ -8,6 +8,8 @@ export default class extends Controller {
       '<svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path class="ql-fill" d="M272-200v-560h221q65 0 120 40t55 111q0 51-23 78.5T602-491q25 11 55.5 41t30.5 90q0 89-65 124.5T501-200H272Zm121-112h104q48 0 58.5-24.5T566-372q0-11-10.5-35.5T494-432H393v120Zm0-228h93q33 0 48-17t15-38q0-24-17-39t-44-15h-95v109Z"/></svg>';
     const BULLETS_SVG =
       '<svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path class="ql-fill" d="M360-200v-80h480v80H360Zm0-240v-80h480v80H360Zm0-240v-80h480v80H360ZM200-160q-33 0-56.5-23.5T120-240q0-33 23.5-56.5T200-320q33 0 56.5 23.5T280-240q0 33-23.5 56.5T200-160Zm0-240q-33 0-56.5-23.5T120-480q0-33 23.5-56.5T200-560q33 0 56.5 23.5T280-480q0 33-23.5 56.5T200-400Zm0-240q-33 0-56.5-23.5T120-720q0-33 23.5-56.5T200-800q33 0 56.5 23.5T280-720q0 33-23.5 56.5T200-640Z"/></svg>';
+    const CAPTION_SVG =
+      '<svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path  class="ql-fill" d="M240-320h320v-80H240v80Zm400 0h80v-80h-80v80ZM240-480h80v-80h-80v80Zm160 0h320v-80H400v80ZM160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm0-80h640v-480H160v480Zm0 0v-480 480Z"/></svg>';
     const DECREASE_SVG =
       '<svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path class="ql-fill" d="M120-120v-80h720v80H120Zm320-160v-80h400v80H440Zm0-160v-80h400v80H440Zm0-160v-80h400v80H440ZM120-760v-80h720v80H120Zm160 440L120-480l160-160v320Z"/></svg>';
     const HEADING_SVG =
@@ -38,6 +40,10 @@ export default class extends Controller {
         identifier: ".trix-button--icon-decrease-nesting-level",
         icon: DECREASE_SVG,
       },
+      {
+        identifier: ".trix-button--icon-caption",
+        icon: CAPTION_SVG,
+      },
       { identifier: ".trix-button--icon-heading-1", icon: HEADING_SVG },
       {
         identifier: ".trix-button--icon-increase-nesting-level",
@@ -51,6 +57,26 @@ export default class extends Controller {
     ];
 
     (() => {
+      this.trix = this.element.querySelector("trix-editor");
+
+      Trix.config.blockAttributes.fontSize = {
+        tagName: "h6",
+        inheritable: true,
+      };
+
+      let fontSizeEl = document.createElement("button");
+      fontSizeEl.setAttribute("type", "button");
+      fontSizeEl.setAttribute("data-trix-attribute", "fontSize");
+      fontSizeEl.setAttribute("data-trix-key", "u");
+      fontSizeEl.setAttribute("tabindex", -1);
+      fontSizeEl.setAttribute("title", "fontSize");
+      fontSizeEl.classList.add("trix-button", "trix-button--icon-caption");
+      fontSizeEl.innerHTML = "U";
+
+      let textToolsEl = document
+        .querySelector(".trix-button-group--text-tools")
+        .appendChild(fontSizeEl);
+
       UNUSED_TOOLBAR_CLASSES.forEach((cls) => {
         document.querySelectorAll(cls).forEach((el) => el.remove());
       });
