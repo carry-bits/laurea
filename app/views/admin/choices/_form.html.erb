@@ -1,8 +1,6 @@
-<%= form_with(model: [@question, @choice], url: admin_question_choices_path(question_id: @choice.question_id || @question)) do |form| %>
+<%= form_with(model: [@question, @choice], url: admin_question_choices_path(@question)) do |form| %>
 
   <div>
-  <%= @question %>
-  <%= @choice %>
     <%= form.label :identifier %>
     <%= form.text_field :identifier %>
     <% @choice.errors.full_messages_for(:identifier).each do |message| %>
