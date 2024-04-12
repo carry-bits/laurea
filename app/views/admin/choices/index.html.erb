@@ -1,0 +1,24 @@
+<%= turbo_frame_tag "choices" do %>
+  <div>
+    <% @choices.each do |choice| %>
+      <%= turbo_frame_tag dom_id(choice) do %>
+        <div class="flex border border-light-outline-variant dark:border-dark-outline-variant p-4 rounded-lg">
+          <div id="<%= dom_id choice %>" class=" space-y-2 w-full">
+            <div class="flex space-x-2.5">
+              <div class='flex items-center justify-center h-7 w-7 shrink-0 bg-light-primary dark:bg-dark-primary rounded-full text-sm text-light-on-primary dark:text-dark-on-primary'>
+                <%= choice.identifier %>
+              </div>
+              <%= choice.content %>
+            </div>
+            <div class="w-full flex justify-end">
+              <%= link_to "editar", edit_admin_question_choice_path(id: choice.id), class: "button button--filled", data: {turbo_frame: dom_id(choice) }%>
+            </div>
+            <div class="w-full flex justify-end">
+              <%= link_to t(".delete"), admin_question_choice_path(choice.question, choice), class: "button button--filled", data: {turbo_method: :delete, turbo_confirm: "Tem certeza que deseja deletar essa resposta?"}%>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+<% end %>

@@ -4,7 +4,7 @@ module Admin
     before_action :set_question, only: %i[index new create destroy]
 
     def index
-      @choices = @question.choices
+      @choices = @question.choices.order(:identifier)
     end
 
     def show; end
