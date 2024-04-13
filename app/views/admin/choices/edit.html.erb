@@ -1,3 +1,37 @@
-<%= turbo_frame_tag dom_id(@choice) do %>
- <%=render "form" %>
+<%= turbo_frame_tag @choice do %>
+  <%= form_with(model: [@question, @choice], url: admin_question_choice_path(@choice)) do |form| %>
+
+    <div>
+      <%= form.label :identifier %>
+      <%= form.text_field :identifier %>
+      <% @choice.errors.full_messages_for(:identifier).each do |message| %>
+        <div>
+          <%= message %>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="field">
+      <%= form.label :content %>
+      <%= form.rich_text_area :content %>
+      <% @choice.errors.full_messages_for(:content).each do |message| %>
+        <div>
+          <%= message %>
+        </div>
+      <% end %>
+    </div>
+
+    <div>
+      <%= form.label :score %>
+      <%= form.text_field :score %>
+      <% @choice.errors.full_messages_for(:score).each do |message| %>
+        <div>
+          <%= message %>
+        </div>
+      <% end %>
+    </div>
+
+    <%= form.submit class: "button button--filled" %>
+  <% end %>
+  <%= link_to t(".cancel"), admin_question_path(@choice.question_id) %>
 <% end %>
