@@ -42,10 +42,7 @@ module Admin
       @choice = @question.choices.find(params[:id])
       @choice.destroy
 
-      respond_to do |format|
-        format.turbo_stream
-        format.html { redirect_to admin_question_path(@question), status: :see_other }
-      end
+      redirect_to admin_question_choices_path(@choice.question), status: :see_other
     end
 
     private
