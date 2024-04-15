@@ -30,7 +30,7 @@ module Admin
 
     def update
       if @question.update(question_params)
-        format.turbo_stream { render turbo_stream: turbo_stream.update("choices") }
+        redirect_to admin_question_path(@question)
       else
         render :edit, status: :unprocessable_entity
       end

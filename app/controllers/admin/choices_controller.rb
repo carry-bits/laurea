@@ -30,8 +30,9 @@ module Admin
 
     def update
       if @choice.update(choice_params)
+        @choices = @choice.question.choices.order(:identifier)
         respond_to do |format|
-          format.turbo_stream { render turbo_stream: turbo_stream.update(@choice) }
+          format.turbo_stream
         end
       else
         render :edit, status: :unprocessable_entity
