@@ -27,14 +27,8 @@
     </div>
 
     <div>
-      <div class="w-full flex justify-end">
-        <%= link_to "+ Resposta", new_admin_question_choice_path(@question), class: 'button button--filled', data: {turbo_frame: "new_choice"} %>
-      </div>
-      <%= turbo_frame_tag "new_choice" do %>
-      <% end %>
+      <%= turbo_frame_tag :choices, src: admin_question_choices_path(question_id: @question.id) %>
     </div>
-
-    <%= turbo_frame_tag :choices, src: admin_question_choices_path(question_id: @question.id) %>
 
     <div>
       <div class="text-light-primary dark:text-dark-primary py-4">

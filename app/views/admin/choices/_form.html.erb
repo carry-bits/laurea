@@ -30,8 +30,7 @@
     <% end %>
   </div>
 
+  <%= form.submit class: "button button--filled" %>
 
-    <%= form.submit class: "button button--filled" %>
-
-  <%= link_to t(".cancel"), admin_question_path(@question)%>
+  <%= link_to t(".cancel"), admin_question_choices_path(@question), data: {tubo_frame: "choices"} %>
 <% end %>

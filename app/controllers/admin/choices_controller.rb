@@ -26,14 +26,13 @@ module Admin
       end
     end
 
-    def edit; end
+    def edit
+      @choices = @choice.question.choices.order(:identifier)
+    end
 
     def update
       if @choice.update(choice_params)
-        @choices = @choice.question.choices.order(:identifier)
-        respond_to do |format|
-          format.turbo_stream
-        end
+        redirect_to admin_question_choices_path(@choice.question), status: :see_other
       else
         render :edit, status: :unprocessable_entity
       end

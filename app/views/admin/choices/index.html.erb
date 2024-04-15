@@ -1,5 +1,10 @@
 <%= turbo_frame_tag "choices" do %>
-  <%= turbo_frame_tag Choice.new %>
+  <div class="w-full flex justify-end">
+    <%= link_to "+ Resposta", new_admin_question_choice_path(@question), class: 'button button--filled', data: {turbo_frame: "new_choice"} %>
+  </div>
+  <%= turbo_frame_tag "new_choice" do %>
+  <% end %>
+
   <div class='flex flex-col space-y-4'>
     <% @choices.each do |choice| %>
       <%= render "admin/choices/choice", choice: choice %>
