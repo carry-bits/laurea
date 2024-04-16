@@ -1,17 +1,17 @@
 <%= form_with(model: [@question, @tag], url: admin_question_tags_path(@question)) do |form| %>
   <div class="space-y-4">
     <div class="flex space-x-6" data-controller="tags">
-      <div class="grid">
+      <div class="relative">
         <%= form.fields_for :tag_key do |tag_key_form| %>
-          <%= tag_key_form.label :key %>
-          <%= tag_key_form.text_field :key %>
+          <%= tag_key_form.label :key, class: "input__label" %>
+          <%= tag_key_form.text_field :key, class: "input__text" %>
         <% end %>
       </div>
 
-      <div class="grid">
+      <div class="relative">
         <%= form.fields_for :tag_value do |tag_value_form| %>
-          <%= tag_value_form.label :value %>
-          <%= tag_value_form.text_field :value %>
+          <%= tag_value_form.label :value, class: "input__label" %>
+          <%= tag_value_form.text_field :value, class: "input__text" %>
         <% end %>
       </div>
     </div>

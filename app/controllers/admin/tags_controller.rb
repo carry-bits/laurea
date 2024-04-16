@@ -21,6 +21,8 @@ module Admin
       respond_to do |format|
         if @tag.save
           format.html { redirect_to admin_question_path(@question) }
+          format.turbo_stream { render turbo_stream: turbo_stream.update("new_tag", "") }
+          format.turbo_stream { render turbo_stream: "admin/tags/index" }
         else
           format.html { render :new, status: :unprocessable_entity }
         end
@@ -43,10 +45,7 @@ module Admin
       @tag = @question.tags.find(params[:id])
       @tag.destroy
 
-      respond_to do |format|
-        format.turbo_stream
-        format.html { redirect_to admin_question_path(@question), status: :see_other }
-      end
+      redirect_to admin_question_tags_path(@tag.taggable_id), status: :see_other
     end
 
     private
