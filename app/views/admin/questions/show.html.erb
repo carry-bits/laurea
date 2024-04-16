@@ -30,6 +30,7 @@
       <%= turbo_frame_tag :choices, src: admin_question_choices_path(question_id: @question.id) %>
     </div>
 
+
     <div>
       <div class="text-light-primary dark:text-dark-primary py-4">
         <%= render "material_design/typography/title_large", locals: { title: "Tags" } %>
@@ -37,17 +38,9 @@
       <hr class="hr"/>
     </div>
 
-    <%= turbo_frame_tag "tags" do %>
-      <%= render @question.tags %>
-    <% end %>
-  </div>
-
-
-
-
-  <%= turbo_frame_tag "new_tag" do %>
-    <div class="p-4">
-      <%= link_to "Criar Tags", new_admin_question_tag_path(@question) %>
+    <div>
+    <%= turbo_frame_tag :tags_container, src: admin_question_tags_path(@question) %>
     </div>
-  <% end %>
+
+  </div>
 </div>

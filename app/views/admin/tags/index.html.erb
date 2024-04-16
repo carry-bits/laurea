@@ -1,0 +1,14 @@
+<%= turbo_frame_tag "tags_container" do %>
+  <div class='space-y-4'>
+    <div class="w-full flex justify-end space-y-8">
+      <%= link_to "+ Tag", new_admin_question_tag_path(@question), class: 'button button--filled', data: { turbo_frame: "new_tag" } %>
+    </div>
+
+    <%= turbo_frame_tag "new_tag" do %>
+    <% end %>
+
+    <div class="flex gap-2 flex-wrap">
+      <%= render @tags %>
+    </div>
+  </div>
+<% end %>

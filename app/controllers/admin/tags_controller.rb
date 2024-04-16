@@ -1,7 +1,7 @@
 module Admin
   class TagsController < ApplicationController
     before_action :set_tag, only: %i[show edit update]
-    before_action :set_question, only: %i[index new create destroy]
+    before_action :set_question, only: %i[index new create edit destroy]
 
     def index
       @tags = @question.tags
@@ -20,7 +20,6 @@ module Admin
 
       respond_to do |format|
         if @tag.save
-          format.turbo_stream
           format.html { redirect_to admin_question_path(@question) }
         else
           format.html { render :new, status: :unprocessable_entity }
@@ -28,7 +27,9 @@ module Admin
       end
     end
 
-    def edit; end
+    def edit
+      @tags = @question.tags
+    end
 
     def update
       if @tag.update(tag_params)

@@ -1,7 +1,7 @@
 module Admin
   class ChoicesController < ApplicationController
     before_action :set_choice, only: %i[show edit update]
-    before_action :set_question, only: %i[index new create destroy]
+    before_action :set_question, only: %i[index new create edit destroy]
 
     def index
       @choices = @question.choices.order(:identifier)
@@ -26,7 +26,9 @@ module Admin
       end
     end
 
-    def edit; end
+    def edit
+      @choices = @question.choices.order(:identifier)
+    end
 
     def update
       if @choice.update(choice_params)

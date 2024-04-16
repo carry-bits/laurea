@@ -1,23 +1,24 @@
 <%= form_with(model: [@question, @tag], url: admin_question_tags_path(@question)) do |form| %>
-  <div class="flex space-x-6" data-controller="tags">
-    <div class="grid">
-      <%= form.fields_for :tag_key do |tag_key_form| %>
-        <%= tag_key_form.label :key %>
-        <%= tag_key_form.text_field :key %>
-      <% end %>
+  <div class="space-y-4">
+    <div class="flex space-x-6" data-controller="tags">
+      <div class="grid">
+        <%= form.fields_for :tag_key do |tag_key_form| %>
+          <%= tag_key_form.label :key %>
+          <%= tag_key_form.text_field :key %>
+        <% end %>
+      </div>
+
+      <div class="grid">
+        <%= form.fields_for :tag_value do |tag_value_form| %>
+          <%= tag_value_form.label :value %>
+          <%= tag_value_form.text_field :value %>
+        <% end %>
+      </div>
     </div>
 
-    <div class="grid">
-      <%= form.fields_for :tag_value do |tag_value_form| %>
-        <%= tag_value_form.label :value %>
-        <%= tag_value_form.text_field :value %>
-      <% end %>
+    <div class="flex space-x-4">
+      <%= link_to sanitize("Cancelar"), admin_question_tags_path, class:"button button--filled" %>
+      <%= form.submit class:"button button--filled" %>
     </div>
   </div>
-
-  <div class="bg-light-primary text-white w-fit py-2 px-6 rounded-md mt-4">
-    <%= form.submit %>
-  </div>
-
-  <%= link_to t(".cancel"), admin_question_path(@question)%>
 <% end %>
