@@ -1,14 +1,7 @@
 class Tag < ApplicationRecord
-  before_validation :normalize_attributes
+  normalizes :key, with: ->(key) { key.strip.downcase }
+  normalizes :value, with: ->(value) { value.strip.downcase }
 
   validates :key, :value, presence: true
-
   belongs_to :taggable, polymorphic: true
-
-  private
-
-  def normalize_attributes
-    self.key = key.downcase if key.present?
-    self.value = value.downcase if value.present?
-  end
 end
