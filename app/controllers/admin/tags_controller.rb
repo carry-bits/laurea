@@ -11,6 +11,8 @@ module Admin
 
     def new
       @tag = Tag.new
+      @tag.build_tag_key
+      @tag.build_tag_value
     end
 
     def create
@@ -29,7 +31,7 @@ module Admin
     def edit; end
 
     def update
-      if @tag.update(tag)
+      if @tag.update(tag_params)
         redirect_to admin_question_path(@tag)
       else
         render :edit, status: :unprocessable_entity
@@ -57,7 +59,7 @@ module Admin
     end
 
     def tag_params
-      params.require(:tag).permit(:key, :value)
+      params.require(:tag).permit(tag_key_attributes: [:id, :key], tag_value_attributes: [:id, :value])
     end
   end
 end

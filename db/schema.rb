@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2024_03_20_175610) do
+ActiveRecord::Schema[7.1].define(version: 2024_04_10_164409) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -54,6 +54,7 @@ ActiveRecord::Schema[7.1].define(version: 2024_03_20_175610) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "score"
+    t.string "identifier", null: false
     t.index ["question_id"], name: "index_choices_on_question_id"
   end
 
@@ -81,13 +82,27 @@ ActiveRecord::Schema[7.1].define(version: 2024_03_20_175610) do
     t.index ["user_id"], name: "index_submissions_on_user_id"
   end
 
+  create_table "tag_keys", force: :cascade do |t|
+    t.string "key", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "tag_values", force: :cascade do |t|
+    t.string "value", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "tags", force: :cascade do |t|
-    t.string "key"
-    t.string "value"
     t.string "taggable_type"
     t.integer "taggable_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "tag_key_id", null: false
+    t.integer "tag_value_id", null: false
+    t.index ["tag_key_id"], name: "index_tags_on_tag_key_id"
+    t.index ["tag_value_id"], name: "index_tags_on_tag_value_id"
     t.index ["taggable_type", "taggable_id"], name: "index_tags_on_taggable"
   end
 
@@ -126,4 +141,6 @@ ActiveRecord::Schema[7.1].define(version: 2024_03_20_175610) do
   add_foreign_key "choices", "questions"
   add_foreign_key "submissions", "questions"
   add_foreign_key "submissions", "users"
+  add_foreign_key "tags", "tag_keys"
+  add_foreign_key "tags", "tag_values"
 end

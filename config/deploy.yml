@@ -6,20 +6,16 @@ image: laurea
 
 # Deploy to these servers.
 servers:
-  - 54.224.192.62
+  - 44.221.179.42
 
 volumes:
-  - 'storage:/rails/db/production'
+  - "storage:/rails/db/production"
 
 # Credentials for your image host.
 registry:
-  # Specify the registry server, if you're not using Docker Hub
   server: 786440620920.dkr.ecr.us-east-1.amazonaws.com
   username: AWS
-
-  # Always use an access token rather than real password when possible.
   password: <%= %x(aws ecr get-login-password) %>
-
 # Inject ENV variables into containers (secrets come from .env).
 # Remember to run `kamal env push` after making changes!
 env:
@@ -78,6 +74,10 @@ env:
 # Bridge fingerprinted assets, like JS and CSS, between versions to avoid
 # hitting 404 on in-flight requests. Combines all files from new and old
 # version inside the asset_path.
+#
+# If your app is using the Sprockets gem, ensure it sets `config.assets.manifest`.
+# See https://github.com/basecamp/kamal/issues/626 for details
+#
 # asset_path: /rails/public/assets
 
 # Configure rolling deploys by setting a wait time between batches of restarts.
@@ -96,4 +96,3 @@ env:
 # useful for more complex deploy configurations.
 #
 # allow_empty_roles: false
-
