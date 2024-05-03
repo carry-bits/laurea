@@ -18,7 +18,7 @@ module Admin
 
       respond_to do |format|
         if @choice.save
-          redirect_back()
+          format.turbo_stream
         else
           format.html { render :new, status: :unprocessable_entity }
         end

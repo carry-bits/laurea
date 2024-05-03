@@ -1,3 +1,4 @@
+<%= turbo_frame_tag @choice do %>
   <div class="flex border border-light-outline-variant dark:border-dark-outline-variant p-4 rounded-lg">
     <div class=" space-y-2 w-full">
       <div class="flex space-x-2.5">
@@ -6,10 +7,11 @@
         </div>
         <%= choice.content %>
       </div>
-      <div class="w-full flex justify-end">
-        <%= link_to "editar", edit_admin_question_choice_path(id: choice.id), class: "button button--filled" %>
-        <%= link_to t(".delete"), admin_question_choice_path(choice.question, choice), class: "button button--filled", data: {turbo_method: :delete, turbo_confirm: "Tem certeza que deseja deletar essa resposta?"}%>
+      <div class="w-full flex justify-end gap-4">
+        <%= link_to t("admin.choices.show.edit"), edit_admin_question_choice_path(id: choice.id), class: "button button--filled" %>
+        <%= link_to t("admin.choices.show.delete"), admin_question_choice_path(choice.question, choice), class: "button button--filled", data: {turbo_method: :delete, turbo_confirm: "Tem certeza que deseja deletar essa resposta?"}%>
       </div>
     </div>
   </div>
+<% end %>
 
