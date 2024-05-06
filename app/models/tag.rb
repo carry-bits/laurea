@@ -4,4 +4,6 @@ class Tag < ApplicationRecord
 
   validates :key, :value, presence: true
   belongs_to :taggable, polymorphic: true
+  belongs_to :tag_key, autosave: true
+  belongs_to :tag_value, autosave: true
 end
