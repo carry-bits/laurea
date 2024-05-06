@@ -27,7 +27,7 @@
     </div>
 
     <div>
-      <%= turbo_frame_tag :choices, src: admin_question_choices_path(question_id: @question.id) %>
+      <%= turbo_frame_tag :choices_container, src: admin_question_choices_path(question_id: @question.id) %>
     </div>
 
 
@@ -39,7 +39,7 @@
     </div>
 
     <div>
-    <%= turbo_frame_tag :tags_container, src: admin_question_tags_path(@question) %>
+      <%= turbo_frame_tag :tags_container, src: admin_question_tags_path(@question) %>
     </div>
 
   </div>

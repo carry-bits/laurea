@@ -32,7 +32,7 @@ module Admin
     def update
       if @choice.update(choice_params)
         respond_to do |format|
-          format.turbo_stream { render turbo_stream: turbo_stream.update(@choice) }
+          format.turbo_stream
         end
       else
         render :edit, status: :unprocessable_entity
@@ -43,7 +43,9 @@ module Admin
       @choice = @question.choices.find(params[:id])
       @choice.destroy
 
-      redirect_to admin_question_choices_path(@choice.question), status: :see_other
+      respond_to do |format|
+        format.turbo_stream { render turbo_stream: turbo_stream.remove(@choice) }
+      end
     end
 
     private
