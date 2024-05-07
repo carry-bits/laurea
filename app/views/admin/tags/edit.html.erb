@@ -33,7 +33,7 @@
                 </div>
 
                 <div class="flex justify-end space-x-2.5 pb-4">
-                  <%= link_to ("Cancelar"), admin_question_tags_path(question_id: tag.taggable_id), class:"button button--outlined", class: "button button--filled", data: {turbo_frame: "tags_container"} %>
+                  <%= link_to ("Cancelar"), admin_question_tags_path(question_id: tag.taggable_id), class:"button button--outlined", data: {turbo_frame: "tags_container"} %>
                   <%= form.submit class: "button button--filled" %>
                 </div>
               </div>
