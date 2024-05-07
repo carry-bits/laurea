@@ -1,15 +1,15 @@
 <%= turbo_frame_tag choice do %>
   <div class="flex border border-light-outline-variant dark:border-dark-outline-variant p-4 rounded-lg">
-    <div class=" space-y-2 w-full">
+    <div class="space-y-2 w-full">
       <div class="flex space-x-2.5">
-        <div class='flex items-center justify-center h-7 w-7 shrink-0 bg-light-primary dark:bg-dark-primary rounded-full text-sm text-light-on-primary dark:text-dark-on-primary'>
+        <div class="flex items-center justify-center h-7 w-7 shrink-0 bg-light-primary dark:bg-dark-primary rounded-full text-sm text-light-on-primary dark:text-dark-on-primary">
           <%= choice.identifier %>
         </div>
         <%= choice.content %>
       </div>
       <div class="w-full flex items-center justify-between">
         <div class="flex gap-1">
-          <p class="font-semibold text-light-primary dark:text-dark-primary"> 
+          <p class="font-semibold text-light-primary dark:text-dark-primary">
             Score:
           </p>
           <%= choice.score %>
