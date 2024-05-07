@@ -20,24 +20,26 @@ module Admin
 
       respond_to do |format|
         if @tag.save
+          format.turbo_stream
           format.html { redirect_to admin_question_path(@question) }
-          format.turbo_stream { render turbo_stream: turbo_stream.update("new_tag", "") }
-          format.turbo_stream { render turbo_stream: "admin/tags/index" }
         else
           format.html { render :new, status: :unprocessable_entity }
         end
       end
     end
 
-    def edit
-      @tags = @question.tags
-    end
+      def edit
+        @tags = @question.tags
+      end
 
     def update
-      if @tag.update(tag_params)
-        redirect_to admin_question_path(@tag)
-      else
-        render :edit, status: :unprocessable_entity
+      @tags = Question.find(@tag.taggable_id).tags
+      respond_to do |format|
+        if @tag.update(tag_params)
+          format.turbo_stream
+        else
+          format.html { render :edit, status: :unprocessable_entity }
+        end
       end
     end
 

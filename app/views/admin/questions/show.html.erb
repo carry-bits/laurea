@@ -11,10 +11,10 @@
       <%= (@question.content) %>
       <div class="flex space-x-2.5 justify-end">
         <p class="button button--filled">
-          <%= link_to "Editar questão", edit_admin_question_path %>
+          <%= link_to "Excluir", admin_question_path(@question), data: {turbo_method: :delete, turbo_confirm: "Tem certeza?"}%>
         </p>
         <p class="button button--filled">
-          <%= link_to "Excluir questão", admin_question_path(@question), data: {turbo_method: :delete, turbo_confirm: "Tem certeza?"}%>
+          <%= link_to "Editar", edit_admin_question_path %>
         </p>
       </div>
     </div>

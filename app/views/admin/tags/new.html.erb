@@ -1,5 +1,5 @@
-<main class="container">
-  <%= turbo_frame_tag "new_tag" do %>
-    <%= render "form"%>
-  <% end %>
-</main>
+<%= turbo_frame_tag Tag.new do %>
+  <div class="mb-6">
+    <%= render "form", locals: {url: admin_question_tags_path(@question)} %>
+  </div>
+<% end %>

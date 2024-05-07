@@ -160,20 +160,29 @@ pt-BR:
       question:
         content: Conteúdo
         title: Título
+      choice:
+        identifier: Identificador
+        Score: Score
+        content: Conteúdo
     models:
       question:
         one: Questão
         other: Questões
+      choice:
+        one: resposta
+        other: respostas
   admin:
     choices:
+      edit:
+        cancel: Cancelar
+        save_changes: Salvar alterações
+      form:
+        cancel: Cancelar
       new:
         cancel: Cancelar
       show:
         delete: Deletar
         edit: Editar
-      edit:
-        cancel: Cancelar
-        save_changes: Salvar alterações
     questions:
       new:
         cancel: Cancelar

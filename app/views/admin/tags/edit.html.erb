@@ -2,31 +2,44 @@
   <div class="flex gap-2 flex-wrap">
     <% @tags.each do |tag| %>
       <% if tag.id == @tag.id %>
-      <div class="w-full order-first">
-        <%= form_with(model: [@question, @tag], url: admin_question_tag_path(@tag)) do |form| %>
-          <div class="space-y-4">
-            <div class="flex space-x-6" data-controller="tags">
-              <div class="relative">
-                <%= form.fields_for :tag_key do |tag_key_form| %>
-                  <%= tag_key_form.label :key, class: "input__label" %>
-                  <%= tag_key_form.text_field :key, class: "input__text" %>
-                <% end %>
-              </div>
+        <div class="w-full order-first">
+          <%= turbo_frame_tag "update_tag" do %>
+            <%= form_with(model: [@question, @tag], url: admin_question_tag_path(question_id: tag.taggable_id), class: "pb-6") do |form| %>
+              <div class="space-y-4">
+                <div class="flex space-x-6" data-controller="tags">
+                  <div class="w-full relative">
+                    <%= form.fields_for :tag_key do |tag_key_form| %>
+                      <%= tag_key_form.label :key, class: "input__label" %>
+                     <%= tag_key_form.text_field :key, class: "input__text" %>
+                    <% end %>
+                    <% @tag.errors.full_messages_for(:tag_key).each do |message| %>
+                      <div class="error-message">
+                        <%= message %>
+                      </div>
+                    <% end %>
+                  </div>
 
-              <div class="relative">
-                <%= form.fields_for :tag_value do |tag_value_form| %>
-                  <%= tag_value_form.label :value, class: "input__label" %>
-                  <%= tag_value_form.text_field :value, class: "input__text" %>
-                <% end %>
+                  <div class="w-full relative">
+                    <%= form.fields_for :tag_value do |tag_value_form| %>
+                      <%= tag_value_form.label :value, class: "input__label" %>
+                      <%= tag_value_form.text_field :value, class: "input__text" %>
+                    <% end %>
+                    <% @tag.errors.full_messages_for(:tag_value).each do |message| %>
+                      <div class="error-message">
+                        <%= message %>
+                      </div>
+                    <% end %>
+                  </div>
+                </div>
+
+                <div class="flex justify-end space-x-2.5 pb-4">
+                  <%= link_to ("Cancelar"), admin_question_tags_path(question_id: tag.taggable_id), class:"button button--outlined", class: "button button--filled", data: {turbo_frame: "tags_container"} %>
+                  <%= form.submit class: "button button--filled" %>
+                </div>
               </div>
-            </div>
-            <div class="flex space-x-4 pb-4">
-              <%= link_to sanitize("Cancelar"), admin_question_tags_path, class:"button button--filled", class: "button button--filled" %>
-              <%= form.submit class: "button button--filled" %>
-            </div>
-          </div>
-        <% end %>
-      </div>
+            <% end %>
+          <% end %>
+        </div>
       <% else %>
           <%= render "admin/tags/tag", tag: tag %>
       <% end %>
