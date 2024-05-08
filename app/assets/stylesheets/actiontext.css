@@ -112,7 +112,7 @@ trix-editor:focus {
   }
 
   @media (prefers-color-scheme: dark) {
-      background-color: rgb(var(--md-sys-dark-on-surface)/ var(--md-sys-dark-state-hover-state-layer-opacity)) !important;
+    background-color: rgb(var(--md-sys-dark-on-surface)/ var(--md-sys-dark-state-hover-state-layer-opacity)) !important;
   }
 }
 
@@ -124,7 +124,7 @@ trix-editor:focus {
   }
 
   @media (prefers-color-scheme: dark) {
-      background-color: rgb(var(--md-sys-dark-secondary-container)) !important;
+    background-color: rgb(var(--md-sys-dark-secondary-container)) !important;
   }
 }
 

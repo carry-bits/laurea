@@ -12,6 +12,7 @@
           </div>
         <% end %>
       </div>
+
       <div class="relative flex-col">
         <%= form.label :content, class: "input__label" do %>
         <% end %>
@@ -25,7 +26,7 @@
     </div>
 
     <div class="actions space-x-3" style="display: flex; justify-content: flex-end">
-      <%= link_to t(".cancel"), :back , class: "button button--outlined" %>
+      <%= link_to t(".cancel"), :back, class: "button button--outlined" %>
       <%= form.submit class: "button button--filled" %>
     </div>
   </div>
