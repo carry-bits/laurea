@@ -28,12 +28,13 @@ module Admin
       end
     end
 
-      def edit
-        @tags = @question.tags
-      end
+    def edit
+      @tags = @question.tags
+    end
 
     def update
       @tags = Question.find(@tag.taggable_id).tags
+
       respond_to do |format|
         if @tag.update(tag_params)
           format.turbo_stream

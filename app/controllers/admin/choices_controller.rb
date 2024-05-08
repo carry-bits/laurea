@@ -31,7 +31,7 @@ module Admin
 
     def update
       respond_to do |format|
-      if @choice.update(choice_params)
+        if @choice.update(choice_params)
           format.turbo_stream
         else
           format.html { render :edit, status: :unprocessable_entity }
