@@ -107,24 +107,27 @@ trix-editor:focus {
 }
 
 .trix-button:hover {
-  background-color: rgb(var(--md-sys-light-primary));
-}
+  @media (prefers-color-scheme: light) {
+    background-color: rgb(var(--md-sys-light-on-surface)/ var(--md-sys-light-state-hover-state-layer-opacity)) !important;
+  }
 
-@media (prefers-color-scheme: light) {
-
-  .trix-button.trix-active,
-  .trix-button.trix-active:hover {
-    background-color: rgb(var(--md-sys-light-primary)) !important;
+  @media (prefers-color-scheme: dark) {
+    background-color: rgb(var(--md-sys-dark-on-surface)/ var(--md-sys-dark-state-hover-state-layer-opacity)) !important;
   }
 }
 
-@media (prefers-color-scheme: dark) {
 
-  .trix-button.trix-active,
-  .trix-button.trix-active:hover {
-    background-color: rgb(var(--md-sys-dark-primary)) !important;
+.trix-button.trix-active,
+.trix-button.trix-active:hover {
+  @media (prefers-color-scheme: light) {
+    background-color: rgb(var(--md-sys-light-secondary-container)) !important;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    background-color: rgb(var(--md-sys-dark-secondary-container)) !important;
   }
 }
+
 
 svg {
   height: 100%;

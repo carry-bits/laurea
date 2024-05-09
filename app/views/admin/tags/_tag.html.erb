@@ -1,11 +1,14 @@
-<%= turbo_frame_tag dom_id(tag) do %>
-  <div class="p-4">
-    <div id="<%= dom_id tag %>">
-      <p><%= tag.tag_key.key %></p>
-      <p><%= tag.tag_value.value %></p>
-      <p class="text-sm">
-        <%= link_to t(".delete"), admin_question_tag_path(tag.taggable_id, tag), data: {turbo_method: :delete, turbo_confirm: "Tem certeza que deseja deletar essa tag?"}%>
-      </p>
-    </div>
+<div class="card--filled py-1.5 pl-3 pr-2 flex w-fit text-sm font-semibold space-x-2">
+  <div>
+    <%= tag.tag_key.key %>:
+    <%= tag.tag_value.value %>
   </div>
-<% end %>
+
+  <%= link_to edit_admin_question_tag_path(question_id: tag.taggable_id, id: tag.id), data: {turbo_frame: "tags_container"} do %>
+    <%= render "material_design/icons/icon", locals: { icon: "edit", size: 18 } %>
+  <% end %>
+
+  <%= link_to admin_question_tag_path(question_id: tag.taggable_id, id: tag.id), data: {turbo_method: :delete, turbo_confirm: "Tem certeza que deseja deletar essa tag?"} do %>
+    <%= render "material_design/icons/icon", locals: { icon: "close", size: 18 } %>
+  <% end %>
+</div>

@@ -2,6 +2,8 @@
 
 :root {
   color-scheme: light dark;
+  --md-sys-light-state-hover-state-layer-opacity: 0.08;
+  --md-sys-dark-state-hover-state-layer-opacity: 0.08;
 
   /* Light scheme */
   --md-sys-light-primary: 78 102 42;
@@ -24,7 +26,7 @@
   --md-sys-light-background: 250 250 238;
   --md-sys-light-on-background: 26 28 22;
   --md-sys-light-surface: 250 250 238;
-  --md-sys-light-on-surface: 26, 28, 22;
+  --md-sys-light-on-surface: 26 28 22;
   --md-sys-light-surface-variant: 225 228 213;
   --md-sys-light-on-surface-variant: 69 72 61;
   --md-sys-light-outline: 117 120 108;
@@ -75,7 +77,7 @@
   --md-sys-dark-background: 18 20 14;
   --md-sys-dark-on-background: 226 227 216;
   --md-sys-dark-surface: 18 20 14;
-  --md-sys-dark-on-surface: 226, 227, 216;
+  --md-sys-dark-on-surface: 226 227 216;
   --md-sys-dark-surface-variant: 69 72 61;
   --md-sys-dark-on-surface-variant: 197 200 185;
   --md-sys-dark-outline: 143 146 133;

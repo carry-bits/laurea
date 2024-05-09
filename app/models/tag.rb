@@ -5,6 +5,7 @@ class Tag < ApplicationRecord
   belongs_to :tag_value, autosave: true
 
   accepts_nested_attributes_for :tag_key, :tag_value
+  validates_associated :tag_key, :tag_value
 
   private
 
