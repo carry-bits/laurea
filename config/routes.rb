@@ -17,4 +17,9 @@ Rails.application.routes.draw do
       resources :choices
     end
   end
+
+  namespace :users do
+    resources :questions, only: [:index, :show, :edit]
+    get 'question', to: 'questions#question'
+  end
 end
