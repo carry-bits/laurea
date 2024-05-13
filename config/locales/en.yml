@@ -173,6 +173,8 @@ en:
       show:
         delete: Delete
     questions:
+      index:
+        new_question: "+ New question"
       new:
         cancel: Cancel
         create_question: Create question
@@ -191,3 +193,17 @@ en:
   pages:
     home:
       logout: Logout
+  subjects:
+    art: Art
+    biology: Biology
+    chemistry: Chemistry
+    english: English
+    geography: Geography
+    history: History
+    literature: Literature
+    philosophy: Philosophy
+    physics: Physics
+    portuguese: Portuguese
+    sociology: Sociology
+    spanish: Spanish
+    math: Math

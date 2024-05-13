@@ -184,6 +184,8 @@ pt-BR:
         delete: Deletar
         edit: Editar
     questions:
+      index:
+        new_question: "+ Nova questão"
       new:
         cancel: Cancelar
         create_question: Criar questão
@@ -205,3 +207,17 @@ pt-BR:
   pages:
     home:
       logout: Sair
+  subjects:
+    art: Arte
+    biology: Biologia
+    chemistry: Química
+    english: Inglês
+    geography: Geografia
+    history: História
+    literature: Literatura
+    philosophy: Filosofia
+    physics: Física
+    portuguese: Português
+    sociology: Sociologia
+    spanish: Espanhol
+    math: Matemática

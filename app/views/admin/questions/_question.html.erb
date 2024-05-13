@@ -1,3 +1,16 @@
-<%= question.title %>
-<%= link_to question.content, admin_question_path(question) %>
-<hr>
+<%= link_to admin_question_path(question) do %>
+  <div class="card--filled px-6 py-4">
+    <p class="font-medium text-base py-2.5" >
+      <%= question.title %>
+    </p>
+    <hr class="border-light-outline-variant dark:border-dark-outline-variant pb-3">
+    <%= question.content %>
+    <div class="flex space-x-4">
+      <% question.tags.each do |tag| %>
+        <div class="bg-light-secondary-fixed-dim rounded-lg py-2 pl-3 pr-4 flex w-fit text-sm font-medium space-x-2">
+          <%= tag.tag_value.value %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+<% end %>
