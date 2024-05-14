@@ -19,7 +19,6 @@ Rails.application.routes.draw do
   end
 
   namespace :users do
-    resources :questions, only: [:index, :show, :edit]
-    get 'question', to: 'questions#question'
+    resources :questions, only: [:index, :show]
   end
 end
