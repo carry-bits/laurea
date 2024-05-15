@@ -1,7 +1,7 @@
 module Users
   class SubmissionsController < ApplicationController
-    before_action :set_submission, only: %i[show]
     before_action :set_question, only: %i[index show new create]
+    before_action :set_submission, only: %i[show]
 
     def index
       @submissions = @question.submissions
@@ -16,16 +16,14 @@ module Users
     def create
       ActiveRecord::Base.transaction do
         @submission = @question.submissions.create!(submission_params)
-
         @submission.choices = Choice.where(id: submission_params[:choice_ids])
-        @submission.save!
       end
     end
 
     private
 
     def set_submission
-      @submission = @question.submission.find(params[:id])
+      @submission = @question.submissions.find(params[:id])
     end
 
     def set_question
