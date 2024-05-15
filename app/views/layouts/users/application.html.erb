@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Laurea</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "tailwind", "inter-font", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "material_design/application", "material_design/navigation", "material_design/typography", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "actiontext", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+  <body>
+    <main class="container flex">
+      <%= render "navigation/navigation_rail", locals: {
+        logo: {
+          src: "https://cdn-icons-png.flaticon.com/512/362/362599.png"
+        },
+        alignment: "top",
+        bottom_action: {
+          icon: "logout",
+          label: "Sair",
+          href: "/users/sign_out",
+          method: "delete"
+        },
+        sections: [
+          {
+            nav_items: [
+              {
+                icon: "space_dashboard",
+                label: "Perfil",
+                active: false,
+                href: "/users/profile"
+              },
+              {
+                icon: "quiz",
+                label: "Questões",
+                active: true,
+                href: "/users/questions"
+              },
+              {
+                icon: "assignment",
+                label: "Simulados",
+                active: false,
+                href: "/users/simulations"
+              },
+              {
+                icon: "hiking",
+                label: "Desafios",
+                active: false,
+                href: "/users/challenges"
+              }
+            ]
+          }
+        ]
+      } %>
+      <p class="notice"><%= notice %></p>
+      <p class="alert"><%= alert %></p>
+      <%= yield %>
+    </main>
+  </body>
+</html>
