@@ -1,7 +1,7 @@
 module Admin
   class TagsController < ApplicationController
     before_action :set_tag, only: %i[show edit update]
-    before_action :set_question, only: %i[index new create destroy]
+    before_action :set_question, only: %i[index new create edit destroy]
 
     def index
       @tags = @question.tags
@@ -28,13 +28,19 @@ module Admin
       end
     end
 
-    def edit; end
+    def edit
+      @tags = @question.tags
+    end
 
     def update
-      if @tag.update(tag_params)
-        redirect_to admin_question_path(@tag)
-      else
-        render :edit, status: :unprocessable_entity
+      @tags = Question.find(@tag.taggable_id).tags
+
+      respond_to do |format|
+        if @tag.update(tag_params)
+          format.turbo_stream
+        else
+          format.html { render :edit, status: :unprocessable_entity }
+        end
       end
     end
 
@@ -42,10 +48,7 @@ module Admin
       @tag = @question.tags.find(params[:id])
       @tag.destroy
 
-      respond_to do |format|
-        format.turbo_stream
-        format.html { redirect_to admin_question_path(@question), status: :see_other }
-      end
+      redirect_to admin_question_tags_path(@tag.taggable_id), status: :see_other
     end
 
     private

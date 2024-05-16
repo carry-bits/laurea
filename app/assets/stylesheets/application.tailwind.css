@@ -8,7 +8,7 @@
   }
 
   .button {
-    @apply px-6 py-2 flex justify-center rounded-lg cursor-pointer rounded-full w-fit h-10;
+    @apply px-6 py-2 flex justify-center items-center rounded-full cursor-pointer rounded-full w-fit h-10 font-medium text-sm;
   }
 
   .button--filled {
@@ -20,7 +20,7 @@
   }
 
   .card--filled {
-    @apply rounded-xl bg-light-secondary-container dark:bg-dark-secondary-container
+    @apply rounded-xl bg-light-secondary-container dark:bg-dark-secondary-container;
   }
 
   .error-message {
@@ -61,6 +61,10 @@
 
   .link {
     @apply text-light-primary space-y-4 dark:text-dark-primary;
+  }
+
+  .search-bar {
+    @apply w-full h-14 border-0 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high;
   }
 
   .subtitle {

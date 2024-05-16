@@ -1,10 +1,10 @@
 module Admin
   class ChoicesController < ApplicationController
     before_action :set_choice, only: %i[show edit update]
-    before_action :set_question, only: %i[index new create destroy]
+    before_action :set_question, only: %i[index new create edit destroy]
 
     def index
-      @choices = @question.choices
+      @choices = @question.choices.order(:identifier)
     end
 
     def show; end
@@ -19,20 +19,23 @@ module Admin
       respond_to do |format|
         if @choice.save
           format.turbo_stream
-          format.html { redirect_to admin_question_path(@question) }
         else
           format.html { render :new, status: :unprocessable_entity }
         end
       end
     end
 
-    def edit; end
+    def edit
+      @choices = @question.choices.order(:identifier)
+    end
 
     def update
-      if @choice.update(choice)
-        redirect_to admin_question_path(@choice)
-      else
-        render :edit, status: :unprocessable_entity
+      respond_to do |format|
+        if @choice.update(choice_params)
+          format.turbo_stream
+        else
+          format.html { render :edit, status: :unprocessable_entity }
+        end
       end
     end
 
@@ -41,8 +44,7 @@ module Admin
       @choice.destroy
 
       respond_to do |format|
-        format.turbo_stream
-        format.html { redirect_to admin_question_path(@question), status: :see_other }
+        format.turbo_stream { render turbo_stream: turbo_stream.remove(@choice) }
       end
     end
 

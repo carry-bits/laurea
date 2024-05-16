@@ -1,0 +1,4 @@
+<%= turbo_stream.update @choice %>
+<%= turbo_stream.update "choices" do  %>
+  <%= turbo_frame_tag "choices", src: admin_question_choices_path(question_id: @choice.question_id) %>
+<% end %>

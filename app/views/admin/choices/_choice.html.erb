@@ -1,10 +1,25 @@
-<%= turbo_frame_tag dom_id(choice) do %>
-  <div class="p-4">
-    <div id="<%= dom_id choice %>">
-      <div class="flex"><%= choice.identifier %>) <%= choice.content %></div>
-      <p class="text-sm">
-        <%= link_to t(".delete"), admin_question_choice_path(choice.question, choice), data: {turbo_method: :delete, turbo_confirm: "Tem certeza que deseja deletar essa resposta?"}%>
-      </p>
+<%= turbo_frame_tag choice do %>
+  <div class="flex border border-light-outline-variant dark:border-dark-outline-variant p-4 rounded-lg">
+    <div class="space-y-2 w-full">
+      <div class="flex space-x-2.5">
+        <div class="flex items-center justify-center h-7 w-7 shrink-0 bg-light-primary dark:bg-dark-primary rounded-full text-sm text-light-on-primary dark:text-dark-on-primary">
+          <%= choice.identifier %>
+        </div>
+        <%= choice.content %>
+      </div>
+      <div class="w-full flex items-center justify-between">
+        <div class="flex gap-1">
+          <p class="font-semibold text-light-primary dark:text-dark-primary">
+            Score:
+          </p>
+          <%= choice.score %>
+        </div>
+        <div class="flex gap-2.5">
+          <%= link_to t("admin.choices.show.edit"), edit_admin_question_choice_path(question_id: choice.question_id, id: choice.id), data: {frame_tag: choice}, class: "button button--filled" %>
+          <%= link_to t("admin.choices.show.delete"), admin_question_choice_path(choice.question, choice), class: "button button--filled", data: {turbo_method: :delete, turbo_confirm: "Tem certeza que deseja deletar essa resposta?"}%>
+        </div>
+      </div>
     </div>
   </div>
 <% end %>
+

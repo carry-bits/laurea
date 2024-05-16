@@ -11,10 +11,10 @@ pt-BR:
     failure:
       already_authenticated: Você já está autenticado.
       inactive: A sua conta ainda não foi ativada.
-      invalid: '%{authentication_keys} ou senha inválidos.'
+      invalid: "%{authentication_keys} ou senha inválidos."
       last_attempt: Você tem mais uma única tentativa antes de sua conta ser bloqueada.
       locked: A sua conta está bloqueada.
-      not_found_in_database: '%{authentication_keys} ou senha inválidos.'
+      not_found_in_database: "%{authentication_keys} ou senha inválidos."
       timeout: A sua sessão expirou, por favor, faça login novamente para continuar.
       unauthenticated: Para continuar, faça login ou registre-se.
       unconfirmed: Antes de continuar, confirme a sua conta.
@@ -22,7 +22,7 @@ pt-BR:
       confirmation_instructions:
         action: Confirmar minha conta
         greeting: Bem-vindo %{recipient}!
-        instruction: 'Você pode confirmar sua conta através do link abaixo:'
+        instruction: "Você pode confirmar sua conta através do link abaixo:"
         subject: Instruções de confirmação
       email_changed:
         greeting: Olá %{recipient}!
@@ -43,7 +43,7 @@ pt-BR:
       unlock_instructions:
         action: Desbloquear minha conta
         greeting: Olá %{recipient}!
-        instruction: 'Clique no link abaixo para desbloquear sua conta:'
+        instruction: "Clique no link abaixo para desbloquear sua conta:"
         message: Sua conta foi bloqueada devido ao excessivo número de tentativas acesso inválidas.
         subject: Instruções de desbloqueio
     omniauth_callbacks:
@@ -78,7 +78,7 @@ pt-BR:
         characters_minimum: Mínimo de 8 caracteres
         current_password: Senha atual
         email: Email
-        email_confirmation: 'No momento esperando por: %{email}'
+        email_confirmation: "No momento esperando por: %{email}"
         full_name: Nome completo
         password: Senha
         password_confirmation: Confirmação de senha
@@ -124,8 +124,8 @@ pt-BR:
         sign_in_with_provider: Entrar com Google
         sign_up: Criar nova conta
       minimum_password_length:
-        one: 'Mínimo de %{count} caractere'
-        other: 'Mínimo de %{count} caracteres'
+        one: "Mínimo de %{count} caractere"
+        other: "Mínimo de %{count} caracteres"
     unlocks:
       new:
         enter_email: Digite seu e-mail
@@ -142,8 +142,8 @@ pt-BR:
       not_found: não encontrado
       not_locked: não foi bloqueado
       not_saved:
-        one: 'Não foi possível salvar %{resource}: 1 erro'
-        other: 'Não foi possível salvar %{resource}: %{count} erros.'
+        one: "Não foi possível salvar %{resource}: 1 erro"
+        other: "Não foi possível salvar %{resource}: %{count} erros."
       blank: não pode ficar em branco
       invalid: é inválido(a)
       taken: já está em uso
@@ -160,17 +160,32 @@ pt-BR:
       question:
         content: Conteúdo
         title: Título
+      choice:
+        identifier: Identificador
+        Score: Score
+        content: Conteúdo
     models:
       question:
         one: Questão
         other: Questões
+      choice:
+        one: resposta
+        other: respostas
   admin:
     choices:
+      edit:
+        cancel: Cancelar
+        save_changes: Salvar alterações
+      form:
+        cancel: Cancelar
       new:
         cancel: Cancelar
       show:
         delete: Deletar
+        edit: Editar
     questions:
+      index:
+        new_question: "+ Nova questão"
       new:
         cancel: Cancelar
         create_question: Criar questão
@@ -192,3 +207,17 @@ pt-BR:
   pages:
     home:
       logout: Sair
+  subjects:
+    art: Arte
+    biology: Biologia
+    chemistry: Química
+    english: Inglês
+    geography: Geografia
+    history: História
+    literature: Literatura
+    philosophy: Filosofia
+    physics: Física
+    portuguese: Português
+    sociology: Sociologia
+    spanish: Espanhol
+    math: Matemática

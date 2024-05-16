@@ -1,9 +1,11 @@
 class Tag < ApplicationRecord
+  validates :tag_key, :tag_value, presence: true
   belongs_to :taggable, polymorphic: true
   belongs_to :tag_key, autosave: true
   belongs_to :tag_value, autosave: true
 
   accepts_nested_attributes_for :tag_key, :tag_value
+  validates_associated :tag_key, :tag_value
 
   private
 

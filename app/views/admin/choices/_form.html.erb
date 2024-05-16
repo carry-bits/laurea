@@ -1,38 +1,37 @@
-<%= form_with(model: [@question, @choice], url: admin_question_choices_path(@question)) do |form| %>
+<%= form_with(model: [@question, @choice], url: locals[:url], class:"grid gap-4 pt-4", data: { controller: "trix" }) do |form| %>
+  <div class="flex w-full gap-4">
+    <div class="relative w-full">
+      <%= form.label :identifier, class: "input__label" %>
+      <%= form.text_field :identifier, class: "input__text" %>
+      <% @choice.errors.full_messages_for(:identifier).each do |message| %>
+        <div class="error-message">
+          <%= message %>
+        </div>
+      <% end %>
+    </div>
 
-  <div>
-    <%= form.label :identifier %>
-    <%= form.text_field :identifier %>
-    <% @choice.errors.full_messages_for(:identifier).each do |message| %>
-      <div>
-        <%= message %>
-      </div>
-    <% end %>
+    <div class="relative w-full">
+      <%= form.label :score, class: "input__label" %>
+      <%= form.text_field :score, class: "input__text" %>
+      <% @choice.errors.full_messages_for(:score).each do |message| %>
+        <div class="error-message">
+          <%= message %>
+        </div>
+      <% end %>
+    </div>
   </div>
 
-  <div class="field">
-    <%= form.label :content %>
+  <div>
     <%= form.rich_text_area :content %>
     <% @choice.errors.full_messages_for(:content).each do |message| %>
-      <div>
+      <div class="error-message">
         <%= message %>
       </div>
     <% end %>
   </div>
 
-  <div>
-    <%= form.label :score %>
-    <%= form.text_field :score %>
-    <% @choice.errors.full_messages_for(:score).each do |message| %>
-      <div>
-        <%= message %>
-      </div>
-    <% end %>
+  <div class="flex gap-2.5 justify-end">
+    <%= link_to t("admin.choices.form.cancel"), admin_question_choices_path(@question || @choice.question_id), data: {tubo_frame: "choices"}, class: "button button--outlined" %>
+    <%= form.submit class: "button button--filled" %>
   </div>
-
-  <div>
-    <%= form.submit %>
-  </div>
-
-  <%= link_to t(".cancel"), admin_question_path(@question)%>
 <% end %>
