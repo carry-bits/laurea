@@ -1,6 +1,6 @@
 module Users
   class QuestionsController < ApplicationController
-    before_action :set_question, only: %i[show submit_answer]
+    before_action :set_question, only: %i[show]
 
     def index
       @questions = Question.all
@@ -8,13 +8,6 @@ module Users
 
     def show
       @question
-      @choice = Choice.new
-    end
-
-    def submit_answer
-      @choice = Choice.find(params[:choice_id])
-      @correct_answer = @choice.correct?
-      render :show
     end
 
     private
