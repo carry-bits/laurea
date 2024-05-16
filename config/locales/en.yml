@@ -4,7 +4,7 @@ en:
       confirmed: Your email address has been successfully confirmed.
       new:
         enter_email: Enter your e-mail
-        resend_confirmation_instructions: Resend 
+        resend_confirmation_instructions: Resend
         title: Resend confirmation instructions
       send_instructions: You will receive an email with instructions for how to confirm your email address in a few minutes.
       send_paranoid_instructions: If your email address exists in our database, you will receive an email with instructions for how to confirm your email address in a few minutes.
@@ -19,10 +19,10 @@ en:
       unauthenticated: You need to sign in or sign up before continuing.
       unconfirmed: You have to confirm your email address before continuing.
     mailer:
-        action: Confirm my account
-        greeting: Welcome %{recipient}!
-        instruction: 'You can confirm your account email through the link below:'
-        subject: Confirmation instructions
+      action: Confirm my account
+      greeting: Welcome %{recipient}!
+      instruction: "You can confirm your account email through the link below:"
+      subject: Confirmation instructions
     confirmation_instructions:
       email_changed:
         greeting: Hello %{recipient}!
@@ -43,7 +43,7 @@ en:
       unlock_instructions:
         action: Unlock my account
         greeting: Hello %{recipient}!
-        instruction: 'Click the link below to unlock your account:'
+        instruction: "Click the link below to unlock your account:"
         message: Your account has been locked due to an excessive number of unsuccessful sign in attempts.
         subject: Unlock instructions
     omniauth_callbacks:
@@ -78,7 +78,7 @@ en:
         characters_minimum: Minimum of 8 characters
         current_password: Current Password
         email: Email
-        email_confirmation: 'Currently waiting for: %{email}'
+        email_confirmation: "Currently waiting for: %{email}"
         full_name: Full name
         password: Password
         password_confirmation: Password confirmation
@@ -123,8 +123,8 @@ en:
         sign_in: Already have an account?
         sign_up: Sign up
       minimum_password_length:
-        one: '%{count} character minimum'
-        other: '%{count} characters minimum'
+        one: "%{count} character minimum"
+        other: "%{count} characters minimum"
     unlocks:
       new:
         enter_email: Enter your e-mail
@@ -141,8 +141,8 @@ en:
       not_found: not found
       not_locked: was not locked
       not_saved:
-        one: '1 error prohibited this %{resource} from being saved:'
-        other: '%{count} errors prohibited this %{resource} from being saved:'
+        one: "1 error prohibited this %{resource} from being saved:"
+        other: "%{count} errors prohibited this %{resource} from being saved:"
       blank: can't be blank
       invalid: is invalid
       taken: is already taken
@@ -162,7 +162,10 @@ en:
     models:
       question:
         one: Question
-        other: Questions    
+        other: Questions
+      choice:
+        one: choice
+        other: choices
   admin:
     choices:
       new:
@@ -170,6 +173,8 @@ en:
       show:
         delete: Delete
     questions:
+      index:
+        new_question: "+ New question"
       new:
         cancel: Cancel
         create_question: Create question
@@ -188,3 +193,17 @@ en:
   pages:
     home:
       logout: Logout
+  subjects:
+    art: Art
+    biology: Biology
+    chemistry: Chemistry
+    english: English
+    geography: Geography
+    history: History
+    literature: Literature
+    philosophy: Philosophy
+    physics: Physics
+    portuguese: Portuguese
+    sociology: Sociology
+    spanish: Spanish
+    math: Math

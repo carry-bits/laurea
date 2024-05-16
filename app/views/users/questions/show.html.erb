@@ -1,0 +1,32 @@
+<div class="flex flex-col background items-center w-full h-screen overflow-y-auto overflow-x-hidden p-4 md:p-8">
+  <div class="w-full max-w-[768px] space-y-8">
+    <div>
+      <div class="text-light-primary dark:text-dark-primary py-4">
+        <%= render "material_design/typography/title_large", locals: { title: @question.title } %>
+      </div>
+      <hr class="hr"/>
+    </div>
+
+    <div class="card--filled w-full p-4 space-y-8">
+      <p class="text-lg mb-4"><%= @question.content %></p>
+
+      <%= form_with(model: [@question, @choice], url: submit_answer_users_question_path(@question), class:"grid gap-4 pt-4") do |form| %>
+        <div class="grid gap-4">
+          <% @question.choices.each do |choice| %>
+            <%= turbo_frame_tag choice do %>
+              <div class="choice flex border border-light-outline-variant dark:border-dark-outline-variant p-4 rounded-lg cursor-pointer" data-choice-id="<%= choice.id %>">
+                <div class="flex items-center justify-center">
+                  <div class="h-7 w-7 bg-light-primary dark:bg-dark-primary rounded-full text-sm text-light-on-primary dark:text-dark-on-primary flex items-center justify-center mr-2">
+                    <%= choice.identifier %>
+                  </div>
+                  <p class="text-lg"><%= choice.content %></p>
+                </div>
+              </div>
+            <% end %>
+          <% end %>
+        </div>
+        <%= form.submit "Responder", class: "button button--filled" %>
+      <% end %>
+    </div>
+  </div>
+</div>

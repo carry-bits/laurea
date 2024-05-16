@@ -1,0 +1,4 @@
+<%= turbo_stream.update @tag %>
+<%= turbo_stream.update "tags_container" do  %>
+  <%= turbo_frame_tag "tags_container", src: admin_question_tags_path(question_id: @tag.taggable_id) %>
+<% end %>

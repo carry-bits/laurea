@@ -19,6 +19,8 @@ Rails.application.routes.draw do
   end
 
   namespace :users do
-    resources :questions, only: [:index, :show]
+    resources :questions, only: [:index, :show] do
+      post 'submit_answer', on: :member, as: 'submit_answer'
+    end
   end
 end

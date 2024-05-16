@@ -1,6 +1,5 @@
-<%= turbo_stream.append "tags", @tag %>
-<%= turbo_stream.replace "new_tag" do %>
-  <%= turbo_frame_tag "new_tag", class: "flex" do %>
-    <%= link_to "Criar Tags", new_admin_question_tag_path(@question) %>
-  <% end %>
+<%= turbo_stream.update Tag.new, "" %>
+<%= turbo_stream.update "tags" do  %>
+  <%= turbo_frame_tag "tags", src: admin_question_tags_path(question_id: @question.id) %>
 <% end %>
+
