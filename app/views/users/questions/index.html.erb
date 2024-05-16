@@ -1,1 +1,13 @@
-<h1>Index questions</h1>
+<div>
+  <h1>Questões</h1>
+
+  <div>
+    <% @questions.each do |question| %>
+      <div>
+        <h2><%= question.title %></h2>
+        <p><%= question.content %></p>
+        <%= link_to 'Responder', users_question_path(question) %>
+      </div>
+    <% end %>
+  </div>
+</div>
