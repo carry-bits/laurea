@@ -19,6 +19,8 @@ Rails.application.routes.draw do
   end
 
   namespace :users do
-    resources :questions, only: [:index, :show]
+    resources :questions, only: [:index, :show] do
+      resources :submissions
+    end
   end
 end
