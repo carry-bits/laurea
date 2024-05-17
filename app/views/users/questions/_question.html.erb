@@ -1,0 +1,20 @@
+<%= link_to users_question_path(question) do %>
+  <div class="card--elevated px-6 py-4 space-y-4">
+    <div class="space-y-2">
+      <p class="font-medium text-base">
+        <%= question.title %>
+      </p>
+      <hr class="border-light-outline-variant dark:border-dark-outline-variant">
+    </div>
+    <div class="line-clamp-3">
+      <%= question.content %>
+    </div>
+    <div class="flex gap-4 flex-wrap">
+      <% question.tags.each do |tag| %>
+        <div class="bg-light-secondary-fixed-dim dark:bg-dark-secondary-fixed-dim text-light-on-secondary-fixed-variant dark:text-dark-on-secondary-fixed-variant rounded-lg py-2 pl-3 pr-4 flex w-fit text-sm font-medium space-x-2">
+          <%= tag.tag_value.value %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+<% end %>

@@ -23,6 +23,10 @@
     @apply rounded-xl bg-light-secondary-container dark:bg-dark-secondary-container;
   }
 
+  .card--elevated {
+    @apply rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low shadow-[0_1px_3px_1px_rgba(0,0,0,0.15)];
+  }
+
   .error-message {
     @apply text-light-error dark:text-dark-error text-sm;
   }
@@ -56,7 +60,7 @@
   }
 
   .input__text::placeholder {
-    @apply text-light-on-surface-variant text-base dark:text-dark-on-surface-variant;
+    @apply text-light-on-surface-variant text-base dark:text-dark-on-surface-variant opacity-60;
   }
 
   .link {
@@ -64,7 +68,7 @@
   }
 
   .search-bar {
-    @apply w-full h-14 border-0 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high;
+    @apply w-full h-14 border-0 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high px-5 placeholder:text-light-on-surface-variant placeholder:opacity-60 dark:placeholder:text-dark-on-surface-variant focus:ring-light-primary focus:ring-2 focus:ring-inset focus:dark:ring-dark-primary;
   }
 
   .subtitle {

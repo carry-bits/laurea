@@ -1,13 +1,27 @@
-<div>
-  <h1>Questões</h1>
+<div class="w-screen h-screen background md:overflow-hidden">
+  <div class="md:flex overflow-y-scroll overflow-x-hidden gap-6 h-full w-full">
+    <div class="h-fit min-h-screen md:w-2/3 p-6 md:pr-0 space-y-6">
+      <%= text_field_tag :search, "", placeholder: "O que você está procurando?", class: "search-bar" %>
 
-  <div>
-    <% @questions.each do |question| %>
-      <div>
-        <h2><%= question.title %></h2>
-        <p><%= question.content %></p>
-        <%= link_to 'Responder', users_question_path(question) %>
+      <%= form_with class: "flex w-full gap-4" do |form| %>
+        <div class="relative flex-col w-full">
+          <%= form.label :query, "Instituição", class: "input__label" %>
+          <%= form.text_field :query, class: "input__text", placeholder: "Escolha uma instituição" %>
+        </div>
+
+        <div class="relative flex-col w-full">
+          <%= form.label :year, "Ano", class: "input__label" %>
+          <%= form.text_field :year, class: "input__text", placeholder: "Escolha um ano" %>
+        </div>
+      <% end %>
+
+      <div class="flex flex-col gap-4">
+        <%= render partial: "question", collection: @questions %>
       </div>
-    <% end %>
+    </div>
+
+    <div class="sticky top-0 h-fit min-h-screen md:w-1/3 p-6 md:pl-0">
+      <%= render "users/info/user_info" %>
+    </div>
   </div>
 </div>
