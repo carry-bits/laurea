@@ -23,6 +23,10 @@
     @apply rounded-xl bg-light-secondary-container dark:bg-dark-secondary-container;
   }
 
+  .card--elevated {
+    @apply rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low shadow-[0_1px_3px_1px_rgba(0,0,0,0.15)];
+  }
+
   .error-message {
     @apply text-light-error dark:text-dark-error text-sm;
   }
