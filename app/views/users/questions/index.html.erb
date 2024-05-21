@@ -1,22 +1,25 @@
 <div class="w-screen h-screen background md:overflow-hidden">
   <div class="md:flex overflow-y-scroll overflow-x-hidden gap-6 h-full w-full">
-    <div class="h-fit md:min-h-screen md:w-2/3 p-6 md:pr-0 gap-6">
-      <%= text_field_tag :search, "", placeholder: "O que você está procurando?", class: "search-bar" %>
+    <div class="h-fit md:min-h-screen md:w-2/3 p-6 md:pr-0 space-y-6">
+      <%= form_with url: users_questions_path, method: :get do |form| %>
+        <%= form.text_field :query, value: params[:query], class: "search-bar", placeholder: "O que você está procurando?" %>
 
-      <%= form_with class: "flex w-full gap-4" do |form| %>
         <div class="relative flex-col w-full">
-          <%= form.label :query, "Instituição", class: "input__label" %>
+          <%= form.label :year, "Instituição", class: "input__label" %>
           <%= form.text_field :query, class: "input__text", placeholder: "Escolha uma instituição" %>
         </div>
 
         <div class="relative flex-col w-full">
-          <%= form.label :year, "Ano", class: "input__label" %>
+          <%= form.label :exam, "Ano", class: "input__label" %>
           <%= form.text_field :year, class: "input__text", placeholder: "Escolha um ano" %>
         </div>
       <% end %>
 
       <div class="flex flex-col gap-4">
         <%= render partial: "question", collection: @questions %>
+        <%# turbo_frame_tag :pagination,
+                            src: users_questions_path(format: :turbo_stream, query: params[:query]),
+                            loading: :lazy %>
       </div>
     </div>
 
