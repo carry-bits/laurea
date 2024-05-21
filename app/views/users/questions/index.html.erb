@@ -3,16 +3,6 @@
     <div class="h-fit md:min-h-screen md:w-2/3 p-6 md:pr-0 space-y-6">
       <%= form_with url: users_questions_path, method: :get do |form| %>
         <%= form.text_field :query, value: params[:query], class: "search-bar", placeholder: "O que você está procurando?" %>
-
-        <div class="relative flex-col w-full">
-          <%= form.label :year, "Instituição", class: "input__label" %>
-          <%= form.text_field :query, class: "input__text", placeholder: "Escolha uma instituição" %>
-        </div>
-
-        <div class="relative flex-col w-full">
-          <%= form.label :exam, "Ano", class: "input__label" %>
-          <%= form.text_field :year, class: "input__text", placeholder: "Escolha um ano" %>
-        </div>
       <% end %>
 
       <div class="flex flex-col gap-4">
