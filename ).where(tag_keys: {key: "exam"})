@@ -1,0 +1,21 @@
+ => 
+[[32m#<Question:0x00007faa507735d8[0m
+  id: [34m[1m1[0m,
+  created_at: Tue, 21 May 2024 12:11:17.433567000 UTC +00:00,
+  updated_at: Tue, 21 May 2024 12:11:17.443800000 UTC +00:00,
+  title: [31m[1m"[0m[31mQuestion 1[0m[31m[1m"[0m[32m>[0m,
+ [32m#<Question:0x00007faa50773498[0m
+  id: [34m[1m1[0m,
+  created_at: Tue, 21 May 2024 12:11:17.433567000 UTC +00:00,
+  updated_at: Tue, 21 May 2024 12:11:17.443800000 UTC +00:00,
+  title: [31m[1m"[0m[31mQuestion 1[0m[31m[1m"[0m[32m>[0m,
+ [32m#<Question:0x00007faa50773358[0m
+  id: [34m[1m4[0m,
+  created_at: Tue, 21 May 2024 17:52:06.185135000 UTC +00:00,
+  updated_at: Tue, 21 May 2024 17:52:46.395140000 UTC +00:00,
+  title: [31m[1m"[0m[31mEnem 2023 - Questão 10[0m[31m[1m"[0m[32m>[0m,
+ [32m#<Question:0x00007faa50773218[0m
+  id: [34m[1m5[0m,
+  created_at: Tue, 21 May 2024 18:41:12.872129000 UTC +00:00,
+  updated_at: Tue, 21 May 2024 18:41:12.918416000 UTC +00:00,
+  title: [31m[1m"[0m[31mteste de tegui[0m[31m[1m"[0m[32m>[0m] 
