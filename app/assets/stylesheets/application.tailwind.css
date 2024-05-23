@@ -19,10 +19,6 @@
     @apply border border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary;
   }
 
-  .button--icon {
-    @apply text-light-on-secondary-container dark:text-dark-primary;
-  }
-
   .card--filled {
     @apply rounded-xl bg-light-secondary-container dark:bg-dark-secondary-container;
   }
