@@ -24,20 +24,20 @@
           <p class="text-lg break-words"><%= @question.content %></p>
         </div>
 
-        <%= form_with(model: [@submission, @question], url: users_question_submissions_path(@question), method: :post, class: "grid gap-4") do |form| %>
+        <%= form_with(model: @submission, url: users_question_submissions_path(@question), method: :post, class: "grid gap-4") do |form| %>
 
           <% @question.choices.each do |choice| %>
-            <label class="flex items-center">
-              <%= form.radio_button :choice_ids, choice.id, class: "hidden", id: "choice_#{choice.id}" %>
+            <%= form.label "choice_#{choice.id}", class: "cursor-pointer" do %>
+              <%= form.radio_button "submission[choice_ids][]", choice.id, class: "hidden", id: "choice_#{choice.id}" %>
               <div class="choice flex p-4 rounded-lg cursor-pointer" data-choice-id="<%= choice.id %>">
                 <div class="flex items-center justify-center">
                   <div class="h-7 w-7 bg-light-secondary-container dark:bg-dark-secondary-container rounded-full text-sm text-light-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center mr-2">
-                    <%= form.label "choice_#{choice.id}", choice.identifier, class: "cursor-pointer" %>
+                    <%= choice.identifier %>
                   </div>
                   <p class="ml-2"><%= choice.content %></p>
                 </div>
               </div>
-            </label>
+            <% end %>
           <% end %>
 
           <%= form.submit 'Responder', class: "button button--filled mt-4 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container" %>
