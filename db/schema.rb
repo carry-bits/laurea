@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2024_04_10_164409) do
+ActiveRecord::Schema[7.1].define(version: 2024_05_22_195120) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -71,6 +71,7 @@ ActiveRecord::Schema[7.1].define(version: 2024_04_10_164409) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "title", null: false
+    t.index ["title"], name: "index_questions_on_title"
   end
 
   create_table "submissions", force: :cascade do |t|
@@ -99,11 +100,15 @@ ActiveRecord::Schema[7.1].define(version: 2024_04_10_164409) do
     t.integer "taggable_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.integer "tag_key_id", null: false
-    t.integer "tag_value_id", null: false
+    t.integer "tag_key_id"
+    t.integer "tag_value_id"
+    t.string "key"
+    t.string "value"
+    t.index ["key"], name: "index_tags_on_key"
     t.index ["tag_key_id"], name: "index_tags_on_tag_key_id"
     t.index ["tag_value_id"], name: "index_tags_on_tag_value_id"
     t.index ["taggable_type", "taggable_id"], name: "index_tags_on_taggable"
+    t.index ["value"], name: "index_tags_on_value"
   end
 
   create_table "users", force: :cascade do |t|
