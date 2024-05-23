@@ -1,12 +1,5 @@
 <div class="w-fit border flex items-center p-2 pr-4 border-light-primary dark:border-dark-primary text-sm font-medium text-light-primary dark:text-dark-primary rounded-lg gap-2">
-  <% if locals[:form] %>
     <%= locals[:form].radio_button locals[:attribute], locals[:value], class: "hidden" %>
     <%= render "material_design/icons/icon", locals: { icon: locals[:icon], size: 18 } %>
     <%= locals[:form].label "#{locals[:attribute]}_#{locals[:value]}", locals[:label] %>
-  <% else %>
-    <a href="?subject=<%= locals[:value] %>" class="flex items-center gap-2">
-      <%= render "material_design/icons/icon", locals: { icon: locals[:icon], size: 18 } %>
-      <span><%= locals[:label] %></span>
-    </a>
-  <% end %>
 </div>
