@@ -23,6 +23,6 @@ Rails.application.routes.draw do
       resources :submissions
     end
 
-    get "/profile", to: "profile#show"
+    get "/profile", to: "profiles#profile"
   end
 end
