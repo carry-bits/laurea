@@ -30,15 +30,17 @@
           <%= form_with(model: @submission, url: users_question_submissions_path(@question), method: :post, class: "grid gap-4", data: { controller: "choice" }) do |form| %>
 
             <% @question.choices.each do |choice| %>
-              <%= form.label "choice_#{choice.id}", class: "flex p-2.5 rounded-lg cursor-pointer", data: { choice_target: "container"} do %>
-                <%= form.radio_button "submission[choice_ids][]", choice.id, class: "hidden", id: "choice_#{choice.id}", data: { choice_target: "radio", action: "choice#toggleSelected"} %>
-                <div class="h-7 w-7 bg-light-primary dark:bg-dark-primary rounded-full text-sm text-light-on-primary dark:text-dark-on-primary flex items-center justify-center mr-2">
-                  <%= choice.identifier %>
-                </div>
-                <p class="ml-2">
-                  <%= choice.content %>
-                </p>
-              <% end %>
+              <div class="group">
+                <%= form.label "choice_#{choice.id}", class: "flex p-2.5 rounded-lg cursor-pointer group-has-[:checked]:dark:bg-dark-secondary-container/60 group-has-[:checked]:bg-light-secondary-container" do %>
+                  <%= form.radio_button "submission[choice_ids][]", choice.id, class: "hidden peer", id: "choice_#{choice.id}" %>
+                  <div class="h-7 w-7 bg-light-primary dark:bg-dark-primary rounded-full text-sm text-light-on-primary dark:text-dark-on-primary flex items-center justify-center mr-2">
+                    <%= choice.identifier %>
+                  </div>
+                  <p class="ml-2">
+                    <%= choice.content %>
+                  </p>
+                <% end %>
+              </div>
             <% end %>
 
             <%= form.submit 'Responder', class: "button button--filled mt-4 bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary" %>
