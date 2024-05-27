@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2024_05_22_195120) do
+ActiveRecord::Schema[7.1].define(version: 2024_05_27_120949) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -71,7 +71,6 @@ ActiveRecord::Schema[7.1].define(version: 2024_05_22_195120) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "title", null: false
-    t.index ["title"], name: "index_questions_on_title"
   end
 
   create_table "submissions", force: :cascade do |t|
@@ -83,30 +82,14 @@ ActiveRecord::Schema[7.1].define(version: 2024_05_22_195120) do
     t.index ["user_id"], name: "index_submissions_on_user_id"
   end
 
-  create_table "tag_keys", force: :cascade do |t|
-    t.string "key", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-  end
-
-  create_table "tag_values", force: :cascade do |t|
-    t.string "value", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-  end
-
   create_table "tags", force: :cascade do |t|
     t.string "taggable_type"
     t.integer "taggable_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.integer "tag_key_id"
-    t.integer "tag_value_id"
     t.string "key"
     t.string "value"
     t.index ["key"], name: "index_tags_on_key"
-    t.index ["tag_key_id"], name: "index_tags_on_tag_key_id"
-    t.index ["tag_value_id"], name: "index_tags_on_tag_value_id"
     t.index ["taggable_type", "taggable_id"], name: "index_tags_on_taggable"
     t.index ["value"], name: "index_tags_on_value"
   end
@@ -146,6 +129,4 @@ ActiveRecord::Schema[7.1].define(version: 2024_05_22_195120) do
   add_foreign_key "choices", "questions"
   add_foreign_key "submissions", "questions"
   add_foreign_key "submissions", "users"
-  add_foreign_key "tags", "tag_keys"
-  add_foreign_key "tags", "tag_values"
 end
