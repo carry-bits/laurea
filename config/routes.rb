@@ -22,5 +22,7 @@ Rails.application.routes.draw do
     resources :questions, only: [:index, :show] do
       resources :submissions
     end
+
+    get "/profile", to: "profiles#profile"
   end
 end
