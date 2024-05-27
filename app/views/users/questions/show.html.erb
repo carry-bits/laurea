@@ -15,7 +15,7 @@
         <div class="flex space-x-2 mb-4">
           <% @question.tags.each do |tag| %>
             <div class="card--filled py-1.5 pl-3 pr-2 flex w-fit text-sm font-semibold space-x-2">
-              <%= tag.tag_value.value %>
+              <%= tag.value %>
             </div>
           <% end %>
         </div>
