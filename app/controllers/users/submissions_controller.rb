@@ -31,7 +31,7 @@ module Users
     end
 
     def submission_params
-      params.require(:question).permit(choice_ids: []).merge(user_id: current_user.id)
+      params.require(:submission).permit(choice_ids: []).merge(user_id: current_user.id)
     end
   end
 end
