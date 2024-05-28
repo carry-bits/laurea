@@ -166,10 +166,10 @@ pt-BR:
         current_password: Senha atual
         full_name: Nome completo
         password: Senha
+        password_confirmation: Confirmação de senha
       question:
         content: Conteúdo
         title: Título
-        password_confirmation: Confirmação de senha
       choice:
         identifier: Identificador
         Score: Score
