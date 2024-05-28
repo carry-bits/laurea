@@ -83,7 +83,7 @@ pt-BR:
         password: Senha
         password_confirmation: Confirmação de senha
         password_to_confirm: Digite sua senha para confirmar
-        title: Editar perfil
+        title: Dados pessoais
         unhappy: Não está contente?
         update: Atualizar
       new:
