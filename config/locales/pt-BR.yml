@@ -77,12 +77,18 @@ pt-BR:
         cancel_my_account: Cancelar minha conta
         characters_minimum: Mínimo de 8 caracteres
         current_password: Senha atual
+        delete_account: Excluir conta
+        edit_password_title: Alterar senha
         email: Email
         email_confirmation: "No momento esperando por: %{email}"
+        finish_edit: Finalizar edição
         full_name: Nome completo
+        new_password: Nova senha
+        new_password_confirm: Confirme a nova senha
         password: Senha
         password_confirmation: Confirmação de senha
         password_to_confirm: Digite sua senha para confirmar
+        save: Salvar
         title: Dados pessoais
         unhappy: Não está contente?
         update: Atualizar
@@ -91,7 +97,9 @@ pt-BR:
         enter_full_name: Digite seu nome completo
         enter_password: Digite sua senha
         full_name: Nome completo
+        enter_new_password: Digite sua nova senha
         re_enter_password: Digite novamente sua senha
+        re_enter_new_password: Repita a nova senha
         sign_up: Cadastrar
         title: Cadastrar nova conta
       signed_up: Bem vindo! Você realizou seu registro com sucesso.
@@ -155,11 +163,13 @@ pt-BR:
   activerecord:
     attributes:
       user:
+        current_password: Senha atual
         full_name: Nome completo
         password: Senha
       question:
         content: Conteúdo
         title: Título
+        password_confirmation: Confirmação de senha
       choice:
         identifier: Identificador
         Score: Score
