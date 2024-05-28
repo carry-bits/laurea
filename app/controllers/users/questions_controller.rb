@@ -3,50 +3,37 @@ module Users
     before_action :set_question, only: %i[show]
 
     def index
-      @questions = Question.all
-      # tags = Tag.joins(:tag_key, :tag_value)
-      #     .where(tag_key: { key: 'year' }, tag_value: { value: params[:year]})
-      #     .or(Tag.joins(:tag_key, :tag_value).where(tag_key: { key: 'exam' }, tag_value: { value: params[:exam] }))
+      @questions = Question.joins(:rich_text_content)
+                   .distinct
 
-      # @questions = Question.joins(:tags).where(tags: { id: tags.ids })
+      if params[:query].present?
+        query_param = "%#{params[:query]}%"
+        @questions = @questions.where("action_text_rich_texts.body LIKE :query OR questions.title LIKE :query", query: query_param)
+      end
 
-    #   tags = Tag.joins(:tag_key, :tag_value)
-    #       .where(tag_key: { key: 'year' }, tag_value: { value: params[:year] })
-    #       .or(Tag.joins(:tag_key, :tag_value).where(tag_key: { key: 'exam' }, tag_value: { value: params[:exam] }))
-
-    #  @questions = Question.joins(:rich_text_content)
-    #               .joins(:tags).where(tags: { id: tags.ids })
-    #               .distinct
-    #   # @questions = Question.joins(:rich_text_content)
-    #   # .left_joins(tags: [:tag_key, :tag_value])
-    #   # .distinct
-
-    #   if params[:query].present?
-    #   query_param = "%#{params[:query]}%"
-    #   @questions = @questions.where("action_text_rich_texts.body LIKE :query OR questions.title LIKE :query", query: query_param)
-    #   end
-
-      # if params[:year].present? && params[:exam].present?
-      #   tags = Tag.joins(:tag_key, :tag_value)
-      #   .where(tag_key: { key: 'year' }, tag_value: { value: params[:year] })
-      #   .and(Tag.joins(:tag_key, :tag_value).where(tag_key: { key: 'exam' }, tag_value: { value: params[:exam]}))
-      #   @questions = Question.joins(:tags).where(tags: { id: tags.ids })
-      # end
-
-      # if params[:year].present?
-      # @questions = @questions.where(tags: { tag_keys: { key: 'year' }, tag_values: { value: params[:year] } })
-      # end
-
-      # if params[:exam].present?
-      # @questions = @questions.where(tags: { tag_keys: { key: 'exam' }, tag_values: { value: params[:exam] } })
-      # end
+      if params[:exam].present? && params[:year].present?
+        @questions = @questions
+                       .joins("INNER JOIN tags exam_tags ON exam_tags.taggable_id = questions.id AND exam_tags.taggable_type = 'Question' AND exam_tags.key = 'exam'")
+                       .joins("INNER JOIN tags year_tags ON year_tags.taggable_id = questions.id AND year_tags.taggable_type = 'Question' AND year_tags.key = 'year'")
+                       .where("exam_tags.value = ? AND year_tags.value = ?", params[:exam], params[:year])
+      elsif params[:exam].present?
+        @questions = @questions
+                       .joins("INNER JOIN tags exam_tags ON exam_tags.taggable_id = questions.id AND exam_tags.taggable_type = 'Question'")
+                       .where("exam_tags.key = 'exam' AND exam_tags.value = ?", params[:exam])
+      elsif params[:year].present?
+        @questions = @questions
+                       .joins("INNER JOIN tags year_tags ON year_tags.taggable_id = questions.id AND year_tags.taggable_type = 'Question'")
+                       .where("year_tags.key = 'year' AND year_tags.value = ?", params[:year])
+      end
 
       @exam_tag_values = Tag
       .where( key: 'exam')
+      .select(:value)
       .distinct
 
       @year_tag_values = Tag
       .where( key: 'year')
+      .select(:value)
       .distinct
     end
 
