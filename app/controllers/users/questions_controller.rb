@@ -3,11 +3,12 @@ module Users
     before_action :set_question, only: %i[show]
 
     def index
-      tags = Tag.joins(:tag_key, :tag_value)
-          .where(tag_key: { key: 'year' }, tag_value: { value: params[:year]})
-          .or(Tag.joins(:tag_key, :tag_value).where(tag_key: { key: 'exam' }, tag_value: { value: params[:exam] }))
+      @questions = Question.all
+      # tags = Tag.joins(:tag_key, :tag_value)
+      #     .where(tag_key: { key: 'year' }, tag_value: { value: params[:year]})
+      #     .or(Tag.joins(:tag_key, :tag_value).where(tag_key: { key: 'exam' }, tag_value: { value: params[:exam] }))
 
-      @questions = Question.joins(:tags).where(tags: { id: tags.ids })
+      # @questions = Question.joins(:tags).where(tags: { id: tags.ids })
 
     #   tags = Tag.joins(:tag_key, :tag_value)
     #       .where(tag_key: { key: 'year' }, tag_value: { value: params[:year] })
@@ -40,14 +41,12 @@ module Users
       # @questions = @questions.where(tags: { tag_keys: { key: 'exam' }, tag_values: { value: params[:exam] } })
       # end
 
-      @exam_tag_values = TagValue.joins(:tags)
-      .joins("INNER JOIN tag_keys ON tags.tag_key_id = tag_keys.id")
-      .where(tag_keys: { key: 'exam' })
+      @exam_tag_values = Tag
+      .where( key: 'exam')
       .distinct
 
-      @year_tag_values = TagValue.joins(:tags)
-      .joins("INNER JOIN tag_keys ON tags.tag_key_id = tag_keys.id")
-      .where(tag_keys: { key: 'year' })
+      @year_tag_values = Tag
+      .where( key: 'year')
       .distinct
     end
 

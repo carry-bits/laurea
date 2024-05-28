@@ -17,7 +17,7 @@
         </div>
       <% end %>
 
-      <div class="flex flex-col gap-4">
+      <div class="flex flex-col gap-4 mt-6">
         <%= render partial: "question", collection: @questions %>
         <%# turbo_frame_tag :pagination,
                             src: users_questions_path(format: :turbo_stream, query: params[:query]),

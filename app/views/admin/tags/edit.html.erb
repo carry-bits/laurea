@@ -8,11 +8,9 @@
               <div class="space-y-4">
                 <div class="flex space-x-6" data-controller="tags">
                   <div class="w-full relative">
-                    <%= form.fields_for :tag_key do |tag_key_form| %>
-                      <%= tag_key_form.label :key, class: "input__label" %>
-                     <%= tag_key_form.text_field :key, class: "input__text" %>
-                    <% end %>
-                    <% @tag.errors.full_messages_for(:tag_key).each do |message| %>
+                    <%= form.label :key, class: "input__label" %>
+                    <%= form.text_field :key, class: "input__text" %>
+                    <% @tag.errors.full_messages_for(:key).each do |message| %>
                       <div class="error-message">
                         <%= message %>
                       </div>
@@ -20,11 +18,9 @@
                   </div>
 
                   <div class="w-full relative">
-                    <%= form.fields_for :tag_value do |tag_value_form| %>
-                      <%= tag_value_form.label :value, class: "input__label" %>
-                      <%= tag_value_form.text_field :value, class: "input__text" %>
-                    <% end %>
-                    <% @tag.errors.full_messages_for(:tag_value).each do |message| %>
+                    <%= form.label :value, class: "input__label" %>
+                    <%= form.text_field :value, class: "input__text" %>
+                    <% @tag.errors.full_messages_for(:value).each do |message| %>
                       <div class="error-message">
                         <%= message %>
                       </div>
