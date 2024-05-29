@@ -71,6 +71,7 @@ ActiveRecord::Schema[7.1].define(version: 2024_05_27_120949) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "title", null: false
+    t.index ["title"], name: "index_questions_on_title"
   end
 
   create_table "submissions", force: :cascade do |t|
