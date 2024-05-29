@@ -7,8 +7,7 @@ module Users
                    .distinct
 
       if params[:query].present?
-        query_param = "%#{params[:query]}%"
-        @questions = @questions.where("action_text_rich_texts.body LIKE :query OR questions.title LIKE :query", query: query_param)
+        @questions = @questions.where("action_text_rich_texts.body LIKE :query OR questions.title LIKE :query", query: "%#{params[:query]}%")
       end
 
       if params[:exam].present? && params[:year].present?
