@@ -22,7 +22,6 @@ class Users::RegistrationsController < Devise::RegistrationsController
   # PUT /resource
   def update
     super
-    p "aaaahshshisudsdghusyigd", resource.errors
   end
 
   # DELETE /resource
