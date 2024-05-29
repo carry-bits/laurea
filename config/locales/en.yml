@@ -152,6 +152,7 @@ en:
         one: "1 error prohibited this %{resource} from being saved:"
         other: "%{count} errors prohibited this %{resource} from being saved:"
       blank: can't be blank
+      confirmation: need to be confirmed
       invalid: is invalid
       taken: is already taken
       too_short: too short

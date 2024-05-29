@@ -81,7 +81,7 @@ pt-BR:
         edit_password_title: Alterar senha
         email: Email
         email_confirmation: "No momento esperando por: %{email}"
-        finish_edit: Finalizar edição
+        finish_edit: Sair da edição
         full_name: Nome completo
         new_password: Nova senha
         new_password_confirm: Confirme a nova senha
@@ -153,6 +153,7 @@ pt-BR:
         one: "Não foi possível salvar %{resource}: 1 erro"
         other: "Não foi possível salvar %{resource}: %{count} erros."
       blank: não pode ficar em branco
+      confirmation: precisa ser preenchido(a)
       invalid: é inválido(a)
       taken: já está em uso
       too_short: muito curto(a)
