@@ -77,10 +77,14 @@ pt-BR:
         cancel_my_account: Cancelar minha conta
         characters_minimum: Mínimo de 8 caracteres
         current_password: Senha atual
+        current_password_placeholder: Digite sua senha
         delete_account: Excluir conta
         edit_password_title: Alterar senha
         email: Email
+        email_placeholder: Digite seu e-mail
         email_confirmation: "No momento esperando por: %{email}"
+        full_name_placeholder: Digite seu nome completo
+        new_password_placeholder: Digite sua nova senha
         finish_edit: Sair da edição
         full_name: Nome completo
         new_password: Nova senha
@@ -88,6 +92,7 @@ pt-BR:
         password: Senha
         password_confirmation: Confirmação de senha
         password_to_confirm: Digite sua senha para confirmar
+        re_enter_new_password_placeholder: Repita a nova senha
         save: Salvar
         title: Dados pessoais
         unhappy: Não está contente?
@@ -97,9 +102,7 @@ pt-BR:
         enter_full_name: Digite seu nome completo
         enter_password: Digite sua senha
         full_name: Nome completo
-        enter_new_password: Digite sua nova senha
         re_enter_password: Digite novamente sua senha
-        re_enter_new_password: Repita a nova senha
         sign_up: Cadastrar
         title: Cadastrar nova conta
       signed_up: Bem vindo! Você realizou seu registro com sucesso.
@@ -165,7 +168,9 @@ pt-BR:
     attributes:
       user:
         current_password: Senha atual
+        email: E-mail
         full_name: Nome completo
+        new_password: Nova senha
         password: Senha
         password_confirmation: Confirmação de senha
       question:
