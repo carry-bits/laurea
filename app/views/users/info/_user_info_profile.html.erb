@@ -10,7 +10,7 @@
             <p class="text-sm w-full truncate"><%= @user.email %></p>
           </div>
         </div>
-        <%=link_to "Editar Perfil", edit_user_registration_path, class:"button button--filled bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container w-full"%>
+        <%= link_to "Editar Perfil", edit_user_registration_path, class:"button button--filled bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container w-full" %>
       </div>
     </div>
   <% end %>
