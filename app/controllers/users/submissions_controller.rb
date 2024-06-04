@@ -21,13 +21,19 @@ module Users
         if @submission.save
           result = Choice.find(@submission.choice_ids.first).score
           selected = Choice.find(@submission.choice_ids.first).identifier
+          correct = @question.choices.find_by(score: 1).identifier
 
           respond_to do |format|
             format.turbo_stream do
               render turbo_stream: turbo_stream.replace(
                 "result",
                 template: "/users/submissions/result",
-                locals: {result: result, question: @question, selected: selected}
+                locals: {
+                  result: result,
+                  question: @question,
+                  selected: selected,
+                  correct: correct
+                }
               )
             end
           end
