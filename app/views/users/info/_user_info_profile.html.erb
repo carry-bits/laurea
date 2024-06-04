@@ -1,17 +1,19 @@
 <div class="space-y-6">
-  <div class="flex flex-col gap-6 mb-6">
-    <div class="bg-light-surface-container dark:bg-dark-surface-container h-[164px] w-full flex flex-col justify-between rounded-xl text-[#FF9900] p-6 gap-4 truncate">
-      <div class="flex items-center gap-4">
-        <div class="h-[68px] w-[68px] shrink-0 bg-light-primary dark:bg-dark-primary rounded-full flex items-center justify-center">
+  <%= turbo_frame_tag(current_user, "profile") do %>
+    <div class="flex flex-col gap-6 mb-6">
+      <div class="bg-light-surface-container dark:bg-dark-surface-container h-[164px] w-full flex flex-col justify-between rounded-xl text-[#FF9900] p-6 gap-4 truncate">
+        <div class="flex items-center gap-4">
+          <div class="h-[68px] w-[68px] shrink-0 bg-light-primary dark:bg-dark-primary rounded-full flex items-center justify-center">
+          </div>
+          <div class="flex flex-col justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant flex-grow">
+            <p class="text-lg font-semibold"><%= @user.full_name %></p>
+            <p class="text-sm w-full truncate"><%= @user.email %></p>
+          </div>
         </div>
-        <div class="flex flex-col justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant flex-grow">
-          <p class="text-lg font-semibold"><%= @user.full_name %></p>
-          <p class="text-sm w-full truncate"><%= @user.email %></p>
-        </div>
+        <%= link_to "Editar Perfil", edit_user_registration_path, class:"button button--filled w-full" %>
       </div>
-      <button class="button button--filled bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container w-full">Editar Perfil</button>
     </div>
-  </div>
+  <% end %>
 
   <div class="flex gap-6 mb-6"> 
     <div class="bg-[#FFD390] h-20 w-[102px] flex items-center justify-center rounded-xl text-[#FF9900] px-8">
