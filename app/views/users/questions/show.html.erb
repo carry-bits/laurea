@@ -10,9 +10,21 @@
         </div>
 
         <div class="flex-1 p-4 rounded-b-lg overflow-y-auto">
-        <div class="button--icon flex justify-end space-x-2">
+        <div class="button--icon flex justify-end space-x-2" data-controller="clipboard">
           <%= render "material_design/icons/icon", locals: { size: 24, icon: "favorite" } %>
-          <%= render "material_design/icons/icon", locals: { size: 24, icon: "share" } %>
+          <div data-clipboard-target="source" class="hidden">
+            <% link_to users_questions_path %>
+          </div>
+          <div>
+            <button data-clipboard-target="button" data-action="clipboard#copy" type="button" class="h-7 w-7 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container rounded-full text-sm flex items-center justify-center mr-2">
+              <%= render "material_design/icons/icon", locals: { size: 24, icon: "link" } %>
+            </button>
+            <span class="hidden" data-clipboard-target="copied">
+              <div class="h-7 w-7 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container rounded-full text-sm flex items-center justify-center mr-2">
+                <%= render "material_design/icons/icon", locals: {size: 16, icon:"check"} %>
+              </div>
+            </span>
+          </div>
         </div>
 
         <div class="flex space-x-2 mb-4">
