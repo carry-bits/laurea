@@ -1,6 +1,6 @@
 
 <%= turbo_frame_tag "result", class: "h-fit md:min-h-screen md:w-2/3 p-6 md:pr-0 space-y-6" do %>
-  <% if result == 1 %>
+  <% if submission.correct? %>
     <%= render "correct", question: question, selected: selected %>
   <% else %>
     <%= render "incorrect", question: question, selected: selected, correct: correct %>

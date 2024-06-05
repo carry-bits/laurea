@@ -1,6 +1,6 @@
 <div class="border border-light-secondary-container dark:border-dark-secondary-container rounded-lg">
   <div class="h-16 bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-container dark:text-dark-on-surface-container p-4 flex items-center rounded-t-lg">
-    <%= link_to users_questions_path do %>
+    <%= link_to users_questions_path, target: "_top" do %>
       <%= render "material_design/icons/icon", locals: { size: 24, icon: "arrow_back" } %>
     <% end %>
     <h1 class="text-xl md:text-[22px] ml-4"><%= question.title %></h1>

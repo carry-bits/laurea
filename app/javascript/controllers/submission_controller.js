@@ -7,9 +7,9 @@ export default class extends Controller {
   show() {
     this.buttonsTarget.classList.add("hidden");
 
-    this.choiceTargets.forEach((choiceTarget) => {
-      if (choiceTarget.dataset.submissionChoiceValue === "true") {
-        choiceTarget.classList.add(
+    this.choiceTargets.forEach((choice) => {
+      if (choice.dataset.submissionChoiceValue === "true") {
+        choice.classList.add(
           "dark:bg-dark-secondary-container/60",
           "bg-light-secondary-container"
         );

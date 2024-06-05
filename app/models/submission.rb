@@ -5,4 +5,8 @@ class Submission < ApplicationRecord
   belongs_to :user
 
   has_and_belongs_to_many :choices
+
+  def correct?
+    choices.where(score: 1).any?
+  end
 end

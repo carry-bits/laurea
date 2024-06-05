@@ -1,46 +1,53 @@
 <div class="border border-light-secondary-container dark:border-dark-secondary-container rounded-lg">
-      <div class="h-16 bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-container dark:text-dark-on-surface-container p-4 flex items-center rounded-t-lg">
-        <%= link_to users_questions_path, data: { turbo_frame: "_top" } do %>
-          <%= render "material_design/icons/icon", locals: { size: 24, icon: "arrow_back" } %>
-        <% end %>
-        <h1 class="text-xl md:text-[22px] ml-4"><%= question.title %></h1>
-      </div>
+  <div class="h-16 bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-container dark:text-dark-on-surface-container p-4 flex items-center rounded-t-lg">
+    <%= link_to users_questions_path, data: { turbo_frame: "_top" } do %>
+      <%= render "material_design/icons/icon", locals: { size: 24, icon: "arrow_back" } %>
+    <% end %>
+    <h1 class="text-xl md:text-[22px] ml-4"><%= question.title %></h1>
+  </div>
 
-      <div class="flex-1 p-4 rounded-b-lg overflow-y-auto">
-        <div class="button--icon flex justify-end space-x-2">
-          <%= render "material_design/icons/icon", locals: { size: 24, icon: "favorite" } %>
-          <%= render "material_design/icons/icon", locals: { size: 24, icon: "share" } %>
-        </div>
-
-        <div class="flex space-x-2 mb-4">
-          <% question.tags.each do |tag| %>
-          <div class="bg-light-secondary-fixed-dim dark:bg-dark-secondary-fixed-dim text-light-on-secondary-fixed-variant dark:text-dark-on-secondary-fixed-variant rounded-lg py-2 pl-3 pr-4 flex w-fit text-sm font-medium space-x-2">
-              <%= tag.value %>
-            </div>
-          <% end %>
-        </div>
-
-        <div class="mb-4">
-          <p class="text-lg break-words"><%= question.content %></p>
-        </div>
-
-        <div class="grid gap-4">
-          <% question.choices.each do |choice| %>
-            <div class="flex p-2.5 rounded-lg <%= selected == choice.identifier ? "dark:bg-dark-secondary-container/60  bg-light-secondary-container" : "" %>">
-              <div class="h-7 w-7 bg-light-primary dark:bg-dark-primary rounded-full text-sm text-light-on-primary dark:text-dark-on-primary flex items-center justify-center mr-2">
-                <%= choice.identifier %>
-              </div>
-              <p class="ml-2">
-                <%= choice.content %>
-              </p>
-            </div>
-          <% end %>
-        </div>
-      </div>
-      <div class="p-4 pt-0">
-        <div class="flex flex-col items-center gap-3 w-full h-full p-4 text-light-primary bg-light-secondary-container dark:text-dark-primary dark:bg-dark-secondary-container rounded">
-          <%= render "material_design/icons/icon", locals: {icon: "check_circle", size: 36} %>
-          <p class="text-2xl">Parabéns, a resposta está correta!</p>
-        </div>
-      </div>
+  <div class="flex-1 p-4 rounded-b-lg overflow-y-auto">
+    <div class="button--icon flex justify-end space-x-2">
+      <%= render "material_design/icons/icon", locals: { size: 24, icon: "favorite" } %>
+      <%= render "material_design/icons/icon", locals: { size: 24, icon: "share" } %>
     </div>
+
+    <div class="flex space-x-2 mb-4">
+      <% question.tags.each do |tag| %>
+        <div class="bg-light-secondary-fixed-dim dark:bg-dark-secondary-fixed-dim text-light-on-secondary-fixed-variant dark:text-dark-on-secondary-fixed-variant rounded-lg py-2 pl-3 pr-4 flex w-fit text-sm font-medium space-x-2">
+          <%= tag.value %>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="mb-4">
+      <p class="text-lg break-words"><%= question.content %></p>
+    </div>
+
+    <div class="grid gap-4">
+      <% question.choices.each do |choice| %>
+        <div class="flex p-2.5 rounded-lg <%= selected == choice.identifier ? "dark:bg-dark-secondary-container/60  bg-light-secondary-container" : "" %>">
+          <div class="h-7 w-7 bg-light-primary dark:bg-dark-primary rounded-full text-sm text-light-on-primary dark:text-dark-on-primary flex items-center justify-center mr-2">
+            <%= choice.identifier %>
+          </div>
+          <p class="ml-2">
+            <%= choice.content %>
+          </p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="p-4 pt-0">
+    <div class="flex flex-col items-center gap-3 w-full h-full p-4 text-light-primary bg-light-secondary-container dark:text-dark-primary dark:bg-dark-secondary-container rounded">
+      <%= render "material_design/icons/icon", locals: {icon: "check_circle", size: 36} %>
+      <p class="text-2xl">Parabéns, a resposta está correta!</p>
+    </div>
+    <%= link_to users_question_path(question.id + 1), class: "button button--filled mt-4 space-x-1", target: "_top" do %>
+      <%= render "material_design/icons/icon", locals: { icon:"keyboard_double_arrow_right", size: 18 } %>
+      <p>
+        Próxima questão
+      </p>
+    <% end %>
+  </div>
+</div>

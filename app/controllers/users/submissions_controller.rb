@@ -19,7 +19,6 @@ module Users
         @submission.choices = Choice.where(id: submission_params[:choice_ids])
 
         if @submission.save
-          result = Choice.find(@submission.choice_ids.first).score
           selected = Choice.find(@submission.choice_ids.first).identifier
           correct = @question.choices.find_by(score: 1).identifier
 
@@ -29,7 +28,7 @@ module Users
                 "result",
                 template: "/users/submissions/result",
                 locals: {
-                  result: result,
+                  submission: @submission,
                   question: @question,
                   selected: selected,
                   correct: correct
