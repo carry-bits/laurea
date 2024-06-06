@@ -35,5 +35,6 @@ class Users::SessionsController < Devise::SessionsController
   def clear_successful_login_message
     flash.delete(:notice) if flash[:notice] == I18n.t('devise.sessions.signed_in')
   end
+  
 end
 
