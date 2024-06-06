@@ -41,7 +41,7 @@
   <div class="p-4 pt-0">
     <div class="flex flex-col items-center gap-3 w-full h-full p-4 text-light-primary bg-light-secondary-container dark:text-dark-primary dark:bg-dark-secondary-container rounded">
       <%= render "material_design/icons/icon", locals: {icon: "check_circle", size: 36} %>
-      <p class="text-2xl">Parabéns, a resposta está correta!</p>
+      <p class="text-2xl text-center">Parabéns, a resposta está correta!</p>
     </div>
     <%= link_to users_question_path(question.id + 1), class: "button button--filled mt-4 space-x-1", target: "_top" do %>
       <%= render "material_design/icons/icon", locals: { icon:"keyboard_double_arrow_right", size: 18 } %>
