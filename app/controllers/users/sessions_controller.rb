@@ -2,7 +2,6 @@
 
 class Users::SessionsController < Devise::SessionsController
   before_action :configure_sign_in_params, only: [:create]
-  before_action :clear_successful_login_message, only: :create
 
   # GET /resource/sign_in
   def new
@@ -28,10 +27,5 @@ class Users::SessionsController < Devise::SessionsController
 
   def after_sign_in_path_for(resource)
     users_questions_path
-  end
-
-  private
-
-  def clear_successful_login_message
   end
 end
