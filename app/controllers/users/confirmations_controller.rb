@@ -3,7 +3,14 @@
 class Users::ConfirmationsController < Devise::ConfirmationsController
   # GET /resource/confirmation/new
   def new
-    super
+    user = User.find_by(confirmation_token: params[:confirmation_token])
+    if user
+      user.confirm
+      sign_in(user)
+      redirect_to root_path, notice: t("devise.confirmations.confirmed")
+    else
+      redirect_to new_user_session_path, alert: t("devise.failure.unconfirmed")
+    end
   end
 
   # POST /resource/confirmation

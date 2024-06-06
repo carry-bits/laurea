@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta content="text/html; charset=UTF-8" http-equiv="Content-Type" />
+  </head>
+  <body>
+    <h1>Bem vindo a Laurea, <%= @user.full_name %>!</h1>
+    <p>
+      Para confirmar sua conta, clique no link abaixo:
+    </p>
+    <p>
+      <%= link_to 'Confirmar minha conta', new_user_confirmation_url(confirmation_token: "#{@token}") %>
+    </p>
+  </body>
+</html>

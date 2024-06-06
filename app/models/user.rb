@@ -9,4 +9,12 @@ class User < ApplicationRecord
   def admin?
     email.include?('@carrybits.com')
   end
+
+  def send_confirmation_instructions
+    @raw_confirmation_token = confirmation_token
+    generate_confirmation_token! unless @raw_confirmation_token
+
+    opts = mail_to = pending_reconfirmation? ? unconfirmed_email : email
+    UserMailer.confirmation_instructions(self, @raw_confirmation_token).deliver_now
+  end
 end
