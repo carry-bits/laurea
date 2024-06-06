@@ -1,70 +1,8 @@
 <div class="w-screen h-screen md:overflow-hidden background">
   <div class="md:flex overflow-y-scroll overflow-x-hidden gap-6 h-full w-full">
-    <div class="h-fit md:min-h-screen md:w-2/3 p-6 md:pr-0 gap-6">
-    <div class="border border-light-secondary-container dark:border-dark-secondary-container rounded-lg">
-    <div class="h-16 bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-container dark:text-dark-on-surface-container p-4 flex items-center rounded-t-lg">
-      <%= link_to users_questions_path do %>
-        <%= render "material_design/icons/icon", locals: { size: 24, icon: "arrow_back" } %>
-          <% end %>
-          <h1 class="text-xl md:text-[22px] ml-4"><%= @question.title %></h1>
-        </div>
-
-        <div class="flex-1 p-4 rounded-b-lg overflow-y-auto">
-        <div class="button--icon flex justify-end space-x-2" data-controller="clipboard">
-          <%= render "material_design/icons/icon", locals: { size: 24, icon: "favorite" } %>
-          <div data-clipboard-target="source" class="hidden">
-            <span>
-              <%= users_question_url(@question) %>
-            </span>
-          </div>
-          <div>
-            <button data-clipboard-target="button" data-action="clipboard#copy" type="button" class="h-7 w-7 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container rounded-full text-sm flex items-center justify-center mr-2">
-              <%= render "material_design/icons/icon", locals: { size: 24, icon: "link" } %>
-            </button>
-            <span class="hidden" data-clipboard-target="copied">
-              <div class="h-7 w-7 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container rounded-full text-sm flex items-center justify-center mr-2">
-                <%= render "material_design/icons/icon", locals: {size: 16, icon:"check"} %>
-              </div>
-            </span>
-          </div>
-        </div>
-
-        <div class="flex space-x-2 mb-4">
-            <% @question.tags.each do |tag| %>
-              <div class="bg-light-secondary-fixed-dim dark:bg-dark-secondary-fixed-dim text-light-on-secondary-fixed-variant dark:text-dark-on-secondary-fixed-variant rounded-lg py-2 pl-3 pr-4 flex w-fit text-sm font-medium space-x-2">
-                <%= tag.value %>
-              </div>
-            <% end %>
-          </div>
-          <div class="mb-4">
-            <p class="text-lg break-words"><%= @question.content %></p>
-          </div>
-
-          <%= form_with(model: @submission, url: users_question_submissions_path(@question), method: :post, class: "grid gap-4", data: { controller: "choice" }) do |form| %>
-            <% @question.choices.each do |choice| %>
-              <div class="group">
-                <%= form.label "choice_#{choice.id}", class: "flex p-2.5 rounded-lg cursor-pointer group-has-[:checked]:dark:bg-dark-secondary-container/60 group-has-[:checked]:bg-light-secondary-container" do %>
-                  <%= form.radio_button "submission[choice_ids][]", choice.id, class: "hidden peer", id: "choice_#{choice.id}" %>
-                  <div class="h-7 w-7 bg-light-primary dark:bg-dark-primary rounded-full text-sm text-light-on-primary dark:text-dark-on-primary flex items-center justify-center mr-2">
-                    <%= choice.identifier %>
-                    </div>
-                    <p class="ml-2">
-                    <%= choice.content %>
-                  </p>
-                <% end %>
-                </div>
-                <% end %>
-
-
-
-
-
-
-                <%= form.submit 'Responder', class: "button button--filled mt-4 bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary" %>
-                <% end %>
-              </div>
-      </div>
-    </div>
+    <%= turbo_frame_tag "result", class: "h-fit md:min-h-screen md:w-2/3 p-6 md:pr-0 space-y-6" do %>
+      <%= render "question_card", question: @question %>
+    <% end %>
 
     <div class="sticky top-0 h-fit md:w-1/3 p-6 md:pl-0">
       <%= render "users/info/user_info" %>

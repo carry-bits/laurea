@@ -77,13 +77,24 @@ pt-BR:
         cancel_my_account: Cancelar minha conta
         characters_minimum: Mínimo de 8 caracteres
         current_password: Senha atual
+        current_password_placeholder: Digite sua senha
+        delete_account: Excluir conta
+        edit_password_title: Alterar senha
         email: Email
+        email_placeholder: Digite seu e-mail
         email_confirmation: "No momento esperando por: %{email}"
+        full_name_placeholder: Digite seu nome completo
+        new_password_placeholder: Digite sua nova senha
+        finish_edit: Sair da edição
         full_name: Nome completo
+        new_password: Nova senha
+        new_password_confirm: Confirme a nova senha
         password: Senha
         password_confirmation: Confirmação de senha
         password_to_confirm: Digite sua senha para confirmar
-        title: Editar perfil
+        re_enter_new_password_placeholder: Repita a nova senha
+        save: Salvar
+        title: Dados pessoais
         unhappy: Não está contente?
         update: Atualizar
       new:
@@ -145,6 +156,7 @@ pt-BR:
         one: "Não foi possível salvar %{resource}: 1 erro"
         other: "Não foi possível salvar %{resource}: %{count} erros."
       blank: não pode ficar em branco
+      confirmation: precisa ser preenchido(a)
       invalid: é inválido(a)
       taken: já está em uso
       too_short: muito curto(a)
@@ -155,8 +167,12 @@ pt-BR:
   activerecord:
     attributes:
       user:
+        current_password: Senha atual
+        email: E-mail
         full_name: Nome completo
+        new_password: Nova senha
         password: Senha
+        password_confirmation: Confirmação de senha
       question:
         content: Conteúdo
         title: Título

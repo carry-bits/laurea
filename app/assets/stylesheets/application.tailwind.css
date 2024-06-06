@@ -19,6 +19,10 @@
     @apply border border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary;
   }
 
+  .button--tonal {
+    @apply bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container;
+  }
+
   .button--icon {
     @apply text-light-on-secondary-container dark:text-dark-primary;
   }
