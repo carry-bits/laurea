@@ -2,7 +2,7 @@
 
 class Users::SessionsController < Devise::SessionsController
   before_action :configure_sign_in_params, only: [:create]
-  before_action :clear_successful_login_message
+  before_action :clear_successful_login_message, only: :create
 
   # GET /resource/sign_in
   def new
@@ -33,6 +33,5 @@ class Users::SessionsController < Devise::SessionsController
   private
 
   def clear_successful_login_message
-    flash.delete(:notice) if flash[:notice] == I18n.t('devise.sessions.signed_in')
   end
 end
