@@ -1,11 +1,6 @@
 <div class="space-y-6">
   <div class="flex gap-6">
-    <div class="bg-[#FFD390] h-20 w-24 flex items-center justify-center rounded-xl text-[#FF9900] px-7">
-      <%= render "material_design/icons/icon", locals: {icon: "local_fire_department", size: 26} %>
-      <p class="text-xl font-medium">
-        4
-      </p>
-    </div>
+  <%= turbo_frame_tag "streak", src: users_streak_path %>
     <div class="bg-light-surface-container dark:bg-dark-surface-container h-20 w-full flex items-center rounded-xl text-[#FF9900] p-4 gap-2 truncate">
       <div class="md:h-12 md:w-12 h-8 w-8 shrink-0 bg-light-primary dark:bg-dark-primary rounded-full">
       </div>
