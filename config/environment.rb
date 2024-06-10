@@ -9,5 +9,5 @@ ActionMailer::Base.smtp_settings = {
   authentication: :plain,
   port: 587,
   user_name: Rails.application.credentials.dig(:aws_ses, :access_key_id),
-	password: Rails.application.credentials.dig(:aws_ses, :secret_access_key)
+  password: Rails.application.credentials.dig(:aws_ses, :secret_access_key)
 }
