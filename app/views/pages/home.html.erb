@@ -1,13 +1,12 @@
-<div class='background w-full min-h-screen p-4 md:p-16'>
-  <h1 class='title'>Laurea</h1>
-
-  <div class='flex space-x-4'>
-    <br>
-    <% if user_signed_in? %>
-      <%= button_to t('.logout'), destroy_user_session_path, method: :delete %>
-    <% else %>
-      <%= link_to I18n.t('devise.sessions.new.sign_in'), new_user_session_path, class: 'link' %>
-      <%= link_to I18n.t('devise.registrations.new.sign_up'), new_user_registration_path, class: 'link' %>
-    <% end %>
+<div>
+  <div class="flex items-center justify-between p-7 shadow-lg">
+  <div class="flex gap-7">
+    <%=link_to "HOME", new_user_registration_path, class: "flex w-fit text-[#4E662A] text-xl" %>
+    <%=link_to "QUEM SOMOS", new_user_registration_path, class: "flex w-fit text-[#4E662A] text-xl" %>
+    <%=link_to "CONHEÇA", new_user_registration_path, class: "flex w-fit text-[#4E662A] text-xl" %>
+    <%=link_to "FALE CONOSCO", new_user_registration_path, class: "flex w-fit text-[#4E662A] text-xl" %>
+    </div>
+    <%=link_to "LOGIN", new_user_registration_path, class: "flex w-fit text-[#4E662A] text-xl" %>
+    <%=link_to "CADASTRE-SE", new_user_registration_path, class: "flex w-fit py-4 px-11 bg-[#4E662A] rounded-2xl text-xl text-[#EDF0EA]" %>
   </div>
 </div>
