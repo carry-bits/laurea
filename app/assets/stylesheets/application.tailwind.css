@@ -75,6 +75,14 @@
     @apply text-light-primary space-y-4 dark:text-dark-primary;
   }
 
+  .snackbar--alert {
+    @apply z-50 w-full rounded p-4 bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container flex;
+  }
+
+  .snackbar--notice {
+    @apply z-50 w-full rounded p-4 bg-light-inverse-surface dark:bg-dark-inverse-surface text-light-inverse-on-surface dark:text-dark-inverse-on-surface flex;
+  }
+
   .search-bar {
     @apply w-full h-14 border-0 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high px-5 placeholder:text-light-on-surface-variant placeholder:opacity-60 dark:placeholder:text-dark-on-surface-variant focus:ring-light-primary focus:ring-2 focus:ring-inset focus:dark:ring-dark-primary;
   }
