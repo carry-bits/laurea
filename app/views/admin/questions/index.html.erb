@@ -55,8 +55,9 @@
     <div class="md:sticky md:top-0 flex justify-end background w-full justify-end pb-6 md:py-6 md:z-10">
       <%= link_to t("admin.questions.index.new_question"), new_admin_question_path, class: "button button--filled" %>
     </div>
-    <div class="grid gap-6">
+    <div class="grid gap-6 mb-6">
       <%= render @questions %>
     </div>
+    <%= pagy_nav(@pagy).html_safe %>
   </div>
 </div>
