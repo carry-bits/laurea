@@ -117,3 +117,15 @@ body {
     background: var(--md-sys-dark-surface);
   }
 }
+
+.jaldi-regular {
+  font-family: "Jaldi", sans-serif;
+  font-weight: 400;
+  font-style: bold;
+}
+
+.jaldi-bold {
+  font-family: "Jaldi", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+}

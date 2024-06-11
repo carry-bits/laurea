@@ -1,10 +1,16 @@
-<div>
+<% content_for :fonts do %>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jaldi:wght@400;700&display=swap" rel="stylesheet">
+<% end %>
+
+<div class="jaldi-regular font-semibold">
   <div class="flex items-center justify-between p-7 shadow-lg">
-  <div class="flex gap-7">
-    <%=link_to "HOME", new_user_registration_path, class: "flex w-fit text-[#4E662A] text-xl" %>
-    <%=link_to "QUEM SOMOS", new_user_registration_path, class: "flex w-fit text-[#4E662A] text-xl" %>
-    <%=link_to "CONHEÇA", new_user_registration_path, class: "flex w-fit text-[#4E662A] text-xl" %>
-    <%=link_to "FALE CONOSCO", new_user_registration_path, class: "flex w-fit text-[#4E662A] text-xl" %>
+  <div class="flex gap-7 text-[#4E662A] text-xl">
+    <%=link_to "HOME", new_user_registration_path, class: "flex w-fit" %>
+    <%=link_to "QUEM SOMOS", new_user_registration_path, class: "flex w-fit" %>
+    <%=link_to "CONHEÇA", new_user_registration_path, class: "flex w-fit" %>
+    <%=link_to "FALE CONOSCO", new_user_registration_path, class: "flex w-fit" %>
     </div>
     <%=link_to "LOGIN", new_user_registration_path, class: "flex w-fit text-[#4E662A] text-xl" %>
     <%=link_to "CADASTRE-SE", new_user_registration_path, class: "flex w-fit py-4 px-11 bg-[#4E662A] rounded-2xl text-xl text-[#EDF0EA]" %>
