@@ -3,58 +3,32 @@
     <div class="h-fit md:min-h-screen md:w-2/3 p-6 md:pr-0 space-y-6">
       <%= form_with url: users_questions_path, method: :get, class: "space-y-4" do |form| %>
         <%= form.text_field :query, value: params[:query], class: "search-bar", placeholder: "O que você está procurando?", onchange: "this.form.submit();" %>
-
         <div class="grid md:flex gap-4">
-          <div class="relative flex-col w-full">
-            <%= form.label :exam, "Instituição", class: "input__label" %>
-            <%= select_tag :exam, options_for_select(@exam_tag_values.map { |v| [v.value, url_for(request.params.merge(exam: v.value))] }, selected: params[:exam]), { include_blank: 'Escolha uma instituição', class: "input__text", onchange: "if (this.value) window.location.href=this.value;" } %>
-          </div>  
-          <div class="relative flex-col w-full">
-            <%= form.label :year, "Ano", class: "input__label" %>
-            <%= form.select :year, options_for_select(@year_tag_values.map { |v| [v.value, v.value] }, selected: params[:year]), { include_blank: 'Escolha um ano' }, class: "input__text", onchange: "this.form.submit();" %>
-          </div>
+        <div class="relative flex-col w-full">
+          <%= form.label :exam, "Instituição", class: "input__label" %>
+          <%= form.select :exam, options_for_select(@exam_tag_values.map { |v| [v.value, v.value] }, selected: params[:exam]), { include_blank: 'Escolha uma instituição' }, class: "input__text", onchange: "this.form.submit();" %>
         </div>
 
+        <div class="relative flex-col w-full">
+          <%= form.label :year, "Ano", class: "input__label" %>
+          <%= form.select :year, options_for_select(@year_tag_values.map { |v| [v.value, v.value] }, selected: params[:year]), { include_blank: 'Escolha um ano' }, class: "input__text", onchange: "this.form.submit();" %>
+        </div>
+      </div>
+
         <div class="flex flex-wrap gap-4 justify-center mt-4">
-          <%= link_to request.params.merge(subject: "art") do %>
-            <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "art", label: t("subjects.art"), icon: "palette" } %>
-          <% end %>
-          <%= link_to request.params.merge(subject: "biology") do %>
-            <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "biology", label: t("subjects.biology"), icon: "palette" } %>
-          <% end %>
-          <%= link_to request.params.merge(subject: "spanish") do %>
-            <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "spanish", label: t("subjects.spanish"), icon: "language" } %>
-          <% end %>
-          <%= link_to request.params.merge(subject: "physics") do %>
-            <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "physics", label: t("subjects.physics"), icon: "rocket_launch" } %>
-          <% end %>
-          <%= link_to request.params.merge(subject: "philosophy") do %>
-            <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "philosophy", label: t("subjects.philosophy"), icon: "psychology_alt" } %>
-          <% end %>
-          <%= link_to request.params.merge(subject: "geography") do %>
-            <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "geography", label: t("subjects.geography"), icon: "public" } %>
-          <% end %>
-          <%= link_to request.params.merge(subject: "history") do %>
-            <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "history", label: t("subjects.history"), icon: "history_edu" } %>
-          <% end %>
-          <%= link_to request.params.merge(subject: "english") do %>
-            <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "english", label: t("subjects.english"), icon: "language" } %>
-          <% end %>
-          <%= link_to request.params.merge(subject: "literature") do %>      
-            <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "literature", label: t("subjects.literature"), icon: "auto_stories" } %>
-          <% end %>
-          <%= link_to request.params.merge(subject: "math") do %>
-            <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "math", label: t("subjects.math"), icon: "calculate" } %>
-          <% end %>
-          <%= link_to request.params.merge(subject: "portuguese") do %>
-            <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "portuguese", label: t("subjects.portuguese"), icon: "palette" } %>
-          <% end %>
-          <%= link_to request.params.merge(subject: "chemistry") do %>
-            <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "chemistry", label: t("subjects.chemistry"), icon: "science" } %>
-          <% end %>
-          <%= link_to request.params.merge(subject: "sociology") do %>
-            <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "sociology", label: t("subjects.sociology"), icon: "diversity_3" } %>
-          <% end %>
+          <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "art", label: t("subjects.art"), icon: "palette" } %>
+          <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "biology", label: t("subjects.biology"), icon: "palette" } %>
+          <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "spanish", label: t("subjects.spanish"), icon: "language" } %>
+          <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "physics", label: t("subjects.physics"), icon: "rocket_launch" } %>
+          <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "philosophy", label: t("subjects.philosophy"), icon: "psychology_alt" } %>
+          <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "geography", label: t("subjects.geography"), icon: "public" } %>
+          <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "history", label: t("subjects.history"), icon: "history_edu" } %>
+          <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "english", label: t("subjects.english"), icon: "language" } %>
+          <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "literature", label: t("subjects.literature"), icon: "auto_stories" } %>
+          <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "math", label: t("subjects.math"), icon: "calculate" } %>
+          <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "portuguese", label: t("subjects.portuguese"), icon: "palette" } %>
+          <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "chemistry", label: t("subjects.chemistry"), icon: "science" } %>
+          <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "sociology", label: t("subjects.sociology"), icon: "diversity_3" } %>
          </div>
       <% end %>
 
