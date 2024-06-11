@@ -2,18 +2,27 @@
   <h1 class="title">Laurea</h1>
 
   <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
-    <%= render "devise/shared/error_messages", resource: resource %>
     <p class="subtitle w-full"><%= t(".title") %></p>
 
     <div class="space-y-4 my-6">
       <div class="relative">
         <%= f.label :full_name, class: "input__label" %>
         <%= f.text_field :full_name, autofocus: true, autocomplete: ".full name", class: "input__text w-80", placeholder: t(".enter_full_name") %>
+        <% resource.errors.full_messages_for(:full_name).each do |message| %>
+          <div class="error-message">
+            <%= message %>
+          </div>
+        <% end %>
       </div>
 
       <div class="relative">
         <%= f.label :email, class: "input__label" %>
         <%= f.email_field :email, autocomplete: "email", class: "input__text w-80", placeholder: t(".enter_email") %>
+        <% resource.errors.full_messages_for(:email).each do |message| %>
+          <div class="error-message">
+            <%= message %>
+          </div>
+        <% end %>
       </div>
 
       <div class="relative">
@@ -22,11 +31,21 @@
         <% if @minimum_password_length %>
           <p class="input__supporting_text ml-2"><%= t("devise.shared.minimum_password_length.other", count: @minimum_password_length) %></p>
         <% end %>
+        <% resource.errors.full_messages_for(:password).each do |message| %>
+          <div class="error-message">
+            <%= message %>
+          </div>
+        <% end %>
       </div>
 
       <div class="relative">
         <%= f.label :password_confirmation, t("devise.registrations.edit.password_confirmation"), class: "input__label" %>
         <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "input__text w-80", placeholder: t(".re_enter_password") %>
+        <% resource.errors.full_messages_for(:password_confirmation).each do |message| %>
+          <div class="error-message">
+            <%= message %>
+          </div>
+        <% end %>
       </div>
 
       <div class="actions">
