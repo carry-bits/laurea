@@ -3,7 +3,7 @@ module Users
     before_action :set_question, only: %i[show]
 
     def index
-      @pagy, @questions = pagy(filter_questions(params), page: params[:page], items: 50, size: 5)
+      @pagy, @questions = pagy(filter_questions(params), page: params[:page])
 
       @exam_tag_values = Tag
       .where( key: 'exam')
