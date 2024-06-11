@@ -24,6 +24,5 @@ Rails.application.routes.draw do
     end
 
     get "/profile", to: "profiles#profile"
-    get "/streak", to: "submissions#streak"
   end
 end

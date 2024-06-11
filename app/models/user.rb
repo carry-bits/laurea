@@ -10,4 +10,3 @@ class User < ApplicationRecord
     email.include?('@carrybits.com')
   end
 end
-
