@@ -21,7 +21,7 @@ pt-BR:
     mailer:
       confirmation_instructions:
         action: Confirmar minha conta
-        greeting: Bem-vindo %{recipient}!
+        greeting: Olá %{recipient}!
         instruction: "Você pode confirmar sua conta através do link abaixo:"
         subject: Instruções de confirmação
       email_changed:
