@@ -13,5 +13,21 @@ class Question < ApplicationRecord
   scope :filter_by_subject, -> (subject) { joins("INNER JOIN tags subject_tags ON subject_tags.taggable_id = questions.id AND subject_tags.taggable_type = 'Question'") 
                                            .where("subject_tags.key = 'subject' AND subject_tags.value = ?", subject ) if subject.present? }
   scope :filter_by_year, -> (year) { joins("INNER JOIN tags year_tags ON year_tags.taggable_id = questions.id AND year_tags.taggable_type = 'Question' AND year_tags.key = 'year'")
-                                     .where("year_tags.key = 'year' AND year_tags.value = ?", year) if year.present? } 
+                                     .where("year_tags.key = 'year' AND year_tags.value = ?", year) if year.present? }
+  scope :filter_by_status, ->(user_id, status) {
+    case status
+    when "solved" 
+      solved_by(user_id) 
+    when "attempted"
+      attempted_by(user_id)
+    when "to_do"
+      not_submited_by(user_id)
+    end
+  }
+  scope :attempted_by, -> (user_id) { left_outer_joins(submissions: :choices).where(submissions: { user_id: user_id }).where(choices: { score: 0 })
+                                      .where.not(id: solved_by(user_id).ids) }
+  scope :solved_by, -> (user_id) { joins(submissions: :choices).where(submissions: { user_id: user_id }).where(choices: { score: 1 }) }
+  scope :not_submited_by, -> (user_id) { left_outer_joins(:submissions)
+                                         .where('submissions.user_id IS NULL OR submissions.user_id != ?', user_id)
+                                         .where.not(id: Submission.select(:question_id).where(user_id: user_id)) }
 end
