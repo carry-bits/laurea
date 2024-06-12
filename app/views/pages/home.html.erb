@@ -2,17 +2,111 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jaldi:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
 <% end %>
 
-<div class="jaldi-regular font-semibold">
-  <div class="flex items-center justify-between p-7 shadow-lg">
-  <div class="flex gap-7 text-[#4E662A] text-xl">
-    <%=link_to "HOME", new_user_registration_path, class: "flex w-fit" %>
-    <%=link_to "QUEM SOMOS", new_user_registration_path, class: "flex w-fit" %>
-    <%=link_to "CONHEÇA", new_user_registration_path, class: "flex w-fit" %>
-    <%=link_to "FALE CONOSCO", new_user_registration_path, class: "flex w-fit" %>
+
+
+<div class="jaldi-regular font-semibold bg-[#fdfffc]">
+  <div class="flex sticky top-0 items-center bg-[#fdfffc] justify-between p-7 shadow-lg">
+    <div class="flex gap-1 items-center">
+      <%=image_tag "https://laurea-public.s3.amazonaws.com/images/logo_laurea.svg" %>
+      <p class="inter-regular text-2xl text-light-primary">
+        Laurea.io
+      </p>
     </div>
-    <%=link_to "LOGIN", new_user_registration_path, class: "flex w-fit text-[#4E662A] text-xl" %>
-    <%=link_to "CADASTRE-SE", new_user_registration_path, class: "flex w-fit py-4 px-11 bg-[#4E662A] rounded-2xl text-xl text-[#EDF0EA]" %>
+
+    <div class="flex gap-7 text-[#4E662A] text-xl">
+      <%=link_to "HOME", new_user_registration_path, class: "flex w-fit" %>
+      <%=link_to "QUEM SOMOS", new_user_registration_path, class: "flex w-fit" %>
+      <%=link_to "CONHEÇA", new_user_registration_path, class: "flex w-fit" %>
+      <%=link_to "FALE CONOSCO", new_user_registration_path, class: "flex w-fit" %>
+    </div>
+
+    <div class="flex gap-7 items-center">
+      <%=link_to "LOGIN", new_user_registration_path, class: "flex w-fit text-[#4E662A] text-xl" %>
+      <%=link_to "CADASTRE-SE", new_user_registration_path, class: "flex w-fit py-3 px-11 bg-[#4E662A] rounded-2xl text-xl text-[#EDF0EA]" %>
+    </div>
+  </div>
+
+  <div class="flex w-full h-full items-center gap-16 p-16 pt-9 text-light-primary">
+    <div class="flex flex-col w-1/2 h-full justify-center">
+      <p class="roboto-light text-[70px] leading-[70px]">Conquiste seu <br> futuro com</p>
+      <p class="roboto-regular text-[70px]">Laurea.io</p>
+      <p class="roboto-light text-4xl pt-12">Transforme seus estudos em um jogo e esteja pronto para o vestibular.</p>
+    </div>
+
+    <div class="w-1/2 h-fit space-y-2.5">
+      <div class="w-full flex gap-2.5">
+        <%=image_tag "https://laurea-public.s3.amazonaws.com/images/landing_page_img_01.jpg", class: "w-1/2 h-auto rounded-[56px]" %>
+        <%=image_tag "https://laurea-public.s3.amazonaws.com/images/landing_page_img_02.jpg", class: "w-1/2 h-auto rounded-[56px]" %>
+      </div>
+
+      <div class="w-full flex gap-2.5">
+        <%=image_tag "https://laurea-public.s3.amazonaws.com/images/landing_page_img_03.jpg", class: "w-1/2 h-auto rounded-[56px]" %>
+        <%=image_tag "https://laurea-public.s3.amazonaws.com/images/landing_page_img_04.jpg", class: "w-1/2 h-auto rounded-[56px]" %>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid text-[#FDFFFC] roboto-regular text-2xl bg-[#4E662A] p-24 gap-16">
+    <div class="flex justify-evenly items-start gap-12">
+      <div class="flex flex-col w-full items-center justify-center gap-4">
+        <%=image_tag "https://laurea-public.s3.amazonaws.com/images/calendar.svg", class: "w-1/2" %>
+        <p class="text-center">Mantenha sua sequência de estudos</p>
+      </div>
+      <div class="flex flex-col w-full items-center justify-center gap-4">
+        <%=image_tag "https://laurea-public.s3.amazonaws.com/images/rocket.svg", class: "w-1/2" %>
+        <p class="text-center">Resolva desafios diários</p>
+      </div>
+      <div class="flex flex-col w-full items-center justify-center gap-4">
+        <%=image_tag "https://laurea-public.s3.amazonaws.com/images/target.svg", class: "w-1/2" %>
+        <p class="text-center">Revise os seus erros mais frequentes</p>
+      </div>
+      <div class="flex flex-col w-full items-center justify-center gap-4">
+        <%=image_tag "https://laurea-public.s3.amazonaws.com/images/student.svg", class: "w-1/2" %>
+        <p class="text-center">Conquiste o tão sonhado vestibular</p>
+      </div>
+    </div>
+    <p class="text-center">Laurea.io é a plataforma de estudos que utiliza gamificação <br> para te ajudar a alcançar seus objetivos</p>
+  </div>
+
+  <div class="flex flex-col items-center py-11 px-24 gap-12">
+    <p class="text-4xl roboto-regular text-[#323232]">Comece a executar o seu plano para arrasar no ENEM e no vestibular:</p>
+    <div class="grid grid-cols-3 gap-24">
+      <div class="flex flex-col justify-between bg-[#F8F9F7] rounded-[56px] shadow-[0_4px_4px_0_rgba(0,0,0,0.25)] p-11 items-center gap-9 text-center text-[#323232]">
+        <div class="flex flex-col gap-8 items-center">
+          <p class="text-2xl roboto-bold">Teste grátis</p>
+          <p class="text-xl roboto-regular">2 semanas por nossa conta</p>
+          <p class="text-base roboto-regular">1 assinatura</p>
+        </div>
+        <p class="text-3xl roboto-bold">GRÁTIS</p>
+        <%=link_to "Comece já", new_user_registration_path, class: "flex w-full justify-center shadow-[0_4px_4px_0_rgba(0,0,0,0.25)] py-3 px-11 bg-[#FED100] rounded-2xl text-xl text-[#323232] roboto-bold" %>
+      </div>
+
+      <div class="flex flex-col justify-between bg-[#F8F9F7] rounded-[56px] shadow-[0_4px_4px_0_rgba(0,0,0,0.25)] p-11 items-center gap-9 text-center text-[#323232]">
+        <div class="flex flex-col gap-8 items-center">
+          <p class="text-2xl roboto-bold">Individual</p>
+          <p class="text-xl roboto-regular">A autonomia para o seu sucesso</p>
+          <p class="text-base roboto-regular">1 assinatura</p>
+        </div>
+        <p class="text-3xl roboto-bold">R$ 9,90/mês</p>
+        <%=link_to "Comece já", new_user_registration_path, class: "flex w-full justify-center shadow-[0_4px_4px_0_rgba(0,0,0,0.25)] py-3 px-11 bg-[#FED100] rounded-2xl text-xl text-[#323232] roboto-bold" %>
+      </div>
+
+      <div class="flex flex-col justify-between bg-[#F8F9F7] rounded-[56px] shadow-[0_4px_4px_0_rgba(0,0,0,0.25)] p-11 items-center gap-9 text-center text-[#323232]">
+        <div class="flex flex-col gap-8 items-center">
+          <p class="text-2xl roboto-bold">Grupo</p>
+          <p class="text-xl roboto-regular">A força da galera rumo à aprovação</p>
+          <p class="text-base roboto-regular">5 assinaturas</p>
+        </div>
+        <div>
+          <p class="text-base roboto-bold text-[#FB0303] line-through decoration-[#FB0303]">R$ 49,50/mêsR$</p>
+          <p class="text-3xl roboto-bold">38,90/mês</p>
+        </div>
+        <%=link_to "Comece já", new_user_registration_path, class: "flex w-full justify-center shadow-[0_4px_4px_0_rgba(0,0,0,0.25)] py-3 px-11 bg-[#FED100] rounded-2xl text-xl text-[#323232] roboto-bold" %>
+      </div>
+    </div>
   </div>
 </div>
