@@ -192,8 +192,9 @@ pt-BR:
       filters:
         statuses:
           all: Todas
-          submited: Com tentativas
-          to_do: Sem tentativas
+          attempted: Tentada
+          solved: Resolvida
+          to_do: A fazer
 
       
   admin:

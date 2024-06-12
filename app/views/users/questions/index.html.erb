@@ -16,7 +16,7 @@
           </div>
           <div class="relative flex-col w-full">
           <%= form.label :status, class: "input__label" %>
-          <%= form.select :status, options_for_select([[t("user.questions.filters.statuses.submited"), "submited"], [t("user.questions.filters.statuses.to_do"), 'to_do']], selected: params[:status]), { include_blank: t("user.questions.filters.statuses.all") }, class: "input__text", onchange: "this.form.submit();" %>
+          <%= form.select :status, options_for_select([[t("user.questions.filters.statuses.to_do"), "to_do"], [t("user.questions.filters.statuses.solved"), 'solved'], [t("user.questions.filters.statuses.attempted"), 'attempted']], selected: params[:status]), { include_blank: t("user.questions.filters.statuses.all") }, class: "input__text", onchange: "this.form.submit();" %>
         </div>
         </div>
 
