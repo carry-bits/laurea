@@ -3,7 +3,11 @@ module Users
     before_action :set_question, only: %i[show]
 
     def index
-      @pagy, @questions = pagy(filter_questions(params), page: params[:page])
+      @pagy, @questions = pagy(Question.joins(:rich_text_content).distinct
+                                       .search_by(filter_params[:query])
+                                       .filter_by_year(filter_params[:year])
+                                       .filter_by_exam(filter_params[:exam])
+                                       .filter_by_subject(filter_params[:subject]), page: params[:page])
 
       @exam_tag_values = Tag
       .where( key: 'exam')
@@ -17,7 +21,11 @@ module Users
     end
 
     def show
-      @question
+      if params[:submission_id]
+        @submission = @question.submissions.find(params[:submission_id])
+        @selected = Choice.find(@submission.choice_ids.first).identifier
+        @correct = @question.choices.find_by(score: 1).identifier
+      end
     end
 
     private
@@ -26,28 +34,8 @@ module Users
       @question = Question.find(params[:id])
     end
 
-    def filter_questions(params)
-      questions = Question.joins(:rich_text_content).distinct
-
-      if params[:query].present?
-        questions = questions.where("action_text_rich_texts.body LIKE :query OR questions.title LIKE :query", query: "%#{params[:query]}%")
-      end
-
-      if params[:exam].present? && params[:year].present?
-        questions = questions
-                     .joins("INNER JOIN tags exam_tags ON exam_tags.taggable_id = questions.id AND exam_tags.taggable_type = 'Question' AND exam_tags.key = 'exam'")
-                     .joins("INNER JOIN tags year_tags ON year_tags.taggable_id = questions.id AND year_tags.taggable_type = 'Question' AND year_tags.key = 'year'")
-                     .where("exam_tags.value = ? AND year_tags.value = ?", params[:exam], params[:year])
-      elsif params[:exam].present?
-        questions = questions
-                     .joins("INNER JOIN tags exam_tags ON exam_tags.taggable_id = questions.id AND exam_tags.taggable_type = 'Question'")
-                     .where("exam_tags.key = 'exam' AND exam_tags.value = ?", params[:exam])
-      elsif params[:year].present?
-        questions = questions
-                     .joins("INNER JOIN tags year_tags ON year_tags.taggable_id = questions.id AND year_tags.taggable_type = 'Question'")
-                     .where("year_tags.key = 'year' AND year_tags.value = ?", params[:year])
-      end
-      questions
+    def filter_params
+      params.permit(:query, :year, :exam, :subject)
     end
   end
 end

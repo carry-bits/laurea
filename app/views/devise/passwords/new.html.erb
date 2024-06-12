@@ -2,13 +2,17 @@
   <h1 class="title">Laurea</h1>
 
   <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post }) do |f| %>
-    <%= render "devise/shared/error_messages", resource: resource %>
     <p class="subtitle w-full"><%= t(".title") %></p>
-    
+
     <div class="space-y-4 my-6">
       <div class="relative">
         <%= f.label :email, class: "input__label" %>
         <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "input__text w-80", placeholder: t(".enter_email") %>
+        <% resource.errors.full_messages_for(:email).each do |message| %>
+          <div class="error-message">
+            <%= message %>
+          </div>
+        <% end %>
       </div>
 
       <div class="actions">

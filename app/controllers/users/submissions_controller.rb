@@ -19,23 +19,7 @@ module Users
         @submission.choices = Choice.where(id: submission_params[:choice_ids])
 
         if @submission.save
-          selected = Choice.find(@submission.choice_ids.first).identifier
-          correct = @question.choices.find_by(score: 1).identifier
-
-          respond_to do |format|
-            format.turbo_stream do
-              render turbo_stream: turbo_stream.replace(
-                "result",
-                template: "/users/submissions/result",
-                locals: {
-                  submission: @submission,
-                  question: @question,
-                  selected: selected,
-                  correct: correct
-                }
-              )
-            end
-          end
+          redirect_to users_question_path(@question, submission_id: @submission)
         else
           render :new, status: :unprocessable_entity
         end
