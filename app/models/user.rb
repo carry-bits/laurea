@@ -15,10 +15,10 @@ class User < ApplicationRecord
       <<~SQL
         WITH groups AS (
           SELECT
-            RANK() OVER (ORDER BY DATE(created_at)) AS row_number,
+            DENSE_RANK() OVER (ORDER BY DATE(created_at)) AS row_number,
             created_at,
             user_id,
-            DATE (DATE(created_at), '-' || (RANK() OVER (ORDER BY DATE(created_at))) || ' day') AS date_group
+            DATE (DATE(created_at), '-' || (DENSE_RANK() OVER (ORDER BY DATE(created_at))) || ' day') AS date_group
           FROM submissions
           WHERE user_id = #{id}
         )
