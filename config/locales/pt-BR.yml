@@ -195,8 +195,6 @@ pt-BR:
           attempted: Tentada
           solved: Resolvida
           to_do: A fazer
-
-      
   admin:
     choices:
       edit:
