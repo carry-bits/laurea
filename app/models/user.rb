@@ -22,10 +22,12 @@ class User < ApplicationRecord
           FROM submissions
           WHERE user_id = #{id}
         )
-        SELECT COUNT(DISTINCT(row_number)) AS streak
+        SELECT
+          COUNT(DISTINCT(row_number)) AS streak,
+          MAX (DATE(created_at)) AS max_date
         FROM groups
         GROUP BY date_group
-        ORDER BY date_group DESC
+        ORDER BY max_date DESC
         LIMIT 1;
       SQL
     ).first.try(:[], "streak") || 0
