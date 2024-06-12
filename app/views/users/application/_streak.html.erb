@@ -1,5 +1,5 @@
 <div class="w-fit h-fit relative">
-  <div class="<%= current_user.submissions.last.created_at > Date.today ? "bg-[#FFD390] text-[#FF9900]" : "bg-[#E3E3E3] text-[#A2A2A2]" %> h-20 w-24 flex items-center justify-center rounded-xl px-7">
+  <div class="<%= current_user.submissions.last&.created_at > Date.today ? "bg-[#FFD390] text-[#FF9900]" : "bg-[#E3E3E3] text-[#A2A2A2]" %> h-20 w-24 flex items-center justify-center rounded-xl px-7">
     <%= render "material_design/icons/icon", locals: {icon: "local_fire_department", size: 26} %>
     <p class="text-xl font-medium">
       <%= current_user.streak %>
