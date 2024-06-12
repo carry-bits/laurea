@@ -1,7 +1,8 @@
 Rails.application.routes.draw do
   get 'up' => 'rails/health#show', as: :rails_health_check
 
-  devise_for :users, controllers: {
+  devise_for :users, skip: :omniauth_callbacks,
+   controllers: {
     registrations: 'users/registrations',
     confirmations: 'users/confirmations',
     passwords: 'users/passwords',
@@ -25,4 +26,6 @@ Rails.application.routes.draw do
 
     get "/profile", to: "profiles#profile"
   end
+
+  devise_for :users, only: :omniauth_callbacks, controllers: { omniauth_callbacks: 'users/omniauth_callbacks' }
 end
