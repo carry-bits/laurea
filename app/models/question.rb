@@ -21,7 +21,7 @@ class Question < ApplicationRecord
     when "attempted"
       attempted_by(user_id)
     when "to_do"
-      not_submited_by(user_id) if status.present?
+      not_submited_by(user_id)
     end
   }
   scope :attempted_by, -> (user_id) { left_outer_joins(submissions: :choices).where(submissions: { user_id: user_id }).where(choices: { score: 0 })
