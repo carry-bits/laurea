@@ -22,7 +22,7 @@ module Users
 
     def show
       if params[:submission_id]
-        @submission = Submission.find(params[:submission_id])
+        @submission = @question.submissions.find(params[:submission_id])
         @selected = Choice.find(@submission.choice_ids.first).identifier
         @correct = @question.choices.find_by(score: 1).identifier
       end
