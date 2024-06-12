@@ -9,4 +9,25 @@ class User < ApplicationRecord
   def admin?
     email.include?('@carrybits.com')
   end
+
+  def streak
+    ActiveRecord::Base.connection.execute(
+      <<~SQL
+        WITH groups AS (
+          SELECT
+            RANK() OVER (ORDER BY DATE(created_at)) AS row_number,
+            created_at,
+            user_id,
+            DATE (DATE(created_at), '-' || (RANK() OVER (ORDER BY DATE(created_at))) || ' day') AS date_group
+          FROM submissions
+          WHERE user_id = #{id}
+        )
+        SELECT COUNT(DISTINCT(row_number)) AS streak
+        FROM groups
+        GROUP BY date_group
+        ORDER BY date_group DESC
+        LIMIT 1;
+      SQL
+    ).first.try(:[], "streak") || 0
+  end
 end
