@@ -1,11 +1,11 @@
 <div class="w-fit h-fit relative">
-  <div class="<%= current_user.submissions.last&.created_at > Date.today ? "bg-[#FFD390] text-[#FF9900]" : "bg-[#E3E3E3] text-[#A2A2A2]" %> h-20 w-24 flex items-center justify-center rounded-xl px-7">
+  <div class="<%= current_user.submissions.last.present? && current_user.submissions.last.created_at > Date.today ? "bg-[#FFD390] text-[#FF9900]" : "bg-[#E3E3E3] text-[#A2A2A2]" %> h-20 w-24 flex items-center justify-center rounded-xl px-7">
     <%= render "material_design/icons/icon", locals: {icon: "local_fire_department", size: 26} %>
     <p class="text-xl font-medium">
       <%= current_user.streak %>
     </p>
   </div>
-  <% if current_user.submissions.last.created_at < Date.today %>
+  <% if current_user.submissions.last.present? && current_user.submissions.last.created_at < Date.today %>
     <div class="absolute -top-1 -right-1 flex items-center justify-center rounded-full text-[10px] h-4 w-4 bg-[#BA1A1A] text-white">
     !
     </div>
