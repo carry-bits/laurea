@@ -27,6 +27,7 @@ class User < ApplicationRecord
           MAX (DATE(created_at)) AS max_date
         FROM groups
         GROUP BY date_group
+        HAVING max_date >= DATE('NOW', '-1 day')
         ORDER BY max_date DESC
         LIMIT 1;
       SQL
