@@ -3,7 +3,7 @@ module Admin
     before_action :set_question, only: %i[show edit update destroy]
 
     def index
-      @questions = Question.all
+      @pagy, @questions = pagy(Question.all, page: params[:page])
     end
 
     def show

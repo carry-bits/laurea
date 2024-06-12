@@ -13,8 +13,14 @@
 
   <body>
     <main>
-      <p class="notice"><%= notice %></p>
-      <p class="alert"><%= alert %></p>
+      <div data-controller="flash" data-flash-target="snackbar" class="fixed z-50 sm:right-6 right-2 bottom-4 md:bottom-6 space-y-2 lg:w-fit lg:max-w-[50%]">
+        <% if notice.present? %>
+          <p class="snackbar--notice"><%= notice %></p>
+        <% end %>
+        <% if alert.present? %>
+          <p class="snackbar--alert"><%= alert %></p>
+        <% end %>
+      </div>
       <%= yield %>
     </main>
   </body>
