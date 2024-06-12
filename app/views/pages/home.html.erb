@@ -8,7 +8,7 @@
 
 
 
-<div class="jaldi-regular font-semibold bg-[#fdfffc]">
+<div class="jaldi-bold font-semibold bg-[#fdfffc]">
   <div class="flex sticky top-0 items-center bg-[#fdfffc] justify-between p-7 shadow-lg">
     <div class="flex gap-1 items-center">
       <%=image_tag "https://laurea-public.s3.amazonaws.com/images/logo_laurea.svg" %>
@@ -26,7 +26,7 @@
 
     <div class="flex gap-7 items-center">
       <%=link_to "LOGIN", new_user_registration_path, class: "flex w-fit text-[#4E662A] text-xl" %>
-      <%=link_to "CADASTRE-SE", new_user_registration_path, class: "flex w-fit py-3 px-11 bg-[#4E662A] rounded-2xl text-xl text-[#EDF0EA]" %>
+      <%=link_to "CADASTRE-SE", new_user_registration_path, class: "flex w-fit py-3 px-8 bg-[#4E662A] rounded-2xl text-xl text-[#EDF0EA]" %>
     </div>
   </div>
 
@@ -102,11 +102,29 @@
           <p class="text-base roboto-regular">5 assinaturas</p>
         </div>
         <div>
-          <p class="text-base roboto-bold text-[#FB0303] line-through decoration-[#FB0303]">R$ 49,50/mêsR$</p>
-          <p class="text-3xl roboto-bold">38,90/mês</p>
+          <p class="text-base roboto-bold text-[#FB0303] line-through decoration-[#FB0303]">R$ 49,50/mês</p>
+          <p class="text-3xl roboto-bold">R$ 38,90/mês</p>
         </div>
         <%=link_to "Comece já", new_user_registration_path, class: "flex w-full justify-center shadow-[0_4px_4px_0_rgba(0,0,0,0.25)] py-3 px-11 bg-[#FED100] rounded-2xl text-xl text-[#323232] roboto-bold" %>
       </div>
     </div>
   </div>
+  <footer class="flex flex-col justify-center bg-[#323232] p-8 text-[#FDFFFC]">
+    <div class="grid grid-cols-5 roboto-regular text-xs">
+      <div class="flex flex-col gap-4">
+      <p class="roboto-bold text-sm">Laurea.io</p>
+      <p>Made with love by</p>
+      </div>
+      <div>Redes sociais</div>
+      <div class="flex flex-col gap-4">
+        <p class="roboto-bold text-sm">Produto</p>
+        <%=link_to "Home" %>
+        <%=link_to "Planos" %>
+        <%=link_to "Quem somos" %>
+      </div>
+      <div>Fale com a gente</div>
+      <div>Jurídico</div>
+    </div>
+    <p class="text-center pt-10 text-xs roboto-regular">Todos os direitos reservados © 2024</p>
+  </footer>
 </div>
