@@ -7,7 +7,9 @@ module Users
                                        .search_by(filter_params[:query])
                                        .filter_by_year(filter_params[:year])
                                        .filter_by_exam(filter_params[:exam])
-                                       .filter_by_subject(filter_params[:subject]), page: params[:page])
+                                       .filter_by_subject(filter_params[:subject])
+                                       .filter_by_user_submission(current_user.id, filter_params[:status]),
+                                       page: params[:page])
 
       @exam_tag_values = Tag
       .where( key: 'exam')
@@ -31,7 +33,7 @@ module Users
     end
 
     def filter_params
-      params.permit(:query, :year, :exam, :subject)
+      params.permit(:query, :year, :exam, :subject, :status)
     end
   end
 end

@@ -13,5 +13,12 @@ class Question < ApplicationRecord
   scope :filter_by_subject, -> (subject) { joins("INNER JOIN tags subject_tags ON subject_tags.taggable_id = questions.id AND subject_tags.taggable_type = 'Question'") 
                                            .where("subject_tags.key = 'subject' AND subject_tags.value = ?", subject ) if subject.present? }
   scope :filter_by_year, -> (year) { joins("INNER JOIN tags year_tags ON year_tags.taggable_id = questions.id AND year_tags.taggable_type = 'Question' AND year_tags.key = 'year'")
-                                     .where("year_tags.key = 'year' AND year_tags.value = ?", year) if year.present? } 
+                                     .where("year_tags.key = 'year' AND year_tags.value = ?", year) if year.present? }
+  scope :filter_by_user_submission, ->(user_id, status) {
+    status == "submited" ? submited_by(user_id) : not_submited_by(user_id) if status.present?
+  }
+  scope :submited_by, -> (user_id) { joins(:submissions).where(submissions: { user_id: user_id }) }
+  scope :not_submited_by, -> (user_id) { left_outer_joins(:submissions)
+                                         .where('submissions.user_id IS NULL OR submissions.user_id != ?', user_id)
+                                         .where.not(id: Submission.select(:question_id).where(user_id: user_id)) }
 end

@@ -185,8 +185,17 @@ pt-BR:
         one: Questão
         other: Questões
       choice:
-        one: resposta
-        other: respostas
+        one: Alternativa
+        other: Alternativas
+  user:
+    questions:
+      filters:
+        statuses:
+          all: Todas
+          submited: Com tentativas
+          to_do: Sem tentativas
+
+      
   admin:
     choices:
       edit:
