@@ -112,19 +112,51 @@
   <footer class="flex flex-col justify-center bg-[#323232] p-8 text-[#FDFFFC]">
     <div class="grid grid-cols-5 roboto-regular text-xs">
       <div class="flex flex-col gap-4">
-      <p class="roboto-bold text-sm">Laurea.io</p>
-      <p>Made with love by</p>
+        <div class="flex gap-1 items-center text-white">
+          <%=image_tag "https://laurea-public.s3.amazonaws.com/images/logo_laurea_white.svg" %>
+          <p class="inter-regular text-lg">
+            Laurea.io
+          </p>
+        </div>
+        <div>
+          <p class="ml-2 roboto-light text-[10px]">Made with love by</p>
+          <%=image_tag "https://laurea-public.s3.amazonaws.com/images/carry_bits_logo.svg", class: "h-7" %>
+        </div>
       </div>
-      <div>Redes sociais</div>
+      <div class="flex flex-col gap-4">
+        <p class="roboto-bold text-sm">
+          Redes sociais
+        </p>
+        <div class="flex space-x-1">
+          <%=image_tag "https://laurea-public.s3.amazonaws.com/images/instagram_logo.svg" %>
+          <%=image_tag "https://laurea-public.s3.amazonaws.com/images/tiktok_logo.svg" %>
+          <%=image_tag "https://laurea-public.s3.amazonaws.com/images/linkedin_logo.svg" %>
+          <%=image_tag "https://laurea-public.s3.amazonaws.com/images/whatsapp_logo.svg" %>
+        </div>
+        <%=link_to "Baixe Laurea.io no celular" %>
+      </div>
       <div class="flex flex-col gap-4">
         <p class="roboto-bold text-sm">Produto</p>
         <%=link_to "Home" %>
         <%=link_to "Planos" %>
         <%=link_to "Quem somos" %>
       </div>
-      <div>Fale com a gente</div>
-      <div>Jurídico</div>
+      <div class="flex flex-col gap-4">
+        <p class="roboto-bold text-sm">
+          Fale com a gente
+        </p>
+        <%=link_to "Suporte" %>
+        <%=link_to "Dúvidas" %>
+        <%=link_to "Sou empresa" %>
+      </div>
+      <div class="flex flex-col gap-4">
+        <p class="roboto-bold text-sm">
+          Jurídico
+        </p>
+        <%=link_to "Termos & Condições" %>
+        <%=link_to "Política de privacidade" %>
+      </div>
     </div>
-    <p class="text-center pt-10 text-xs roboto-regular">Todos os direitos reservados © 2024</p>
+    <p class="text-center pt-10 text-xs roboto-regular">Todos os direitos reservados © 2024</p>
   </footer>
 </div>
