@@ -14,7 +14,7 @@ class Question < ApplicationRecord
                                            .where("subject_tags.key = 'subject' AND subject_tags.value = ?", subject ) if subject.present? }
   scope :filter_by_year, -> (year) { joins("INNER JOIN tags year_tags ON year_tags.taggable_id = questions.id AND year_tags.taggable_type = 'Question' AND year_tags.key = 'year'")
                                      .where("year_tags.key = 'year' AND year_tags.value = ?", year) if year.present? }
-  scope :filter_by_user_submission, ->(user_id, status) {
+  scope :filter_by_status, ->(user_id, status) {
     case status
     when "solved" 
       solved_by(user_id) 

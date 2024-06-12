@@ -8,7 +8,7 @@ module Users
                                        .filter_by_year(filter_params[:year])
                                        .filter_by_exam(filter_params[:exam])
                                        .filter_by_subject(filter_params[:subject])
-                                       .filter_by_user_submission(current_user.id, filter_params[:status]),
+                                       .filter_by_status(current_user.id, filter_params[:status]),
                                        page: params[:page])
 
       @exam_tag_values = Tag
