@@ -1,4 +1,4 @@
-<div class="flex 2xl:sticky top-0 items-center bg-[#fdfffc] justify-between shadow-lg h-20 sm:h-full sm:p-7 sm:px-7 px-2">
+<div class="flex 2xl:sticky top-0 items-center bg-[#fdfffc] justify-between shadow-lg h-20 sm:h-full sm:p-7 sm:px-7 px-6">
   <div class="flex gap-1 items-center">
     <%=image_tag "https://laurea-public.s3.amazonaws.com/images/logo_laurea.svg", class: "h-11 sm:h-full" %>
     <p class="inter-regular text-sm sm:text-xl text-light-primary">
@@ -13,8 +13,8 @@
     <%=link_to "FALE CONOSCO", "#", class: "flex w-fit" %>
   </div>
 
-  <div class="hidden sm:flex gap-7 items-center">
-    <%=link_to "LOGIN", new_user_session_path, class: "flex w-fit text-[#4E662A] text-xl" %>
-    <%=link_to "CADASTRE-SE", new_user_registration_path, class: "flex w-fit py-3 px-8 bg-[#4E662A] rounded-2xl text-xl text-[#EDF0EA]" %>
+  <div class="flex gap-7 items-center">
+    <%=link_to "LOGIN", new_user_session_path, class: "flex w-fit text-[#4E662A] text-base sm:text-xl" %>
+    <%=link_to "CADASTRE-SE", new_user_registration_path, class: "hidden sm:flex w-fit py-3 px-8 bg-[#4E662A] rounded-2xl text-xl text-[#EDF0EA]" %>
   </div>
 </div>
