@@ -64,6 +64,6 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
   # end
 
   def auth
-    @auth ||= request.env['omniauth.auth']
+    @auth ||= request.env["omniauth.auth"]
   end
 end

@@ -11,7 +11,7 @@ class User < ApplicationRecord
   after_create :notify_creation
 
   def admin?
-    email.include?('@carrybits.com')
+    email.include?("@carrybits.com")
   end
 
   def has_omniauth_provider?
