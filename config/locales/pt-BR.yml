@@ -21,8 +21,11 @@ pt-BR:
     mailer:
       confirmation_instructions:
         action: Confirmar minha conta
-        greeting: Olá %{recipient}!
-        instruction: "Você pode confirmar sua conta através do link abaixo:"
+        footnote: "Caso não consiga clicar no botão acima, copie este link e cole no seu navegador: https://laurea.io/users/confirmation?confirmation_token=token"
+        greeting: Boas-vindas à Laurea.io, %{recipient}!
+        instruction: Ficamos muito felizes que vamos poder te ajudar a arrasar nos estudos para o vestibular.😍
+        supporting_text: Falta pouco para você começar!
+        text_for_button: "Para confirmar sua conta, clique no link abaixo:"
         subject: Instruções de confirmação
       email_changed:
         greeting: Olá %{recipient}!
