@@ -1,0 +1,70 @@
+<footer class="flex flex-col justify-center bg-[#323232] p-8 text-[#FDFFFC]">
+  <div class="space-y-6 sm:space-y-0 sm:flex w-full justify-between roboto-regular text-xs">
+    <div class="flex flex-col gap-4 w-full items-center sm:items-start">
+      <div class="flex gap-1 items-center text-white">
+        <%= image_tag "https://laurea-public.s3.amazonaws.com/images/logo_laurea_white.svg" %>
+        <p class="inter-regular text-lg">
+          Laurea.io
+        </p>
+      </div>
+      <div>
+        <p class="ml-2 roboto-light text-[10px]">Made with love by</p>
+        <%= image_tag "https://laurea-public.s3.amazonaws.com/images/carry_bits_logo.svg", class: "h-7" %>
+      </div>
+      <p class="text-xs roboto-regular">
+        Todos os direitos reservados © 2024
+      </p>
+    </div>
+
+    <div class="flex flex-col xl:flex-row w-full justify-between gap-8 xl:gap-4">
+      <div class="flex flex-col gap-4 w-full items-center sm:items-start">
+        <p class="roboto-bold text-sm">
+          Redes sociais
+        </p>
+        <div class="flex space-x-1">
+          <%= link_to "https://www.instagram.com/laurea.io/", target: "_blank" do %>
+            <%= image_tag "https://laurea-public.s3.amazonaws.com/images/instagram_logo.svg" %>
+          <% end %>
+          <%= link_to "#" do %>
+            <%= image_tag "https://laurea-public.s3.amazonaws.com/images/tiktok_logo.svg" %>
+          <% end %>
+          <%= link_to "#" do %>
+            <%= image_tag "https://laurea-public.s3.amazonaws.com/images/linkedin_logo.svg" %>
+          <% end %>
+          <%= link_to "#" do %>
+            <%= image_tag "https://laurea-public.s3.amazonaws.com/images/whatsapp_logo.svg" %>
+          <% end %>
+        </div>
+        <%= link_to "Baixe Laurea.io no celular", "#" %>
+      </div>
+
+      <div class="flex flex-col gap-4 w-full items-center sm:items-start">
+        <p class="roboto-bold text-sm">
+          Produto
+        </p>
+        <%= link_to "Home", "#" %>
+        <%= link_to "Planos", "#" %>
+        <%= link_to "Quem somos", "#" %>
+      </div>
+    </div>
+
+    <div class="flex flex-col xl:flex-row w-full justify-between gap-8 xl:gap-4">
+      <div class="flex flex-col gap-4 w-full items-center sm:items-start">
+        <p class="roboto-bold text-sm">
+          Fale com a gente
+        </p>
+        <%= link_to "Suporte", "#" %>
+        <%= link_to "Dúvidas", "#" %>
+        <%= link_to "Sou empresa", "#" %>
+      </div>
+
+      <div class="flex flex-col gap-4 w-full items-center sm:items-start">
+        <p class="roboto-bold text-sm">
+          Jurídico
+        </p>
+        <%= link_to "Termos & Condições", "#" %>
+        <%= link_to "Política de privacidade", "#" %>
+      </div>
+    </div>
+  </div>
+</footer>
