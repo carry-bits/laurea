@@ -1,0 +1,6 @@
+<% if submission.correct? %>
+  <%= render "users/submissions/correct", question: question, selected: selected %>
+<% else %>
+  <%= render "users/submissions/incorrect", question: question, selected: selected, correct: correct %>
+<% end %>
+

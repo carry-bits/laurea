@@ -1,4 +1,4 @@
-<div class="border border-light-secondary-container dark:border-dark-secondary-container rounded-lg">
+<div class="border border-light-secondary-container dark:border-dark-secondary-container rounded-lg" id="results">
   <div class="h-16 bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-container dark:text-dark-on-surface-container p-4 flex items-center rounded-t-lg">
     <%= link_to users_questions_path, data: { turbo_frame: "_top" } do %>
       <%= render "material_design/icons/icon", locals: { size: 24, icon: "arrow_back" } %>
@@ -7,9 +7,23 @@
   </div>
 
   <div class="flex-1 p-4 rounded-b-lg overflow-y-auto space-y-4" data-controller="submission">
-    <div class="button--icon flex justify-end space-x-2">
+    <div class="button--icon flex justify-end space-x-2" data-controller="clipboard">
       <%= render "material_design/icons/icon", locals: { size: 24, icon: "favorite" } %>
-      <%= render "material_design/icons/icon", locals: { size: 24, icon: "share" } %>
+      <div data-clipboard-target="source" class="hidden">
+        <span>
+          <%= users_question_url(@question) %>
+        </span>
+      </div>
+      <div>
+        <button data-clipboard-target="button" data-action="clipboard#copy" type="button" class="h-7 w-7 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container rounded-full text-sm flex items-center justify-center mr-2">
+          <%= render "material_design/icons/icon", locals: { size: 24, icon: "link" } %>
+        </button>
+        <span class="hidden" data-clipboard-target="copied">
+          <div class="h-7 w-7 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container rounded-full text-sm flex items-center justify-center mr-2">
+            <%= render "material_design/icons/icon", locals: {size: 16, icon:"check"} %>
+          </div>
+        </span>
+      </div>
     </div>
 
     <div class="flex space-x-2 mb-4">
