@@ -10,12 +10,14 @@
     </style>
   </head>
   <body>
-    <div style="background-color: white; width: 560px; text-align: center; padding: 30px">
-      <div style="display: flex; align-items: bottom; text-align: left; margin-bottom: 68px">
-        <%= image_tag "https://laurea-public.s3.amazonaws.com/images/logo_laurea_png.png", style: "width: 67px; height: 48px;" %>
-        <p style="color: #3B4D20; font-size: 18px; line-height: 42px; margin-left: 10px;">Laurea.io</p>
+    <div style="background-color: white; width: 560px; text-align: left; padding: 30px">
+      <div style="display: flex; flex-direction: column; text-align: left;">
+        <span>
+          <%= image_tag "https://laurea-public.s3.amazonaws.com/images/logo_laurea_png.png", style: "width: 67px; height: 48px;" %>
+        </span>
+        <p style="color: #3B4D20; font-size: 18px; margin-top: 2px;">Laurea.io</p>
       </div>
-        <h1 style="font-size: 30px; color: #323232; margin-bottom: 75px;"><%= t("devise.mailer.confirmation_instructions.greeting", recipient: @user.full_name) %></h1>
+      <h1 style="font-size: 30px; color: #323232; margin-bottom: 75px;"><%= t("devise.mailer.confirmation_instructions.greeting", recipient: @user.full_name.split.first) %></h1>
       <div style="color: #323232; font-size: 20px; text-align: left;">
         <p><%= t("devise.mailer.confirmation_instructions.instruction") %></p>
         <p><%= t("devise.mailer.confirmation_instructions.supporting_text") %></p>

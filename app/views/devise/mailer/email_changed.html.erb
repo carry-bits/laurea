@@ -1,7 +1,36 @@
-<p>Hello <%= @email %>!</p>
-
-<% if @resource.try(:unconfirmed_email?) %>
-  <p>We're contacting you to notify you that your email is being changed to <%= @resource.unconfirmed_email %>.</p>
-<% else %>
-  <p>We're contacting you to notify you that your email has been changed to <%= @resource.email %>.</p>
-<% end %>
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta content="text/html; charset=UTF-8" http-equiv="Content-Type" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto">
+    <style>
+    body {
+      font-family: "Roboto", serif;
+    }
+    </style>
+  </head>
+  <body>
+    <div style="background-color: white; width: 560px; text-align: left; padding: 30px">
+      <div style="display: flex; flex-direction: column; text-align: left;">
+        <span>
+          <%= image_tag "https://laurea-public.s3.amazonaws.com/images/logo_laurea_png.png", style: "width: 67px; height: 48px;" %>
+        </span>
+        <p style="color: #3B4D20; font-size: 18px; margin-top: 2px;">Laurea.io</p>
+      </div>
+        <h1 style="font-size: 30px; color: #323232; margin-bottom: 30px;"><%= t("devise.mailer.email_changed.greeting", recipient: @user.full_name.split.first) %></h1>
+      <div style="color: #323232; font-size: 20px; text-align: left;">
+        <p><%= t("devise.mailer.email_changed.supporting_text") %></p>
+        <p style="margin-top: 40px;"><%= t("devise.mailer.email_changed.message", email: @user.email) %></p>
+        <p style="margin-top: 40px;"><%= t("devise.mailer.email_changed.message_unconfirmed") %></p>
+        <p style="margin-top: 40px;">
+          <%= t("devise.mailer.email_changed.final_message") %>
+        </p>
+      </div>
+      <div style="margin: 40px auto 60px auto; background-color: #4E662A; height: 50px; width: 212px; text-align: center; border-radius: 15px; line-height: 50px; margin-top: 60px; margin-bottom: 60px;">
+        <a style="text-decoration: none; font-weight: bold; color: #EDF0EA; font-size: 20px; display: inline-block; vertical-align: middle;" href="<%= user_session_url %>">
+          <%= t("devise.mailer.email_changed.action") %>
+        </a>
+      </div>
+    </div>
+  </body>
+</html>
