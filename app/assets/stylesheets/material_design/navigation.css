@@ -1,7 +1,8 @@
 .navigation-bar {
   display: flex;
   position: sticky;
-  justify-content: center;
+  justify-content: space-around;
+  align-items: center;
   bottom: 0px;
   height: 80px;
   width: 100%;
@@ -41,7 +42,7 @@
 .navigation-rail__menu {
   display: flex;
   padding: 12px;
-  justify-content: center;
+  justify-content: space-between ;
   align-items: flex-center;
   @media (prefers-color-scheme: light) {
     color: rgb(var(--md-sys-light-on-surface-variant));
@@ -133,6 +134,26 @@
   }
   @media (prefers-color-scheme: dark) {
     color: rgb(var(--md-sys-dark-on-secondary-container));
+  }
+}
+
+.top-app-bar {
+  display: flex;
+  position: sticky;
+  top: 0px;
+  justify-content: space-between;
+  align-items: center;
+  height: 64px;
+  width: 100%;
+  padding: 0 16px;
+  @media (prefers-color-scheme: light) {
+    background: rgb(var(--md-sys-light-surface-container));
+  }
+  @media (prefers-color-scheme: dark) {
+    background: rgb(var(--md-sys-dark-surface-container));
+  }
+  @media (min-width: 840px) {
+    display: none;
   }
 }
 

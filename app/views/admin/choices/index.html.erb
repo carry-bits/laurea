@@ -2,7 +2,7 @@
   <div class="grid gap-4">
     <%= turbo_frame_tag "new_choice" do %>
       <div class="w-full flex justify-end space-y-4">
-        <%= link_to "+ Resposta", new_admin_question_choice_path(@question), class: "button button--filled", data: {turbo_frame: "new_choice"} %>
+        <%= link_to "+ Alternativa", new_admin_question_choice_path(@question), class: "button button--filled", data: {turbo_frame: "new_choice"} %>
       </div>
     <% end %>
 
