@@ -1,4 +1,5 @@
 .navigation-bar {
+  z-index: 20;
   display: flex;
   position: sticky;
   justify-content: space-around;
@@ -138,6 +139,7 @@
 }
 
 .top-app-bar {
+  z-index: 20;
   display: flex;
   position: sticky;
   top: 0px;
