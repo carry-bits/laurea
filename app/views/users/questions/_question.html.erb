@@ -13,7 +13,7 @@
       <% question.tags.each do |tag| %>
         <div class="bg-light-secondary-fixed-dim dark:bg-dark-secondary-fixed-dim text-light-on-secondary-fixed-variant dark:text-dark-on-secondary-fixed-variant rounded-lg py-2 pl-3 pr-4 flex w-fit text-sm font-medium space-x-2">
           <% if tag.key == "subject" %>
-            <%= t("subjects.#{tag.value}") %>
+            <%= t("activerecord.attributes.tag/value.#{tag.value}") %>
           <% else %>
             <%= tag.value %>
           <% end %>
