@@ -231,6 +231,10 @@ pt-BR:
   pages:
     home:
       logout: Sair
+    terms_of_use:
+      terms_and_conditions: Termos & Condições
+    privacy_policy:
+      privacy_policy: Política de Privacidade
   subjects:
     art: Arte
     biology: Biologia
