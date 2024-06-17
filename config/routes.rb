@@ -11,6 +11,8 @@ Rails.application.routes.draw do
   }
 
   root "pages#home"
+  get "/terms_of_use", to: "pages#terms_of_use"
+  get "/privacy_policy", to: "pages#privacy_policy"
 
   namespace :admin do
     resources :questions do
@@ -23,7 +25,6 @@ Rails.application.routes.draw do
     resources :questions, only: [:index, :show] do
       resources :submissions
     end
-
     get "/profile", to: "profiles#profile"
   end
 
