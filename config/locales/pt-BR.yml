@@ -177,16 +177,20 @@ pt-BR:
         art: Arte
         biology: Biologia
         chemistry: Química
+        enem: ENEM
         english: Inglês
+        fuvest: FUVEST
         geography: Geografia
         history: História
         literature: Literatura
+        math: Matemática
         philosophy: Filosofia
         physics: Física
         portuguese: Português
         sociology: Sociologia
         spanish: Espanhol
-        math: Matemática
+        ufpr: UFPR
+        uel: UEL
       user:
         current_password: Senha atual
         email: E-mail
