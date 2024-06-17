@@ -180,6 +180,31 @@ pt-BR:
       update: Salvar alterações
   activerecord:
     attributes:
+      choice:
+        identifier: Identificador
+        Score: Score
+        content: Conteúdo
+      question:
+        content: Conteúdo
+        title: Título
+      tag/value:
+        art: Arte
+        biology: Biologia
+        chemistry: Química
+        enem: ENEM
+        english: Inglês
+        fuvest: FUVEST
+        geography: Geografia
+        history: História
+        literature: Literatura
+        math: Matemática
+        philosophy: Filosofia
+        physics: Física
+        portuguese: Português
+        sociology: Sociologia
+        spanish: Espanhol
+        ufpr: UFPR
+        uel: UEL
       user:
         current_password: Senha atual
         email: E-mail
@@ -187,13 +212,6 @@ pt-BR:
         new_password: Nova senha
         password: Senha
         password_confirmation: Confirmação de senha
-      question:
-        content: Conteúdo
-        title: Título
-      choice:
-        identifier: Identificador
-        Score: Score
-        content: Conteúdo
     models:
       question:
         one: Questão
@@ -245,17 +263,3 @@ pt-BR:
   pages:
     home:
       logout: Sair
-  subjects:
-    art: Arte
-    biology: Biologia
-    chemistry: Química
-    english: Inglês
-    geography: Geografia
-    history: História
-    literature: Literatura
-    philosophy: Filosofia
-    physics: Física
-    portuguese: Português
-    sociology: Sociologia
-    spanish: Espanhol
-    math: Matemática
