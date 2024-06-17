@@ -24,7 +24,7 @@ class Users::PasswordsController < Devise::PasswordsController
   protected
 
   def after_resetting_password_path_for(resource)
-    super(resource)
+    users_questions_path
   end
 
   # The path used after sending reset password instructions
