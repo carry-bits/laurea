@@ -1,5 +1,5 @@
-<div class="w-screen h-screen md:overflow-hidden background">
-  <div class="md:flex overflow-y-scroll overflow-x-hidden gap-6 h-full w-full">
+<div class="w-screen h-fit md:h-screen overflow-hidden background">
+  <div class="md:flex md:overflow-y-auto overflow-hidden gap-6 h-full w-full">
     <div class="h-fit md:min-h-screen md:w-2/3 p-6 md:pr-0 space-y-6">
       <% if params[:submission_id] %>
         <%= render "users/submissions/result", submission: @submission, question: @question, selected: @selected, correct: @correct %>

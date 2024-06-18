@@ -41,7 +41,7 @@
     <div class="grid gap-4">
       <% question.choices.each do |choice| %>
         <div class="flex p-2.5 rounded-lg <%= selected == choice.identifier ? "dark:bg-dark-secondary-container/60  bg-light-secondary-container" : "" %>">
-          <div class="h-7 w-7 bg-light-primary dark:bg-dark-primary rounded-full text-sm text-light-on-primary dark:text-dark-on-primary flex items-center justify-center mr-2">
+          <div class="h-7 w-7 bg-light-primary dark:bg-dark-primary rounded-full text-sm text-light-on-primary dark:text-dark-on-primary flex items-center justify-center mr-2 shrink-0">
             <%= choice.identifier %>
           </div>
           <p class="ml-2">
