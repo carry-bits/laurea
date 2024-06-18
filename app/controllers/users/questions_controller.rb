@@ -11,7 +11,7 @@ module Users
                                        .filter_by_status(current_user.id, filter_params[:status])
                                        .joins("INNER JOIN tags year_tags ON year_tags.taggable_id = questions.id AND year_tags.taggable_type = 'Question' AND year_tags.key = 'year'")
                                        .joins("INNER JOIN tags exam_tags ON exam_tags.taggable_id = questions.id AND exam_tags.taggable_type = 'Question' AND exam_tags.key = 'exam'")
-                                       .order(("year_tags.value DESC"))
+                                       .order("year_tags.value DESC")
                                        .order("exam_tags.value ASC")
                                        .order(:title),
                                        page: params[:page])
