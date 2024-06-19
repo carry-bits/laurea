@@ -12,7 +12,7 @@
     <div class="flex gap-4 flex-wrap">
       <% question.tags.each do |tag| %>
         <div class="bg-light-secondary-fixed-dim dark:bg-dark-secondary-fixed-dim text-light-on-secondary-fixed-variant dark:text-dark-on-secondary-fixed-variant rounded-lg py-2 pl-3 pr-4 flex w-fit text-sm font-medium space-x-2">
-          <%= tag.value %>
+          <%= t("activerecord.attributes.tag/value.#{tag.value}") %>
         </div>
       <% end %>
     </div>

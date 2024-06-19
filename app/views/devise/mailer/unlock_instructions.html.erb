@@ -1,7 +1,36 @@
-<p>Hello <%= @resource.email %>!</p>
-
-<p>Your account has been locked due to an excessive number of unsuccessful sign in attempts.</p>
-
-<p>Click the link below to unlock your account:</p>
-
-<p><%= link_to 'Unlock my account', unlock_url(@resource, unlock_token: @token) %></p>
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta content="text/html; charset=UTF-8" http-equiv="Content-Type" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto">
+    <style>
+      body {
+        font-family: "Roboto", serif;
+      }
+    </style>
+  </head>
+  <body>
+    <div style="background-color: white; width: 560px; text-align: left; padding: 30px">
+      <div style="display: flex; flex-direction: column; text-align: left;">
+        <span>
+          <%= image_tag "https://laurea-public.s3.amazonaws.com/images/logo_laurea_png.png", style: "width: 67px; height: 48px;" %>
+        </span>
+        <p style="color: #3B4D20; font-size: 18px; margin-top: 2px;">Laurea.io</p>
+      </div>
+        <h1 style="font-size: 30px; color: #323232; margin-bottom: 30px;"><%= t("devise.mailer.reset_password_instructions.greeting", recipient: @user.full_name.split.first) %></h1>
+      <div style="color: #323232; font-size: 20px; text-align: left;">
+        <p><%= t("devise.mailer.unlock_instructions.message") %></p>
+        <p style="margin-top: 40px;"><%= t("devise.mailer.unlock_instructions.supporting_text") %></p>
+        <p style="margin-top: 40px;"><%= t("devise.mailer.unlock_instructions.hashtag") %></p>
+      </div>
+      <div style="margin: 40px auto 60px auto; background-color: #4E662A; height: 60px; width: 299px; text-align: center; border-radius: 30px; line-height: 60px; margin-top: 60px; margin-bottom: 60px;">
+        <a style="text-decoration: none; font-weight: bold; color: #EDF0EA; font-size: 20px; display: inline-block; vertical-align: middle;" href="<%= unlock_url(@resource, unlock_token: @token) %>">
+          <%= t("devise.mailer.unlock_instructions.action") %>
+        </a>
+      </div>
+			<p style="font-size: 10px; color: #757373;">
+        <%= t("devise.mailer.unlock_instructions.footnote") %>
+      </p>
+    </div>
+  </body>
+</html>

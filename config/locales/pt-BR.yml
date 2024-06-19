@@ -21,31 +21,45 @@ pt-BR:
     mailer:
       confirmation_instructions:
         action: Confirmar minha conta
-        greeting: Olá %{recipient}!
-        instruction: "Você pode confirmar sua conta através do link abaixo:"
+        footnote: "Caso não consiga clicar no botão acima, copie este link e cole no seu navegador: https://laurea.io/users/confirmation?confirmation_token=token"
+        greeting: Boas-vindas à Laurea.io, %{recipient}!
+        instruction: Ficamos muito felizes que vamos poder te ajudar a arrasar nos estudos para o vestibular.😍
+        supporting_text: Falta pouco para você começar!
+        text_for_button: "Para confirmar sua conta, clique no link abaixo:"
         subject: Instruções de confirmação
       email_changed:
-        greeting: Olá %{recipient}!
-        message: Estamos entrando em contato para notificá-lo de que seu e-mail está sendo alterado para %{email}.
-        message_unconfirmed: Estamos entrando em contato para notificá-lo de que seu e-mail está sendo alterado para %{email}.
+        action: Ir para o Laurea.io
+        final_message: Caso tenha sido, bora estudar! 🤓
+        greeting: Oie, %{recipient}!
+        message: Estamos passando aqui para dizer que seu email mudou para %{email}.
+        message_unconfirmed: Caso não tenha sido você, entre em contato com nosso suporte, enviando um email para suporte@laurea.io.
         subject: E-mail alterado
+        supporting_text: Esperamos que seus estudos estejam indo bem.
       password_change:
+        action: Ir para o Laurea.io
+        final_message: Do contrário, pode ignorar esse email e voltar a focar nos seus estudos! 👨‍🎓
         greeting: Olá %{recipient}!
-        message: Estamos entrando em contato para notificá-lo de que sua senha foi alterada.
+        message: Só viemos avisar que sua senha foi alterada.
+        message_unconfirmed: Caso não tenha sido você, entre em contato com nosso suporte, enviando um email para suporte@laurea.io.
         subject: Senha alterada
+        supporting_text: Esperamos que sua preparação para o vestibular esteja fluindo!
       reset_password_instructions:
-        action: Redefinir minha senha
-        greeting: Olá %{recipient}!
-        instruction: Alguém fez o pedido para redefinir sua senha, e você pode fazer isso clicando no link abaixo.
-        instruction_2: Se você não fez este pedido, por favor ignore este e-mail.
-        instruction_3: Sua senha não será alterada até que você acesse o link acima e crie uma nova.
+        action: Alterar minha senha
+        footnote: "Caso não consiga clicar no botão acima, copie este link e cole no seu navegador: https://laurea.io/users/password/edit?reset_password_token=token"
+        greeting: Oi, %{recipient}!
+        instruction: Alguém pediu um link para mudar sua senha. Se não foi você quem pediu isso, pode ignorar este email.
+        instruction_2: Sua senha só será alterada quando você acessar o link abaixo e criar uma nova.
+        instruction_3: "E lembre-se, esquecer a senha é normal – só não vale esquecer de estudar um pouquinho todos os dias! 🗒️"
         subject: Instruções de redefinição de senha
       unlock_instructions:
         action: Desbloquear minha conta
-        greeting: Olá %{recipient}!
+        footnote: "Caso não consiga clicar no botão acima, copie este link e cole no seu navegador: https://laurea.io/users/unlock?unlock_token=token"
+        greeting: Oie %{recipient}!
+        hashtag: "#partiu estudar! 📚✨"
         instruction: "Clique no link abaixo para desbloquear sua conta:"
-        message: Sua conta foi bloqueada devido ao excessivo número de tentativas acesso inválidas.
+        message: Sua conta foi bloqueada por muitas tentativas de login sem sucesso. Para desbloquear, basta clicar no botão abaixo.
         subject: Instruções de desbloqueio
+        supporting_text: Se precisar de ajuda nos chame em suporte@laurea.io, estamos aqui!
     omniauth_callbacks:
       failure: Não foi possível autorizar de uma conta de %{kind} porque "%{reason}".
       success: Autorizado com sucesso de uma conta de %{kind}.
@@ -166,6 +180,31 @@ pt-BR:
       update: Salvar alterações
   activerecord:
     attributes:
+      choice:
+        identifier: Identificador
+        Score: Score
+        content: Conteúdo
+      question:
+        content: Conteúdo
+        title: Título
+      tag/value:
+        art: Arte
+        biology: Biologia
+        chemistry: Química
+        enem: ENEM
+        english: Inglês
+        fuvest: FUVEST
+        geography: Geografia
+        history: História
+        literature: Literatura
+        math: Matemática
+        philosophy: Filosofia
+        physics: Física
+        portuguese: Português
+        sociology: Sociologia
+        spanish: Espanhol
+        ufpr: UFPR
+        uel: UEL
       user:
         current_password: Senha atual
         email: E-mail
@@ -173,13 +212,6 @@ pt-BR:
         new_password: Nova senha
         password: Senha
         password_confirmation: Confirmação de senha
-      question:
-        content: Conteúdo
-        title: Título
-      choice:
-        identifier: Identificador
-        Score: Score
-        content: Conteúdo
     models:
       question:
         one: Questão
