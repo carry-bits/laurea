@@ -256,9 +256,39 @@ pt-BR:
       terms_update_description: O Laurea.io reserva-se o direito de modificar estes Termos de Uso a qualquer momento. Quaisquer alterações serão publicadas nesta página e, se significativas, notificadas por e-mail. Seu uso continuado do aplicativo após essas alterações constitui aceitação dos novos termos.
       contact: 9. Contato
       contact_description: Para perguntas sobre estes Termos de Uso, entre em contato conosco em suporte@laurea.io.
-
+      last_update: "Última atualização:"
     privacy_policy:
       privacy_policy: Política de Privacidade
+      intro: O Laurea.io é um aplicativo desenvolvido pela Carry Bits focado em estudos para aprovação no vestibular. Valorizamos a privacidade dos nossos usuários e estamos comprometidos em proteger as informações pessoais coletadas. Esta Política de Privacidade explica como coletamos, usamos, compartilhamos e protegemos seus dados pessoais. Ao utilizar o nosso serviço, você concorda com os termos descritos nesta política.
+      collected_info: 1. Informações coletadas
+      collected_personal_info: "Dados Pessoais:"
+      collected_personal_info_description: Coletamos seu e-mail, nome completo e senha quando você se cadastra. Se utilizar o Google para cadastro, coletamos as informações do seu perfil Google necessárias para o login.
+      collected_navigation_data: "Dados de navegação:"
+      collected_navigation_data_description: Utilizamos cookies para guardar a sessão do usuário e melhorar a experiência de navegação no nosso aplicativo.
+      collected_use_data: "Informações de uso:"
+      collected_use_data_description: Coletamos informações sobre seu uso do aplicativo, incluindo suas respostas às questões e seu progresso.
+      collected_payment_data: "Informações de pagamento:"
+      collected_payment_data_description: Coletamos informações de pagamento através do Stripe para processar transações.
+      info_use: 2. Como usamos suas informações
+      info_use_services: "Fornecimento de serviços:"
+      info_use_services_description: Utilizamos suas informações para fornecer e melhorar nossos serviços, personalizar sua experiência e responder às suas solicitações.
+      info_use_comunication: "Comunicação:"
+      info_use_comunication_description: Podemos utilizar seu e-mail para enviar notificações sobre sua conta, atualizações de serviços e outras informações relevantes.
+      info_use_security: "Segurança:"
+      info_use_security_description: Utilizamos suas informações para proteger a segurança e integridade do nosso aplicativo.
+      info_sharing: 3. Compartilhamento de informações
+      info_sharing_description: Não compartilhamos suas informações pessoais com terceiros, exceto conforme necessário para fornecer nossos serviços (por exemplo, com o Stripe para processamento de pagamentos) ou conforme exigido por lei.
+      data_security: 4. Segurança de dados
+      data_security_description: Implementamos medidas de segurança para proteger suas informações pessoais. No entanto, nenhuma transmissão de dados pela internet é completamente segura, e não podemos garantir a segurança absoluta de suas informações.
+      data_retention: 5. Retenção de dados
+      data_retention_description: Retemos suas informações pessoais pelo tempo necessário para fornecer nossos serviços ou conforme exigido por lei.
+      your_rights: 6. Seus direitos
+      your_rights_description: Você tem o direito de acessar, corrigir, atualizar ou excluir suas informações pessoais. Para exercer esses direitos, entre em contato conosco em suporte@laurea.io.
+      privacy_policy_update: 7. Alterações nesta Política de Privacidade
+      privacy_policy_update_description: Podemos atualizar nossa Política de Privacidade de tempos em tempos. Publicaremos quaisquer alterações nesta página e, se significativas, notificaremos por e-mail.
+      contact: 8. Contato
+      contact_description: Para perguntas sobre esta Política de Privacidade, entre em contato conosco em suporte@laurea.io.
+      last_update: "Última atualização:"
   subjects:
     art: Arte
     biology: Biologia
