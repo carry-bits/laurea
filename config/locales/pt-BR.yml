@@ -233,6 +233,30 @@ pt-BR:
       logout: Sair
     terms_of_use:
       terms_and_conditions: Termos & Condições
+      intro: "Bem-vindo ao Laurea.io, um aplicativo desenvolvido pela Carry Bits. Estes Termos e Condições regem o uso do nosso aplicativo. Ao acessar e utilizar nosso serviço, você concorda com os termos abaixo:"
+      terms_acceptance: 1. Aceitação dos termos
+      terms_acceptance_description: Ao utilizar o aplicativo Laurea.io, você concorda em cumprir e ser regido por estes Termos e Condições. Caso não concorde com qualquer parte destes termos, não utilize o nosso serviço.
+      app_use: 2. Uso do aplicativo
+      app_use_description: Laurea.io oferece um banco de questões de exames de universidades públicas e ENEM para auxiliar nos estudos e na preparação para vestibulares. O uso do aplicativo é para fins educacionais pessoais e não comerciais. Você concorda em não reproduzir, duplicar, copiar, vender, revender ou explorar qualquer parte do aplicativo sem nossa permissão expressa por escrito.
+      eligibility: 3. Eligibilidade
+      eligibility_description: O Laurea.io é destinado a pessoas com 14 anos ou mais. Ao se cadastrar, você declara ter pelo menos 14 anos de idade.
+      sign_up: 4. Cadastro e conta
+      sign_up_description: Para acessar os recursos do Laurea.io, você deve criar uma conta fornecendo um endereço de e-mail válido, uma senha e seu nome completo. Você também pode se cadastrar utilizando sua conta Google. Você é responsável por manter a confidencialidade de sua conta e senha. assim como por todas as atividades que ocorrem sob sua conta. Notificações de segurança serão enviadas em casos de tentativas incorretas de login e troca de senha.
+      payment:
+      payment_description: Os pagamentos pelo serviços são processados pelo Stripe. Ao fornecer suas informações de pagamento, você autoriza o Laurea.io e o Stripe a processar transações conforme necessário para o serviço. Reembolsos serão tratados caso a caso, de acordo com a política de reembolso da empresa.
+      termination: 5. Rescisão
+      termination_description: Podemos rescindir ou suspender sua conta e acesso ao aplicativo a nosso critério, sem aviso prévio, por qualquer motivo, incluindo, mas não se limitando a, violação destes Termos de Uso.
+      privacy_policy: 6. Política de Privacidade
+      privacy_policy_description_part_one: Nossa Política de Privacidade, que descreve como coletamos, usamos e protegemos suas informações, está disponível
+      here: aqui
+      privacy_policy_description_part_two: e é parte integrante destes Termos de Uso.
+      limitation_of_liability: 7. Limitação de responsabilidade
+      limitation_of_liability_description: O Laurea.io não será responsável por quaisquer danos indiretos, incidentais, especiais, consequenciais ou punitivos, incluindo, sem limitação, perda de lucros, dados, uso, fundo de comércio ou outras perdas intangíveis, resultantes de seu acesso ou uso ou incapacidade de acessar ou usar o aplicativo.
+      terms_update: 8. Alterações nos termos
+      terms_update_description: O Laurea.io reserva-se o direito de modificar estes Termos de Uso a qualquer momento. Quaisquer alterações serão publicadas nesta página e, se significativas, notificadas por e-mail. Seu uso continuado do aplicativo após essas alterações constitui aceitação dos novos termos.
+      contact: 9. Contato
+      contact_description: Para perguntas sobre estes Termos de Uso, entre em contato conosco em suporte@laurea.io.
+
     privacy_policy:
       privacy_policy: Política de Privacidade
   subjects:
