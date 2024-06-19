@@ -1,11 +1,17 @@
 <%= link_to users_question_path(question) do %>
   <div class="card--elevated px-6 py-4 space-y-4">
-    <div class="space-y-2">
+    <div class="flex justify-between text-light-primary dark:text-dark-primary">
       <p class="font-medium text-base">
         <%= question.title %>
       </p>
-      <hr class="border-light-outline-variant dark:border-dark-outline-variant">
+      <% case question.status(current_user.id) %>
+      <% when "solved" %>
+        <%= render "material_design/icons/icon", locals: { size: 24, icon: "check_circle" } %>
+      <% when "attempted" %>
+        <%= render "material_design/icons/icon", locals: { size: 24, icon: "history" } %>
+      <% end %>
     </div>
+    <hr class="border-light-outline-variant dark:border-dark-outline-variant">
     <div class="line-clamp-3">
       <%= question.content %>
     </div>

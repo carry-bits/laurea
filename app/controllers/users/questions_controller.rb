@@ -4,6 +4,7 @@ module Users
 
     def index
       @pagy, @questions = pagy(Question.joins(:rich_text_content).distinct
+                                       .includes(:submissions)
                                        .search_by(filter_params[:query])
                                        .filter_by_year(filter_params[:year])
                                        .filter_by_exam(filter_params[:exam])

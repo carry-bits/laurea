@@ -1,4 +1,6 @@
 class Question < ApplicationRecord
+  enum :status, [ :solved, :attempted, :to_do ]
+
   validates :content, :title, presence: true
 
   has_rich_text :content
@@ -16,8 +18,8 @@ class Question < ApplicationRecord
                                      .where("year_tags.key = 'year' AND year_tags.value = ?", year) if year.present? }
   scope :filter_by_status, ->(user_id, status) {
     case status
-    when "solved" 
-      solved_by(user_id) 
+    when "solved"
+      solved_by(user_id)
     when "attempted"
       attempted_by(user_id)
     when "to_do"
@@ -30,4 +32,14 @@ class Question < ApplicationRecord
   scope :not_submited_by, -> (user_id) { left_outer_joins(:submissions)
                                          .where('submissions.user_id IS NULL OR submissions.user_id != ?', user_id)
                                          .where.not(id: Submission.select(:question_id).where(user_id: user_id)) }
+
+  def status(user)
+    if self.submissions.where(user_id: user).joins(:choices).where(choices: { score: 1 }).any?
+      "solved"
+    elsif self.submissions.where(user_id: user).joins(:choices).where(choices: { score: 0 }).any?
+      "attempted"
+    else
+      "to_do"
+    end
+  end
 end
