@@ -40,7 +40,7 @@ class Question < ApplicationRecord
                                                 ELSE 'to_do'
                                               END AS status
                                               SQL
-                                                .joins(<<-SQL)
+                                              .joins(<<-SQL)
                                                 LEFT JOIN submissions ON questions.id = submissions.question_id AND submissions.user_id = #{sanitize_sql(user_id)}
                                                 LEFT JOIN choices_submissions ON submissions.id = choices_submissions.submission_id
                                                 LEFT JOIN choices ON choices_submissions.choice_id = choices.id
