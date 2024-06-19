@@ -12,55 +12,13 @@
     <%= stylesheet_link_tag "pagy", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
-  <body class="h-screen overflow-hidden pt-16 pb-20 md:p-0">
-    <%= render "shared/top_app_bar/top_app_bar" %>
-    <%= render "shared/navigation_bar/navigation_bar", locals: {
-      sections: [
-        {
-          nav_items: [
-            {
-              icon: "quiz",
-              label: "Questões",
-              active: true,
-              href: "/users/questions"
-            },
-            {
-              icon: "assignment",
-              label: "Simulados",
-              active: false,
-              href: "/users/simulations"
-            },
-            {
-              icon: "hiking",
-              label: "Desafios",
-              active: false,
-              href: "/users/challenges"
-            }
-          ]
-        }
-      ]
-    } %>
-    <main class="h-full overflow-y-auto overflow-x-hidden md:overflow-y-hidden md:flex">
-      <%= render "navigation/navigation_rail", locals: {
-        logo: {
-          src: "https://cdn-icons-png.flaticon.com/512/362/362599.png"
-        },
-        alignment: "top",
-        bottom_action: {
-          icon: "logout",
-          label: "Sair",
-          href: "/users/sign_out",
-          method: "delete"
-        },
+  <body>
+    <main class="background h-screen overflow-hidden pt-16 pb-20 md:p-0">
+      <%= render "shared/top_app_bar/top_app_bar" %>
+      <%= render "shared/navigation_bar/navigation_bar", locals: {
         sections: [
           {
             nav_items: [
-              {
-                icon: "space_dashboard",
-                label: "Perfil",
-                active: false,
-                href: "/users/profile"
-              },
               {
                 icon: "quiz",
                 label: "Questões",
@@ -83,15 +41,59 @@
           }
         ]
       } %>
-      <div data-controller="flash" data-flash-target="snackbar" class="fixed z-50 right-6 bottom-4 md:bottom-6 space-y-2 lg:w-fit lg:max-w-[50%]">
-        <% if notice.present? %>
-          <p class="snackbar--notice"><%= notice %></p>
-        <% end %>
-        <% if alert.present? %>
-          <p class="snackbar--alert"><%= alert %></p>
-        <% end %>
+      <div class="h-full overflow-y-auto overflow-x-hidden md:overflow-y-hidden md:flex">
+        <%= render "navigation/navigation_rail", locals: {
+          logo: {
+            src: "https://cdn-icons-png.flaticon.com/512/362/362599.png"
+          },
+          alignment: "top",
+          bottom_action: {
+            icon: "logout",
+            label: "Sair",
+            href: "/users/sign_out",
+            method: "delete"
+          },
+          sections: [
+            {
+              nav_items: [
+                {
+                  icon: "space_dashboard",
+                  label: "Perfil",
+                  active: false,
+                  href: "/users/profile"
+                },
+                {
+                  icon: "quiz",
+                  label: "Questões",
+                  active: true,
+                  href: "/users/questions"
+                },
+                {
+                  icon: "assignment",
+                  label: "Simulados",
+                  active: false,
+                  href: "/users/simulations"
+                },
+                {
+                  icon: "hiking",
+                  label: "Desafios",
+                  active: false,
+                  href: "/users/challenges"
+                }
+              ]
+            }
+          ]
+        } %>
+        <div data-controller="flash" data-flash-target="snackbar" class="fixed z-50 right-6 bottom-4 md:bottom-6 space-y-2 lg:w-fit lg:max-w-[50%]">
+          <% if notice.present? %>
+            <p class="snackbar--notice"><%= notice %></p>
+          <% end %>
+          <% if alert.present? %>
+            <p class="snackbar--alert"><%= alert %></p>
+          <% end %>
+        </div>
+        <%= yield %>
       </div>
-      <%= yield %>
     </main>
   </body>
 </html>
