@@ -31,13 +31,19 @@ class Question < ApplicationRecord
                                          .where('submissions.user_id IS NULL OR submissions.user_id != ?', user_id)
                                          .where.not(id: Submission.select(:question_id).where(user_id: user_id)) }
 
-  def status(user)
-    if self.submissions.where(user_id: user).joins(:choices).where(choices: { score: 1 }).any?
-      "solved"
-    elsif self.submissions.where(user_id: user).joins(:choices).where(choices: { score: 0 }).any?
-      "attempted"
-    else
-      "to_do"
-    end
-  end
+  scope :with_status, -> (user_id) { select(<<-SQL)
+                                              questions.id,
+                                              questions.title,
+                                              CASE
+                                                WHEN MAX(choices.score) = 1 THEN 'solved'
+                                                WHEN MAX(choices.score) = 0 THEN 'attempted'
+                                                ELSE 'to_do'
+                                              END AS status
+                                              SQL
+                                                .joins(<<-SQL)
+                                                LEFT JOIN submissions ON questions.id = submissions.question_id AND submissions.user_id = #{sanitize_sql(user_id)}
+                                                LEFT JOIN choices_submissions ON submissions.id = choices_submissions.submission_id
+                                                LEFT JOIN choices ON choices_submissions.choice_id = choices.id
+                                              SQL
+                                              .group('questions.id, questions.title') }
 end

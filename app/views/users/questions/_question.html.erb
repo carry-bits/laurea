@@ -4,7 +4,7 @@
       <p class="font-medium text-base">
         <%= question.title %>
       </p>
-      <% case question.status(current_user.id) %>
+      <% case question.status %>
       <% when "solved" %>
         <%= render "material_design/icons/icon", locals: { size: 24, icon: "check_circle" } %>
       <% when "attempted" %>
