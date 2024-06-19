@@ -1,6 +1,4 @@
 class Question < ApplicationRecord
-  enum :status, [ :solved, :attempted, :to_do ]
-
   validates :content, :title, presence: true
 
   has_rich_text :content
