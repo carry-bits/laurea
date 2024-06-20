@@ -19,8 +19,8 @@ class Rank
         )
         SELECT * FROM ranked_scores
       SQL
-    
-      query += " WHERE user_id = #{user_id}" if user_id
-      ActiveRecord::Base.connection.execute(query)
+
+    query += " WHERE user_id = #{user_id}" if user_id
+    ActiveRecord::Base.connection.execute(query)
   end
 end
