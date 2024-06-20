@@ -1,0 +1,31 @@
+<div class="group w-8 h-8">
+  <div class="absolute top-0 z-20 bg-stone-950/60 h-screen w-screen hidden group-has-[:checked]:block"></div>
+  <input type="checkbox" id="drawer-toggle" class="hidden">
+  <label for="drawer-toggle" class="absolute top-0 left-0 p-4 transition-all duration-500 cursor-pointer z-30 group-has-[:checked]:left-[80%] group-has-[:checked]:-ml-16">
+    <div class="flex items-center justify-center w-8 h-8">
+      <div class="absolute w-[22px] h-[3px] bg-light-primary dark:bg-dark-primary transition-transform duration-500 transform rounded -translate-y-2 group-has-[:checked]:rotate-45 group-has-[:checked]:translate-y-0"></div>
+      <div class="absolute w-[22px] h-[3px] bg-light-primary dark:bg-dark-primary transition-opacity duration-500 transform rounded  group-has-[:checked]:opacity-0"></div>
+      <div class="absolute w-[22px] h-[3px] bg-light-primary dark:bg-dark-primary transition-transform duration-500 transform rounded translate-y-2 group-has-[:checked]:-rotate-45 group-has-[:checked]:translate-y-0"></div>
+    </div>
+  </label>
+  <div class="fixed top-0 left-0 z-20 w-[80%] h-full transition-all duration-500 transform -translate-x-full background group-has-[:checked]:translate-x-0 pt-12">
+    <div class="px-3 py-4">
+      <% locals[:sections].each do |section| %>
+        <% section[:nav_items].each do |nav_item| %>
+          <%= render "shared/navigation_drawer/nav_item", locals: { nav_item: nav_item } %>
+        <% end %>
+      <% end %>
+      
+      <hr class="border-light-outline-variant dark:border-dark-outline-variant m-4">
+      
+      <%= button_to destroy_user_session_path, method: "delete", target: "_top" do %>
+        <div class="navigation-drawer__nav-item">
+        <%= render "material_design/icons/icon", locals: { size: 24, icon: "logout" } %>
+        <p class="typography__label-medium text-center">
+        Sair
+        </p>
+        </div>
+        <% end %>
+        </div>
+  </div>
+</div>

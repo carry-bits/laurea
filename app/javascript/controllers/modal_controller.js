@@ -11,11 +11,13 @@ export default class extends Controller {
   clickOutside() {
     this.closeModal();
   }
-  openModal() {
+  openModal(event) {
+    event.preventDefault;
     this.overlayTarget.classList.remove("hidden");
   }
 
-  closeModal() {
+  closeModal(event) {
+    event.preventDefault;
     this.overlayTarget.classList.add("hidden");
   }
 }
