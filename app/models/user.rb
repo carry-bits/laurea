@@ -8,6 +8,7 @@ class User < ApplicationRecord
 
   has_many :submissions, dependent: :destroy
 
+  after_create :create_stripe_customer
   after_create :notify_creation
 
   def admin?
@@ -70,6 +71,10 @@ class User < ApplicationRecord
   end
 
   private
+
+  def create_stripe_customer
+    Stripe::Customer.create(email: email)
+  end
 
   def notify_creation
     if Rails.env.production?

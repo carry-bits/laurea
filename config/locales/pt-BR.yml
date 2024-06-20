@@ -180,6 +180,9 @@ pt-BR:
       update: Salvar alterações
   activerecord:
     attributes:
+      checkout/recurring/interval:
+        month: mês
+        year: ano
       choice:
         identifier: Identificador
         Score: Score

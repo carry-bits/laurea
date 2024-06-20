@@ -11,8 +11,8 @@ Rails.application.routes.draw do
   }
 
   root "pages#home"
-  get "/terms_of_use", to: "pages#terms_of_use"
-  get "/privacy_policy", to: "pages#privacy_policy"
+  get "terms_of_use", to: "pages#terms_of_use"
+  get "privacy_policy", to: "pages#privacy_policy"
 
   namespace :admin do
     resources :questions do
@@ -22,11 +22,17 @@ Rails.application.routes.draw do
   end
 
   namespace :users do
+    resources :billing_portals, only: :index
+    resources :checkouts, only: [:index, :create]
+    get "profile", to: "profiles#profile"
     resources :questions, only: [:index, :show] do
       resources :submissions
     end
-    get "/profile", to: "profiles#profile"
   end
 
   devise_for :users, only: :omniauth_callbacks, controllers: { omniauth_callbacks: "users/omniauth_callbacks" }
+
+  namespace :stripe do
+    resources :webhooks, only: :create
+  end
 end
