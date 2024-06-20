@@ -1,0 +1,141 @@
+<% content_for :fonts do %>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jaldi:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+<% end %>
+
+<div class="jaldi-bold bg-[#fdfffc]">
+  <%= render "navbar" %>
+  <div class="p-4 md:px-16 md:py-9">
+    <div class="mb-4 md:mb-12 space-y-3 md:space-y-5">
+      <p class="roboto-regular text-light-primary text-2xl md:text-5xl">
+        <%= t ".privacy_policy" %>
+      </p>
+      <hr class="border-[#B4D088]">
+    </div>
+
+    <div class="flex xl:flex-row flex-col gap-14 xl:items-center">
+      <div class="roboto-regular text-base md:text-lg space-y-9 text-[#323232]">
+        <p>
+          <%= t ".intro" %>
+        </p>
+
+        <div class="space-y-2">
+          <h2 class="font-semibold">
+            <%= t ".collected_info" %>
+          </h2>
+          <p>
+            <span class="font-semibold">
+              <%= t ".collected_personal_info" %>
+              </span>
+              <%= t ".collected_personal_info_description" %>
+          </p>
+          <p>
+            <span class="font-semibold">
+              <%= t ".collected_navigation_data" %>
+              </span>
+              <%= t ".collected_navigation_data_description" %>
+          </p>
+          <p>
+            <span class="font-semibold">
+              <%= t ".collected_use_data" %>
+              </span>
+              <%= t ".collected_use_data_description" %>
+          </p>
+          <p>
+            <span class="font-semibold">
+              <%= t ".collected_payment_data" %>
+              </span>
+              <%= t ".collected_payment_data_description" %>
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="font-semibold">
+            <%= t ".info_use" %>
+          </h2>
+          <p>
+            <span class="font-semibold">
+              <%= t ".info_use_services" %>
+              </span>
+              <%= t ".info_use_services_description" %>
+          </p>
+          <p>
+            <span class="font-semibold">
+              <%= t ".info_use_comunication" %>
+              </span>
+              <%= t ".info_use_comunication_description" %>
+          </p>
+          <p>
+            <span class="font-semibold">
+              <%= t ".info_use_security" %>
+              </span>
+              <%= t ".info_use_security_description" %>
+          </p>
+        </div>
+
+      <div class="space-y-2">
+        <h2 class="font-semibold">
+          <%= t ".info_sharing" %>
+        </h2>
+        <p>
+          <%= t ".info_sharing_description" %>
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="font-semibold">
+          <%= t ".data_security" %>
+        </h2>
+        <p>
+          <%= t ".data_security_description" %>
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="font-semibold">
+          <%= t ".data_retention" %>
+        </h2>
+        <p>
+          <%= t ".data_retention_description" %>
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="font-semibold">
+          <%= t ".your_rights" %>
+        </h2>
+        <p>
+          <%= t ".your_rights_description" %>
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="font-semibold">
+          <%= t ".privacy_policy_update" %>
+        </h2>
+        <p>
+          <%= t ".privacy_policy_update_description" %>
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="font-semibold">
+          <%= t ".contact" %>
+        </h2>
+        <p>
+          <%= t ".contact_description" %>
+        </p>
+      </div>
+
+      <div class="font-semibold">
+        <%= t ".last_update" %> 19/06/2024
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <%= render "footer" %>
+</div>
