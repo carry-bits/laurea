@@ -1,5 +1,5 @@
 <footer class="flex flex-col justify-center bg-[#323232] p-8 text-[#FDFFFC]">
-  <div class="space-y-6 sm:space-y-0 sm:flex w-full justify-between roboto-regular text-xs">
+  <div id="footer" class="space-y-6 sm:space-y-0 sm:flex w-full justify-between roboto-regular text-xs">
     <div class="flex flex-col gap-4 w-full items-center sm:items-start">
       <div class="flex gap-1 items-center text-white">
         <%= image_tag "https://laurea-public.s3.amazonaws.com/images/logo_laurea_white.svg" %>
@@ -64,8 +64,8 @@
         <p class="roboto-bold text-sm">
           Jurídico
         </p>
-        <%= link_to "Termos & Condições", "#" %>
-        <%= link_to "Política de privacidade", "#" %>
+        <%= link_to "Termos & Condições", terms_of_use_path %>
+        <%= link_to "Política de privacidade", privacy_policy_path %>
       </div>
     </div>
   </div>

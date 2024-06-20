@@ -16,8 +16,8 @@ class Question < ApplicationRecord
                                      .where("year_tags.key = 'year' AND year_tags.value = ?", year) if year.present? }
   scope :filter_by_status, ->(user_id, status) {
     case status
-    when "solved" 
-      solved_by(user_id) 
+    when "solved"
+      solved_by(user_id)
     when "attempted"
       attempted_by(user_id)
     when "to_do"
@@ -30,4 +30,22 @@ class Question < ApplicationRecord
   scope :not_submited_by, -> (user_id) { left_outer_joins(:submissions)
                                          .where('submissions.user_id IS NULL OR submissions.user_id != ?', user_id)
                                          .where.not(id: Submission.select(:question_id).where(user_id: user_id)) }
+
+  def self.select_status(user_id)
+    select(<<-SQL)
+            questions.id,
+            questions.title,
+            CASE
+              WHEN MAX(choices.score) = 1 THEN 'solved'
+              WHEN MAX(choices.score) = 0 THEN 'attempted'
+              ELSE 'to_do'
+            END AS status
+            SQL
+            .joins(<<-SQL)
+              LEFT JOIN submissions ON questions.id = submissions.question_id AND submissions.user_id = #{sanitize_sql(user_id)}
+              LEFT JOIN choices_submissions ON submissions.id = choices_submissions.submission_id
+              LEFT JOIN choices ON choices_submissions.choice_id = choices.id
+            SQL
+            .group('questions.id, questions.title')
+  end
 end
