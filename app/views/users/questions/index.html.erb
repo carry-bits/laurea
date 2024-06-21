@@ -21,6 +21,7 @@
         </div>
 
         <div class="flex flex-wrap gap-4 justify-center mt-4">
+          <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "", label: t("activerecord.attributes.tag/value.all"), icon: "filter_alt_off" } %>
           <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "art", label: t("activerecord.attributes.tag/value.art"), icon: "palette" } %>
           <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "biology", label: t("activerecord.attributes.tag/value.biology"), icon: "microbiology" } %>
           <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "spanish", label: t("activerecord.attributes.tag/value.spanish"), icon: "language" } %>
