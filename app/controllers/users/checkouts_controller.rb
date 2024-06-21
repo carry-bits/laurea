@@ -7,7 +7,7 @@ module Users
     def create
       session = Stripe::Checkout::Session.create({
         customer: current_user.stripe_customer_id,
-        mode: 'subscription',
+        mode: "subscription",
         line_items: [{
           quantity: 1,
           price: params[:price_id]
