@@ -16,18 +16,10 @@
     </div>
   <% end %>
 
-  <div class="hidden gap-6 mb-6 md:flex">
-    <%= render "streak" %>
-  </div>
-
-  <div class="flex gap-6 mb-6">
-    <div class="bg-light-surface-container dark:bg-dark-surface-container h-24 w-full flex items-center rounded-xl text-[#FF9900] p-6">
+  <div class="flex sm:space-x-4">
+    <div class="hidden gap-6 mb-6 md:flex">
+      <%= render "streak" %>
     </div>
-
-    <div class="bg-light-surface-container dark:bg-dark-surface-container h-24 w-full flex items-center rounded-xl text-[#FF9900] p-6">
-    </div>
-  </div>
-
-  <div class="bg-light-surface-container dark:bg-dark-surface-container h-80 w-full flex items-center rounded-xl text-[#FF9900] p-6">
+    <%= turbo_frame_tag "rank", src: users_rank_path, class:"bg-light-surface-container dark:bg-dark-surface-container h-20 w-full flex items-center justify-center rounded-xl text-[#FF9900] p-4 gap-2 truncate aria-[busy=true]:dark:bg-stone-600 aria-[busy=true]:bg-stone-200 aria-[busy=true]:animate-pulse" %>
   </div>
 </div>
