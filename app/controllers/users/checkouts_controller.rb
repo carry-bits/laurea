@@ -1,5 +1,5 @@
 module Users
-  class CheckoutsController < Users::ApplicationController
+  class CheckoutsController < ApplicationController
     def index
       @prices = Stripe::Price.list(lookup_keys: [:monthly, :yearly], active: true, expand: ["data.product"]).data.sort_by(&:unit_amount)
     end
@@ -22,11 +22,9 @@ module Users
     private
 
     def authorize_user
-      return if current_user.created_at + 30.days > DateTime.current
-
-      return if Stripe::Entitlements::ActiveEntitlement.list({ customer: current_user.stripe_customer_id })["data"].blank?
-
-      redirect_to users_questions_path
+      if free_trial? || subscribed?
+        redirect_to users_questions_path
+      end
     end
   end
 end

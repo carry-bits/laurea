@@ -8,11 +8,17 @@ module Users
     private
 
     def authorize_user
-      return if current_user.created_at + 30.days > DateTime.current
+      unless free_trial? || subscribed?
+        redirect_to users_checkouts_path
+      end
+    end
 
-      return if Stripe::Entitlements::ActiveEntitlement.list({ customer: current_user.stripe_customer_id })["data"].present?
+    def free_trial?
+      current_user.created_at + 30.days > DateTime.current
+    end
 
-      redirect_to users_checkouts_path
+    def subscribed?
+      Stripe::Entitlements::ActiveEntitlement.list({ customer: current_user.stripe_customer_id })["data"].present?
     end
   end
 end
