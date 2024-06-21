@@ -1,0 +1,47 @@
+<div id="plans" class="flex flex-col items-center py-11 px-4 sm:px-9 xl:px-24 gap-12">
+  <p class="text-xl md:text-4xl roboto-regular text-[#323232]">
+    Seu período de teste grátis chegou ao fim :(
+  </p>
+  <p class="text-md roboto-regular text-[#323232]">
+    Para continuar, selecione um dos planos a seguir:
+  </p>
+  <div class="flex flex-wrap gap-12 justify-center w-full">
+    <div class="flex w-[300px] flex-col justify-between bg-[#F8F9F7] rounded-[56px] shadow-[0_4px_4px_0_rgba(0,0,0,0.25)] p-11 items-center gap-9 text-center text-[#323232]">
+      <div class="flex flex-col gap-8 items-center">
+        <p class="text-2xl roboto-bold">
+          Teste grátis
+        </p>
+        <p class="text-xl roboto-regular">
+          1 mês por nossa conta
+        </p>
+        <p class="text-base roboto-regular">
+          1 assinatura
+        </p>
+      </div>
+      <p class="text-3xl roboto-bold">
+        GRÁTIS
+      </p>
+      <%= button_to "Finalizado", new_user_registration_path, class: "flex w-full justify-center shadow-[0_4px_4px_0_rgba(0,0,0,0.25)] py-3 px-11 bg-[#FEF190] rounded-2xl text-xl text-[#727272] roboto-bold", disabled: true %>
+    </div>
+
+    <% @prices.each do |price| %>
+      <div class="flex w-[300px] flex-col justify-between bg-[#F8F9F7] rounded-[56px] shadow-[0_4px_4px_0_rgba(0,0,0,0.25)] p-11 items-center gap-9 text-center text-[#323232]">
+        <div class="flex flex-col gap-8 items-center">
+          <p class="text-2xl roboto-bold">
+            <%= price.product.name %>
+          </p>
+          <p class="text-xl roboto-regular">
+            <%= price.nickname %>
+          </p>
+          <p class="text-base roboto-regular">
+            1 assinatura
+          </p>
+        </div>
+        <p class="text-3xl roboto-bold">
+          <%= number_to_currency(price.unit_amount / 100, unit: "R$", separator: ",", delimiter: ".") %>/<%= t "activerecord.attributes.checkout/recurring/interval.#{price.recurring.interval}" %>
+        </p>
+        <%= button_to "Continuar", users_checkouts_path(price_id: price.id), class: "flex w-full justify-center shadow-[0_4px_4px_0_rgba(0,0,0,0.25)] py-3 px-11 bg-[#FED100] rounded-2xl text-xl text-[#323232] roboto-bold", data: { turbo: false } %>
+      </div>
+    <% end %>
+  </div>
+</div>
