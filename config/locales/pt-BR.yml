@@ -147,6 +147,7 @@ pt-BR:
         forgot_your_password: Esqueceu sua senha?
         sign_in: Já tem uma conta?
         sign_in_with_provider: Fazer login com o Google
+        sign_up_with_provider: Continuar com o Google
         sign_up: Criar nova conta
       minimum_password_length:
         one: "Mínimo de %{count} caractere"
