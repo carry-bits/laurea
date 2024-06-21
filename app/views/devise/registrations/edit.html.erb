@@ -67,7 +67,10 @@
       </div>
       <div class="flex gap-6 w-full">
         <div class="w-full">
-          <%= button_to t("devise.registrations.edit.delete_account"), registration_path(resource_name), data: { confirm: t("devise.registrations.edit.are_you_sure") }, method: :delete, class: "button button--outlined w-full" %>
+          <%= link_to t("devise.registrations.edit.delete_account"), registration_path(resource_name), data: {
+            turbo_method: :delete,
+            turbo_confirm: "Are you sure?",
+            turbo_frame: "_top"}, class: "button button--outlined w-full" %>
         </div>
         <%= link_to t("devise.registrations.edit.finish_edit"), :back, class: "button button--filled w-full" %>
       </div>
