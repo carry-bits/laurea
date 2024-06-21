@@ -28,6 +28,8 @@ Rails.application.routes.draw do
     resources :questions, only: [:index, :show] do
       resources :submissions
     end
+    get "/profile", to: "profiles#profile"
+    get "/rank", to: "profiles#rank"
   end
 
   devise_for :users, only: :omniauth_callbacks, controllers: { omniauth_callbacks: "users/omniauth_callbacks" }
