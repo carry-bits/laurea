@@ -7,17 +7,18 @@
         <div class="grid md:flex gap-4">
           <div class="relative flex-col w-full">
             <%= form.label :exam, "Instituição", class: "input__label" %>
-            <%= form.select :exam, options_for_select(@exam_tag_values.map { |v| [v.value, v.value] }, selected: params[:exam]), { include_blank: 'Escolha uma instituição' }, class: "input__text", onchange: "this.form.submit();" %>
+            <%= form.select :exam, options_for_select(@exam_tag_values.map { |v| [t("activerecord.attributes.tag/value.#{v.value}"), v.value] }, selected: params[:exam]), { include_blank: 'Escolha uma instituição' }, class: "input__text", onchange: "this.form.submit();" %>
           </div>
 
           <div class="relative flex-col w-full">
             <%= form.label :year, "Ano", class: "input__label" %>
             <%= form.select :year, options_for_select(@year_tag_values.map { |v| [v.value, v.value] }, selected: params[:year]), { include_blank: 'Escolha um ano' }, class: "input__text", onchange: "this.form.submit();" %>
           </div>
+
           <div class="relative flex-col w-full">
-          <%= form.label :status, class: "input__label" %>
-          <%= form.select :status, options_for_select([[t("user.questions.filters.statuses.to_do"), "to_do"], [t("user.questions.filters.statuses.solved"), 'solved'], [t("user.questions.filters.statuses.attempted"), 'attempted']], selected: params[:status]), { include_blank: t("user.questions.filters.statuses.all") }, class: "input__text", onchange: "this.form.submit();" %>
-        </div>
+            <%= form.label :status, class: "input__label" %>
+            <%= form.select :status, options_for_select([[t("user.questions.filters.statuses.to_do"), "to_do"], [t("user.questions.filters.statuses.solved"), 'solved'], [t("user.questions.filters.statuses.attempted"), 'attempted']], selected: params[:status]), { include_blank: t("user.questions.filters.statuses.all") }, class: "input__text", onchange: "this.form.submit();" %>
+          </div>
         </div>
 
         <div class="flex flex-wrap gap-4 justify-center mt-4">

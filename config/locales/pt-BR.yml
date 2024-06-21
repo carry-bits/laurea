@@ -208,8 +208,10 @@ pt-BR:
         portuguese: Português
         sociology: Sociologia
         spanish: Espanhol
-        ufpr: UFPR
         uel: UEL
+        ufpr: UFPR
+        ufrgs: UFRGS
+        unicamp: UNICAMP
       user:
         current_password: Senha atual
         email: E-mail
