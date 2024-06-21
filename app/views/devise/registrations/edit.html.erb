@@ -69,7 +69,7 @@
         <div class="w-full">
           <%= link_to t("devise.registrations.edit.delete_account"), registration_path(resource_name), data: {
             turbo_method: :delete,
-            turbo_confirm: "Are you sure?",
+            turbo_confirm: t("devise.registrations.edit.are_you_sure"),
             turbo_frame: "_top"}, class: "button button--outlined w-full" %>
         </div>
         <%= link_to t("devise.registrations.edit.finish_edit"), :back, class: "button button--filled w-full" %>
