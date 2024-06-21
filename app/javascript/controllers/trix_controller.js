@@ -79,16 +79,6 @@ export default class extends Controller {
       fontSizeEl.classList.add("trix-button", "trix-button--icon-caption");
       fontSizeEl.innerHTML = "F";
 
-      let paragraphEl = document.createElement("button");
-      paragraphEl.setAttribute("type", "button");
-      paragraphEl.setAttribute("data-trix-attribute", "paragraph");
-      paragraphEl.setAttribute("data-trix-key", "p");
-      paragraphEl.setAttribute("tabindex", -1);
-      paragraphEl.setAttribute("title", "paragraph");
-      paragraphEl.classList.add("trix-button", "trix-button--icon-paragraph");
-      paragraphEl.innerHTML = "p";
-      paragraphEl.addEventListener("click", () => this.insertSpaces());
-
       Trix.config.textAttributes.underline = {
         tagName: "u",
         style: { textDecoration: "underline" },
@@ -111,7 +101,6 @@ export default class extends Controller {
       var textTools = document.querySelector(".trix-button-group--text-tools");
       textTools.appendChild(underlineEl);
       textTools.appendChild(fontSizeEl);
-      textTools.appendChild(paragraphEl);
 
       UNUSED_TOOLBAR_CLASSES.forEach((cls) => {
         document.querySelectorAll(cls).forEach((el) => el.remove());
@@ -123,11 +112,5 @@ export default class extends Controller {
         });
       });
     }).call(this);
-  }
-
-  insertSpaces() {
-    var editor = this;
-    console.log("to chegando aqui", editor);
-    editor.insertString("    "); // Insere quatro espaços
   }
 }
