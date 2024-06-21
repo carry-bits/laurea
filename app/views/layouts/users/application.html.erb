@@ -13,34 +13,8 @@
     <%= javascript_importmap_tags %>
   </head>
   <body>
-    <main class="background h-screen overflow-hidden pt-16 pb-20 md:p-0">
+    <main class="background h-screen overflow-hidden pt-16 md:p-0">
       <%= render "shared/top_app_bar/top_app_bar" %>
-      <%= render "shared/navigation_bar/navigation_bar", locals: {
-        sections: [
-          {
-            nav_items: [
-              {
-                icon: "quiz",
-                label: "Questões",
-                active: true,
-                href: "/users/questions"
-              },
-              {
-                icon: "assignment",
-                label: "Simulados",
-                active: false,
-                href: "/users/simulations"
-              },
-              {
-                icon: "hiking",
-                label: "Desafios",
-                active: false,
-                href: "/users/challenges"
-              }
-            ]
-          }
-        ]
-      } %>
       <div class="h-full overflow-y-auto overflow-x-hidden md:overflow-y-hidden md:flex">
         <%= render "navigation/navigation_rail", locals: {
           logo: {
