@@ -26,6 +26,8 @@ export default class extends Controller {
       '<svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path class="ql-fill ql-stroke" d="m228-240 92-160q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 23-5.5 42.5T458-480L320-240h-92Zm360 0 92-160q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 23-5.5 42.5T818-480L680-240h-92ZM320-500q25 0 42.5-17.5T380-560q0-25-17.5-42.5T320-620q-25 0-42.5 17.5T260-560q0 25 17.5 42.5T320-500Zm360 0q25 0 42.5-17.5T740-560q0-25-17.5-42.5T680-620q-25 0-42.5 17.5T620-560q0 25 17.5 42.5T680-500Zm0-60Zm-360 0Z"/></svg>';
     const STRIKETHROUGH_SVG =
       '<svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path class="ql-fill" d="M486-160q-76 0-135-45t-85-123l88-38q14 48 48.5 79t85.5 31q42 0 76-20t34-64q0-18-7-33t-19-27h112q5 14 7.5 28.5T694-340q0 86-61.5 133T486-160ZM80-480v-80h800v80H80Zm402-326q66 0 115.5 32.5T674-674l-88 39q-9-29-33.5-52T484-710q-41 0-68 18.5T386-640h-96q2-69 54.5-117.5T482-806Z"/></svg>';
+    const UNDERLINE_SVG =
+      '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"><path class="ql-fill" d="M200-120v-80h560v80H200Zm280-160q-101 0-157-63t-56-167v-330h103v336q0 56 28 91t82 35q54 0 82-35t28-91v-336h103v330q0 104-56 167t-157 63Z"/></svg>';
 
     const UNUSED_TOOLBAR_CLASSES = [
       ".trix-button--icon-code",
@@ -54,6 +56,7 @@ export default class extends Controller {
       { identifier: ".trix-button--icon-number-list", icon: NUMBERS_SVG },
       { identifier: ".trix-button--icon-quote", icon: QUOTE_SVG },
       { identifier: ".trix-button--icon-strike", icon: STRIKETHROUGH_SVG },
+      { identifier: ".trix-button--icon-underline", icon: UNDERLINE_SVG },
     ];
 
     (() => {
@@ -67,15 +70,34 @@ export default class extends Controller {
       let fontSizeEl = document.createElement("button");
       fontSizeEl.setAttribute("type", "button");
       fontSizeEl.setAttribute("data-trix-attribute", "fontSize");
-      fontSizeEl.setAttribute("data-trix-key", "u");
+      fontSizeEl.setAttribute("data-trix-key", "f");
       fontSizeEl.setAttribute("tabindex", -1);
       fontSizeEl.setAttribute("title", "fontSize");
       fontSizeEl.classList.add("trix-button", "trix-button--icon-caption");
-      fontSizeEl.innerHTML = "U";
+      fontSizeEl.innerHTML = "F";
 
-      let textToolsEl = document
-        .querySelector(".trix-button-group--text-tools")
-        .appendChild(fontSizeEl);
+      Trix.config.textAttributes.underline = {
+        tagName: "u",
+        style: { textDecoration: "underline" },
+        inheritable: true,
+        parser: function (element) {
+          var style = window.getComputedStyle(element);
+          return style.textDecoration === "underline";
+        },
+      };
+
+      let underlineEl = document.createElement("button");
+      underlineEl.setAttribute("type", "button");
+      underlineEl.setAttribute("data-trix-attribute", "underline");
+      underlineEl.setAttribute("data-trix-key", "u");
+      underlineEl.setAttribute("tabindex", -1);
+      underlineEl.setAttribute("title", "underline");
+      underlineEl.classList.add("trix-button", "trix-button--icon-underline");
+      underlineEl.innerHTML = "U";
+
+      var textTools = document.querySelector(".trix-button-group--text-tools");
+      textTools.appendChild(underlineEl);
+      textTools.appendChild(fontSizeEl);
 
       UNUSED_TOOLBAR_CLASSES.forEach((cls) => {
         document.querySelectorAll(cls).forEach((el) => el.remove());
