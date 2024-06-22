@@ -136,12 +136,12 @@ module Users
                                       .distinct
                                       .count
 
-      chemstry_questions = Question.joins(:tags).where(tags: { key: "subject", value: "chemstry" })
-      solved_chemstry_questions_count = Question.joins(:submissions)
+      chemistry_questions = Question.joins(:tags).where(tags: { key: "subject", value: "chemistry" })
+      solved_chemistry_questions_count = Question.joins(:submissions)
                                       .joins("JOIN choices_submissions ON choices_submissions.submission_id = submissions.id")
                                       .joins("JOIN choices ON choices.id = choices_submissions.choice_id AND choices.score = 1")
                                       .where(submissions: { user_id: current_user.id })
-                                      .where(id: chemstry_questions.ids)
+                                      .where(id: chemistry_questions.ids)
                                       .distinct
                                       .count
 
@@ -166,7 +166,7 @@ module Users
         literature: "#{solved_literature_questions_count}/#{literature_questions.count}",
         math: "#{solved_math_questions_count}/#{math_questions.count}",
         portuguese: "#{solved_portuguese_questions_count}/#{portuguese_questions.count}",
-        chemstry: "#{solved_chemstry_questions_count}/#{chemstry_questions.count}",
+        chemistry: "#{solved_chemistry_questions_count}/#{chemistry_questions.count}",
         sociology: "#{solved_sociology_questions_count}/#{sociology_questions.count}",
       }
 
