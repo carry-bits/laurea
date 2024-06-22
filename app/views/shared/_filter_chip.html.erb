@@ -1,7 +1,7 @@
 <div class="group">
   <div class="w-fit border flex items-center p-2 pr-4 border-light-primary dark:border-dark-primary text-sm font-medium text-light-primary dark:text-dark-primary rounded-lg gap-2 group-has-[:checked]:dark:bg-dark-secondary group-has-[:checked]:dark:dark:text-dark-on-primary group-has-[:checked]:text-light-on-primary group-has-[:checked]:dark:bg-dark-secondary group-has-[:checked]:bg-light-secondary">
     <%= locals[:form].radio_button locals[:attribute], locals[:value], class: "hidden", onchange: "this.form.submit();", checked: locals[:value] == params[:subject]  %>
-    <%= render "material_design/icons/icon", locals: {icon: locals[:icon], size: 18} %>
+    <%= render "material_design/icons/icon", locals: { icon: locals[:icon], size: 18 } %>
     <%= locals[:form].label "#{locals[:attribute]}_#{locals[:value]}", locals[:label], class: "cursor-pointer" %>
   </div>
 </div>

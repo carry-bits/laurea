@@ -20,7 +20,7 @@
         </button>
         <span class="hidden" data-clipboard-target="copied">
           <div class="h-7 w-7 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container rounded-full text-sm flex items-center justify-center mr-2">
-            <%= render "material_design/icons/icon", locals: {size: 16, icon:"check"} %>
+            <%= render "material_design/icons/icon", locals: { size: 16, icon:"check" } %>
           </div>
         </span>
       </div>
@@ -54,7 +54,7 @@
 
   <div class="p-4 pt-0">
     <div class="flex flex-col items-center gap-3 w-full h-full p-4 text-light-primary bg-light-secondary-container dark:text-dark-primary dark:bg-dark-secondary-container rounded">
-      <%= render "material_design/icons/icon", locals: {icon: "check_circle", size: 36} %>
+      <%= render "material_design/icons/icon", locals: { icon: "check_circle", size: 36 } %>
       <p class="text-2xl text-center">Parabéns, a resposta está correta!</p>
     </div>
     <%= link_to users_question_path(question.id + 1), class: "button button--filled mt-4 space-x-1", target: "_top" do %>

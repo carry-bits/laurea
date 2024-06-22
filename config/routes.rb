@@ -26,6 +26,9 @@ Rails.application.routes.draw do
     resources :checkouts, only: [:index, :create]
     get "profile", to: "profiles#profile"
     resources :questions, only: [:index, :show] do
+      collection do
+        get :summary
+      end
       resources :submissions
     end
     get "/profile", to: "profiles#profile"
