@@ -36,6 +36,143 @@ module Users
       end
     end
 
+    def summary
+      art_questions = Question.joins(:tags).where(tags: { key: "subject", value: "art" })
+      solved_art_questions_count = Question.joins(:submissions)
+                                      .joins("JOIN choices_submissions ON choices_submissions.submission_id = submissions.id")
+                                      .joins("JOIN choices ON choices.id = choices_submissions.choice_id AND choices.score = 1")
+                                      .where(submissions: { user_id: current_user.id })
+                                      .where(id: art_questions.ids)
+                                      .distinct
+                                      .count
+
+      biology_questions = Question.joins(:tags).where(tags: { key: "subject", value: "biology" })
+      solved_biology_questions_count = Question.joins(:submissions)
+                                      .joins("JOIN choices_submissions ON choices_submissions.submission_id = submissions.id")
+                                      .joins("JOIN choices ON choices.id = choices_submissions.choice_id AND choices.score = 1")
+                                      .where(submissions: { user_id: current_user.id })
+                                      .where(id: biology_questions.ids)
+                                      .distinct
+                                      .count
+
+      spanish_questions = Question.joins(:tags).where(tags: { key: "subject", value: "spanish" })
+      solved_spanish_questions_count = Question.joins(:submissions)
+                                      .joins("JOIN choices_submissions ON choices_submissions.submission_id = submissions.id")
+                                      .joins("JOIN choices ON choices.id = choices_submissions.choice_id AND choices.score = 1")
+                                      .where(submissions: { user_id: current_user.id })
+                                      .where(id: spanish_questions.ids)
+                                      .distinct
+                                      .count
+
+      physics_questions = Question.joins(:tags).where(tags: { key: "subject", value: "physics" })
+      solved_physics_questions_count = Question.joins(:submissions)
+                                      .joins("JOIN choices_submissions ON choices_submissions.submission_id = submissions.id")
+                                      .joins("JOIN choices ON choices.id = choices_submissions.choice_id AND choices.score = 1")
+                                      .where(submissions: { user_id: current_user.id })
+                                      .where(id: physics_questions.ids)
+                                      .distinct
+                                      .count
+
+      philosophy_questions = Question.joins(:tags).where(tags: { key: "subject", value: "philosophy" })
+      solved_philosophy_questions_count = Question.joins(:submissions)
+                                      .joins("JOIN choices_submissions ON choices_submissions.submission_id = submissions.id")
+                                      .joins("JOIN choices ON choices.id = choices_submissions.choice_id AND choices.score = 1")
+                                      .where(submissions: { user_id: current_user.id })
+                                      .where(id: philosophy_questions.ids)
+                                      .distinct
+                                      .count
+
+      geography_questions = Question.joins(:tags).where(tags: { key: "subject", value: "geography" })
+      solved_geography_questions_count = Question.joins(:submissions)
+                                      .joins("JOIN choices_submissions ON choices_submissions.submission_id = submissions.id")
+                                      .joins("JOIN choices ON choices.id = choices_submissions.choice_id AND choices.score = 1")
+                                      .where(submissions: { user_id: current_user.id })
+                                      .where(id: geography_questions.ids)
+                                      .distinct
+                                      .count
+
+      history_questions = Question.joins(:tags).where(tags: { key: "subject", value: "history" })
+      solved_history_questions_count = Question.joins(:submissions)
+                                      .joins("JOIN choices_submissions ON choices_submissions.submission_id = submissions.id")
+                                      .joins("JOIN choices ON choices.id = choices_submissions.choice_id AND choices.score = 1")
+                                      .where(submissions: { user_id: current_user.id })
+                                      .where(id: history_questions.ids)
+                                      .distinct
+                                      .count
+
+      english_questions = Question.joins(:tags).where(tags: { key: "subject", value: "english" })
+      solved_english_questions_count = Question.joins(:submissions)
+                                      .joins("JOIN choices_submissions ON choices_submissions.submission_id = submissions.id")
+                                      .joins("JOIN choices ON choices.id = choices_submissions.choice_id AND choices.score = 1")
+                                      .where(submissions: { user_id: current_user.id })
+                                      .where(id: english_questions.ids)
+                                      .distinct
+                                      .count
+
+      literature_questions = Question.joins(:tags).where(tags: { key: "subject", value: "literature" })
+      solved_literature_questions_count = Question.joins(:submissions)
+                                      .joins("JOIN choices_submissions ON choices_submissions.submission_id = submissions.id")
+                                      .joins("JOIN choices ON choices.id = choices_submissions.choice_id AND choices.score = 1")
+                                      .where(submissions: { user_id: current_user.id })
+                                      .where(id: literature_questions.ids)
+                                      .distinct
+                                      .count
+
+      math_questions = Question.joins(:tags).where(tags: { key: "subject", value: "math" })
+      solved_math_questions_count = Question.joins(:submissions)
+                                      .joins("JOIN choices_submissions ON choices_submissions.submission_id = submissions.id")
+                                      .joins("JOIN choices ON choices.id = choices_submissions.choice_id AND choices.score = 1")
+                                      .where(submissions: { user_id: current_user.id })
+                                      .where(id: math_questions.ids)
+                                      .distinct
+                                      .count
+
+      portuguese_questions = Question.joins(:tags).where(tags: { key: "subject", value: "portuguese" })
+      solved_portuguese_questions_count = Question.joins(:submissions)
+                                      .joins("JOIN choices_submissions ON choices_submissions.submission_id = submissions.id")
+                                      .joins("JOIN choices ON choices.id = choices_submissions.choice_id AND choices.score = 1")
+                                      .where(submissions: { user_id: current_user.id })
+                                      .where(id: portuguese_questions.ids)
+                                      .distinct
+                                      .count
+
+      chemstry_questions = Question.joins(:tags).where(tags: { key: "subject", value: "chemstry" })
+      solved_chemstry_questions_count = Question.joins(:submissions)
+                                      .joins("JOIN choices_submissions ON choices_submissions.submission_id = submissions.id")
+                                      .joins("JOIN choices ON choices.id = choices_submissions.choice_id AND choices.score = 1")
+                                      .where(submissions: { user_id: current_user.id })
+                                      .where(id: chemstry_questions.ids)
+                                      .distinct
+                                      .count
+
+      sociology_questions = Question.joins(:tags).where(tags: { key: "subject", value: "sociology" })
+      solved_sociology_questions_count = Question.joins(:submissions)
+                                      .joins("JOIN choices_submissions ON choices_submissions.submission_id = submissions.id")
+                                      .joins("JOIN choices ON choices.id = choices_submissions.choice_id AND choices.score = 1")
+                                      .where(submissions: { user_id: current_user.id })
+                                      .where(id: sociology_questions.ids)
+                                      .distinct
+                                      .count
+
+      @summary = {
+        art: "#{solved_art_questions_count}/#{art_questions.count}",
+        biology: "#{solved_biology_questions_count}/#{biology_questions.count}",
+        spanish: "#{solved_spanish_questions_count}/#{spanish_questions.count}",
+        physics: "#{solved_physics_questions_count}/#{physics_questions.count}",
+        philosophy: "#{solved_philosophy_questions_count}/#{philosophy_questions.count}",
+        geography: "#{solved_geography_questions_count}/#{geography_questions.count}",
+        history: "#{solved_history_questions_count}/#{history_questions.count}",
+        english: "#{solved_english_questions_count}/#{english_questions.count}",
+        literature: "#{solved_literature_questions_count}/#{literature_questions.count}",
+        math: "#{solved_math_questions_count}/#{math_questions.count}",
+        portuguese: "#{solved_portuguese_questions_count}/#{portuguese_questions.count}",
+        chemstry: "#{solved_chemstry_questions_count}/#{chemstry_questions.count}",
+        sociology: "#{solved_sociology_questions_count}/#{sociology_questions.count}",
+      }
+
+      render "questions/summary"
+    end
+
     private
 
     def set_question
