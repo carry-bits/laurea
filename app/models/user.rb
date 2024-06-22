@@ -2,7 +2,7 @@ require "net/http"
 
 class User < ApplicationRecord
   devise :database_authenticatable, :registerable, :recoverable, :rememberable, :validatable,
-         :trackable, :timeoutable, :confirmable, :lockable, :omniauthable, omniauth_providers: [:google_oauth2]
+         :trackable, :confirmable, :lockable, :omniauthable, omniauth_providers: [:google_oauth2]
 
   validates :full_name, presence: true
 
