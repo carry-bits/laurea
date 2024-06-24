@@ -32,7 +32,7 @@ pt-BR:
         final_message: Caso tenha sido, bora estudar! 🤓
         greeting: Oie, %{recipient}!
         message: Estamos passando aqui para dizer que seu email mudou para %{email}.
-        message_unconfirmed: Caso não tenha sido você, entre em contato com nosso suporte, enviando um email para suporte@laurea.io.
+        message_unconfirmed: Caso não tenha sido você, entre em contato com nosso suporte, enviando um email para suporte@carrybits.com.
         subject: E-mail alterado
         supporting_text: Esperamos que seus estudos estejam indo bem.
       password_change:
@@ -40,7 +40,7 @@ pt-BR:
         final_message: Do contrário, pode ignorar esse email e voltar a focar nos seus estudos! 👨‍🎓
         greeting: Olá %{recipient}!
         message: Só viemos avisar que sua senha foi alterada.
-        message_unconfirmed: Caso não tenha sido você, entre em contato com nosso suporte, enviando um email para suporte@laurea.io.
+        message_unconfirmed: Caso não tenha sido você, entre em contato com nosso suporte, enviando um email para suporte@carrybits.com.
         subject: Senha alterada
         supporting_text: Esperamos que sua preparação para o vestibular esteja fluindo!
       reset_password_instructions:
@@ -59,7 +59,7 @@ pt-BR:
         instruction: "Clique no link abaixo para desbloquear sua conta:"
         message: Sua conta foi bloqueada por muitas tentativas de login sem sucesso. Para desbloquear, basta clicar no botão abaixo.
         subject: Instruções de desbloqueio
-        supporting_text: Se precisar de ajuda nos chame em suporte@laurea.io, estamos aqui!
+        supporting_text: Se precisar de ajuda nos chame em suporte@carrybits.com, estamos aqui!
     omniauth_callbacks:
       failure: Não foi possível autorizar de uma conta de %{kind} porque "%{reason}".
       success: Autorizado com sucesso de uma conta de %{kind}.
@@ -294,7 +294,7 @@ pt-BR:
       terms_update: 8. Alterações nos termos
       terms_update_description: O Laurea.io reserva-se o direito de modificar estes Termos de Uso a qualquer momento. Quaisquer alterações serão publicadas nesta página e, se significativas, notificadas por e-mail. Seu uso continuado do aplicativo após essas alterações constitui aceitação dos novos termos.
       contact: 9. Contato
-      contact_description: Para perguntas sobre estes Termos de Uso, entre em contato conosco em suporte@laurea.io.
+      contact_description: Para perguntas sobre estes Termos de Uso, entre em contato conosco em suporte@carrybits.com.
       last_update: "Última atualização:"
     privacy_policy:
       privacy_policy: Política de Privacidade
@@ -322,11 +322,11 @@ pt-BR:
       data_retention: 5. Retenção de dados
       data_retention_description: Retemos suas informações pessoais pelo tempo necessário para fornecer nossos serviços ou conforme exigido por lei.
       your_rights: 6. Seus direitos
-      your_rights_description: Você tem o direito de acessar, corrigir, atualizar ou excluir suas informações pessoais. Para exercer esses direitos, entre em contato conosco em suporte@laurea.io.
+      your_rights_description: Você tem o direito de acessar, corrigir, atualizar ou excluir suas informações pessoais. Para exercer esses direitos, entre em contato conosco em suporte@carrybits.com.
       privacy_policy_update: 7. Alterações nesta Política de Privacidade
       privacy_policy_update_description: Podemos atualizar nossa Política de Privacidade de tempos em tempos. Publicaremos quaisquer alterações nesta página e, se significativas, notificaremos por e-mail.
       contact: 8. Contato
-      contact_description: Para perguntas sobre esta Política de Privacidade, entre em contato conosco em suporte@laurea.io.
+      contact_description: Para perguntas sobre esta Política de Privacidade, entre em contato conosco em suporte@carrybits.com.
       last_update: "Última atualização:"
   subjects:
     art: Arte
