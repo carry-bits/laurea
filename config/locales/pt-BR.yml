@@ -21,7 +21,7 @@ pt-BR:
     mailer:
       confirmation_instructions:
         action: Confirmar minha conta
-        footnote: "Caso não consiga clicar no botão acima, copie este link e cole no seu navegador: https://laurea.io/users/confirmation?confirmation_token=token"
+        footnote: "Caso não consiga clicar no botão acima, copie este link e cole no seu navegador: https://laurea.io/users/confirmation?confirmation_token=%{token}"
         greeting: Boas-vindas à Laurea.io, %{recipient}!
         instruction: Ficamos muito felizes que vamos poder te ajudar a arrasar nos estudos para o vestibular.😍
         supporting_text: Falta pouco para você começar!
@@ -45,7 +45,7 @@ pt-BR:
         supporting_text: Esperamos que sua preparação para o vestibular esteja fluindo!
       reset_password_instructions:
         action: Alterar minha senha
-        footnote: "Caso não consiga clicar no botão acima, copie este link e cole no seu navegador: https://laurea.io/users/password/edit?reset_password_token=token"
+        footnote: "Caso não consiga clicar no botão acima, copie este link e cole no seu navegador: https://laurea.io/users/password/edit?reset_password_token=%{token}"
         greeting: Oi, %{recipient}!
         instruction: Alguém pediu um link para mudar sua senha. Se não foi você quem pediu isso, pode ignorar este email.
         instruction_2: Sua senha só será alterada quando você acessar o link abaixo e criar uma nova.
@@ -53,7 +53,7 @@ pt-BR:
         subject: Instruções de redefinição de senha
       unlock_instructions:
         action: Desbloquear minha conta
-        footnote: "Caso não consiga clicar no botão acima, copie este link e cole no seu navegador: https://laurea.io/users/unlock?unlock_token=token"
+        footnote: "Caso não consiga clicar no botão acima, copie este link e cole no seu navegador: https://laurea.io/users/unlock?unlock_token=%{token}"
         greeting: Oie %{recipient}!
         hashtag: "#partiu estudar! 📚✨"
         instruction: "Clique no link abaixo para desbloquear sua conta:"

@@ -31,7 +31,7 @@
         </a>
       </div>
       <p style="font-size: 10px; color: #757373;">
-        <%= t("devise.mailer.confirmation_instructions.footnote") %>
+        <%= t("devise.mailer.confirmation_instructions.footnote", token: @token) %>
       </p>
     </div>
   </body>
