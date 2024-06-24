@@ -8,7 +8,6 @@
 
   <div class="flex-1 p-4 rounded-b-lg overflow-y-auto">
     <div class="button--icon flex justify-end space-x-2" data-controller="clipboard">
-      <%= render "material_design/icons/icon", locals: { size: 24, icon: "favorite" } %>
       <div data-clipboard-target="source" class="hidden">
         <span>
           <%= users_question_url(@question) %>

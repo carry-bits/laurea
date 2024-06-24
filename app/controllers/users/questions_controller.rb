@@ -167,7 +167,7 @@ module Users
         math: "#{solved_math_questions_count}/#{math_questions.count}",
         portuguese: "#{solved_portuguese_questions_count}/#{portuguese_questions.count}",
         chemistry: "#{solved_chemistry_questions_count}/#{chemistry_questions.count}",
-        sociology: "#{solved_sociology_questions_count}/#{sociology_questions.count}",
+        sociology: "#{solved_sociology_questions_count}/#{sociology_questions.count}"
       }
 
       render "questions/summary"
