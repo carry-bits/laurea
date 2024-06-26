@@ -19,7 +19,7 @@ module Users
         @submission.choices = Choice.where(id: submission_params[:choice_ids])
 
         if @submission.save
-          redirect_to users_question_path(@question, submission_id: @submission)
+          redirect_to users_question_path(@question, submission_id: @submission, return_url: params[:return_url])
         else
           render :new, status: :unprocessable_entity
         end
