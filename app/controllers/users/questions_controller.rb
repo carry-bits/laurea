@@ -26,8 +26,6 @@ module Users
       .where( key: 'year')
       .select(:value)
       .distinct
-
-      @return_url = request.original_url
     end
 
     def show
