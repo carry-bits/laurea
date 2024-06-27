@@ -22,7 +22,7 @@ module Stripe
         user.update(stripe_customer_id: customer.id)
       end
 
-      render status: :ok
+      render json: { message: "OK" }, status: :ok
     end
   end
 end
