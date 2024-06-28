@@ -40,6 +40,9 @@ class Users::RegistrationsController < Devise::RegistrationsController
 
   protected
 
+  def set_flash_message(key, kind, options = {})
+  end
+
   # If you have extra params to permit, append them to the sanitizer.
   def configure_sign_up_params
     devise_parameter_sanitizer.permit(:sign_up, keys: %i[full_name])
@@ -52,7 +55,7 @@ class Users::RegistrationsController < Devise::RegistrationsController
 
   # The path used after sign up.
   def after_sign_up_path_for(resource)
-    super(resource)
+    users_sign_up_success_path
   end
 
   # The path used after sign up for inactive accounts.
