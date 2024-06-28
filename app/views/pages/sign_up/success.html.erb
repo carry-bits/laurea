@@ -1,0 +1,28 @@
+<% content_for :fonts do %>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+<% end %>
+
+<div class="min-h-screen text-light-primary text-center flex flex-col justify-between bg-light-background p-4 md:p-16">
+  <div class="flex flex-1 flex-col h-full gap-4 items-center justify-center">
+    <%=image_tag "https://laurea-public.s3.amazonaws.com/images/email_sent.svg", class: "h-24 md:h-32" %>
+
+    <p class="roboto-regular text-xl sm:text-4xl">
+      <%= t ".verify_your_email" %>
+    </p>
+    <hr class="border-[#B4D088] w-1/2">
+    <p class="roboto-light text-lg sm:text-2xl">
+      <%= t ".thanks_message" %> <span class="roboto-regular">Laurea.io</span>.
+    </p>
+    <p class="roboto-light text-lg sm:text-2xl">
+       <%= t ".verify_instruction_one" %><br>
+       <%= t ".verify_instruction_two" %>
+    </p>
+  </div>
+
+  <div class="flex flex-col gap-3">
+    <%= link_to "Entrar", new_user_session_path, class: "link" %>
+    <%= link_to t("devise.shared.links.didn_t_receive_confirmation_instructions"), new_user_confirmation_path, class: "link" %>
+  </div>
+</div>

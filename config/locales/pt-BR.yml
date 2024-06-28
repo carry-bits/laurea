@@ -270,6 +270,12 @@ pt-BR:
   pages:
     home:
       logout: Sair
+    sign_up:
+      success:
+        verify_your_email: Verifique seu email para começar a estudar!
+        thanks_message: Obrigado por se cadastrar na
+        verify_instruction_one: Uma mensagem com um link de confirmação foi enviada para o seu e-mail.
+        verify_instruction_two: Por favor, acesse o link para ativar sua conta.
     terms_of_use:
       terms_and_conditions: Termos & Condições
       intro: "Bem-vindo ao Laurea.io, um aplicativo desenvolvido pela Carry Bits. Estes Termos e Condições regem o uso do nosso aplicativo. Ao acessar e utilizar nosso serviço, você concorda com os termos abaixo:"
