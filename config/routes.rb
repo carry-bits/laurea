@@ -33,6 +33,7 @@ Rails.application.routes.draw do
     end
     get "/profile", to: "profiles#profile"
     get "/rank", to: "profiles#rank"
+    get "sign_up/success", to: "sign_ups#success"
   end
 
   devise_for :users, only: :omniauth_callbacks, controllers: { omniauth_callbacks: "users/omniauth_callbacks" }
