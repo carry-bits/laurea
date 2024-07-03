@@ -40,7 +40,7 @@
     <%= form_with(model: @submission, url: users_question_submissions_path(question, return_url: params[:return_url]), method: :post, class: "grid gap-4") do |form| %>
       <% question.choices.each do |choice| %>
         <div class="group">
-          <%= form.label "choice_#{choice.id}", class: "flex p-2.5 rounded-lg cursor-pointer group-has-[:checked]:dark:bg-dark-secondary-container/60 group-has-[:checked]:bg-light-secondary-container" do %>
+          <%= form.label "choice_#{choice.id}", class: "flex p-2.5 rounded-lg cursor-pointer group-has-[:checked]:dark:bg-dark-secondary-container/60 group-has-[:checked]:bg-light-secondary-container hover:dark:bg-dark-on-surface/5 hover:bg-light-on-surface/5" do %>
           <%= form.radio_button "submission[choice_ids][]", choice.id, class: "hidden", id: "choice_#{choice.id}" %>
             <div class="h-7 w-7 bg-light-primary dark:bg-dark-primary rounded-full text-sm text-light-on-primary dark:text-dark-on-primary flex items-center justify-center mr-2 shrink-0">
               <%= choice.identifier %>
