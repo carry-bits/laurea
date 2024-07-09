@@ -16,7 +16,7 @@
                   <%= f.text_field :full_name, class: "input__text bg-light-surface-container dark:bg-dark-surface-container", placeholder: t("devise.registrations.edit.full_name_placeholder"), autofocus: true %>
                   <% resource.errors.full_messages_for(:full_name).each do |message| %>
                     <div class="error-message">
-                      <%= message %>
+                      <%= message %> .
                     </div>
                   <% end %>
                 </div>
