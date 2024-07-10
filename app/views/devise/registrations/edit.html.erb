@@ -1,9 +1,10 @@
 <%= turbo_frame_tag(current_user, "profile") do %>
   <div class="flex flex-col gap-6 mb-6">
     <div class="bg-light-surface-container dark:bg-dark-surface-container w-full flex flex-col gap-6 p-6 rounded-xl">
-      <div class="w-full flex flex-row gap-4">
-        <div class="flex-shrink-0 h-[68px] w-[68px] bg-light-primary dark:bg-dark-primary rounded-full overflow-hidden mt-4">
-        </div>
+      <div class="w-full flex flex-col gap-4 items-center">
+      <div class="flex-shrink-0 h-[68px] w-[68px] bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary rounded-full overflow-hidden mt-4">
+        <%= current_user.full_name.first %>
+      </div>
 
         <div class="flex flex-col w-full">
           <div class="bg-light-surface-container dark:bg-dark-surface-container rounded-xl space-y-4">
@@ -16,7 +17,7 @@
                   <%= f.text_field :full_name, class: "input__text bg-light-surface-container dark:bg-dark-surface-container", placeholder: t("devise.registrations.edit.full_name_placeholder"), autofocus: true %>
                   <% resource.errors.full_messages_for(:full_name).each do |message| %>
                     <div class="error-message">
-                      <%= message %> .
+                      <%= message %>
                     </div>
                   <% end %>
                 </div>
