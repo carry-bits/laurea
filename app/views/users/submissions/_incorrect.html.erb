@@ -26,6 +26,27 @@
       </div>
     </div>
 
+    <div class="py-8 space-y-4">
+      <div class="flex flex-col items-center gap-3 w-full h-full p-4 text-light-error bg-light-error-container dark:text-dark-error   dark:bg-dark-error-container rounded">
+        <%= render "material_design/icons/icon", locals: { icon: "cancel", size: 36 } %>
+        <p class="text-2xl">Resposta incorreta!</p>
+      </div>
+
+      <div data-submission-target="buttons">
+        <div class="flex gap-2.5">
+          <button class="button button--tonal" data-action="submission#show">
+            Ver resposta
+          </button>
+          <%= link_to users_question_path(@question, return_url: params[:return_url]), class:"button button--filled space-x-2" do %>
+            <%= render "material_design/icons/icon", locals: { icon:"replay", size: 18 } %>
+            <p>
+              Tentar novamente
+            </p>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
     <div class="flex space-x-2 mb-4">
       <% question.tags.each do |tag| %>
         <div class="bg-light-secondary-fixed-dim dark:bg-dark-secondary-fixed-dim text-light-on-secondary-fixed-variant dark:text-dark-on-secondary-fixed-variant rounded-lg py-2 pl-3 pr-4 flex w-fit text-sm font-medium space-x-2">
@@ -49,25 +70,6 @@
           </p>
         </div>
       <% end %>
-    </div>
-
-    <div class="flex flex-col items-center gap-3 w-full h-full p-4 text-light-error bg-light-error-container dark:text-dark-error dark:bg-dark-error-container rounded">
-      <%= render "material_design/icons/icon", locals: { icon: "cancel", size: 36 } %>
-      <p class="text-2xl">Resposta incorreta!</p>
-    </div>
-
-    <div data-submission-target="buttons">
-      <div class="flex gap-2.5">
-        <button class="button button--tonal" data-action="submission#show">
-          Ver resposta
-        </button>
-        <%= link_to users_question_path(@question, return_url: params[:return_url]), class:"button button--filled space-x-2" do %>
-          <%= render "material_design/icons/icon", locals: { icon:"replay", size: 18 } %>
-          <p>
-            Tentar novamente
-          </p>
-        <% end %>
-      </div>
     </div>
   </div>
 </div>
