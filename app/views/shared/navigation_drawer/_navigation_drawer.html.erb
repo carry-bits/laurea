@@ -18,7 +18,10 @@
 
       <hr class="border-light-outline-variant dark:border-dark-outline-variant m-4">
 
-      <%= button_to destroy_user_session_path, method: "delete", target: "_top" do %>
+      <%= button_to destroy_user_session_path,
+                    method: "delete",
+                    target: "_top",
+                    class: "block active:bg-dark-on-secondary-container rounded-full" do %>
         <div class="navigation-drawer__nav-item">
           <%= render "material_design/icons/icon", locals: { size: 24, icon: "logout" } %>
           <p class="typography__label-medium text-center">
