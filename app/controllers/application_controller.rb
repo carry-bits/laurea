@@ -1,3 +1,3 @@
 class ApplicationController < ActionController::Base
-  require MaterialDesign::ButtonHelper
+  helper MaterialDesign::ButtonHelper
 end
