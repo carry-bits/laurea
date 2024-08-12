@@ -184,24 +184,36 @@ en:
         other: choices
   admin:
     choices:
+      form:
+        cancel: Cancel
+        new: Create choice
+        create: Create choice
+        edit: Save changes
       new:
         cancel: Cancel
       show:
         delete: Delete
     questions:
       index:
-        new_question: "+ New question"
+        new_question: "New question"
       new:
         cancel: Cancel
-        create_question: Create question
+        create: Create question
       show:
         delete: Delete
       form:
         cancel: Cancel
         content: Content
-        create_question: Create question
+        create: Create question
         title: Title
     tags:
+      edit:
+        cancel: Cancel
+      form:
+        cancel: Cancel
+        new: Create tag
+        create: Create tag
+        edit: Save changes
       new:
         cancel: Cancel
       show:
