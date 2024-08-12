@@ -248,16 +248,16 @@ pt-BR:
         edit: Editar
     questions:
       index:
-        new_question: "+ Nova questão"
+        new_question: Nova questão
       new:
         cancel: Cancelar
-        create_question: Criar questão
+        create: Criar questão
       show:
         delete: Deletar
       form:
         cancel: Cancelar
         content: Conteúdo
-        create_question: Criar questão
+        create: Criar questão
         title: Título
         errors:
           content: Conteúdo não pode ficar em branco

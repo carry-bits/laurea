@@ -4,11 +4,13 @@
     Resposta incorreta!
   </p>
   <div data-submission-target="buttons" class="flex gap-2.5 mt-4">
-    <%= link_to users_question_path(@question, return_url: params[:return_url]), class:"button button--filled bg-light-error dark:bg-dark-error space-x-2" do %>
-      <%= render "material_design/icons/icon", locals: { icon:"replay", size: 18 } %>
-      <p>
-        Tentar novamente
-      </p>
+    <%= link_to users_question_path(@question, return_url: params[:return_url]), class:"button--container button__filled--error" do %>
+      <div class="layer-state layer-state__filled">
+        <p class="button--content">
+          <%= render "material_design/icons/icon", locals: { icon:"replay", size: 18 } %>
+          Tentar novamente
+        </p>
+      </div>
     <% end %>
   </div>
 </div>

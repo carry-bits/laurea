@@ -50,7 +50,7 @@ gem "bootsnap", require: false
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
 gem "image_processing", "~> 1.2"
 
-gem 'material_design', path: "/home/biancacramos/dev/material_design"
+gem 'material_design'
 
 gem "litestack"
 
