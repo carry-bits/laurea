@@ -42,7 +42,7 @@
               <p class="text-xs w-full truncate"><%= current_user.email %></p>
             </div>
           </div>
-          <%= link_to "Ir para o perfil", users_profile_path, class:"button button--outlined w-full" %>
+          <%= md_button_to "Ir para o perfil", users_profile_path, method: :get, variant: "outlined", style: "width: 100%" %>
         </div>
         <hr class="border-light-outline-variant dark:border-dark-outline-variant my-4">
         <%= button_to destroy_user_session_path, method: "delete", class: "text-light-on-surface-variant dark:text-dark-on-surface-variant flex gap-1" do %>
