@@ -77,11 +77,11 @@ pt-BR:
         forgot_your_password: Esqueceu sua senha?
         send_reset_password: Enviar instruções de redefinição
         title: Esqueceu sua senha?
-        too_short: "deve ter no mínimo 8 caracteres"
-        no_digit: "deve incluir pelo menos um dígito (número)"
-        no_lowercase: "deve incluir pelo menos uma letra minúscula"
-        no_uppercase: "deve incluir pelo menos uma letra maiúscula"
-        no_special_character: "deve incluir pelo menos um caractere especial"
+        too_short: deve ter no mínimo 8 caracteres
+        no_digit: deve incluir pelo menos um dígito (número)
+        no_lowercase: deve incluir pelo menos uma letra minúscula
+        no_uppercase: deve incluir pelo menos uma letra maiúscula
+        no_special_character: deve incluir pelo menos um caractere especial
       no_token: Você não pode acessar esta página sem estar logado. Se você veio de um email de redefinição de senha, por favor certifique-se de ter digitado a URL corretamente.
       send_instructions: Dentro de minutos, você receberá um e-mail com as instruções de redefinição da sua senha.
       send_paranoid_instructions: Se o seu email existir em nosso banco de dados, você receberá um email com um link para recuperação da senha.
@@ -176,7 +176,7 @@ pt-BR:
         one: "Não foi possível salvar %{resource}: 1 erro"
         other: "Não foi possível salvar %{resource}: %{count} erros."
       blank: não pode ficar em branco
-      confirmation: precisa ser preenchido(a)
+      confirmation: não corresponde
       invalid: é inválido(a)
       taken: já está em uso
       too_short: muito curta
