@@ -10,7 +10,7 @@
     <div class="card--filled w-full p-4 space-y-8">
       <%= (@question.content) %>
       <div class="flex space-x-2.5 justify-end">
-        <%= md_button_to "Excluir", admin_question_path(@question), method: :delete, data: {turbo_method: :delete, turbo_confirm: "Tem certeza de que deseja excluir a questão?"}, variant:"outlined" %>
+        <%= md_button_to "Excluir", admin_question_path(@question), method: :delete, data: { turbo_method: :delete, turbo_confirm: "Tem certeza de que deseja excluir a questão?" }, variant: "outlined" %>
         <%= md_button_to "Editar", edit_admin_question_path, method: :get %>
       </div>
     </div>

@@ -29,7 +29,7 @@
                 </div>
 
                 <div class="flex justify-end space-x-2.5 pb-4">
-                  <%= link_to admin_question_tags_path(question_id: tag.taggable_id), data: {turbo_frame: "tags_container"}, class: "button--container button__outlined--primary" do %>
+                  <%= link_to admin_question_tags_path(question_id: tag.taggable_id), data: { turbo_frame: "tags_container" }, class: "button--container button__outlined--primary" do %>
                     <div class="layer-state layer-state__outlined">
                       <p class="button--content">
                         <%= t "admin.tags.form.cancel" %>

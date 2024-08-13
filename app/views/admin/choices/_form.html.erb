@@ -31,7 +31,7 @@
   </div>
 
   <div class="flex gap-2.5 justify-end">
-    <%= link_to admin_question_choices_path(@question || @choice.question_id), data: {tubo_frame: "choices"}, class: "button--container button__outlined--primary" do %>
+    <%= link_to admin_question_choices_path(@question || @choice.question_id), data: { turbo_frame: "choices" }, class: "button--container button__outlined--primary" do %>
       <div class="layer-state layer-state__outlined">
         <p class="button--content">
           <%= t "admin.choices.form.cancel" %>
