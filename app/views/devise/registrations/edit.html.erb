@@ -59,18 +59,22 @@
                   <% end %>
                 </div>
 
-                <%= f.submit t("devise.registrations.edit.save"), class: "button button--filled iner w-fit-content ml-auto mr-2 mt-2" %>
-
+                <div class="flex justify-end">
+                  <%= md_button_to t("devise.registrations.edit.save") %>
+                </div>
               </div>
             <% end %>
           </div>
         </div>
       </div>
-      <div class="flex gap-6 w-full">
+      <div class="md:flex gap-6 w-full">
         <div class="w-full">
-          <%= link_to t("devise.registrations.edit.delete_account"), registration_path(resource_name), data: { turbo_method: :delete, turbo_confirm: t("devise.registrations.edit.are_you_sure"), turbo_frame: "_top"}, class: "button button--outlined w-full" %>
+          <%= md_button_to t("devise.registrations.edit.delete_account"), registration_path(resource_name), method: :delete, data: { turbo_method: :delete,
+          turbo_confirm: t("devise.registrations.edit.are_you_sure"), turbo_frame: "_top" }, variant: "outlined", style: "width: 100%;" %>
         </div>
-        <%= link_to t("devise.registrations.edit.finish_edit"), :back, class: "button button--filled w-full" %>
+        <div class="w-full">
+          <%= md_button_to t("devise.registrations.edit.finish_edit"), :back, method: :get, style: "width: 100%;" %>
+        </div>
       </div>
     </div>
   </div>

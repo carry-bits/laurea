@@ -25,9 +25,15 @@
       </div>
     </div>
 
-    <div class="actions space-x-3" style="display: flex; justify-content: flex-end">
-      <%= link_to t(".cancel"), :back, class: "button button--outlined" %>
-      <%= form.submit class: "button button--filled" %>
+    <div class="flex justify-end space-x-3">
+      <%= link_to :back, class: "button--container button__outlined--primary",  target: "_top" do %>
+        <div class="layer-state layer-state__outlined">
+          <p class="button--content">
+            <%= t(".cancel") %>
+          </p>
+        </div>
+      <% end %>
+      <%= md_button_to t("admin.questions.form.create") %>
     </div>
   </div>
 <% end %>

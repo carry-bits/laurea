@@ -15,8 +15,8 @@
           <%= choice.score %>
         </div>
         <div class="flex gap-2.5">
-          <%= link_to t("admin.choices.show.edit"), edit_admin_question_choice_path(question_id: choice.question_id, id: choice.id), data: {frame_tag: choice}, class: "button button--filled" %>
-          <%= link_to t("admin.choices.show.delete"), admin_question_choice_path(choice.question, choice), class: "button button--filled", data: {turbo_method: :delete, turbo_confirm: "Tem certeza que deseja deletar essa resposta?"}%>
+          <%= md_button_to t("admin.choices.show.delete"), admin_question_choice_path(choice.question, choice), method: :delete, data: { turbo_method: :delete, turbo_confirm: "Tem certeza que deseja deletar essa resposta?" }%>
+          <%= md_button_to t("admin.choices.show.edit"), edit_admin_question_choice_path(question_id: choice.question_id, id: choice.id), method: :get, data: { frame_tag: choice } %>
         </div>
       </div>
     </div>

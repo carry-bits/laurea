@@ -11,8 +11,8 @@
             <p class="text-sm w-full truncate"><%= @user.email %></p>
           </div>
         </div>
-        <%= link_to "Gerenciar assinatura", users_billing_portals_path, class: "link text-center", data: { turbo: false } %>
-        <%= link_to "Editar Perfil", edit_user_registration_path, class:"button button--filled w-full" %>
+        <%= md_button_to "Gerenciar assinatura", users_billing_portals_path, method: :get, data: { turbo: false }, style: "width: 100%", variant: "text" %>
+      <%= md_button_to "Editar Perfil", edit_user_registration_path, method: :get, style: "width: 100%" %>
       </div>
     </div>
   <% end %>

@@ -241,6 +241,9 @@ pt-BR:
         save_changes: Salvar alterações
       form:
         cancel: Cancelar
+        new: Criar alternativa
+        create: Criar alternativa
+        edit: Salvar alterações
       new:
         cancel: Cancelar
       show:
@@ -248,23 +251,30 @@ pt-BR:
         edit: Editar
     questions:
       index:
-        new_question: "+ Nova questão"
+        new_question: Nova questão
       new:
         cancel: Cancelar
-        create_question: Criar questão
+        create: Criar questão
       show:
         delete: Deletar
       form:
         cancel: Cancelar
         content: Conteúdo
-        create_question: Criar questão
+        create: Criar questão
         title: Título
         errors:
           content: Conteúdo não pode ficar em branco
           title: Título não pode ficar em branco
     tags:
+      edit:
+        cancel: Cancelar
+      form:
+        cancel: Cancelar
+        new: Criar tag
+        create: Criar tag
+        edit: Salvar alterações
       new:
-        cancel: Cancel
+        cancel: Cancelar
       show:
         delete: Deletar
   pages:
