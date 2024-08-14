@@ -4,8 +4,6 @@
 # require "devise/test/integration_helpers"
 
 # class RedirectUserAuthenticatedTest < ApplicationSystemTestCase
-#   include Devise::Test::IntegrationHelpers
-
 #   def setup
 #     @stripe_customer_mock = Minitest::Mock.new
 #     @stripe_customer_mock.expect :id, "cus_123456789"

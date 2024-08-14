@@ -1,5 +1,6 @@
 class PagesController < ApplicationController
   before_action :redirect_if_authenticated, only: :home
+
   def home
     render "home"
   end
