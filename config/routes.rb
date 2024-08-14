@@ -23,9 +23,9 @@ Rails.application.routes.draw do
 
   namespace :users do
     resources :billing_portals, only: :index
-    resources :checkouts, only: [:index, :create]
+    resources :checkouts, only: [ :index, :create ]
     get "profile", to: "profiles#profile"
-    resources :questions, only: [:index, :show] do
+    resources :questions, only: [ :index, :show ] do
       collection do
         get :summary
       end
@@ -33,6 +33,7 @@ Rails.application.routes.draw do
     end
     get "/profile", to: "profiles#profile"
     get "/rank", to: "profiles#rank"
+    get "/ranking", to: "rankings#show"
     get "sign_up/success", to: "sign_ups#success"
   end
 
