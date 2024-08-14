@@ -2,7 +2,7 @@ require "net/http"
 
 class User < ApplicationRecord
   devise :database_authenticatable, :registerable, :recoverable, :rememberable, :validatable,
-         :trackable, :confirmable, :lockable, :omniauthable, omniauth_providers: [:google_oauth2]
+         :trackable, :confirmable, :lockable, :omniauthable, omniauth_providers: [ :google_oauth2 ]
 
   validates :full_name, presence: true
 
@@ -17,6 +17,10 @@ class User < ApplicationRecord
 
   def has_omniauth_provider?
     uid.present? && provider.present?
+  end
+
+  def send_devise_notification(notification, *args)
+    devise_mailer.send(notification, self, *args).deliver_later
   end
 
   def self.from_omniauth(auth)

@@ -54,6 +54,10 @@ gem "material_design"
 
 gem "litestack"
 
+gem "solid_queue"
+
+gem "mission_control-jobs"
+
 # 🏆 The Best Pagination Ruby Gem 🥇
 gem "pagy"
 
