@@ -10,6 +10,10 @@ Rails.application.routes.draw do
     unlocks: "users/unlocks"
   }
 
+  authenticated :user do
+    root "users/questions#index", as: :user_root
+  end
+
   root "pages#home"
   get "terms_of_use", to: "pages#terms_of_use"
   get "privacy_policy", to: "pages#privacy_policy"
@@ -23,9 +27,9 @@ Rails.application.routes.draw do
 
   namespace :users do
     resources :billing_portals, only: :index
-    resources :checkouts, only: [:index, :create]
+    resources :checkouts, only: [ :index, :create ]
     get "profile", to: "profiles#profile"
-    resources :questions, only: [:index, :show] do
+    resources :questions, only: [ :index, :show ] do
       collection do
         get :summary
       end
@@ -35,6 +39,7 @@ Rails.application.routes.draw do
     get "/rank", to: "profiles#rank"
     get "sign_up/success", to: "sign_ups#success"
   end
+
 
   devise_for :users, only: :omniauth_callbacks, controllers: { omniauth_callbacks: "users/omniauth_callbacks" }
 
