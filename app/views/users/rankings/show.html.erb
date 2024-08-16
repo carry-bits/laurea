@@ -1,13 +1,13 @@
 <div class="w-screen h-fit md:h-screen background overflow-hidden">
   <div class="md:flex overflow-hidden md:overflow-y-scroll gap-6 h-full w-full">
     <div class="h-fit md:min-h-screen md:w-2/3 p-6 md:pr-0 space-y-6">
-      <table class="w-full rounded-t-lg border border-separate">
+      <table class="w-full rounded-t-lg border border-separate border-light-outline-variant dark:border-dark-outline-variant">
         <tr class="bg-light-secondary-fixed-dim text-light-on-secondary-fixed-variant">
           <th class="p-4 w-1/4 rounded-tl-lg"><%= t "user.rankings.show.position" %></th>
           <th class="p-4 w-3/4 rounded-tr-lg"><%= t "user.rankings.show.name" %><br/><%= t "user.rankings.show.score" %></th>
         </tr>
         <% @ranking.each do |line| %>
-          <tr class="odd:bg-light-surface-container-low even:bg-light-surface-container-high justify-items-center last:rounded-bl-lg last:rounded-br-lg">
+          <tr class="odd:bg-light-surface-container-low even:bg-light-surface-container-high dark:odd:bg-dark-surface-container-low dark:even:bg-dark-surface-container-high justify-items-center last:rounded-bl-lg last:rounded-br-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
             <td>
               <p class="p-4 grid justify-center font-bold">
               <%= line["rank"] %>º
