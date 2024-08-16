@@ -1,43 +1,32 @@
-<div>
-  <% @ranking.each do |line| %>
-    <p class="bg-red-300/20">nome: <%= line["user_name"] %>, pontuação: <%= line["total_score"] %>, posição no ranking: <%= line["rank"] %> </p>
-  <% end %>
-</div>
+<div class="w-screen h-fit md:h-screen background overflow-hidden">
+  <div class="md:flex overflow-hidden md:overflow-y-scroll gap-6 h-full w-full">
+    <div class="h-fit md:min-h-screen md:w-2/3 p-6 md:pr-0 space-y-6">
+      <table class="w-full rounded-t-lg border border-separate">
+        <tr class="bg-light-secondary-fixed-dim text-light-on-secondary-fixed-variant">
+          <th class="p-4 w-1/4 rounded-tl-lg">Posição</th>
+          <th class="p-4 w-3/4 rounded-tr-lg">Nome</th>
+        </tr>
+        <% @ranking.each do |line, index| %>
+          <tr class="odd:bg-light-surface-container-low even:bg-light-surface-container-high justify-items-center last:rounded-bl-lg last:rounded-br-lg">
+            <td class="">
+              <p class="p-4 grid justify-center">
+              <%= line["rank"] %>
+              </p>
+            </td>
+            <td class="p-4 grid justify-center text-center">
+              <p class="">
+                <%= formatted_name(line["user_name"]) %>
+              </p>
+            </td>
+          </tr>
+        <% end %>
+      </table>
+      <%= pagy_nav(@pagy).html_safe %>
+    </div>
 
-<table>
-  <tr>
-    <th>Company</th>
-    <th>Contact</th>
-    <th>Country</th>
-  </tr>
-  <tr>
-    <td>Alfreds Futterkiste</td>
-    <td>Maria Anders</td>
-    <td>Germany</td>
-  </tr>
-  <tr>
-    <td>Centro comercial Moctezuma</td>
-    <td>Francisco Chang</td>
-    <td>Mexico</td>
-  </tr>
-  <tr>
-    <td>Ernst Handel</td>
-    <td>Roland Mendel</td>
-    <td>Austria</td>
-  </tr>
-  <tr>
-    <td>Island Trading</td>
-    <td>Helen Bennett</td>
-    <td>UK</td>
-  </tr>
-  <tr>
-    <td>Laughing Bacchus Winecellars</td>
-    <td>Yoshi Tannamuri</td>
-    <td>Canada</td>
-  </tr>
-  <tr>
-    <td>Magazzini Alimentari Riuniti</td>
-    <td>Giovanni Rovelli</td>
-    <td>Italy</td>
-  </tr>
-</table>
+    <div class="hidden md:flex md:flex-col md:gap-5 sticky top-0 h-fit md:min-h-screen md:w-1/3 p-6 md:pl-0">
+      <%= render "users/info/user_info" %>
+      <%= turbo_frame_tag dom_id(current_user, :questions_summary), class: "rounded-xl h-screen aria-[busy=true]:dark:bg-stone-600 aria-[busy=true]:bg-stone-200 aria-[busy=true]:animate-pulse", src: summary_users_questions_path %>
+    </div>
+  </div>
+</div>

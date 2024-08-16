@@ -2,7 +2,7 @@ require "net/http"
 
 class User < ApplicationRecord
   devise :database_authenticatable, :registerable, :recoverable, :rememberable, :validatable,
-         :trackable, :confirmable, :lockable, :omniauthable, omniauth_providers: [:google_oauth2]
+         :trackable, :confirmable, :lockable, :omniauthable, omniauth_providers: [ :google_oauth2 ]
 
   validates :full_name, presence: true
 
@@ -68,6 +68,12 @@ class User < ApplicationRecord
         LIMIT 1;
       SQL
     ).first.try(:[], "streak") || 0
+  end
+
+  def formatted_name
+    first_name = user.name.split.first.capitalize
+    last_initial = user.name.split[1]&.first&.upcase
+    "#{first_name} #{last_initial}."
   end
 
   private

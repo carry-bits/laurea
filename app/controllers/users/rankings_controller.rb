@@ -1,7 +1,7 @@
 module Users
   class RankingsController < ApplicationController
     def show
-      @ranking = Rank.call
+      @pagy, @ranking = pagy_array(Rank.call, items: 50)
     end
   end
 end
