@@ -1,4 +1,40 @@
 pt-BR:
+  datetime:
+    distance_in_words:
+      half_a_minute: half a minute
+      less_than_x_seconds:
+        one: less than 1 second
+        other: "less than %{count} seconds"
+      x_seconds:
+        one: 1 second
+        other: "%{count} seconds"
+      less_than_x_minutes:
+        one: less than one minute
+        other: "less than %{count} minutes"
+      x_minutes:
+        one: one minute
+        other: "%{count} minutes"
+      about_x_hours:
+        one: "about an hour"
+        other: "about %{count} hours"
+      x_days:
+        one: a day
+        other: "%{count} days"
+      about_x_months:
+        one: "about a month"
+        other: "about %{count} months"
+      x_months:
+        one: "a month"
+        other: "%{count} months"
+      about_x_years:
+        one: "about a year"
+        other: "about %{count} years"
+      over_x_years:
+        one: "over a year"
+        other: "over %{count} years"
+      almost_x_years:
+        one: "almost a year"
+        other: "almost %{count} years"
   devise:
     confirmations:
       confirmed: A sua conta foi confirmada com sucesso.
@@ -77,6 +113,11 @@ pt-BR:
         forgot_your_password: Esqueceu sua senha?
         send_reset_password: Enviar instruções de redefinição
         title: Esqueceu sua senha?
+        too_short: deve ter no mínimo 8 caracteres
+        no_digit: deve incluir pelo menos um dígito (número)
+        no_lowercase: deve incluir pelo menos uma letra minúscula
+        no_uppercase: deve incluir pelo menos uma letra maiúscula
+        no_special_character: deve incluir pelo menos um caractere especial
       no_token: Você não pode acessar esta página sem estar logado. Se você veio de um email de redefinição de senha, por favor certifique-se de ter digitado a URL corretamente.
       send_instructions: Dentro de minutos, você receberá um e-mail com as instruções de redefinição da sua senha.
       send_paranoid_instructions: Se o seu email existir em nosso banco de dados, você receberá um email com um link para recuperação da senha.
@@ -171,10 +212,10 @@ pt-BR:
         one: "Não foi possível salvar %{resource}: 1 erro"
         other: "Não foi possível salvar %{resource}: %{count} erros."
       blank: não pode ficar em branco
-      confirmation: precisa ser preenchido(a)
+      confirmation: não corresponde
       invalid: é inválido(a)
       taken: já está em uso
-      too_short: muito curto(a)
+      too_short: muito curta
   helpers:
     submit:
       create: "Criar %{model}"

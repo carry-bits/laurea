@@ -4,6 +4,7 @@ class User < ApplicationRecord
   devise :database_authenticatable, :registerable, :recoverable, :rememberable, :validatable,
          :trackable, :confirmable, :lockable, :omniauthable, omniauth_providers: [ :google_oauth2 ]
 
+  validate :strong_password
   validates :full_name, presence: true
 
   has_many :submissions, dependent: :destroy
@@ -17,6 +18,10 @@ class User < ApplicationRecord
 
   def has_omniauth_provider?
     uid.present? && provider.present?
+  end
+
+  def send_devise_notification(notification, *args)
+    devise_mailer.send(notification, self, *args).deliver_later
   end
 
   def self.from_omniauth(auth)
@@ -87,6 +92,22 @@ class User < ApplicationRecord
       Net::HTTP.post URI("https://hooks.slack.com/services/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"),
                     { username: "laurea.io", icon_emoji: ":ghost:", text: "Contagem de usuários atualizada para *#{User.count}*! Boas-vindas *#{full_name.split.first} #{full_name.split.last[0].upcase}.*" }.to_json,
                     "Content-Type" => "application/json"
+    end
+  end
+
+  def strong_password
+    return if password.blank?
+
+    rules = {
+      /\d/ => I18n.t("devise.passwords.new.no_digit"),
+      /[a-z]/ => I18n.t("devise.passwords.new.no_lowercase"),
+      /[A-Z]/ => I18n.t("devise.passwords.new.no_uppercase"),
+      /[[:^alnum:]]/ => I18n.t("devise.passwords.new.no_special_character"),
+      /.{8,}/ => I18n.t("devise.passwords.new.too_short")
+    }
+
+    rules.each do |regex, message|
+      errors.add(:password, message) unless password.match?(regex)
     end
   end
 end
