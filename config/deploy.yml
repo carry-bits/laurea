@@ -7,6 +7,10 @@ image: laurea
 # Deploy to these servers.
 servers:
   - 44.221.179.42
+  worker:
+  cmd: bundle exec rake solid_queue:start
+  hosts:
+    - 44.221.179.42
 
 volumes:
   - "storage:/rails/db/production"
