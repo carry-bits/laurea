@@ -6,7 +6,7 @@
           <th class="p-4 w-1/4 rounded-tl-lg"><%= t "user.rankings.show.position" %></th>
           <th class="p-4 w-3/4 rounded-tr-lg"><%= t "user.rankings.show.name" %><br/><%= t "user.rankings.show.score" %></th>
         </tr>
-        <% @ranking.each do |line, index| %>
+        <% @ranking.each do |line| %>
           <tr class="odd:bg-light-surface-container-low even:bg-light-surface-container-high justify-items-center last:rounded-bl-lg last:rounded-br-lg">
             <td>
               <p class="p-4 grid justify-center font-bold">
