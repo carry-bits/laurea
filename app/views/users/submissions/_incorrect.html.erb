@@ -4,7 +4,7 @@
     Resposta incorreta!
   </p>
   <div data-submission-target="buttons" class="flex gap-2.5 mt-4">
-    <%= link_to users_question_path(@question, return_url: params[:return_url]), class: "button--container button__filled--error" do %>
+    <%= link_to question_path(@question, return_url: params[:return_url]), class: "button--container button__filled--error" do %>
       <div class="layer-state layer-state__filled">
         <p class="button--content">
           <%= render "material_design/icons/icon", locals: { icon:"replay", size: 18 } %>
@@ -27,7 +27,7 @@
     <div class="button--icon flex justify-end space-x-2" data-controller="clipboard">
       <div data-clipboard-target="source" class="hidden">
         <span>
-          <%= users_question_url(@question) %>
+          <%= question_url(@question) %>
         </span>
       </div>
       <div>

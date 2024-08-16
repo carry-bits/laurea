@@ -8,7 +8,7 @@
               {
                 icon: "quiz",
                 label: "Questões",
-                href: "/users/questions"
+                href: "/questions"
               }
             ]
           }
@@ -22,7 +22,6 @@
       </button>
     </div>
   </div>
-
   <div class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 bg-stone-950/60 flex justify-center items-center w-full h-full md:inset-0 max-h-full" data-modal-target="overlay">
 
     <div class="bg-light-surface dark:bg-dark-surface rounded-lg m-6 p-4 h-fit w-full space-y-3" data-modal-target="content">
@@ -42,7 +41,7 @@
               <p class="text-xs w-full truncate"><%= current_user.email %></p>
             </div>
           </div>
-          <%= md_button_to "Ir para o perfil", users_profile_path, method: :get, variant: "outlined", style: "width: 100%" %>
+          <%= md_button_to "Ir para o perfil", profile_path, method: :get, variant: "outlined", style: "width: 100%" %>
         </div>
         <hr class="border-light-outline-variant dark:border-dark-outline-variant my-4">
         <%= button_to destroy_user_session_path, method: "delete", class: "text-light-on-surface-variant dark:text-dark-on-surface-variant flex gap-1" do %>

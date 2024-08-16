@@ -26,7 +26,7 @@ Rails.application.routes.draw do
     end
   end
 
-  namespace :users do
+  scope module: :users do
     resources :billing_portals, only: :index
     resources :checkouts, only: [ :index, :create ]
     get "profile", to: "profiles#profile"

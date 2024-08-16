@@ -31,7 +31,7 @@ class RedirectUserAuthenticatedTest < ApplicationSystemTestCase
     login_as @user
     visit user_session_path
 
-    assert_current_path users_questions_path
+    assert_current_path questions_path
     assert page.has_content? "Instituição"
     assert page.has_content? "Ano"
     assert page.has_content? "Status"

@@ -12,8 +12,8 @@ module Users
           quantity: 1,
           price: params[:price_id]
         }],
-        success_url: users_questions_url,
-        cancel_url: users_questions_url,
+        success_url: questions_url,
+        cancel_url: questions_url,
       })
 
       redirect_to session.url, status: :see_other, allow_other_host: true
@@ -23,7 +23,7 @@ module Users
 
     def authorize_user
       if free_trial? || subscribed?
-        redirect_to users_questions_path
+        redirect_to questions_path
       end
     end
   end
