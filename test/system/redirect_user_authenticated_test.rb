@@ -14,6 +14,7 @@ class RedirectUserAuthenticatedTest < ApplicationSystemTestCase
                           confirmed_at: Time.now)
     end
   end
+
   test "authenticated user visit root path" do
     skip "waiting github CI configuration"
     login_as @user

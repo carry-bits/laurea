@@ -40,7 +40,6 @@ Rails.application.routes.draw do
     get "sign_up/success", to: "sign_ups#success"
   end
 
-
   devise_for :users, only: :omniauth_callbacks, controllers: { omniauth_callbacks: "users/omniauth_callbacks" }
 
   namespace :stripe do
