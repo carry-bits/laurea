@@ -1,40 +1,40 @@
 pt-BR:
   datetime:
     distance_in_words:
-      half_a_minute: "meio minuto"
+      half_a_minute: half a minute
       less_than_x_seconds:
-        one: "menos de 1 segundo"
-        other: "menos de %{count} segundos"
+        one: less than 1 second
+        other: "less than %{count} seconds"
       x_seconds:
-        one: "1 segundo"
-        other: "%{count} segundos"
+        one: 1 second
+        other: "%{count} seconds"
       less_than_x_minutes:
-        one: "menos de um minuto"
-        other: "menos de %{count} minutos"
+        one: less than one minute
+        other: "less than %{count} minutes"
       x_minutes:
-        one: "um minuto"
-        other: "%{count} minutos"
+        one: one minute
+        other: "%{count} minutes"
       about_x_hours:
-        one: "aproximadamente uma hora"
-        other: "aproximadamente %{count} horas"
+        one: "about an hour"
+        other: "about %{count} hours"
       x_days:
-        one: "um dia"
-        other: "%{count} dias"
+        one: a day
+        other: "%{count} days"
       about_x_months:
-        one: "aproximadamente um mês"
-        other: "aproximadamente %{count} meses"
+        one: "about a month"
+        other: "about %{count} months"
       x_months:
-        one: "um mês"
-        other: "%{count} meses"
+        one: "a month"
+        other: "%{count} months"
       about_x_years:
-        one: "aproximadamente um ano"
-        other: "aproximadamente %{count} anos"
+        one: "about a year"
+        other: "about %{count} years"
       over_x_years:
-        one: "mais de um ano"
-        other: "mais de %{count} anos"
+        one: "over a year"
+        other: "over %{count} years"
       almost_x_years:
-        one: "quase um ano"
-        other: "quase %{count} anos"
+        one: "almost a year"
+        other: "almost %{count} years"
   devise:
     confirmations:
       confirmed: A sua conta foi confirmada com sucesso.
