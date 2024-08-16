@@ -5,12 +5,13 @@ require "capybara/rails"
 
 module ActiveSupport
   class TestCase
-    self.use_transactional_tests = true
+    include Warden::Test::Helpers
+    Warden.test_mode!
     # Run tests in parallel with specified workers
     parallelize(workers: :number_of_processors)
 
     # Setup all fixtures in test/fixtures/*.yml for all tests in alphabetical order.
-    # fixtures :all
+    fixtures :all
 
     # Add more helper methods to be used by all tests here...
   end

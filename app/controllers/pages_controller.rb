@@ -1,6 +1,6 @@
 class PagesController < ApplicationController
   def home
-    render 'home'
+    render "home"
   end
 
   def privacy_policy

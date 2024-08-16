@@ -11,6 +11,10 @@ Rails.application.routes.draw do
     unlocks: "users/unlocks"
   }
 
+  authenticated :user do
+    root "users/questions#index", as: :user_root
+  end
+
   root "pages#home"
   get "terms_of_use", to: "pages#terms_of_use"
   get "privacy_policy", to: "pages#privacy_policy"
