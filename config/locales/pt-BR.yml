@@ -1,4 +1,40 @@
 pt-BR:
+  datetime:
+    distance_in_words:
+      half_a_minute: half a minute
+      less_than_x_seconds:
+        one: less than 1 second
+        other: "less than %{count} seconds"
+      x_seconds:
+        one: 1 second
+        other: "%{count} seconds"
+      less_than_x_minutes:
+        one: less than one minute
+        other: "less than %{count} minutes"
+      x_minutes:
+        one: one minute
+        other: "%{count} minutes"
+      about_x_hours:
+        one: "about an hour"
+        other: "about %{count} hours"
+      x_days:
+        one: a day
+        other: "%{count} days"
+      about_x_months:
+        one: "about a month"
+        other: "about %{count} months"
+      x_months:
+        one: "a month"
+        other: "%{count} months"
+      about_x_years:
+        one: "about a year"
+        other: "about %{count} years"
+      over_x_years:
+        one: "over a year"
+        other: "over %{count} years"
+      almost_x_years:
+        one: "almost a year"
+        other: "almost %{count} years"
   devise:
     confirmations:
       confirmed: A sua conta foi confirmada com sucesso.

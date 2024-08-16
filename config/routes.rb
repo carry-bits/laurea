@@ -1,5 +1,6 @@
 Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
+  mount MissionControl::Jobs::Engine, at: "/jobs"
 
   devise_for :users, skip: :omniauth_callbacks,
    controllers: {
@@ -23,9 +24,9 @@ Rails.application.routes.draw do
 
   namespace :users do
     resources :billing_portals, only: :index
-    resources :checkouts, only: [:index, :create]
+    resources :checkouts, only: [ :index, :create ]
     get "profile", to: "profiles#profile"
-    resources :questions, only: [:index, :show] do
+    resources :questions, only: [ :index, :show ] do
       collection do
         get :summary
       end
