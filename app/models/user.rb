@@ -75,12 +75,6 @@ class User < ApplicationRecord
     ).first.try(:[], "streak") || 0
   end
 
-  def formatted_name
-    first_name = user.name.split.first.capitalize
-    last_initial = user.name.split[1]&.first&.upcase
-    "#{first_name} #{last_initial}."
-  end
-
   private
 
   def create_stripe_customer
