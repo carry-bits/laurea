@@ -3,19 +3,22 @@
     <div class="h-fit md:min-h-screen md:w-2/3 p-6 md:pr-0 space-y-6">
       <table class="w-full rounded-t-lg border border-separate">
         <tr class="bg-light-secondary-fixed-dim text-light-on-secondary-fixed-variant">
-          <th class="p-4 w-1/4 rounded-tl-lg">Posição</th>
-          <th class="p-4 w-3/4 rounded-tr-lg">Nome</th>
+          <th class="p-4 w-1/4 rounded-tl-lg"><%= t "user.rankings.show.position" %></th>
+          <th class="p-4 w-3/4 rounded-tr-lg"><%= t "user.rankings.show.name" %><br/><%= t "user.rankings.show.score" %></th>
         </tr>
         <% @ranking.each do |line, index| %>
           <tr class="odd:bg-light-surface-container-low even:bg-light-surface-container-high justify-items-center last:rounded-bl-lg last:rounded-br-lg">
-            <td class="">
-              <p class="p-4 grid justify-center">
-              <%= line["rank"] %>
+            <td>
+              <p class="p-4 grid justify-center font-bold">
+              <%= line["rank"] %>º
               </p>
             </td>
-            <td class="p-4 grid justify-center text-center">
-              <p class="">
-                <%= formatted_name(line["user_name"]) %>
+            <td class="p-4 grid justify-center text-center font-medium">
+              <p>
+                <%= formatted_name(line["user_name"]) %><br/>
+              </p>
+              <p class="text-xs font-light">
+                <%= line["total_score"] %> <%= t "user.rankings.show.points", count: line["total_score"] %>
               </p>
             </td>
           </tr>
