@@ -7,7 +7,7 @@
           <th class="p-4 w-3/4 rounded-tr-lg"><%= t "user.rankings.show.name" %><br/><%= t "user.rankings.show.score" %></th>
         </tr>
         <% @ranking.each do |line| %>
-          <tr class="odd:bg-light-surface-container-low even:bg-light-surface-container-high dark:odd:bg-dark-surface-container-low dark:even:bg-dark-surface-container-high justify-items-center last:rounded-bl-lg last:rounded-br-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <tr class="<%= line["user_id"] == current_user.id ? "bg-light-primary-container dark:bg-dark-primary-container" : "odd:bg-light-surface-container-low even:bg-light-surface-container-high dark:odd:bg-dark-surface-container-low dark:even:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant" %> justify-items-center last:rounded-bl-lg last:rounded-br-lg">
             <td>
               <p class="p-4 grid justify-center font-bold">
               <%= line["rank"] %>º
