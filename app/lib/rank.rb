@@ -3,7 +3,11 @@ class Rank
     query =
       <<~SQL
         WITH unique_correct_choices AS (
-          SELECT users.id AS user_id, users.full_name AS user_name, questions.id AS question_id, choices.score
+          SELECT users.id AS user_id,
+                 UPPER(SUBSTR(users.full_name, 1, 1)) || LOWER(SUBSTR(users.full_name, 2, INSTR(users.full_name, ' ') - 1)) || ' ' ||
+                 UPPER(SUBSTR(SUBSTR(users.full_name, INSTR(users.full_name, ' ') + 1), 1, 1)) || '.' AS user_name,
+                 questions.id AS question_id,
+                 choices.score
           FROM users
           LEFT JOIN submissions ON users.id = submissions.user_id
           LEFT JOIN questions ON questions.id = submissions.question_id

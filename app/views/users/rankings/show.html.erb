@@ -7,7 +7,7 @@
             <%= t "user.rankings.show.position" %>
           </th>
           <th class="p-4 w-3/4 rounded-tr-lg">
-            <%= t "user.rankings.show.name" %><br/>
+            <%= t "user.rankings.show.user" %><br/>
             <%= t "user.rankings.show.score" %>
           </th>
         </tr>
@@ -20,10 +20,10 @@
             </td>
             <td class="p-4 grid justify-center text-center font-medium">
               <p>
-                <%= formatted_name(line["user_name"]) %>
+                <%= line["user_name"] %>
               </p>
               <p class="text-xs font-light">
-                <%= line["total_score"] %> <%= t "user.rankings.show.points", count: line["total_score"] %>
+                <%= line["total_score"] %> <%= t "user.rankings.show.questions", count: line["total_score"] %>
               </p>
             </td>
           </tr>
