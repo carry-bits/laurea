@@ -1,7 +1,7 @@
 <div class="w-screen h-fit md:h-screen background overflow-hidden">
   <div class="md:flex overflow-hidden md:overflow-y-scroll gap-6 h-full w-full">
     <div class="h-fit md:min-h-screen md:w-2/3 p-6 md:pr-0 space-y-6">
-      <%= form_with url:  questions_path, method: :get, class: "space-y-4" do |form| %>
+      <%= form_with url: questions_path, method: :get, class: "space-y-4" do |form| %>
         <%= form.text_field :query, value: params[:query], class: "search-bar", placeholder: "O que você está procurando?", onchange: "this.form.submit();" %>
 
         <div class="grid md:flex gap-4">
