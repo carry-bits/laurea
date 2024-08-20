@@ -275,6 +275,14 @@ pt-BR:
           attempted: Tentada
           solved: Resolvida
           to_do: A fazer
+    rankings:
+      show:
+        questions:
+          one: questão
+          other: questões
+        user: Usuário
+        score: Acertos
+        position: Posição
   admin:
     choices:
       edit:

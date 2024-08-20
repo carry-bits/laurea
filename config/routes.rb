@@ -38,6 +38,7 @@ Rails.application.routes.draw do
     end
     get "/profile", to: "profiles#profile"
     get "/rank", to: "profiles#rank"
+    get "/ranking", to: "rankings#show"
     get "sign_up/success", to: "sign_ups#success"
   end
 
