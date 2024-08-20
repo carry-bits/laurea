@@ -5,7 +5,6 @@
   <div class="<%= class_names("navigation-drawer__nav-item", { active: request.fullpath.start_with?(locals[:nav_item][:href]) }) %>">
     <%= render "material_design/icons/icon", locals: { size: 24, icon: locals[:nav_item][:icon] } %>
     <p class="typography__label-medium text-center">
-    asdasdasdasdasdasdasdas
       <%= locals[:nav_item][:label] %>
     </p>
   </div>
