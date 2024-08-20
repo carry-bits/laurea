@@ -1,14 +1,14 @@
 module Users
   class CheckoutsController < ApplicationController
     def index
-      @prices = Stripe::Price.list(lookup_keys: [:monthly, :yearly], active: true, expand: ["data.product"]).data.sort_by(&:unit_amount)
+      @prices = Stripe::Price.list(lookup_keys: [ :monthly, :yearly ], active: true, expand: [ "data.product" ]).data.sort_by(&:unit_amount)
     end
 
     def create
       session = Stripe::Checkout::Session.create({
         customer: current_user.stripe_customer_id,
         mode: "subscription",
-        line_items: [{
+        line_items: [ {
           quantity: 1,
           price: params[:price_id]
         }],
