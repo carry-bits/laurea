@@ -20,7 +20,7 @@ class UserRegistrationTest < ApplicationSystemTestCase
       click_on "Cadastrar"
 
       assert_text "Obrigado por se cadastrar na Laurea.io!"
-      assert_current_path users_sign_up_success_path
+      assert_current_path sign_up_success_path
     end
   end
 
@@ -101,5 +101,51 @@ class UserRegistrationTest < ApplicationSystemTestCase
 
     assert_text "Confirmação de senha não corresponde"
     assert_current_path new_user_registration_path
+  end
+end
+
+class UserRoutesTest < ApplicationSystemTestCase
+  def setup
+    @stripe_customer_mock = Minitest::Mock.new
+    @stripe_customer_mock.expect :id, "cus_123456789"
+
+    Stripe::Customer.stub(:create, @stripe_customer_mock) do
+      @user = User.create!(full_name: "Priscila Sabino", email: "priscila@example.com",
+                          password: "ValidPassword1!", password_confirmation: "ValidPassword1!",
+                          confirmed_at: Time.now)
+    end
+  end
+
+  test "authenticated user visit root path" do
+    skip "waiting github CI configuration"
+    login_as @user
+    visit root_path
+
+    assert_current_path root_path
+    assert page.has_content? "Instituição"
+    assert page.has_content? "Ano"
+    assert page.has_content? "Status"
+  end
+
+  test "authenticated user visit sign in page" do
+    skip "waiting github CI configuration"
+    login_as @user
+    visit user_session_path
+
+    assert_current_path questions_path
+    assert page.has_content? "Instituição"
+    assert page.has_content? "Ano"
+    assert page.has_content? "Status"
+  end
+
+  test "authenticated user visit sign up page" do
+    skip "waiting github CI configuration"
+    login_as @user
+    visit new_user_registration_path
+
+    assert_current_path root_path
+    assert page.has_content? "Instituição"
+    assert page.has_content? "Ano"
+    assert page.has_content? "Status"
   end
 end

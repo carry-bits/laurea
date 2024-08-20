@@ -10,7 +10,7 @@
     <div class="button--icon flex justify-end space-x-2" data-controller="clipboard">
       <div data-clipboard-target="source" class="hidden">
         <span>
-          <%= users_question_url(@question) %>
+          <%= question_url(@question) %>
         </span>
       </div>
       <div>
@@ -37,7 +37,7 @@
       <p class="text-lg break-words"><%= question.content %></p>
     </div>
 
-    <%= form_with(model: @submission, url: users_question_submissions_path(question, return_url: params[:return_url]), method: :post, class: "grid gap-4", data: { controller: "choices" }) do |form| %>
+    <%= form_with(model: @submission, url: question_submissions_path(question, return_url: params[:return_url]), method: :post, class: "grid gap-4", data: { controller: "choices" }) do |form| %>
       <% question.choices.each do |choice| %>
         <div class="group">
           <%= form.label "choice_#{choice.id}", class: "flex p-2.5 rounded-lg cursor-pointer group-has-[:checked]:dark:bg-dark-secondary-container/60 group-has-[:checked]:bg-light-secondary-container hover:dark:bg-dark-on-surface/5 hover:bg-light-on-surface/5" do %>

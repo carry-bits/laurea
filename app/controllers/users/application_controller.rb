@@ -9,7 +9,7 @@ module Users
 
     def authorize_user
       unless free_trial? || subscribed?
-        redirect_to users_checkouts_path
+        redirect_to checkouts_path
       end
     end
 

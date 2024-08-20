@@ -1,6 +1,6 @@
 <div class="space-y-6">
   <div class="flex gap-6">
     <%= render "streak" %>
-    <%= turbo_frame_tag "rank", src: users_rank_path, class:"bg-light-surface-container dark:bg-dark-surface-container h-20 w-full flex items-center justify-center rounded-xl text-[#FF9900] p-4 gap-2 truncate aria-[busy=true]:dark:bg-stone-600 aria-[busy=true]:bg-stone-200 aria-[busy=true]:animate-pulse" %>
+    <%= turbo_frame_tag "rank", src: rank_path, class:"bg-light-surface-container dark:bg-dark-surface-container h-20 w-full flex items-center justify-center rounded-xl text-[#FF9900] p-4 gap-2 truncate aria-[busy=true]:dark:bg-stone-600 aria-[busy=true]:bg-stone-200 aria-[busy=true]:animate-pulse" %>
   </div>
 </div>

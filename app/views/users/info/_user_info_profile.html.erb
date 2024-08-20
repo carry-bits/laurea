@@ -11,7 +11,7 @@
             <p class="text-sm w-full truncate"><%= @user.email %></p>
           </div>
         </div>
-        <%= md_button_to "Gerenciar assinatura", users_billing_portals_path, method: :get, data: { turbo: false }, style: "width: 100%", variant: "text" %>
+        <%= md_button_to "Gerenciar assinatura", billing_portals_path, method: :get, data: { turbo: false }, style: "width: 100%", variant: "text" %>
       <%= md_button_to "Editar Perfil", edit_user_registration_path, method: :get, style: "width: 100%" %>
       </div>
     </div>
@@ -21,6 +21,6 @@
     <div class="hidden gap-6 mb-6 md:flex">
       <%= render "streak" %>
     </div>
-    <%= turbo_frame_tag "rank", src: users_rank_path, class:"bg-light-surface-container dark:bg-dark-surface-container h-20 w-full flex items-center justify-center rounded-xl text-[#FF9900] p-4 gap-2 truncate aria-[busy=true]:dark:bg-stone-600 aria-[busy=true]:bg-stone-200 aria-[busy=true]:animate-pulse" %>
+    <%= turbo_frame_tag "rank", src: rank_path, class:"bg-light-surface-container dark:bg-dark-surface-container h-20 w-full flex items-center justify-center rounded-xl text-[#FF9900] p-4 gap-2 truncate aria-[busy=true]:dark:bg-stone-600 aria-[busy=true]:bg-stone-200 aria-[busy=true]:animate-pulse" %>
   </div>
 </div>
