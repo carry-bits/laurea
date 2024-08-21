@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2024_08_20_183904) do
+ActiveRecord::Schema[7.1].define(version: 2024_08_21_191356) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -73,7 +73,6 @@ ActiveRecord::Schema[7.1].define(version: 2024_08_20_183904) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["question_id"], name: "index_favorite_questions_on_question_id"
-    t.index ["user_id", "question_id"], name: "index_favorite_questions_on_user_id_and_question_id", unique: true
     t.index ["user_id"], name: "index_favorite_questions_on_user_id"
   end
 
