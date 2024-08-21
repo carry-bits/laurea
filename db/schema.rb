@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2024_08_13_193728) do
+ActiveRecord::Schema[7.1].define(version: 2024_08_20_183904) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -65,6 +65,16 @@ ActiveRecord::Schema[7.1].define(version: 2024_08_13_193728) do
     t.datetime "updated_at", null: false
     t.index ["choice_id"], name: "index_choices_submissions_on_choice_id"
     t.index ["submission_id"], name: "index_choices_submissions_on_submission_id"
+  end
+
+  create_table "favorite_questions", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "question_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["question_id"], name: "index_favorite_questions_on_question_id"
+    t.index ["user_id", "question_id"], name: "index_favorite_questions_on_user_id_and_question_id", unique: true
+    t.index ["user_id"], name: "index_favorite_questions_on_user_id"
   end
 
   create_table "questions", force: :cascade do |t|
@@ -232,6 +242,8 @@ ActiveRecord::Schema[7.1].define(version: 2024_08_13_193728) do
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "choices", "questions"
+  add_foreign_key "favorite_questions", "questions"
+  add_foreign_key "favorite_questions", "users"
   add_foreign_key "solid_queue_blocked_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_claimed_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_failed_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade

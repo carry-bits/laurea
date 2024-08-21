@@ -1,6 +1,8 @@
 require "net/http"
 
 class User < ApplicationRecord
+  include Favoritable
+  
   devise :database_authenticatable, :registerable, :recoverable, :rememberable, :validatable,
          :trackable, :confirmable, :lockable, :omniauthable, omniauth_providers: [ :google_oauth2 ]
 
