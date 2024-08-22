@@ -1,3 +1,16 @@
+<% content_for :javascript_links do %>
+  <%= stylesheet_link_tag 'https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css' %>
+  <%= javascript_import_module_tag("utils") %>
+<% end %>
+
+<select class="select2" style="width: 100%">
+  <option>1</option>
+  <option>2</option>
+  <option>3</option>
+  <option>4</option>
+  <option>5</option>
+</select>
+
 <%= turbo_frame_tag(current_user, "profile") do %>
   <div class="flex flex-col gap-6 mb-6">
     <div class="bg-light-surface-container dark:bg-dark-surface-container w-full flex flex-col gap-6 p-6 rounded-xl">
@@ -25,6 +38,12 @@
                 <div class="relative">
                   <%= f.label :email, t("activerecord.attributes.user.email"), class: "input__label bg-light-surface-container dark:bg-dark-surface-container" %>
                   <%= f.email_field :email, class: "input__text bg-light-surface-container dark:bg-dark-surface-container", placeholder: t("devise.registrations.edit.email_placeholder"), disabled: true %>
+                </div>
+
+
+                <div class="relative">
+                  <%= f.label :city_id, t("activerecord.attributes.user.city"), class: "input__label bg-light-surface-container dark:bg-dark-surface-container z-10" %>
+                  <%= f.select :city_id, City.all.collect { |c| ["#{c.name}, #{c.state.acronym}", c.id] }, { include_blank: "" }, class: "select2"  %>
                 </div>
 
                 <h3 class="text-light-primary dark:text-dark-primary mb-2"><%= t("devise.registrations.edit.edit_password_title") %></h3>
@@ -79,3 +98,4 @@
     </div>
   </div>
 <% end %>
+
