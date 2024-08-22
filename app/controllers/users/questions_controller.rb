@@ -174,13 +174,19 @@ module Users
     end
 
     def favorite
-      current_user.favorite_question(question)
-      redirect_to question_path(question)
+      current_user.favorite_question(@question)
+      respond_to do |format|
+        format.html { redirect_to question_path(@question) }
+        format.js
+      end
     end
 
     def unfavorite
-      current_user.unfavorite_question(question)
-      redirect_to question_path(question)
+      current_user.unfavorite_question(@question)
+      respond_to do |format|
+        format.html { redirect_to question_path(@question) }
+        format.js
+      end
     end
 
     private

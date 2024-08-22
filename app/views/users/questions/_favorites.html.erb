@@ -1,0 +1,12 @@
+<% if @favorited_questions.any? %>
+  <% @favorited_questions.each do |question| %>
+    <div class="flex flex-col gap-4 mt-6">
+      <%= render partial: "users/questions/question", collection: @favorited_questions %>
+    </div>
+  <% end %>
+
+  <%= pagy_nav(@pagy) if @pagy.pages > 1 %>
+<% else %>
+  <p>Você ainda não favoritou nenhuma questão</p>
+<% end %>
+

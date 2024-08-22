@@ -3,7 +3,7 @@ module Favoritable
 
   included do
     has_many :favorite_questions, dependent: :destroy
-    has_many :favorited_questions, through: :favorite_questions, source: :question
+    has_many :favorited_questions, -> { distinct }, through: :favorite_questions, source: :question
   end
 
   def favorite_question(question)

@@ -33,6 +33,7 @@ Rails.application.routes.draw do
     resources :questions, only: [ :index, :show ] do
       collection do
         get :summary
+        get "favorites", to: "questions#favorites"
       end
       member do
         post "favorite"
