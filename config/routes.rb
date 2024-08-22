@@ -34,6 +34,10 @@ Rails.application.routes.draw do
       collection do
         get :summary
       end
+      member do
+        post "favorite"
+        delete "unfavorite"
+      end
       resources :submissions
     end
     get "/profile", to: "profiles#profile"
