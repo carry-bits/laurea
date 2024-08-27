@@ -86,7 +86,7 @@ class User < ApplicationRecord
   end
 
   def favorited?(question)
-    favorited_questions.include?(question)
+    favorited_questions.find_by(id: question.id).present?
   end
 
   private

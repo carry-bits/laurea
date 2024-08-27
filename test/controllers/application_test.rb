@@ -2,7 +2,6 @@ require "test_helper"
 
 class PagesControllerTest < ActionDispatch::IntegrationTest
   test "should get home with correct meta tags" do
-    skip "waiting github CI configuration"
     get root_url
 
     assert_response :success
@@ -15,7 +14,6 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should get privacy_policy with correct meta tags" do
-    skip "waiting github CI configuration"
     get privacy_policy_url
 
     assert_response :success
@@ -28,7 +26,6 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should get terms_of_use with correct meta tags" do
-    skip "waiting github CI configuration"
     get terms_of_use_url
 
     assert_response :success
