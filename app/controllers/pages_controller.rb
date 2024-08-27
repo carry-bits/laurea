@@ -2,7 +2,7 @@ class PagesController < ApplicationController
   before_action :set_meta_tags_for_home, only: :home
   before_action :set_meta_tags_for_privacy_policy, only: :privacy_policy
   before_action :set_meta_tags_for_terms_of_use, only: :terms_of_use
-  
+
   def home
     render "home"
   end
