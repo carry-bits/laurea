@@ -159,33 +159,3 @@ body {
   font-weight: 300;
   font-style: normal;
 }
-
-.select2-container,
-.select2-container--default {
-  width: 100% !important;
-  position: flex !important;
-}
-
-.select2-selection,
-.select2-selection--single {
-  width: 100% !important;
-  height: 56px !important;
-  border-radius: 4px !important;
-  display: flex !important;
-  align-items: center !important;
-  @media (prefers-color-scheme: light) {
-    border: var(--md-sys-light-outline);
-    background: var(--md-sys-light-background) !important;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    border: var(--md-sys-dark-outline);
-    background: var(--md-sys-dark-background) !important;
-  }
-}
-
-.select2-selection__arrow {
-  position: flex !important;
-  height: 100% !important;
-  align-items: center !important;
-}
