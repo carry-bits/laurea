@@ -8,8 +8,16 @@
 
   <div class="flex-1 p-4 rounded-b-lg overflow-y-auto">
     <div class="button--icon flex justify-end space-x-2">
-      <%= button_to favorite_question_path(question_id: @question.id), method: :post, remote: true, class: "h-7 w-7 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container rounded-full text-sm flex items-center justify-center mr-2" do %>
-        <%= render "material_design/icons/icon", locals: { size: 20, icon: "favorite" } %>
+      <% if current_user.favorited?(@question) %>
+        <%= button_to unfavorite_question_path(question_id: @question.id), method: :delete,
+            class: "h-7 w-7 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container rounded-full text-sm flex items-center justify-center mr-2" do %>
+          <%= render "material_design/icons/icon", locals: { size: 20, icon: "favorite_border" } %>
+        <% end %>
+      <% else %>
+        <%= button_to favorite_question_path(question_id: @question.id), method: :post,
+            class: "h-7 w-7 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container rounded-full text-sm flex items-center justify-center mr-2" do %>
+          <%= render "material_design/icons/icon", locals: { size: 20, icon: "favorite" } %>
+        <% end %>
       <% end %>
       <div class="button--icon" data-controller="clipboard" >
         <div data-clipboard-target="source" class="hidden">

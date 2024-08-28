@@ -1,8 +1,6 @@
 require "net/http"
 
 class User < ApplicationRecord
-  include Favoritable
-  
   devise :database_authenticatable, :registerable, :recoverable, :rememberable, :validatable,
          :trackable, :confirmable, :lockable, :omniauthable, omniauth_providers: [ :google_oauth2 ]
 
@@ -10,6 +8,8 @@ class User < ApplicationRecord
   validates :full_name, presence: true
 
   has_many :submissions, dependent: :destroy
+  has_many :favorites, dependent: :destroy
+  has_many :favorited_questions, through: :favorites, source: :favoritable, source_type: "Question"
 
   after_create :create_stripe_customer
   after_create :notify_creation
@@ -75,6 +75,18 @@ class User < ApplicationRecord
         LIMIT 1;
       SQL
     ).first.try(:[], "streak") || 0
+  end
+
+  def favorite_question(question)
+    favorites.create(favoritable: question) unless favorited?(question)
+  end
+
+  def unfavorite_question(question)
+    favorited_questions.delete(question)
+  end
+
+  def favorited?(question)
+    favorited_questions.find_by(id: question.id).present?
   end
 
   private

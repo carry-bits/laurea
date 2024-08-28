@@ -1,12 +1,9 @@
+<%= render "material_design/tabs/secondary",
+    locals: { tabs: [{ label: t("user.questions.favorites"), path: profile_path }] } %>
+
 <% if @favorited_questions.any? %>
-  <% @favorited_questions.each do |question| %>
-    <div class="flex flex-col gap-4 mt-6">
-      <%= render partial: "users/questions/question", collection: @favorited_questions %>
-    </div>
-  <% end %>
-
-  <%= pagy_nav(@pagy) if @pagy.pages > 1 %>
+  <%= render partial: "users/questions/question", collection: @favorited_questions %>
+  <%= pagy_nav(@pagy).html_safe %>
 <% else %>
-  <p>Você ainda não favoritou nenhuma questão</p>
+  <p>Você ainda não favoritou nenhuma questão.</p>
 <% end %>
-

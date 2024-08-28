@@ -1,4 +1,6 @@
 require "test_helper"
+require "minitest/autorun"
+require "minitest/mock"
 
 class FavoriteQuestionTest < ActiveSupport::TestCase
   def setup
@@ -7,19 +9,19 @@ class FavoriteQuestionTest < ActiveSupport::TestCase
 
     Stripe::Customer.stub(:create, @stripe_customer_mock) do
       @user = User.create!(full_name: "Priscila Sabino", email: "priscila@example.com",
-                          password: "ValidPassword1!", password_confirmation: "ValidPassword1!",
-                          confirmed_at: Time.now)
+                           password: "ValidPassword1!", password_confirmation: "ValidPassword1!",
+                           confirmed_at: Time.now)
     end
 
     @question = Question.create!(title: "Português - UFRJ",
-                                content: "Assinale a alternativa corretamente pontuada.")
+                                 content: "Assinale a alternativa corretamente pontuada.")
 
     @question_two = Question.create!(title: "Biologia - ENEM",
-                                    content: "Assinale a alternativa corretamente pontuada.")
+                                     content: "Assinale a alternativa corretamente pontuada.")
   end
 
-  test "user favorite a question" do
-    assert_difference "@user.favorite_questions.count", 1 do
+  test "user favorites a question" do
+    assert_difference "@user.favorited_questions.count", 1 do
       @user.favorite_question(@question)
     end
 
@@ -27,9 +29,9 @@ class FavoriteQuestionTest < ActiveSupport::TestCase
     assert_includes @user.favorited_questions, @question
   end
 
-  test "user unfavorite a question" do
+  test "user unfavorites a question" do
     @user.favorite_question(@question)
-    assert_difference "@user.favorite_questions.count", -1 do
+    assert_difference "@user.favorited_questions.count", -1 do
       @user.unfavorite_question(@question)
     end
 
@@ -39,16 +41,14 @@ class FavoriteQuestionTest < ActiveSupport::TestCase
 
   test "user cannot favorite the same question twice" do
     @user.favorite_question(@question)
-    assert_no_difference "@user.favorite_questions.count" do
+    assert_no_difference "@user.favorited_questions.count" do
       @user.favorite_question(@question)
     end
 
-    assert_equal 1, @user.favorite_questions.where(question: @question).count
+    assert_equal 1, @user.favorited_questions.where(id: @question.id).count
   end
 
-  test "user has a list of his favorited questions" do
-    @question_two = Question.create!(title: "What is MVC?", content: "Explain the MVC design pattern.")
-
+  test "user has a list of their favorited questions" do
     @user.favorite_question(@question)
     @user.favorite_question(@question_two)
 
