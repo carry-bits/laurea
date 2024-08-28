@@ -31,12 +31,9 @@ Rails.application.routes.draw do
     resources :checkouts, only: [ :index, :create ]
     get "profile", to: "profiles#profile"
     resources :questions, only: [ :index, :show ] do
+      resources :favorites, only: [ :create, :destroy ]
       collection do
         get :summary
-      end
-      member do
-        post "favorite"
-        delete "unfavorite"
       end
       resources :submissions
     end
