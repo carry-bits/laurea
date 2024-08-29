@@ -31,12 +31,12 @@ Rails.application.routes.draw do
     resources :checkouts, only: [ :index, :create ]
     get "profile", to: "profiles#profile"
     resources :questions, only: [ :index, :show ] do
-      resources :favorites, only: [ :create, :destroy ]
       collection do
         get :summary
       end
       resources :submissions
     end
+    resources :favorites, only: [ :create, :destroy ]
     get "/profile", to: "profiles#profile"
     get "/rank", to: "profiles#rank"
     get "/ranking", to: "rankings#show"

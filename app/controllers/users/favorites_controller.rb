@@ -1,17 +1,27 @@
-class FavoritesController < ApplicationController
-  
-  def create
-    @favorite = Favorite.new(favorite_params)
-  end
+module Users
+  class FavoritesController < ApplicationController
+    before_action :set_question
+    def create
+      @favorite = current_user.favorites.new(favoritable: find_favoritable)
 
-  def destroy
-    @favorite = current_user.favorites.find(params[:id])
-    @favorite.destroy
-  end
+      respond_to do |format|
+        if @favorite.save
+          format.turbo_stream
+        else
+          format.html { render :new, status: :unprocessable_entity }
+        end
+      end
+    end
 
-  private
+    def destroy
+      @favorite = current_user.favorites.find_by(favoritable: find_favoritable)
+      @favorite.destroy
+    end
 
-  def favorite_params
-    params.require(:favorite).permit(:user_id, :question_id)
+    private
+
+    def find_favoritable
+      params[:favoritable_type].constantize.find(params[:favoritable_id])
+    end
   end
 end
