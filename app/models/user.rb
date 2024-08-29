@@ -8,6 +8,7 @@ class User < ApplicationRecord
   validates :full_name, presence: true
 
   has_many :submissions, dependent: :destroy
+  belongs_to :city, optional: true
 
   after_create :create_stripe_customer
   after_create :notify_creation

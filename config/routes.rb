@@ -18,6 +18,7 @@ Rails.application.routes.draw do
   root "pages#home"
   get "terms_of_use", to: "pages#terms_of_use"
   get "privacy_policy", to: "pages#privacy_policy"
+  get "cities", to: "cities#index"
 
   namespace :admin do
     resources :questions do
