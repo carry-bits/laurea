@@ -1,6 +1,6 @@
 module Users
   class FavoritesController < ApplicationController
-    before_action :set_question
+
     def create
       @favorite = current_user.favorites.new(favoritable: find_favoritable)
 
