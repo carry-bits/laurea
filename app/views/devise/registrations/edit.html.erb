@@ -3,7 +3,7 @@
   <%= stylesheet_link_tag "select2" %>
 <% end %>
 <%= turbo_frame_tag(current_user, "profile") do %>
-  <div class="flex flex-col gap-6 mb-6" , data-controller="select2" data-select2-url-value="<%= cities_path %>">
+  <div class="flex flex-col gap-6 mb-6", data-controller="select2" data-select2-url-value="<%= cities_path %>">
     <div class="bg-light-surface-container dark:bg-dark-surface-container w-full flex flex-col gap-6 p-6 rounded-xl">
       <div class="w-full flex flex-col gap-4 items-center">
         <div class="flex-shrink-0 h-24 w-24 bg-light-primary dark:bg-dark-primary dark:text-dark-on-primary flex items-center justify-center text-light-on-primary rounded-full overflow-hidden mt-4">

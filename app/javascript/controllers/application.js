@@ -6,8 +6,9 @@ const application = Application.start();
 application.debug = false;
 window.Stimulus = application;
 
+// Set jquery for select2
 import jQuery from "jquery";
-window.jQuery = jQuery; // <- "select2" will check this
+window.jQuery = jQuery;
 window.$ = jQuery;
 
 export { application };
