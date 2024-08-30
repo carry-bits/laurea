@@ -1,6 +1,6 @@
 module Users
   class QuestionsController < ApplicationController
-    before_action :set_question, only: %i[show favorite unfavorite]
+    before_action :set_question, only: %i[show]
 
     def index
       @pagy, @questions = pagy(Question.joins(:rich_text_content).distinct
@@ -18,14 +18,16 @@ module Users
                                        page: params[:page])
 
       @exam_tag_values = Tag
-      .where(key: "exam")
+      .where( key: 'exam')
       .select(:value)
       .distinct
 
       @year_tag_values = Tag
-      .where(key: "year")
+      .where( key: 'year')
       .select(:value)
       .distinct
+
+      @favorite_questions = Question.joins(favorites: :users).where(favorites: { user_id: current_user.id })
     end
 
     def show
@@ -171,22 +173,6 @@ module Users
       }
 
       render "questions/summary"
-    end
-
-    def favorite
-      current_user.favorite_question(@question)
-      respond_to do |format|
-        format.html { redirect_to question_path(@question) }
-        format.js
-      end
-    end
-
-    def unfavorite
-      current_user.unfavorite_question(@question)
-      respond_to do |format|
-        format.html { redirect_to question_path(@question) }
-        format.js
-      end
     end
 
     private

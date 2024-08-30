@@ -35,12 +35,9 @@ Rails.application.routes.draw do
         get :summary
         get "favorites", to: "questions#favorites"
       end
-      member do
-        post "favorite"
-        delete "unfavorite"
-      end
       resources :submissions
     end
+    resources :favorites, only: [ :create, :destroy ]
     get "/profile", to: "profiles#profile"
     get "/rank", to: "profiles#rank"
     get "/ranking", to: "rankings#show"

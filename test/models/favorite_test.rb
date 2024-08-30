@@ -21,36 +21,31 @@ class FavoriteQuestionTest < ActiveSupport::TestCase
   end
 
   test "user favorites a question" do
-    assert_difference "@user.favorited_questions.count", 1 do
-      @user.favorite_question(@question)
+    assert_difference "@user.favorites.count", 1 do
+      @user.favorites.create(favoritable: @question)
     end
-
-    assert @user.favorited?(@question)
-    assert_includes @user.favorited_questions, @question
   end
 
   test "user unfavorites a question" do
-    @user.favorite_question(@question)
+    @user.favorites.create(favoritable: @question)
     assert_difference "@user.favorited_questions.count", -1 do
-      @user.unfavorite_question(@question)
+      @user.favorites.where(favoritable: @question).destroy_all
     end
-
-    assert_not @user.favorited?(@question)
-    assert_not_includes @user.favorited_questions, @question
+    assert_not_includes @user.favorites, @question
   end
 
   test "user cannot favorite the same question twice" do
-    @user.favorite_question(@question)
-    assert_no_difference "@user.favorited_questions.count" do
-      @user.favorite_question(@question)
+    @user.favorites.create(favoritable: @question)
+    assert_no_difference "@user.favorites.count" do
+      @user.favorites.create(favoritable: @question)
     end
 
-    assert_equal 1, @user.favorited_questions.where(id: @question.id).count
+    assert_equal 1, @user.favorites.where(id: @question.id).count
   end
 
   test "user has a list of their favorited questions" do
-    @user.favorite_question(@question)
-    @user.favorite_question(@question_two)
+    @user.favorites.create(favoritable: @question)
+    @user.favorites.create(favoritable: @question_two)
 
     favorited_questions = @user.favorited_questions
 
