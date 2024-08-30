@@ -10,11 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-<<<<<<< HEAD
 ActiveRecord::Schema[7.1].define(version: 2024_08_29_182558) do
-=======
-ActiveRecord::Schema[7.1].define(version: 2024_08_19_183754) do
->>>>>>> 0e28ff9378ae6c9ef6a03848c8d7709f3af6a858
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
