@@ -5,6 +5,7 @@ class User < ApplicationRecord
          :trackable, :confirmable, :lockable, :omniauthable, omniauth_providers: [ :google_oauth2 ]
 
   validate :strong_password
+  # validate :is_username_appropriate?
   validates :full_name, presence: true
 
   has_many :submissions, dependent: :destroy
@@ -104,4 +105,10 @@ class User < ApplicationRecord
       errors.add(:password, message) unless password.match?(regex)
     end
   end
+
+  # def is_username_appropriate?
+  #   if Obscenity.profane?(full_name)
+  #     errors.add(:full_name, "Opa, essa palavra aí não, meu chapa")
+  #   end
+  # end
 end

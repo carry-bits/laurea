@@ -95,6 +95,8 @@ group :test do
   gem "selenium-webdriver"
 end
 
+gem "obscenity"
+
 gem "devise", "~> 4.9"
 
 gem "stripe", "~> 11.6"

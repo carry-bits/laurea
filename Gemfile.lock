@@ -230,6 +230,7 @@ GEM
       rack (>= 1.2, < 4)
       snaky_hash (~> 2.0)
       version_gem (~> 1.1)
+    obscenity (1.0.2)
     oj (3.16.3)
       bigdecimal (>= 3.0)
     omniauth (2.1.2)
@@ -436,6 +437,7 @@ DEPENDENCIES
   material_design
   meta-tags
   mission_control-jobs
+  obscenity
   omniauth
   omniauth-google-oauth2
   omniauth-rails_csrf_protection (~> 1.0)
