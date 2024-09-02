@@ -9,6 +9,8 @@ class User < ApplicationRecord
   validates :full_name, presence: true
 
   has_many :submissions, dependent: :destroy
+  has_many :favorites, dependent: :destroy
+  has_many :favorited_questions, through: :favorites, source: :favoritable, source_type: "Question"
 
   after_create :create_stripe_customer
   after_create :notify_creation
