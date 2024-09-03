@@ -37,6 +37,7 @@ Rails.application.routes.draw do
       end
       resources :submissions
     end
+    resources :favorites, only: [ :create, :destroy ]
     get "/profile", to: "profiles#profile"
     get "/rank", to: "profiles#rank"
     get "/ranking", to: "rankings#show"

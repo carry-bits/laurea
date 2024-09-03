@@ -4,7 +4,6 @@ require "minitest/mock"
 
 class UserRegistrationTest < ApplicationSystemTestCase
   test "user can register with a valid password" do
-    skip "waiting github CI configuration"
     stripe_customer_mock = Minitest::Mock.new
 
     Stripe::Customer.stub(:create, stripe_customer_mock) do
@@ -25,7 +24,6 @@ class UserRegistrationTest < ApplicationSystemTestCase
   end
 
   test "user cannot register with a weak password" do
-    skip "waiting github CI configuration"
     visit new_user_registration_path
 
     fill_in "Nome completo", with: "Priscila Sabino"
@@ -44,7 +42,6 @@ class UserRegistrationTest < ApplicationSystemTestCase
   end
 
   test "user cannot register with a password without a digit" do
-    skip "waiting github CI configuration"
     visit new_user_registration_path
 
     fill_in "Nome completo", with: "Priscila Sabino"
@@ -59,7 +56,6 @@ class UserRegistrationTest < ApplicationSystemTestCase
   end
 
   test "user cannot register with a password without a lowercase letter" do
-    skip "waiting github CI configuration"
     visit new_user_registration_path
 
     fill_in "Nome completo", with: "Priscila Sabino"
@@ -74,7 +70,6 @@ class UserRegistrationTest < ApplicationSystemTestCase
   end
 
   test "user cannot register with a password without a special character" do
-    skip "waiting github CI configuration"
     visit new_user_registration_path
 
     fill_in "Nome completo", with: "Priscila Sabino"
@@ -89,7 +84,6 @@ class UserRegistrationTest < ApplicationSystemTestCase
   end
 
   test "user cannot register if password confirmation does not match" do
-    skip "waiting github CI configuration"
     visit new_user_registration_path
 
     fill_in "Nome completo", with: "Priscila Sabino"
@@ -117,7 +111,6 @@ class UserRoutesTest < ApplicationSystemTestCase
   end
 
   test "authenticated user visit root path" do
-    skip "waiting github CI configuration"
     login_as @user
     visit root_path
 
@@ -128,7 +121,6 @@ class UserRoutesTest < ApplicationSystemTestCase
   end
 
   test "authenticated user visit sign in page" do
-    skip "waiting github CI configuration"
     login_as @user
     visit user_session_path
 
@@ -139,7 +131,6 @@ class UserRoutesTest < ApplicationSystemTestCase
   end
 
   test "authenticated user visit sign up page" do
-    skip "waiting github CI configuration"
     login_as @user
     visit new_user_registration_path
 

@@ -26,6 +26,8 @@ module Users
       .where( key: 'year')
       .select(:value)
       .distinct
+
+      @favorite_questions = Question.joins(favorites: :users).where(favorites: { user_id: current_user.id })
     end
 
     def show
