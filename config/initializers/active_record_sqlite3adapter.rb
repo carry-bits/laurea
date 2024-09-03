@@ -11,7 +11,7 @@ module RailsExt
     # extends https://github.com/rails/rails/blob/main/activerecord/lib/active_record/connection_adapters/sqlite3_adapter.rb#L691
     def configure_connection
       super
- 
+
       @config[:pragmas].each do |key, value|
         raw_execute("PRAGMA #{key} = #{value}", "SCHEMA")
       end

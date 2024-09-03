@@ -260,6 +260,7 @@ pt-BR:
         new_password: Nova senha
         password: Senha
         password_confirmation: Confirmação de senha
+        city: Minha localização
     models:
       question:
         one: Questão
