@@ -20,7 +20,6 @@
             <%= form.select :status, options_for_select([[t("user.questions.filters.statuses.to_do"), "to_do"], [t("user.questions.filters.statuses.solved"), 'solved'], [t("user.questions.filters.statuses.attempted"), 'attempted']], selected: params[:status]), { include_blank: t("user.questions.filters.statuses.all") }, class: "input__text", onchange: "this.form.submit();" %>
           </div>
         </div>
-        
         <div class="flex flex-wrap gap-4 justify-center mt-4">
           <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "", label: t("activerecord.attributes.tag/value.all"), icon: "filter_alt_off" } %>
           <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "art", label: t("activerecord.attributes.tag/value.art"), icon: "palette" } %>

@@ -6,7 +6,6 @@ module Users
       if @favorite.save
         respond_to do |format|
           format.html { redirect_to request.referer }
-          format.js
         end
       end
     end
@@ -16,7 +15,6 @@ module Users
       if @favorite&.destroy
         respond_to do |format|
           format.html { redirect_to request.referer }
-          format.js
         end
       end
     end
