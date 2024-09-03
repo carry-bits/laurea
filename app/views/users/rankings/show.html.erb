@@ -15,7 +15,7 @@
           <tr class="<%= line["user_id"] == current_user.id ? "bg-light-primary-container dark:bg-dark-primary-container" : "odd:bg-light-surface-container-low even:bg-light-surface-container-high dark:odd:bg-dark-surface-container-low dark:even:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant" %> justify-items-center last:rounded-bl-lg last:rounded-br-lg">
             <td>
               <p class="p-4 grid justify-center font-bold">
-              <%= line["rank"] %>º
+                <%= line["rank"] %>º
               </p>
             </td>
             <td class="p-4 grid justify-center text-center font-medium">
@@ -31,7 +31,6 @@
       </table>
       <%= pagy_nav(@pagy).html_safe %>
     </div>
-
     <div class="hidden md:flex md:flex-col md:gap-5 sticky top-0 h-fit md:min-h-screen md:w-1/3 p-6 md:pl-0">
       <%= render "users/info/user_info" %>
       <%= turbo_frame_tag dom_id(current_user, :questions_summary), class: "rounded-xl h-screen aria-[busy=true]:dark:bg-stone-600 aria-[busy=true]:bg-stone-200 aria-[busy=true]:animate-pulse", src: summary_questions_path %>

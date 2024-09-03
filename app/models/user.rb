@@ -7,9 +7,10 @@ class User < ApplicationRecord
   validate :strong_password
   validates :full_name, presence: true
 
-  has_many :submissions, dependent: :destroy
+  belongs_to :city, optional: true
   has_many :favorites, dependent: :destroy
   has_many :favorited_questions, through: :favorites, source: :favoritable, source_type: "Question"
+  has_many :submissions, dependent: :destroy
 
   after_create :create_stripe_customer
   after_create :notify_creation

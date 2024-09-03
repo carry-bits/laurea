@@ -1,9 +1,14 @@
-import { Application } from "@hotwired/stimulus"
+import { Application } from "@hotwired/stimulus";
 
-const application = Application.start()
+const application = Application.start();
 
 // Configure Stimulus development experience
-application.debug = false
-window.Stimulus   = application
+application.debug = false;
+window.Stimulus = application;
 
-export { application }
+// Set jquery for select2
+import jQuery from "jquery";
+window.jQuery = jQuery;
+window.$ = jQuery;
+
+export { application };

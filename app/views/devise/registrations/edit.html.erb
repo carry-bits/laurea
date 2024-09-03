@@ -1,15 +1,17 @@
+<% content_for :javascript_links do %>
+  <%= stylesheet_link_tag "https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" %>
+  <%= stylesheet_link_tag "select2" %>
+<% end %>
 <%= turbo_frame_tag(current_user, "profile") do %>
-  <div class="flex flex-col gap-6 mb-6">
+  <div class="flex flex-col gap-6 mb-6", data-controller="select2" data-select2-url-value="<%= cities_path %>">
     <div class="bg-light-surface-container dark:bg-dark-surface-container w-full flex flex-col gap-6 p-6 rounded-xl">
       <div class="w-full flex flex-col gap-4 items-center">
         <div class="flex-shrink-0 h-24 w-24 bg-light-primary dark:bg-dark-primary dark:text-dark-on-primary flex items-center justify-center text-light-on-primary rounded-full overflow-hidden mt-4">
           <%= current_user.full_name.first %>
         </div>
-
         <div class="flex flex-col w-full">
           <div class="bg-light-surface-container dark:bg-dark-surface-container rounded-xl space-y-4">
             <h2 class="text-light-primary dark:text-dark-primary"><%= t("devise.registrations.edit.title") %></h2>
-
             <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put, class: "flex flex-col gap-4" }) do |f| %>
               <div class="flex flex-col gap-4">
                 <div class="relative">
@@ -21,14 +23,15 @@
                     </div>
                   <% end %>
                 </div>
-
                 <div class="relative">
                   <%= f.label :email, t("activerecord.attributes.user.email"), class: "input__label bg-light-surface-container dark:bg-dark-surface-container" %>
                   <%= f.email_field :email, class: "input__text bg-light-surface-container dark:bg-dark-surface-container", placeholder: t("devise.registrations.edit.email_placeholder"), disabled: true %>
                 </div>
-
+                <div class="relative w-full">
+                  <%= f.label :city_id, t("activerecord.attributes.user.city"), class: "input__label bg-light-surface-container dark:bg-dark-surface-container z-10" %>
+                  <%= f.select :city_id, current_user.city ? [["#{current_user.city.name}, #{current_user.city.state.acronym}", current_user.city.id]] : [], { selected: current_user.city&.id, include_blank: "" }, class: "select2", style: "width: 100%" %>
+                </div>
                 <h3 class="text-light-primary dark:text-dark-primary mb-2"><%= t("devise.registrations.edit.edit_password_title") %></h3>
-
                 <div class="relative">
                   <%= f.label :current_password, t("activerecord.attributes.user.current_password"), class: "input__label bg-light-surface-container dark:bg-dark-surface-container" %>
                   <%= f.password_field :current_password, class: "input__text bg-light-surface-container dark:bg-dark-surface-container", placeholder: t("devise.registrations.edit.current_password_placeholder") %>
@@ -38,7 +41,6 @@
                     </div>
                   <% end %>
                 </div>
-
                 <div class="relative">
                   <%= f.label :password, t("activerecord.attributes.user.new_password"), class: "input__label bg-light-surface-container dark:bg-dark-surface-container" %>
                   <%= f.password_field :password, class: "input__text bg-light-surface-container dark:bg-dark-surface-container", placeholder: t("devise.registrations.edit.new_password_placeholder") %>
@@ -48,7 +50,6 @@
                     </div>
                   <% end %>
                 </div>
-
                 <div class="relative">
                   <%= f.label :password_confirmation, t("activerecord.attributes.user.password_confirmation"), class: "input__label bg-light-surface-container dark:bg-dark-surface-container" %>
                   <%= f.password_field :password_confirmation, class: "input__text bg-light-surface-container dark:bg-dark-surface-container", placeholder: t("devise.registrations.edit.re_enter_new_password_placeholder") %>
@@ -58,7 +59,6 @@
                     </div>
                   <% end %>
                 </div>
-
                 <div class="flex justify-end">
                   <%= md_button_to t("devise.registrations.edit.save") %>
                 </div>
