@@ -7,7 +7,7 @@ module Users
     end
 
     def rank
-      @rank = Rank.call(current_user.id)[0]["rank"]
+      @rank = Rank.call(current_user.id)[0]['rank']
     end
   end
 end

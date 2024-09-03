@@ -142,8 +142,7 @@ class UserRoutesTest < ApplicationSystemTestCase
 end
 
 class UserFavoriteQuestionTest < ApplicationSystemTestCase
-  include Capybara::DSL
-
+  
   def setup
     @stripe_customer_mock = Minitest::Mock.new
     @stripe_customer_mock.expect :id, "cus_123456789"
