@@ -1,5 +1,6 @@
 module Users
   class FavoritesController < ApplicationController
+    
     def create
       @favorite = current_user.favorites.new(favoritable: find_favoritable)
       if @favorite.save
