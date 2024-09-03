@@ -104,10 +104,9 @@ class UserRoutesTest < ApplicationSystemTestCase
     @stripe_customer_mock.expect :id, "cus_123456789"
 
     Stripe::Customer.stub(:create, @stripe_customer_mock) do
-      @user = User.create!(full_name: "Priscila Sabino", email: "priscila@example.com",
-                          password: "ValidPassword1!", password_confirmation: "ValidPassword1!",
-                          confirmed_at: Time.now)
+      @user = create(:user)
     end
+    @question = create(:question)
   end
 
   test "authenticated user visit root path" do
@@ -148,19 +147,12 @@ class UserFavoriteQuestionTest < ApplicationSystemTestCase
     @stripe_customer_mock.expect :id, "cus_123456789"
 
     Stripe::Customer.stub(:create, @stripe_customer_mock) do
-      @user = User.create!(full_name: "Priscila Sabino", email: "priscila@example.com",
-                           password: "ValidPassword1!", password_confirmation: "ValidPassword1!",
-                           confirmed_at: Time.now)
+      @user = create(:user)
     end
+    @question = create(:question)
   end
 
   test "user favorite question" do
-    @question = Question.create!(title: "Português - UFRJ",
-                                 content: "Assinale a alternativa corretamente pontuada.")
-    @question.tags.create!(key: "year", value: "2024")
-    @question.tags.create!(key: "subject", value: "math")
-    @question.tags.create!(key: "exam", value: "ufpr")
-
     login_as @user
 
     visit question_path(@question)
@@ -172,12 +164,6 @@ class UserFavoriteQuestionTest < ApplicationSystemTestCase
   end
 
   test "user unfavorite question" do
-    @question = Question.create!(title: "Português - UFRJ",
-                                content: "Assinale a alternativa corretamente pontuada.")
-    @question.tags.create!(key: "year", value: "2024")
-    @question.tags.create!(key: "subject", value: "math")
-    @question.tags.create!(key: "exam", value: "ufpr")
-
     @user.favorites.create!(favoritable: @question)
 
     login_as @user
@@ -191,12 +177,6 @@ class UserFavoriteQuestionTest < ApplicationSystemTestCase
   end
 
   test "user sees favorite questions list on profile page" do
-    @question = Question.create!(title: "Português - UFRJ",
-                                content: "Assinale a alternativa corretamente pontuada.")
-    @question.tags.create!(key: "year", value: "2024")
-    @question.tags.create!(key: "subject", value: "math")
-    @question.tags.create!(key: "exam", value: "ufpr")
-
     @question_two = Question.create!(title: "Biologia - ENEM",
                                     content: "Assinale a alternativa corretamente pontuada.")
 

@@ -2,9 +2,18 @@ ENV["RAILS_ENV"] ||= "test"
 require_relative "../config/environment"
 require "rails/test_help"
 require "capybara/rails"
-
-module ActiveSupport
-  class TestCase
+require "stripe_mock"
+  
+  module ActiveSupport
+    class TestCase
+      setup do
+        StripeMock.start
+      end
+      
+      teardown do
+        StripeMock.stop
+      end
+    include FactoryBot::Syntax::Methods
     include Warden::Test::Helpers
     Warden.test_mode!
     # Run tests in parallel with specified workers
