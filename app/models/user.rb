@@ -6,6 +6,7 @@ class User < ApplicationRecord
 
   validate :strong_password
   validates :full_name, presence: true
+  validate :is_name_appropriate
 
   has_many :submissions, dependent: :destroy
   has_many :favorites, dependent: :destroy
@@ -105,5 +106,26 @@ class User < ApplicationRecord
     rules.each do |regex, message|
       errors.add(:password, message) unless password.match?(regex)
     end
+  end
+
+  def is_name_appropriate
+    obscene_words = load_obscene_words
+    obscene_words.each do |word|
+      if full_name.downcase.include?(word)
+        errors.add(:full_name, "contains inappropriate language")
+        break
+      end
+    end
+  end
+
+  def load_obscene_words
+    # Carregar os arquivos YAML
+    english_words = YAML.load_file(Rails.root.join("config", "obscene_words", "english_blacklist.yml"))["obscene_words"]
+    portuguese_words = YAML.load_file(Rails.root.join("config", "obscene_words", "portuguese_blacklist.yml"))["obscene_words"]
+
+    # Combinar os arrays de palavras
+    combined_words = (english_words + portuguese_words).uniq
+
+    combined_words
   end
 end
