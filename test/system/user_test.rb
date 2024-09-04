@@ -101,7 +101,7 @@ end
 class UserRoutesTest < ApplicationSystemTestCase
   def setup
     @stripe_customer_mock = Minitest::Mock.new
-    @stripe_customer_mock.expect :id, "cus_123456789"
+    @stripe_customer_mock.expect :id, "abc_123456789"
 
     Stripe::Customer.stub(:create, @stripe_customer_mock) do
       @user = create(:user)
@@ -144,7 +144,7 @@ class UserFavoriteQuestionTest < ApplicationSystemTestCase
   
   def setup
     @stripe_customer_mock = Minitest::Mock.new
-    @stripe_customer_mock.expect :id, "cus_123456789"
+    @stripe_customer_mock.expect :id, "abc_123456789"
 
     Stripe::Customer.stub(:create, @stripe_customer_mock) do
       @user = create(:user)
