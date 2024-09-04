@@ -150,6 +150,7 @@ class UserFavoriteQuestionTest < ApplicationSystemTestCase
       @user = create(:user)
     end
     @question = create(:question)
+    @question_two = create(:question)
   end
 
   test "user favorite question" do
@@ -177,9 +178,6 @@ class UserFavoriteQuestionTest < ApplicationSystemTestCase
   end
 
   test "user sees favorite questions list on profile page" do
-    @question_two = Question.create!(title: "Biologia - ENEM",
-                                    content: "Assinale a alternativa corretamente pontuada.")
-
     @user.favorites.create!(favoritable: @question)
     @user.favorites.create!(favoritable: @question_two)
 

@@ -1,7 +1,6 @@
 FactoryBot.define do
   factory :question do
-    title { "Português - UFRJ" }
+    sequence(:title) { |n| "Português - UF#{n}" }
     content { "Assinale a alternativa corretamente pontuada." }
   end
 end
-  
