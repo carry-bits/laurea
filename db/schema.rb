@@ -196,8 +196,8 @@ ActiveRecord::Schema[7.1].define(version: 2024_08_29_182558) do
   end
 
   create_table "states", force: :cascade do |t|
-    t.string "name"
-    t.string "acronym"
+    t.string "name", null: false
+    t.string "acronym", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end

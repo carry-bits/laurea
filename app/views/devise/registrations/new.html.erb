@@ -26,11 +26,28 @@
       </div>
 
       <div class="relative">
-        <%= f.label :password, class: "input__label" %>
-        <%= f.password_field :password, id: "new-password", autocomplete: "new-password", class: "input__text w-80", placeholder: t(".enter_password") %>
-        <% if @minimum_password_length %>
-          <p class="input__supporting_text ml-2"><%= t("devise.shared.minimum_password_length.other", count: @minimum_password_length) %></p>
-        <% end %>
+        <div data-controller="password-validation">
+          <%= f.label :password, class: "input__label" %>
+          <%= f.password_field :password, id: "new-password", autocomplete: "new-password", class: "input__text w-80", placeholder: t(".enter_password"), data: { action: "input->password-validation#updateCriteria", password_validation_target: "password" } %>
+          <ul>
+            <li id="min-length" data-password-validation-target="minLength" class="criteria">
+              <span class="icon">❌</span> Mínimo de 8 caracteres
+            </li>
+            <li id="lowercase" data-password-validation-target="lowercase" class="criteria">
+              <span class="icon">❌</span> Pelo menos uma letra maiúscula
+            </li>
+            <li id="uppercase" data-password-validation-target="uppercase" class="criteria">
+              <span class="icon">❌</span> Pelo menos uma letra maiúscula
+            </li>
+            <li id="number" data-password-validation-target="number" class="criteria">
+              <span class="icon">❌</span> Pelo menos um número
+            </li>
+            <li id="symbol" data-password-validation-target="symbol" class="criteria">
+              <span class="icon">❌</span> Pelo menos um símbolo
+            </li>
+          </ul>
+        </div>
+
         <% resource.errors.full_messages_for(:password).each do |message| %>
           <div class="error-message">
             <%= message %>
