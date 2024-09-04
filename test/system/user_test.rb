@@ -4,9 +4,10 @@ require "minitest/mock"
 
 class UserRegistrationTest < ApplicationSystemTestCase
   test "user can register with a valid password" do
-    stripe_customer_mock = Minitest::Mock.new
+    @stripe_customer_mock = Minitest::Mock.new
+    @stripe_customer_mock.expect :id, "abc_123456789"
 
-    Stripe::Customer.stub(:create, stripe_customer_mock) do
+    Stripe::Customer.stub(:create, @stripe_customer_mock) do
       visit root_path
       click_on "LOGIN"
       click_on "Criar nova conta"
@@ -190,4 +191,3 @@ class UserFavoriteQuestionTest < ApplicationSystemTestCase
     assert_text @question_two.title
   end
 end
-.
