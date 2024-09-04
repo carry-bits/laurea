@@ -38,7 +38,6 @@ class FavoriteQuestionTest < ActiveSupport::TestCase
   end
 
   test "user has a list of their favorited questions" do
-    skip "waiting check select2"
     @user.favorites.create(favoritable: @question)
     @user.favorites.create(favoritable: @question_two)
 

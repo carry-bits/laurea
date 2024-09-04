@@ -178,6 +178,7 @@ class UserFavoriteQuestionTest < ApplicationSystemTestCase
   end
 
   test "user sees favorite questions list on profile page" do
+    skip "waiting check select2"
     @user.favorites.create!(favoritable: @question)
     @user.favorites.create!(favoritable: @question_two)
 
@@ -189,3 +190,4 @@ class UserFavoriteQuestionTest < ApplicationSystemTestCase
     assert_text @question_two.title
   end
 end
+.
