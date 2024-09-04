@@ -21,7 +21,21 @@ class Users::RegistrationsController < Devise::RegistrationsController
 
   # PUT /resource
   def update
-    super
+    if account_update_params[:password].present? || account_update_params[:password_confirmation].present?
+      if resource.update_with_password(account_update_params)
+        flash[:notice] = "Account updated successfully"
+        redirect_to after_update_path_for(resource)
+      else
+        render "edit"
+      end
+    else
+      if resource.update_without_password(account_update_params.except(:current_password))
+        flash[:notice] = "Account updated successfully"
+        redirect_to after_update_path_for(resource)
+      else
+        render "edit"
+      end
+    end
   end
 
   # DELETE /resource

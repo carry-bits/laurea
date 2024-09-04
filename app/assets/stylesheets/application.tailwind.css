@@ -60,7 +60,7 @@
   }
 
   .input__text {
-    @apply rounded border-light-outline bg-light-background w-full h-14 dark:border-dark-outline dark:bg-dark-background;
+    @apply rounded border-light-outline bg-light-background w-full h-14 dark:border-dark-outline dark:bg-dark-background disabled:border-light-on-surface/10 disabled:dark:border-dark-on-surface/10 disabled:text-light-on-surface/40 disabled:dark:text-dark-on-surface/40;
   }
 
   .input__text:focus {
