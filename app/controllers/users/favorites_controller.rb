@@ -1,21 +1,22 @@
 module Users
   class FavoritesController < ApplicationController
-
+    
     def create
       @favorite = current_user.favorites.new(favoritable: find_favoritable)
-
-      respond_to do |format|
-        if @favorite.save
-          format.turbo_stream
-        else
-          format.html { render :new, status: :unprocessable_entity }
+      if @favorite.save
+        respond_to do |format|
+          format.html { redirect_to request.referer }
         end
       end
     end
 
     def destroy
       @favorite = current_user.favorites.find_by(favoritable: find_favoritable)
-      @favorite.destroy
+      if @favorite&.destroy
+        respond_to do |format|
+          format.html { redirect_to request.referer }
+        end
+      end
     end
 
     private

@@ -270,6 +270,7 @@ pt-BR:
         other: Alternativas
   user:
     questions:
+      favorites: Favoritas
       filters:
         statuses:
           all: Todas

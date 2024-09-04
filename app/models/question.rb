@@ -29,7 +29,7 @@ class Question < ApplicationRecord
                                       .where.not(id: solved_by(user_id).ids) }
   scope :solved_by, -> (user_id) { joins(submissions: :choices).where(submissions: { user_id: user_id }).where(choices: { score: 1 }) }
   scope :not_submited_by, -> (user_id) { left_outer_joins(:submissions)
-                                         .where('submissions.user_id IS NULL OR submissions.user_id != ?', user_id)
+                                         .where("submissions.user_id IS NULL OR submissions.user_id != ?", user_id)
                                          .where.not(id: Submission.select(:question_id).where(user_id: user_id)) }
 
   def self.select_status(user_id)

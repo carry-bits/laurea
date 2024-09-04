@@ -7,12 +7,26 @@
   </div>
 
   <div class="flex-1 p-4 rounded-b-lg overflow-y-auto">
-    <div class="button--icon flex justify-end space-x-2" data-controller="clipboard">
-      <div data-clipboard-target="source" class="hidden">
-        <span>
-          <%= question_url(@question) %>
-        </span>
-      </div>
+    <div class="button--icon flex justify-end space-x-2">
+      <%= turbo_frame_tag dom_id(@question, :favorite_button) do %>
+        <% if current_user.favorites.exists?(favoritable: @question) %>
+          <%= button_to favorite_path(favoritable_type: "Question", favoritable_id: @question.id), method: :delete, remote: true,
+              class: "favorite-button h-7 w-7 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container rounded-full text-sm flex items-center justify-center mr-2" do %>
+            <%= render "material_design/icons/icon", locals: { size: 20, icon: "favorite" } %>
+          <% end %>
+        <% else %>
+          <%= button_to favorites_path(favoritable_type: "Question", favoritable_id: @question.id), method: :post, remote: true,
+              class: "unfavorite-button h-7 w-7 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container rounded-full text-sm flex items-center justify-center mr-2" do %>
+            <%= render "material_design/icons/icon", locals: { size: 20, icon: "favorite_border" } %>
+          <% end %>
+        <% end %>
+      <% end %>
+      <div class="button--icon" data-controller="clipboard" >
+        <div data-clipboard-target="source" class="hidden">
+          <span>
+            <%= question_url(@question) %>
+          </span>
+        </div>
       <div>
         <button data-clipboard-target="button" data-action="clipboard#copy" type="button" class="h-7 w-7 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container rounded-full text-sm flex items-center justify-center mr-2">
           <%= render "material_design/icons/icon", locals: { size: 24, icon: "link" } %>
@@ -24,6 +38,7 @@
         </span>
       </div>
     </div>
+  </div>
 
     <div class="flex space-x-2 mb-4">
       <% question.tags.each do |tag| %>

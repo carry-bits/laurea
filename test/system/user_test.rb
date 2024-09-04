@@ -140,3 +140,74 @@ class UserRoutesTest < ApplicationSystemTestCase
     assert page.has_content? "Status"
   end
 end
+
+class UserFavoriteQuestionTest < ApplicationSystemTestCase
+  
+  def setup
+    @stripe_customer_mock = Minitest::Mock.new
+    @stripe_customer_mock.expect :id, "cus_123456789"
+
+    Stripe::Customer.stub(:create, @stripe_customer_mock) do
+      @user = User.create!(full_name: "Priscila Sabino", email: "priscila@example.com",
+                           password: "ValidPassword1!", password_confirmation: "ValidPassword1!",
+                           confirmed_at: Time.now)
+    end
+  end
+
+  test "user favorite question" do
+    @question = Question.create!(title: "Português - UFRJ",
+                                 content: "Assinale a alternativa corretamente pontuada.")
+    @question.tags.create!(key: "year", value: "2024")
+    @question.tags.create!(key: "subject", value: "math")
+    @question.tags.create!(key: "exam", value: "ufpr")
+
+    login_as @user
+
+    visit question_path(@question)
+
+    assert_no_selector ".favorite-button"
+    find(".unfavorite-button").click
+
+    assert_selector ".favorite-button"
+  end
+
+  test "user unfavorite question" do
+    @question = Question.create!(title: "Português - UFRJ",
+                                content: "Assinale a alternativa corretamente pontuada.")
+    @question.tags.create!(key: "year", value: "2024")
+    @question.tags.create!(key: "subject", value: "math")
+    @question.tags.create!(key: "exam", value: "ufpr")
+
+    @user.favorites.create!(favoritable: @question)
+
+    login_as @user
+
+    visit question_path(@question)
+
+    assert_no_selector ".unfavorite-button"
+    find(".favorite-button").click
+
+    assert_selector ".unfavorite-button"
+  end
+
+  test "user sees favorite questions list on profile page" do
+    @question = Question.create!(title: "Português - UFRJ",
+                                content: "Assinale a alternativa corretamente pontuada.")
+    @question.tags.create!(key: "year", value: "2024")
+    @question.tags.create!(key: "subject", value: "math")
+    @question.tags.create!(key: "exam", value: "ufpr")
+
+    @question_two = Question.create!(title: "Biologia - ENEM",
+                                    content: "Assinale a alternativa corretamente pontuada.")
+
+    @user.favorites.create!(favoritable: @question)
+    @user.favorites.create!(favoritable: @question_two)
+
+    login_as @user
+
+    visit profile_path(@user)
+
+    assert_text @question.title
+    assert_text @question_two.title
+  end
+end
