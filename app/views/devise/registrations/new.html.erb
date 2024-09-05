@@ -1,9 +1,7 @@
 <div class="background flex flex-col items-center justify-center w-full min-h-screen p-4 md:p-8">
   <h1 class="title">Laurea.io</h1>
-
   <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
     <p class="subtitle w-full"><%= t(".title") %></p>
-
     <div class="space-y-4 my-6">
       <div class="relative">
         <%= f.label :full_name, class: "input__label" %>
@@ -14,7 +12,15 @@
           </div>
         <% end %>
       </div>
-
+      <div class="relative">
+        <%= f.label :username, class: "input__label" %>
+        <%= f.text_field :username, autofocus: true, autocomplete: "username", class: "input__text w-80", placeholder: t(".enter_full_name") %>
+        <% resource.errors.full_messages_for(:username).each do |message| %>
+          <div class="error-message">
+            <%= message %>
+          </div>
+        <% end %>
+      </div>
       <div class="relative">
         <%= f.label :email, class: "input__label" %>
         <%= f.email_field :email, autocomplete: "email", class: "input__text w-80", placeholder: t(".enter_email") %>
@@ -24,7 +30,6 @@
           </div>
         <% end %>
       </div>
-
       <div class="relative">
         <%= f.label :password, class: "input__label" %>
         <%= f.password_field :password, id: "new-password", autocomplete: "new-password", class: "input__text w-80", placeholder: t(".enter_password") %>
@@ -37,7 +42,6 @@
           </div>
         <% end %>
       </div>
-
       <div class="relative">
         <%= f.label :password_confirmation, class: "input__label" %>
         <%= f.password_field :password_confirmation, id: "new-password-confirmation", autocomplete: "new-password", class: "input__text w-80", placeholder: t(".re_enter_password") %>
@@ -47,19 +51,16 @@
           </div>
         <% end %>
       </div>
-
       <div class="actions">
         <%= md_button_to t(".sign_up"), {}, style: "width: 100%;" %>
       </div>
     </div>
   <% end %>
-
   <div class="flex py-5 items-center w-80 mb-4">
     <div class="flex-grow border-t border-light-primary dark:border-dark-primary"></div>
-      <span class="flex-shrink mx-4 text-light-primary dark:text-dark-primary">OU</span>
+    <span class="flex-shrink mx-4 text-light-primary dark:text-dark-primary">OU</span>
     <div class="flex-grow border-t border-light-primary dark:border-dark-primary"></div>
   </div>
-
   <%- resource_class.omniauth_providers.each do |provider| %>
     <%= button_to omniauth_authorize_path(resource_name, provider), data: { turbo: false }, method: :post, class: "gsi-material-button mb-4" do %>
       <div class="gsi-material-button-state"></div>
@@ -77,7 +78,6 @@
       </div>
     <% end %>
   <% end %>
-
   <div class="w-full text-center space-y-4 mt-4">
     <%= link_to t("devise.sessions.new.already_have_account"), new_user_session_path, class: "link" %><br />
     <%= link_to t("devise.shared.links.didn_t_receive_confirmation_instructions"), new_confirmation_path(resource_name), class: "link" %><br />
