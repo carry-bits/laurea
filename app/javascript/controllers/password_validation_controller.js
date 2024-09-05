@@ -1,6 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
 
-// Connects to data-controller="password-validation"
 export default class extends Controller {
   static targets = ["password", "minLength", "lowercase", "uppercase", "number", "symbol"]
 
