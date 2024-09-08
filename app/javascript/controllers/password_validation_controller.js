@@ -1,39 +1,20 @@
+// password_validation_controller.js
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["password", "minLength", "lowercase", "uppercase", "number", "symbol"]
+  static targets = ["minLength", "lowercase", "uppercase", "number", "symbol"]
 
-  updateCriteria() {
-    const value = this.passwordTarget.value;
+  updateCriteria(e) {
+    const password = e.target.value;
 
-    if (value.length >= 8) {
-      this.minLengthTarget.querySelector(".icon").textContent = "✅";
-    } else {
-      this.minLengthTarget.querySelector(".icon").textContent = "❌";
-    }
+    this.toggleCriteria(this.minLengthTarget, password.length >= 8);
+    this.toggleCriteria(this.lowercaseTarget, /[a-z]/.test(password));
+    this.toggleCriteria(this.uppercaseTarget, /[A-Z]/.test(password));
+    this.toggleCriteria(this.numberTarget, /\d/.test(password));
+    this.toggleCriteria(this.symbolTarget, /[!@#$%^&*(),.?":{}|<>]/.test(password));
+  }
 
-    if (/[a-z]/.test(value)) {
-      this.lowercaseTarget.querySelector(".icon").textContent = "✅";
-    } else {
-      this.lowercaseTarget.querySelector(".icon").textContent = "❌";
-    }
-
-    if (/[A-Z]/.test(value)) {
-      this.uppercaseTarget.querySelector(".icon").textContent = "✅";
-    } else {
-      this.uppercaseTarget.querySelector(".icon").textContent = "❌";
-    }
-
-    if (/\d/.test(value)) {
-      this.numberTarget.querySelector(".icon").textContent = "✅";
-    } else {
-      this.numberTarget.querySelector(".icon").textContent = "❌";
-    }
-
-    if (/[!@#$%^&*(),.?":{}|<>]/.test(value)) {
-      this.symbolTarget.querySelector(".icon").textContent = "✅";
-    } else {
-      this.symbolTarget.querySelector(".icon").textContent = "❌";
-    }
+  toggleCriteria(target, isValid) {
+    target.querySelector('.icon').textContent = isValid ? '✅' : '❌';
   }
 }

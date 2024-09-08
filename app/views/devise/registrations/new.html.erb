@@ -25,36 +25,39 @@
         <% end %>
       </div>
 
-      <div class="relative">
-        <div data-controller="password-validation">
-          <%= f.label :password, class: "input__label" %>
-          <%= f.password_field :password, id: "new-password", autocomplete: "new-password", class: "input__text w-80", placeholder: t(".enter_password"), data: { action: "input->password-validation#updateCriteria", password_validation_target: "password" } %>
-          <ul>
-            <li id="min-length" data-password-validation-target="minLength" class="criteria">
-              <span class="icon">❌</span> Mínimo de 8 caracteres
-            </li>
-            <li id="lowercase" data-password-validation-target="lowercase" class="criteria">
-              <span class="icon">❌</span> Pelo menos uma letra maiúscula
-            </li>
-            <li id="uppercase" data-password-validation-target="uppercase" class="criteria">
-              <span class="icon">❌</span> Pelo menos uma letra maiúscula
-            </li>
-            <li id="number" data-password-validation-target="number" class="criteria">
-              <span class="icon">❌</span> Pelo menos um número
-            </li>
-            <li id="symbol" data-password-validation-target="symbol" class="criteria">
-              <span class="icon">❌</span> Pelo menos um símbolo
-            </li>
-          </ul>
-        </div>
-
-        <% resource.errors.full_messages_for(:password).each do |message| %>
-          <div class="error-message">
-            <%= message %>
-          </div>
-        <% end %>
+      <div data-controller="password-validation">
+      <%= f.label :password, class: "input__label" %>
+      
+      <div data-controller="password-toggle" class="relative w-full">
+        <%= f.password_field :password, id: "new-password", autocomplete: "new-password", class: "input__text w-full pr-10", placeholder: t(".enter_password"), "data-password-toggle-target": "unhide", "data-action": "input->password-validation#updateCriteria" %>
+    
+        <a data-action="click->password-toggle#password" class="absolute inset-y-0 right-3 flex items-center cursor-pointer" data-password-toggle-target="icon">
+          <span class="material-icons visibility" style="display: none;"><%= render "material_design/icons/icon", locals: { size: 20, icon: "visibility" } %></span>
+          <span class="material-icons visibility_off"><%= render "material_design/icons/icon", locals: { size: 20, icon: "visibility_off" } %></span>
+        </a>
       </div>
-
+      
+      <span>Sua senha deve conter no mínimo:</span>
+      <ul>
+        <li id="min-length" data-password-validation-target="minLength" class="criteria">
+          <span class="icon">❌</span> 8 caracteres
+        </li>
+        <li id="lowercase" data-password-validation-target="lowercase" class="criteria">
+          <span class="icon">❌</span> Uma letra minúscula
+        </li>
+        <li id="uppercase" data-password-validation-target="uppercase" class="criteria">
+          <span class="icon">❌</span> Uma letra maiúscula
+        </li>
+        <li id="number" data-password-validation-target="number" class="criteria">
+          <span class="icon">❌</span> Um número
+        </li>
+        <li id="symbol" data-password-validation-target="symbol" class="criteria">
+          <span class="icon">❌</span> Um símbolo
+        </li>
+      </ul>
+    </div>
+    
+    
       <div class="relative">
         <%= f.label :password_confirmation, class: "input__label" %>
         <%= f.password_field :password_confirmation, id: "new-password-confirmation", autocomplete: "new-password", class: "input__text w-80", placeholder: t(".re_enter_password") %>
