@@ -9,13 +9,13 @@ export default class extends Controller {
     const visibilityOffIcon = this.iconTarget.querySelector('.visibility_off');
 
     if (input.type === "password") {
-      input.type = "text";
-      visibilityIcon.style.display = 'inline';
-      visibilityOffIcon.style.display = 'none';
+      input.type = "text"; 
+      visibilityIcon.classList.remove('hidden');
+      visibilityOffIcon.classList.add('hidden');
     } else {
-      input.type = "password"; 
-      visibilityIcon.style.display = 'none';
-      visibilityOffIcon.style.display = 'inline';
+      input.type = "password";
+      visibilityIcon.classList.add('hidden');
+      visibilityOffIcon.classList.remove('hidden');
     }
   }
 }
