@@ -26,33 +26,47 @@
       </div>
 
       <div data-controller="password-validation">
-        <%= f.label :password, class: "input__label" %>
-
-        <div data-controller="password-toggle" class="relative w-full">
-          <%= f.password_field :password, id: "new-password", autocomplete: "new-password", class: "input__text w-full pr-10", placeholder: t(".enter_password"), "data-password-toggle-target": "unhide", "data-action": "input->password-validation#updateCriteria" %>
-
-          <a data-action="click->password-toggle#password" class="absolute inset-y-0 right-3 flex items-center cursor-pointer" data-password-toggle-target="icon">
-            <span class="material-icons visibility hidden"><%= render "material_design/icons/icon", locals: { size: 20, icon: "visibility" } %></span>
-            <span class="material-icons visibility_off"><%= render "material_design/icons/icon", locals: { size: 20, icon: "visibility_off" } %></span>
-          </a>
-        </div>
-
-        <span>Sua senha deve conter no mínimo:</span>
+      
+      <div data-controller="password-toggle" class="relative w-full">
+      <%= f.password_field :password, id: "new-password", autocomplete: "new-password", class: "input__text w-full pr-10", placeholder: t(".enter_password"), "data-password-toggle-target": "unhide", "data-action": "input->password-validation#updateCriteria" %>
+      <%= f.label :password, class: "input__label" %>
+      
+      <a data-action="click->password-toggle#password" class="absolute inset-y-0 right-3 flex items-center cursor-pointer" data-password-toggle-target="icon">
+      <span class="material-icons visibility hidden"><%= render "material_design/icons/icon", locals: { size: 20, icon: "visibility" } %></span>
+      <span class="material-icons visibility_off"><%= render "material_design/icons/icon", locals: { size: 20, icon: "visibility_off" } %></span>
+      </a>
+      </div>
+      
+        <span class="text-sm">Sua senha deve conter no mínimo:</span>
         <ul>
-          <li id="min-length" data-password-validation-target="minLength" class="criteria">
-            <span class="icon">❌</span> 8 caracteres
+          <li id="min-length" data-password-validation-target="minLength" class="criteria flex items-center gap-2 py-1 text-sm font-light">
+            <span class="material-icons icon text-red-500"><%= render "material_design/icons/icon", locals: { size: 20, icon: "error" } %></span>
+            <span class="material-icons icon text-green-500 hidden"><%= render "material_design/icons/icon", locals: { size: 20, icon: "check_circle" } %></span>
+            8 caracteres
           </li>
-          <li id="lowercase" data-password-validation-target="lowercase" class="criteria">
-            <span class="icon">❌</span> Uma letra minúscula
+          <li id="lowercase" data-password-validation-target="lowercase" class="criteria flex items-center gap-2 py-1 text-sm font-light">
+            <span class="material-icons icon text-red-500"><%= render "material_design/icons/icon", locals: { size: 20, icon: "error" } %></span>
+            <span class="material-icons icon text-green-500 hidden"><%= render "material_design/icons/icon", locals: { size: 20, icon: "check_circle" } %></span>
+
+            Uma letra minúscula
           </li>
-          <li id="uppercase" data-password-validation-target="uppercase" class="criteria">
-            <span class="icon">❌</span> Uma letra maiúscula
+          <li id="uppercase" data-password-validation-target="uppercase" class="criteria flex items-center gap-2 py-1 text-sm font-light">
+            <span class="material-icons icon text-red-500"><%= render "material_design/icons/icon", locals: { size: 20, icon: "error" } %></span>
+            <span class="material-icons icon text-green-500 hidden"><%= render "material_design/icons/icon", locals: { size: 20, icon: "check_circle" } %></span>
+
+            Uma letra maiúscula
           </li>
-          <li id="number" data-password-validation-target="number" class="criteria">
-            <span class="icon">❌</span> Um número
+          <li id="number" data-password-validation-target="number" class="criteria flex items-center gap-2 py-1 text-sm font-light">
+            <span class="material-icons icon text-red-500"><%= render "material_design/icons/icon", locals: { size: 20, icon: "error" } %></span>
+            <span class="material-icons icon text-green-500 hidden"><%= render "material_design/icons/icon", locals: { size: 20, icon: "check_circle" } %></span>
+
+            Um número
           </li>
-          <li id="symbol" data-password-validation-target="symbol" class="criteria">
-            <span class="icon">❌</span> Um símbolo
+          <li id="symbol" data-password-validation-target="symbol" class="criteria flex items-center gap-2 py-1 text-sm font-light">
+            <span class="material-icons icon text-red-500"><%= render "material_design/icons/icon", locals: { size: 20, icon: "error" } %></span>
+            <span class="material-icons icon text-green-500 hidden"><%= render "material_design/icons/icon", locals: { size: 20, icon: "check_circle" } %></span>
+
+            Um símbolo
           </li>
         </ul>
       </div>
