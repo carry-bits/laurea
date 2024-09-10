@@ -36,7 +36,7 @@ class UserRegistrationTest < ApplicationSystemTestCase
 
     click_on "Cadastrar"
 
-    assert_text "Senha muito curta"
+    assert_text "Senha muito curto(a)"
     assert_text "Senha deve incluir pelo menos um dígito (número)"
     assert_text "Senha deve incluir pelo menos uma letra maiúscula"
     assert_text "Senha deve incluir pelo menos um caractere especial"
