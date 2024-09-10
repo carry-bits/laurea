@@ -156,6 +156,7 @@ pt-BR:
         enter_email: Digite seu e-mail
         enter_full_name: Digite seu nome completo
         enter_password: Digite sua senha
+        enter_username: Digite seu username
         full_name: Nome completo
         re_enter_password: Digite novamente sua senha
         sign_up: Cadastrar
