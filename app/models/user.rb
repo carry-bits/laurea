@@ -6,7 +6,7 @@ class User < ApplicationRecord
 
   validate :strong_password
   validate :safe_username
-  validates :full_name, presence: true
+  validates :full_name, :username, presence: true
   validates :username, uniqueness: true, length: { in: 3..25 }, format: { with: Regex::USERNAME_ALLOWED_CHARACTERS, message: I18n.t("errors.messages.inappropriate_username") }
 
   belongs_to :city, optional: true
