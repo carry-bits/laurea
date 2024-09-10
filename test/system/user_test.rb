@@ -13,6 +13,7 @@ class UserRegistrationTest < ApplicationSystemTestCase
       click_on "Criar nova conta"
 
       fill_in "Nome completo", with: "Priscila Sabino"
+      fill_in "Username", with: "priscila.sabino"
       fill_in "E-mail", with: "teste@email.com"
       fill_in "Digite sua senha", with: "ValidPassword1!"
       fill_in "Digite novamente sua senha", with: "ValidPassword1!"
@@ -28,6 +29,7 @@ class UserRegistrationTest < ApplicationSystemTestCase
     visit new_user_registration_path
 
     fill_in "Nome completo", with: "Priscila Sabino"
+    fill_in "Username", with: "priscila.sabino"
     fill_in "E-mail", with: "teste@email.com"
     fill_in "Digite sua senha", with: "weak"
     fill_in "Digite novamente sua senha", with: "weak"
@@ -46,6 +48,7 @@ class UserRegistrationTest < ApplicationSystemTestCase
     visit new_user_registration_path
 
     fill_in "Nome completo", with: "Priscila Sabino"
+    fill_in "Username", with: "priscila.sabino"
     fill_in "E-mail", with: "teste@email.com"
     fill_in "Digite sua senha", with: "NoDigits!"
     fill_in "Digite novamente sua senha", with: "NoDigits!"
@@ -60,6 +63,7 @@ class UserRegistrationTest < ApplicationSystemTestCase
     visit new_user_registration_path
 
     fill_in "Nome completo", with: "Priscila Sabino"
+    fill_in "Username", with: "priscila.sabino"
     fill_in "E-mail", with: "teste@email.com"
     fill_in "Digite sua senha", with: "ALLUPPER1!"
     fill_in "Digite novamente sua senha", with: "ALLUPPER1!"
@@ -74,6 +78,7 @@ class UserRegistrationTest < ApplicationSystemTestCase
     visit new_user_registration_path
 
     fill_in "Nome completo", with: "Priscila Sabino"
+    fill_in "Username", with: "priscila.sabino"
     fill_in "E-mail", with: "teste@email.com"
     fill_in "Digite sua senha", with: "NoSpecial1"
     fill_in "Digite novamente sua senha", with: "NoSpecial1"
@@ -88,6 +93,7 @@ class UserRegistrationTest < ApplicationSystemTestCase
     visit new_user_registration_path
 
     fill_in "Nome completo", with: "Priscila Sabino"
+    fill_in "Username", with: "priscila.sabino"
     fill_in "E-mail", with: "teste@email.com"
     fill_in "Digite sua senha", with: "ValidPassword1!"
     fill_in "Digite novamente sua senha", with: "DifferentPassword1!"
@@ -142,7 +148,6 @@ class UserRoutesTest < ApplicationSystemTestCase
 end
 
 class UserFavoriteQuestionTest < ApplicationSystemTestCase
-  
   def setup
     @stripe_customer_mock = Minitest::Mock.new
     @stripe_customer_mock.expect :id, "abc_123456789"
