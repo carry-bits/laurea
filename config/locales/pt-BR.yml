@@ -113,11 +113,11 @@ pt-BR:
         forgot_your_password: Esqueceu sua senha?
         send_reset_password: Enviar instruções de redefinição
         title: Esqueceu sua senha?
-        too_short: deve ter no mínimo 8 caracteres
-        no_digit: deve incluir pelo menos um dígito (número)
-        no_lowercase: deve incluir pelo menos uma letra minúscula
-        no_uppercase: deve incluir pelo menos uma letra maiúscula
-        no_special_character: deve incluir pelo menos um caractere especial
+        too_short: 8 caracteres
+        no_digit: Um número
+        no_lowercase: Uma letra minúscula
+        no_uppercase: Uma letra maiúscula
+        no_symbol: Um caractere especial (!,-,_,\,@,#,%,*)
       no_token: Você não pode acessar esta página sem estar logado. Se você veio de um email de redefinição de senha, por favor certifique-se de ter digitado a URL corretamente.
       send_instructions: Dentro de minutos, você receberá um e-mail com as instruções de redefinição da sua senha.
       send_paranoid_instructions: Se o seu email existir em nosso banco de dados, você receberá um email com um link para recuperação da senha.
@@ -133,8 +133,11 @@ pt-BR:
         characters_minimum: Mínimo de 8 caracteres
         current_password: Senha atual
         current_password_placeholder: Digite sua senha
+        invalid_current_password: Senha atual está incorreta
         delete_account: Excluir conta
         edit_password_title: Alterar senha
+        enter_new_password: Digite sua nova senha
+        re_enter_new_password: Digite novamente sua nova senha
         email: Email
         email_placeholder: Digite seu e-mail
         email_confirmation: "No momento esperando por: %{email}"
@@ -146,6 +149,7 @@ pt-BR:
         new_password_confirm: Confirme a nova senha
         password: Senha
         password_confirmation: Confirmação de senha
+        password_confirmation_match: As senhas não estão iguais
         password_to_confirm: Digite sua senha para confirmar
         re_enter_new_password_placeholder: Repita a nova senha
         save: Salvar
@@ -153,6 +157,7 @@ pt-BR:
         unhappy: Não está contente?
         update: Atualizar
       new:
+        password_must_have: Sua senha deve conter no mínimo
         enter_email: Digite seu e-mail
         enter_full_name: Digite seu nome completo
         enter_password: Digite sua senha
@@ -212,7 +217,7 @@ pt-BR:
         one: "Não foi possível salvar %{resource}: 1 erro"
         other: "Não foi possível salvar %{resource}: %{count} erros."
       blank: não pode ficar em branco
-      confirmation: não corresponde
+      confirmation: não estão iguais
       invalid: é inválido(a)
       taken: já está em uso
       too_short: muito curta

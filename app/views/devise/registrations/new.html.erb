@@ -7,7 +7,7 @@
     <div class="space-y-4 my-6">
       <div class="relative">
         <%= f.label :full_name, class: "input__label" %>
-        <%= f.text_field :full_name, autofocus: true, autocomplete: "full_name", class: "input__text w-80", placeholder: t(".enter_full_name") %>
+        <%= f.text_field :full_name, autofocus: true, autocomplete: "full_name", class: "input__text w-80 #{"border-red-500" if resource.errors[:full_name].any?}", placeholder: t(".enter_full_name") %>
         <% resource.errors.full_messages_for(:full_name).each do |message| %>
           <div class="error-message">
             <%= message %>
@@ -17,7 +17,7 @@
 
       <div class="relative">
         <%= f.label :email, class: "input__label" %>
-        <%= f.email_field :email, autocomplete: "email", class: "input__text w-80", placeholder: t(".enter_email") %>
+        <%= f.email_field :email, autocomplete: "email", class: "input__text w-80 #{"border-red-500" if resource.errors[:email].any?}", placeholder: t(".enter_email") %>
         <% resource.errors.full_messages_for(:email).each do |message| %>
           <div class="error-message">
             <%= message %>
@@ -28,57 +28,57 @@
       <div data-controller="password-validation">
 
         <div data-controller="password-toggle" class="relative">
-          <%= f.password_field :password, id: "new-password", autocomplete: "new-password", class: "input__text w-full pr-10", placeholder: t(".enter_password"), data: { action: "password-validation#updateCriteria", password_toggle_target: "unhide" } %>
+          <%= f.password_field :password, id: "new-password", autocomplete: "new-password", class: "input__text w-full pr-10 #{"border-red-500" if resource.errors[:password].any?}", placeholder: t(".enter_password"), data: { action: "password-validation#updateCriteria", password_toggle_target: "unhide" } %>
           <%= f.label :password, class: "input__label" %>
 
           <a data-action="click->password-toggle#password" class="absolute inset-y-0 right-3 flex items-center cursor-pointer" data-password-toggle-target="icon">
-            <span class="material-icons visibility hidden"><%= render "material_design/icons/icon", locals: { size: 20, icon: "visibility" } %></span>
-            <span class="material-icons visibility_off"><%= render "material_design/icons/icon", locals: { size: 20, icon: "visibility_off" } %></span>
+            <span class="material-icons visibility hidden text-stone-500"><%= render "material_design/icons/icon", locals: { size: 20, icon: "visibility" } %></span>
+            <span class="material-icons visibility_off text-stone-500"><%= render "material_design/icons/icon", locals: { size: 20, icon: "visibility_off" } %></span>
           </a>
         </div>
 
-        <span class="text-sm">Sua senha deve conter no mínimo:</span>
+        <span class="text-sm"><%= t('devise.registrations.new.password_must_have') %>:</span>
         <ul>
           <li id="min-length" class="criteria flex items-center gap-2 py-1 text-sm font-light">
             <span class="material-icons icon text-red-500" data-password-validation-target="minLengthError"><%= render "material_design/icons/icon", locals: { size: 20, icon: "error" } %></span>
             <span class="material-icons icon text-green-500 hidden" data-password-validation-target="minLengthCheck"><%= render "material_design/icons/icon", locals: { size: 20, icon: "check_circle" } %></span>
-            8 caracteres
+            <%= t("devise.passwords.new.too_short") %>
           </li>
           <li id="lowercase" class="criteria flex items-center gap-2 py-1 text-sm font-light">
             <span class="material-icons icon text-red-500" data-password-validation-target="lowercaseError"><%= render "material_design/icons/icon", locals: { size: 20, icon: "error" } %></span>
             <span class="material-icons icon text-green-500 hidden" data-password-validation-target="lowercaseCheck"><%= render "material_design/icons/icon", locals: { size: 20, icon: "check_circle" } %></span>
-            Uma letra minúscula
+            <%= t("devise.passwords.new.no_lowercase") %>
           </li>
           <li id="uppercase" class="criteria flex items-center gap-2 py-1 text-sm font-light">
             <span class="material-icons icon text-red-500" data-password-validation-target="uppercaseError"><%= render "material_design/icons/icon", locals: { size: 20, icon: "error" } %></span>
             <span class="material-icons icon text-green-500 hidden" data-password-validation-target="uppercaseCheck"><%= render "material_design/icons/icon", locals: { size: 20, icon: "check_circle" } %></span>
-            Uma letra maiúscula
+            <%= t("devise.passwords.new.no_uppercase") %>
           </li>
           <li id="number" class="criteria flex items-center gap-2 py-1 text-sm font-light">
             <span class="material-icons icon text-red-500" data-password-validation-target="numberError"><%= render "material_design/icons/icon", locals: { size: 20, icon: "error" } %></span>
             <span class="material-icons icon text-green-500 hidden" data-password-validation-target="numberCheck"><%= render "material_design/icons/icon", locals: { size: 20, icon: "check_circle" } %></span>
-            Um número
+            <%= t("devise.passwords.new.no_digit") %>
           </li>
           <li id="symbol" class="criteria flex items-center gap-2 py-1 text-sm font-light">
             <span class="material-icons icon text-red-500" data-password-validation-target="symbolError"><%= render "material_design/icons/icon", locals: { size: 20, icon: "error" } %></span>
             <span class="material-icons icon text-green-500 hidden" data-password-validation-target="symbolCheck"><%= render "material_design/icons/icon", locals: { size: 20, icon: "check_circle" } %></span>
-            Um símbolo
+            <%= t("devise.passwords.new.no_symbol") %>
           </li>
         </ul>
       </div>
 
       <div data-controller="password-toggle" class="relative">
-        <%= f.password_field :password_confirmation, id: "new-password-confirmation", autocomplete: "new-password", class: "input__text w-80", placeholder: t(".re_enter_password"), data: { password_toggle_target: "unhide"} %>
+        <%= f.password_field :password_confirmation, id: "new-password-confirmation", autocomplete: "new-password", class: "input__text w-80 #{"border-red-500" if resource.errors[:password_confirmation].any?}", placeholder: t(".re_enter_password"), data: { password_toggle_target: "unhide"} %>
         <%= f.label :password_confirmation, class: "input__label" %>
 
           <a data-action="click->password-toggle#password" class="absolute inset-y-0 right-3 flex items-center cursor-pointer" data-password-toggle-target="icon">
-            <span class="material-icons visibility hidden"><%= render "material_design/icons/icon", locals: { size: 20, icon: "visibility" } %></span>
-            <span class="material-icons visibility_off"><%= render "material_design/icons/icon", locals: { size: 20, icon: "visibility_off" } %></span>
+            <span class="material-icons visibility hidden text-stone-500"><%= render "material_design/icons/icon", locals: { size: 20, icon: "visibility" } %></span>
+            <span class="material-icons visibility_off text-stone-500"><%= render "material_design/icons/icon", locals: { size: 20, icon: "visibility_off" } %></span>
           </a>
 
-        <% resource.errors.full_messages_for(:password_confirmation).each do |message| %>
-          <div class="error-message">
-            <%= message %>
+        <% if resource.errors[:password_confirmation].any? %>
+          <div class="error-message absolute">
+            <%= t("devise.registrations.edit.password_confirmation_match") %>
           </div>
         <% end %>
       </div>

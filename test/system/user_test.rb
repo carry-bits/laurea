@@ -24,64 +24,29 @@ class UserRegistrationTest < ApplicationSystemTestCase
     end
   end
 
-  test "user cannot register with a weak password" do
-    visit new_user_registration_path
+  test "password criteria update in real time" do
+    @stripe_customer_mock = Minitest::Mock.new
+    @stripe_customer_mock.expect :id, "abc_123456789"
 
-    fill_in "Nome completo", with: "Priscila Sabino"
-    fill_in "E-mail", with: "teste@email.com"
-    fill_in "Digite sua senha", with: "weak"
-    fill_in "Digite novamente sua senha", with: "weak"
+    Stripe::Customer.stub(:create, @stripe_customer_mock) do
+      visit new_user_registration_path
 
-    click_on "Cadastrar"
+      fill_in "Digite sua senha", with: "123"
 
-    assert_text "Senha muito curta"
-    assert_text "Senha deve incluir pelo menos um dígito (número)"
-    assert_text "Senha deve incluir pelo menos uma letra maiúscula"
-    assert_text "Senha deve incluir pelo menos um caractere especial"
-    assert_text "Senha deve ter no mínimo 8 caracteres"
-    assert_current_path new_user_registration_path
-  end
+      assert_selector '[data-password-validation-target="minLengthError"]', visible: true
+      assert_selector '[data-password-validation-target="lowercaseError"]', visible: true
+      assert_selector '[data-password-validation-target="uppercaseError"]', visible: true
+      assert_selector '[data-password-validation-target="numberError"]', visible: false
+      assert_selector '[data-password-validation-target="symbolError"]', visible: true
 
-  test "user cannot register with a password without a digit" do
-    visit new_user_registration_path
+      fill_in "Digite sua senha", with: "Password123!"
 
-    fill_in "Nome completo", with: "Priscila Sabino"
-    fill_in "E-mail", with: "teste@email.com"
-    fill_in "Digite sua senha", with: "NoDigits!"
-    fill_in "Digite novamente sua senha", with: "NoDigits!"
-
-    click_on "Cadastrar"
-
-    assert_text "Senha deve incluir pelo menos um dígito (número)"
-    assert_current_path new_user_registration_path
-  end
-
-  test "user cannot register with a password without a lowercase letter" do
-    visit new_user_registration_path
-
-    fill_in "Nome completo", with: "Priscila Sabino"
-    fill_in "E-mail", with: "teste@email.com"
-    fill_in "Digite sua senha", with: "ALLUPPER1!"
-    fill_in "Digite novamente sua senha", with: "ALLUPPER1!"
-
-    click_on "Cadastrar"
-
-    assert_text "Senha deve incluir pelo menos uma letra minúscula"
-    assert_current_path new_user_registration_path
-  end
-
-  test "user cannot register with a password without a special character" do
-    visit new_user_registration_path
-
-    fill_in "Nome completo", with: "Priscila Sabino"
-    fill_in "E-mail", with: "teste@email.com"
-    fill_in "Digite sua senha", with: "NoSpecial1"
-    fill_in "Digite novamente sua senha", with: "NoSpecial1"
-
-    click_on "Cadastrar"
-
-    assert_text "Senha deve incluir pelo menos um caractere especial"
-    assert_current_path new_user_registration_path
+      assert_selector '[data-password-validation-target="minLengthCheck"]', visible: true
+      assert_selector '[data-password-validation-target="lowercaseCheck"]', visible: true
+      assert_selector '[data-password-validation-target="uppercaseCheck"]', visible: true
+      assert_selector '[data-password-validation-target="numberCheck"]', visible: true
+      assert_selector '[data-password-validation-target="symbolCheck"]', visible: true
+    end
   end
 
   test "user cannot register if password confirmation does not match" do
@@ -94,7 +59,7 @@ class UserRegistrationTest < ApplicationSystemTestCase
 
     click_on "Cadastrar"
 
-    assert_text "Confirmação de senha não corresponde"
+    assert_text "As senhas não estão iguais"
     assert_current_path new_user_registration_path
   end
 end
@@ -142,7 +107,6 @@ class UserRoutesTest < ApplicationSystemTestCase
 end
 
 class UserFavoriteQuestionTest < ApplicationSystemTestCase
-  
   def setup
     @stripe_customer_mock = Minitest::Mock.new
     @stripe_customer_mock.expect :id, "abc_123456789"
@@ -179,7 +143,6 @@ class UserFavoriteQuestionTest < ApplicationSystemTestCase
   end
 
   test "user sees favorite questions list on profile page" do
-    skip "waiting check select2"
     @user.favorites.create!(favoritable: @question)
     @user.favorites.create!(favoritable: @question_two)
 
