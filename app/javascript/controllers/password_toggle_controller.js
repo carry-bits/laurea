@@ -9,7 +9,7 @@ export default class extends Controller {
     const visibilityOffIcon = this.iconTarget.querySelector('.visibility_off');
 
     if (input.type === "password") {
-      input.type = "text"; 
+      input.type = "text";
       visibilityIcon.classList.remove('hidden');
       visibilityOffIcon.classList.add('hidden');
     } else {
