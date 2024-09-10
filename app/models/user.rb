@@ -7,7 +7,7 @@ class User < ApplicationRecord
   validate :strong_password
   validate :safe_username
   validates :full_name, presence: true
-  # validates :username, uniqueness: true, length: { in: 3..25 }, format: { with: Regex::USERNAME_ALLOWED_CHARACTERS, message: I18n.t("errors.messages.inappropriate_username") }
+  validates :username, uniqueness: true, length: { in: 3..25 }, format: { with: Regex::USERNAME_ALLOWED_CHARACTERS, message: I18n.t("errors.messages.inappropriate_username") }
 
   belongs_to :city, optional: true
   has_many :favorites, dependent: :destroy
@@ -81,6 +81,19 @@ class User < ApplicationRecord
         LIMIT 1;
       SQL
     ).first.try(:[], "streak") || 0
+  end
+
+  def generate_username
+    names = self.full_name.split
+    base_username = (names.length > 1 ? (names[0] + "." + names[-1]) : names[0]).downcase
+    username = base_username
+
+      while User.exists?(username: username)
+        random_number = rand(001..999).to_s
+        username = "#{base_username}#{random_number}"
+      end
+
+      self.update(username: username)
   end
 
   private
