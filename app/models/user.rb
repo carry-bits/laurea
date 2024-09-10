@@ -7,7 +7,7 @@ class User < ApplicationRecord
   validate :strong_password
   validate :safe_username
   validates :full_name, presence: true
-  validates :username, uniqueness: true, length: { in: 3..20 }, format: { with: Regex::USERNAME_ALLOWED_CHARACTERS, message: I18n.t("errors.messages.inappropriate_username") }
+  # validates :username, uniqueness: true, length: { in: 3..25 }, format: { with: Regex::USERNAME_ALLOWED_CHARACTERS, message: I18n.t("errors.messages.inappropriate_username") }
 
   belongs_to :city, optional: true
   has_many :favorites, dependent: :destroy
@@ -114,6 +114,8 @@ class User < ApplicationRecord
   end
 
   def safe_username
+    return nil if username.nil?
+
     denylist = YAML.load_file(Rails.root.join("config", "denylist.yml"))["denylist"]
     normalized_username = substitute_leet_speak(I18n.transliterate(username.downcase))
 
