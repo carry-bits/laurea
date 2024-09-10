@@ -77,13 +77,13 @@
           </a>
 
         <% if resource.errors[:password_confirmation].any? %>
-          <div class="error-message mt-2">
+          <div class="error-message">
             <%= t("devise.registrations.edit.password_confirmation_match") %>
           </div>
         <% end %>
       </div>
 
-      <div class="actions mt-6">
+      <div class="actions">
         <%= md_button_to t(".sign_up"), {}, style: "width: 100%;" %>
       </div>
     </div>
