@@ -20,8 +20,13 @@ class Users::RegistrationsController < Devise::RegistrationsController
   end
 
   # PUT /resource
-  def update
-    super
+  def update_resource(resource, params)
+    if params[:password].present?
+      super
+    else
+      params.delete(:current_password)
+      resource.update_without_password(params)
+    end
   end
 
   # DELETE /resource

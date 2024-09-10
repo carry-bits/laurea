@@ -5,19 +5,13 @@ require "minitest/mock"
 class FavoriteQuestionTest < ActiveSupport::TestCase
   def setup
     @stripe_customer_mock = Minitest::Mock.new
-    @stripe_customer_mock.expect :id, "cus_123456789"
+    @stripe_customer_mock.expect :id, "abc_123456789"
 
     Stripe::Customer.stub(:create, @stripe_customer_mock) do
-      @user = User.create!(full_name: "Priscila Sabino", email: "priscila@example.com",
-                           password: "ValidPassword1!", password_confirmation: "ValidPassword1!",
-                           confirmed_at: Time.now)
+      @user = create(:user)
     end
-
-    @question = Question.create!(title: "Português - UFRJ",
-                                 content: "Assinale a alternativa corretamente pontuada.")
-
-    @question_two = Question.create!(title: "Biologia - ENEM",
-                                     content: "Assinale a alternativa corretamente pontuada.")
+    @question = create(:question)
+    @question_two = create(:question)
   end
 
   test "user favorites a question" do
