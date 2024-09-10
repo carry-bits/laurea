@@ -50,6 +50,8 @@
                     </div>
                   <% end %>
                 </div>
+                <%= render "material_design/icons/icon", locals: {icon:"check_circle"}%>
+                <%= render "material_design/icons/icon", locals: {icon:"check_circle_outline"}%>
                 <div class="relative">
                   <%= f.label :password, t("activerecord.attributes.user.new_password"), class: "input__label bg-light-surface-container dark:bg-dark-surface-container" %>
                   <%= f.password_field :password, class: "input__text bg-light-surface-container dark:bg-dark-surface-container", placeholder: t("devise.registrations.edit.new_password_placeholder") %>

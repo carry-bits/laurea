@@ -5,7 +5,12 @@ class User < ApplicationRecord
          :trackable, :confirmable, :lockable, :omniauthable, omniauth_providers: [ :google_oauth2 ]
 
   validate :strong_password
+  validate :safe_username
   validates :full_name, presence: true
+  validates :username, uniqueness: true, length: { in: 3..20 }, format: { with: Regex::USERNAME_ALLOWED_CHARACTERS, message: I18n.t("errors.messages.inappropriate_username") }
+
+  belongs_to :city, optional: true
+  has_many :favorites, dependent: :destroy
 
   belongs_to :city, optional: true
   has_many :favorites, dependent: :destroy
@@ -106,5 +111,28 @@ class User < ApplicationRecord
     rules.each do |regex, message|
       errors.add(:password, message) unless password.match?(regex)
     end
+  end
+
+  def safe_username
+    denylist = YAML.load_file(Rails.root.join("config", "denylist.yml"))["denylist"]
+    normalized_username = substitute_leet_speak(I18n.transliterate(username.downcase))
+
+    denylist.each do |word|
+      if normalized_username.include?(word)
+        errors.add(:username, I18n.t("errors.messages.inappropriate_username"))
+        break
+      end
+    end
+  end
+
+  def substitute_leet_speak(word)
+    substitutions = {
+      "4" => "a", "3" => "e", "1" => "i", "0" => "o", "5" => "s", "7" => "t", "_" => "", "." => ""
+    }
+
+    substitutions.each do |leet, letter|
+      word = word.gsub(leet, letter)
+    end
+    word
   end
 end

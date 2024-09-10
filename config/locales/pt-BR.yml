@@ -215,7 +215,9 @@ pt-BR:
       confirmation: não corresponde
       invalid: é inválido(a)
       taken: já está em uso
-      too_short: muito curta
+      too_short: muito curto(a)
+      too_long: muito longo(a)
+      inappropriate_username: contém linguagem inadequada
   helpers:
     submit:
       create: "Criar %{model}"
