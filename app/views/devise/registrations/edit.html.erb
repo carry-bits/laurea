@@ -25,7 +25,7 @@
                 </div>
                 <div class="relative">
                   <%= f.label :username, t("activerecord.attributes.user.username"), class: "input__label bg-light-surface-container dark:bg-dark-surface-container" %>
-                  <%= f.text_field :username, class: "input__text bg-light-surface-container dark:bg-dark-surface-container", placeholder: t("devise.registrations.edit.full_name_placeholder"), autofocus: true %>
+                  <%= f.text_field :username, class: "input__text bg-light-surface-container dark:bg-dark-surface-container", placeholder: t("devise.registrations.edit.full_name_placeholder"), maxLength: 25 %>
                   <% resource.errors.full_messages_for(:username).each do |message| %>
                     <div class="error-message">
                       <%= message %>
