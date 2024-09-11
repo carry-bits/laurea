@@ -5,7 +5,10 @@
     <% end %>
     <h1 class="text-xl md:text-[22px] ml-4"><%= question.title %></h1>
   </div>
-
+  <div>
+    <%= render "material_design/tabs/secondary",
+    locals: { tabs: [{ label: t("activerecord.models.question.one"), path: profile_path }, { label: t("activerecord.models.solution.one"), path: profile_path }] } %>
+  </div>
   <div class="flex-1 p-4 rounded-b-lg overflow-y-auto">
     <div class="button--icon flex justify-end space-x-2">
       <%= turbo_frame_tag dom_id(@question, :favorite_button) do %>
@@ -27,19 +30,18 @@
             <%= question_url(@question) %>
           </span>
         </div>
-      <div>
-        <button data-clipboard-target="button" data-action="clipboard#copy" type="button" class="h-7 w-7 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container rounded-full text-sm flex items-center justify-center mr-2">
-          <%= render "material_design/icons/icon", locals: { size: 24, icon: "link" } %>
-        </button>
-        <span class="hidden" data-clipboard-target="copied">
-          <div class="h-7 w-7 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container rounded-full text-sm flex items-center justify-center mr-2">
-            <%= render "material_design/icons/icon", locals: {size: 16, icon:"check"} %>
-          </div>
-        </span>
+        <div>
+          <button data-clipboard-target="button" data-action="clipboard#copy" type="button" class="h-7 w-7 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container rounded-full text-sm flex items-center justify-center mr-2">
+            <%= render "material_design/icons/icon", locals: { size: 24, icon: "link" } %>
+          </button>
+          <span class="hidden" data-clipboard-target="copied">
+            <div class="h-7 w-7 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container rounded-full text-sm flex items-center justify-center mr-2">
+              <%= render "material_design/icons/icon", locals: {size: 16, icon:"check"} %>
+            </div>
+          </span>
+        </div>
       </div>
     </div>
-  </div>
-
     <div class="flex space-x-2 mb-4">
       <% question.tags.each do |tag| %>
         <div class="bg-light-secondary-fixed-dim dark:bg-dark-secondary-fixed-dim text-light-on-secondary-fixed-variant dark:text-dark-on-secondary-fixed-variant rounded-lg py-2 pl-3 pr-4 flex w-fit text-sm font-medium space-x-2">
@@ -47,16 +49,14 @@
         </div>
       <% end %>
     </div>
-
     <div class="mb-4">
       <p class="text-lg break-words"><%= question.content %></p>
     </div>
-
     <%= form_with(model: @submission, url: question_submissions_path(question, return_url: params[:return_url]), method: :post, class: "grid gap-4", data: { controller: "choices" }) do |form| %>
       <% question.choices.each do |choice| %>
         <div class="group">
           <%= form.label "choice_#{choice.id}", class: "flex p-2.5 rounded-lg cursor-pointer group-has-[:checked]:dark:bg-dark-secondary-container/60 group-has-[:checked]:bg-light-secondary-container hover:dark:bg-dark-on-surface/5 hover:bg-light-on-surface/5" do %>
-          <%= form.radio_button "submission[choice_ids][]", choice.id, class: "hidden", id: "choice_#{choice.id}", data: { choices_target: "radio", action: "choices#toggleButtonState" } %>
+            <%= form.radio_button "submission[choice_ids][]", choice.id, class: "hidden", id: "choice_#{choice.id}", data: { choices_target: "radio", action: "choices#toggleButtonState" } %>
             <div class="h-7 w-7 bg-light-primary dark:bg-dark-primary rounded-full text-sm text-light-on-primary dark:text-dark-on-primary flex items-center justify-center mr-2 shrink-0">
               <%= choice.identifier %>
             </div>
@@ -66,7 +66,6 @@
           <% end %>
         </div>
       <% end %>
-
       <%= md_button_to "Responder", {}, data: { choices_target: "button" } %>
     <% end %>
   </div>
