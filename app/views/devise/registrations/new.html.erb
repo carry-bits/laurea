@@ -7,7 +7,7 @@
     <div class="space-y-4 my-6">
       <div class="relative">
         <%= f.label :full_name, class: "input__label" %>
-        <%= f.text_field :full_name, autofocus: true, autocomplete: "full_name", class: "input__text w-80 #{"border-red-500" if resource.errors[:full_name].any?}", placeholder: t(".enter_full_name") %>
+        <%= f.text_field :full_name, autofocus: true, autocomplete: "full_name", class: class_names("input__text w-80", { error: resource.errors[:full_name].any? }), placeholder: t(".enter_full_name") %>
         <% resource.errors.full_messages_for(:full_name).each do |message| %>
           <div class="error-message">
             <%= message %>
@@ -17,7 +17,7 @@
 
       <div class="relative">
         <%= f.label :email, class: "input__label" %>
-        <%= f.email_field :email, autocomplete: "email", class: "input__text w-80 #{"border-red-500" if resource.errors[:email].any?}", placeholder: t(".enter_email") %>
+        <%= f.email_field :email, autocomplete: "email", class: class_names("input__text w-80", { error: resource.errors[:email].any? }), placeholder: t(".enter_email") %>
         <% resource.errors.full_messages_for(:email).each do |message| %>
           <div class="error-message">
             <%= message %>
