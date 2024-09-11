@@ -18,12 +18,18 @@ module Users
                                        page: params[:page])
 
       @exam_tag_values = Tag
-      .where( key: 'exam')
+      .where(key: "exam")
       .select(:value)
       .distinct
 
       @year_tag_values = Tag
-      .where( key: 'year')
+      .where(key: "year")
+      .select(:value)
+      .order(value: :desc)
+      .distinct
+
+      @subject_tag_values = Tag
+      .where(key: "subject")
       .select(:value)
       .distinct
 
