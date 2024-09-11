@@ -28,12 +28,12 @@
       <div data-controller="password-validation">
 
         <div data-controller="password-toggle" class="relative">
-          <%= f.password_field :password, id: "new-password", autocomplete: "new-password", class: "input__text w-full pr-10 #{"border-red-500" if resource.errors[:password].any?}", placeholder: t(".enter_password"), data: { action: "password-validation#updateCriteria", password_toggle_target: "unhide" } %>
+          <%= f.password_field :password, id: "new-password", autocomplete: "new-password", class: class_names("input__text w-full pr-10", { error: resource.errors[:password].any? }), placeholder: t(".enter_password"), data: { action: "password-validation#updateCriteria", password_toggle_target: "input" } %>
           <%= f.label :password, class: "input__label" %>
 
-          <a data-action="click->password-toggle#password" class="absolute inset-y-0 right-3 flex items-center cursor-pointer" data-password-toggle-target="icon">
-            <span class="material-icons visibility hidden text-stone-500"><%= render "material_design/icons/icon", locals: { size: 20, icon: "visibility" } %></span>
-            <span class="material-icons visibility_off text-stone-500"><%= render "material_design/icons/icon", locals: { size: 20, icon: "visibility_off" } %></span>
+          <a data-action="click->password-toggle#togglePasswordVisibility" class="absolute inset-y-0 right-3 flex items-center cursor-pointer">
+            <span data-password-toggle-target="visibility" class="hidden text-stone-500"><%= render "material_design/icons/icon", locals: { size: 20, icon: "visibility" }, data: { password_toggle_target: "visibility" }  %></span>
+            <span data-password-toggle-target="visibilityOff" class="text-stone-500"><%= render "material_design/icons/icon", locals: { size: 20, icon: "visibility_off" }, data: { password_toggle_target: "visibility_off" }  %></span>
           </a>
         </div>
 
@@ -68,12 +68,12 @@
       </div>
 
       <div data-controller="password-toggle" class="relative">
-        <%= f.password_field :password_confirmation, id: "new-password-confirmation", autocomplete: "new-password", class: "input__text w-80 #{"border-red-500" if resource.errors[:password_confirmation].any?}", placeholder: t(".re_enter_password"), data: { password_toggle_target: "unhide"} %>
+        <%= f.password_field :password_confirmation, id: "new-password-confirmation", autocomplete: "new-password", class: class_names("input__text w-80", { error: resource.errors[:password_confirmation].any? }),  placeholder: t(".re_enter_password"), data: { password_toggle_target: "input"} %>
         <%= f.label :password_confirmation, class: "input__label" %>
 
-          <a data-action="click->password-toggle#password" class="absolute inset-y-0 right-3 flex items-center cursor-pointer" data-password-toggle-target="icon">
-            <span class="material-icons visibility hidden text-stone-500"><%= render "material_design/icons/icon", locals: { size: 20, icon: "visibility" } %></span>
-            <span class="material-icons visibility_off text-stone-500"><%= render "material_design/icons/icon", locals: { size: 20, icon: "visibility_off" } %></span>
+          <a data-action="click->password-toggle#togglePasswordVisibility" class="absolute inset-y-0 right-3 flex items-center cursor-pointer">
+            <span data-password-toggle-target="visibility" class="hidden text-stone-500"><%= render "material_design/icons/icon", locals: { size: 20, icon: "visibility" }, data: { password_toggle_target: "visibility" } %></span>
+            <span data-password-toggle-target="visibilityOff" class="text-stone-500"><%= render "material_design/icons/icon", locals: { size: 20, icon: "visibility_off" }, data: { password_toggle_target: "visibility_off" } %></span>
           </a>
 
         <% if resource.errors[:password_confirmation].any? %>

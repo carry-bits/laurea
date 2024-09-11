@@ -1,12 +1,12 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["unhide", "icon"]
+  static targets = ["input", "visibility", "visibilityOff"]
 
-  password(e) {
-    const input = this.unhideTarget;
-    const visibilityIcon = this.iconTarget.querySelector('.visibility');
-    const visibilityOffIcon = this.iconTarget.querySelector('.visibility_off');
+  togglePasswordVisibility() {
+    const input = this.inputTarget;
+    const visibilityIcon = this.visibilityTarget;
+    const visibilityOffIcon = this.visibilityOffTarget;
 
     if (input.type === "password") {
       input.type = "text";
