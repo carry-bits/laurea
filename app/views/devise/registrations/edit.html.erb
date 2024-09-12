@@ -16,7 +16,7 @@
               <div class="flex flex-col gap-4">
                 <div class="relative">
                   <%= f.label :full_name, t("activerecord.attributes.user.full_name"), class: "input__label bg-light-surface-container dark:bg-dark-surface-container" %>
-                  <%= f.text_field :full_name, class: "input__text bg-light-surface-container dark:bg-dark-surface-container", placeholder: t("devise.registrations.edit.full_name_placeholder"), autofocus: true %>
+                  <%= f.text_field :full_name, class: class_names("input__text bg-light-surface-container dark:bg-dark-surface-container", { error: resource.errors[:full_name].any? }), placeholder: t("devise.registrations.edit.full_name_placeholder"), autofocus: true %>
                   <% resource.errors.full_messages_for(:full_name).each do |message| %>
                     <div class="error-message">
                       <%= message %>
@@ -25,7 +25,7 @@
                 </div>
                 <div class="relative">
                   <%= f.label :username, t("activerecord.attributes.user.username"), class: "input__label bg-light-surface-container dark:bg-dark-surface-container" %>
-                  <%= f.text_field :username, class: "input__text bg-light-surface-container dark:bg-dark-surface-container", placeholder: t("devise.registrations.edit.full_name_placeholder"), maxLength: 25 %>
+                  <%= f.text_field :username, class: class_names("input__text bg-light-surface-container dark:bg-dark-surface-container", { error: resource.errors[:username].any? }), placeholder: t("devise.registrations.edit.full_name_placeholder"), maxLength: 25 %>
                   <% resource.errors.full_messages_for(:username).each do |message| %>
                     <div class="error-message">
                       <%= message %>
@@ -44,12 +44,10 @@
                 <div data-controller="password-toggle" class="relative mb-8">
                   <%= f.password_field :current_password, class: class_names("input__text bg-light-surface-container dark:bg-dark-surface-container", { error: resource.errors[:current_password].any? }), placeholder: t("devise.registrations.edit.current_password_placeholder"), data: { password_toggle_target: "input" }  %>
                   <%= f.label :current_password, t("activerecord.attributes.user.current_password"), class: "input__label bg-light-surface-container dark:bg-dark-surface-container" %>
-
                   <a data-action="click->password-toggle#togglePasswordVisibility" class="absolute inset-y-0 right-3 flex items-center cursor-pointer">
                     <span data-password-toggle-target="visibility" class="hidden text-stone-500"><%= render "material_design/icons/icon", locals: { size: 20, icon: "visibility" }, data: { password_toggle_target: "visibility" }  %></span>
                     <span data-password-toggle-target="visibilityOff" class="text-stone-500"><%= render "material_design/icons/icon", locals: { size: 20, icon: "visibility_off" }, data: { password_toggle_target: "visibility_off" }  %></span>
                   </a>
-
                   <% if resource.errors[:current_password].any? %>
                     <div class="error-message absolute">
                       <%= t("devise.registrations.edit.invalid_current_password") %>
@@ -60,13 +58,11 @@
                   <div data-controller="password-toggle" class="relative">
                     <%= f.password_field :password, class: class_names("input__text bg-light-surface-container dark:bg-dark-surface-container", { error: resource.errors[:password].any? }), placeholder: t(".enter_new_password"), data: { action: "password-validation#updateCriteria", password_toggle_target: "input" } %>
                     <%= f.label :password, class: "input__label bg-light-surface-container dark:bg-dark-surface-container" %>
-
                     <a data-action="click->password-toggle#togglePasswordVisibility" class="absolute inset-y-0 right-3 flex items-center cursor-pointer">
                       <span data-password-toggle-target="visibility" class="hidden text-stone-500"><%= render "material_design/icons/icon", locals: { size: 20, icon: "visibility" }, data: { password_toggle_target: "visibility" }  %></span>
                       <span data-password-toggle-target="visibilityOff" class="text-stone-500"><%= render "material_design/icons/icon", locals: { size: 20, icon: "visibility_off" }, data: { password_toggle_target: "visibility_off" }  %></span>
                     </a>
                   </div>
-
                   <span class="text-sm"><%= t('devise.registrations.new.password_must_have') %>:</span>
                   <ul>
                     <li id="min-length" class="criteria flex items-center gap-2 py-1 text-sm font-light">
@@ -99,12 +95,10 @@
                 <div data-controller="password-toggle" class="relative">
                   <%= f.password_field :password_confirmation, class: class_names("input__text bg-light-surface-container dark:bg-dark-surface-container" , {error: resource.errors[:password_confirmation].any? }), placeholder: t(".re_enter_new_password"), data: { password_toggle_target: "input"} %>
                   <%= f.label :password_confirmation, class: "input__label bg-light-surface-container dark:bg-dark-surface-container" %>
-
-                    <a data-action="click->password-toggle#togglePasswordVisibility" class="absolute inset-y-0 right-3 flex items-center cursor-pointer">
-                      <span data-password-toggle-target="visibility" class="hidden text-stone-500"><%= render "material_design/icons/icon", locals: { size: 20, icon: "visibility" }, data: { password_toggle_target: "visibility" } %></span>
-                      <span data-password-toggle-target="visibilityOff" class="text-stone-500"><%= render "material_design/icons/icon", locals: { size: 20, icon: "visibility_off" }, data: { password_toggle_target: "visibility_off" }  %></span>
-                    </a>
-
+                  <a data-action="click->password-toggle#togglePasswordVisibility" class="absolute inset-y-0 right-3 flex items-center cursor-pointer">
+                    <span data-password-toggle-target="visibility" class="hidden text-stone-500"><%= render "material_design/icons/icon", locals: { size: 20, icon: "visibility" }, data: { password_toggle_target: "visibility" } %></span>
+                    <span data-password-toggle-target="visibilityOff" class="text-stone-500"><%= render "material_design/icons/icon", locals: { size: 20, icon: "visibility_off" }, data: { password_toggle_target: "visibility_off" }  %></span>
+                  </a>
                   <% if resource.errors[:password_confirmation].any? %>
                     <div class="error-message absolute">
                       <%= t("devise.registrations.edit.password_confirmation_match") %>

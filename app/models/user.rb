@@ -7,10 +7,8 @@ class User < ApplicationRecord
   validate :strong_password
   validate :safe_username
   validates :full_name, :username, presence: true
-  validates :username, uniqueness: true, length: { in: 3..25 }, format: { with: Regex::USERNAME_ALLOWED_CHARACTERS, message: I18n.t("errors.messages.inappropriate_username") }
-
-  belongs_to :city, optional: true
-  has_many :favorites, dependent: :destroy
+  validates :username, uniqueness: true
+  validates :username, length: { in: 3..25 }, format: { with: Regex::USERNAME_ALLOWED_CHARACTERS, message: I18n.t("errors.messages.invalid_character") }, unless: Proc.new { |u| u.username.blank? }
 
   belongs_to :city, optional: true
   has_many :favorites, dependent: :destroy
@@ -121,10 +119,10 @@ class User < ApplicationRecord
   end
 
   def safe_username
-    return nil if username.nil?
+    return if username.blank?
 
     denylist = YAML.load_file(Rails.root.join("config", "denylist.yml"))["denylist"]
-    normalized_username = substitute_leet_speak(I18n.transliterate(username.downcase))
+    normalized_username = normalize_special_characters(I18n.transliterate(username.downcase))
 
     denylist.each do |word|
       if normalized_username.include?(word)
@@ -134,13 +132,13 @@ class User < ApplicationRecord
     end
   end
 
-  def substitute_leet_speak(word)
+  def normalize_special_characters(word)
     substitutions = {
       "4" => "a", "3" => "e", "1" => "i", "0" => "o", "5" => "s", "7" => "t", "_" => "", "." => ""
     }
 
-    substitutions.each do |leet, letter|
-      word = word.gsub(leet, letter)
+    substitutions.each do |char, letter|
+      word = word.gsub(char, letter)
     end
     word
   end
