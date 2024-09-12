@@ -113,16 +113,10 @@ class User < ApplicationRecord
   def strong_password
     return if password.blank?
 
-    rules = {
-      /\d/ => I18n.t("devise.passwords.new.no_digit"),
-      /[a-z]/ => I18n.t("devise.passwords.new.no_lowercase"),
-      /[A-Z]/ => I18n.t("devise.passwords.new.no_uppercase"),
-      /[[:^alnum:]]/ => I18n.t("devise.passwords.new.no_special_character"),
-      /.{8,}/ => I18n.t("devise.passwords.new.too_short")
-    }
+    rules = [ /\d/, /[a-z]/, /[A-Z]/, /[[:^alnum:]]/, /.{8,}/ ]
 
-    rules.each do |regex, message|
-      errors.add(:password, message) unless password.match?(regex)
+    rules.each do |regex|
+      errors.add(:password, "não atende aos requisitos de segurança") unless password.match?(regex)
     end
   end
 
