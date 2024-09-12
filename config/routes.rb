@@ -30,15 +30,15 @@ Rails.application.routes.draw do
   scope module: :users do
     resources :billing_portals, only: :index
     resources :checkouts, only: [ :index, :create ]
-    get "profile", to: "profiles#profile"
+    resources :favorites, only: [ :create, :destroy ]
     resources :questions, only: [ :index, :show ] do
       collection do
         get :summary
         get "favorites", to: "questions#favorites"
       end
       resources :submissions
+      resources :solutions
     end
-    resources :favorites, only: [ :create, :destroy ]
     get "/profile", to: "profiles#profile"
     get "/rank", to: "profiles#rank"
     get "/ranking", to: "rankings#show"

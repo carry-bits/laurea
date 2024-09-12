@@ -288,6 +288,9 @@ pt-BR:
         user: Usuário
         score: Acertos
         position: Posição
+    solutions:
+      index:
+        new_solution: Adicionar solução
   admin:
     choices:
       edit:
