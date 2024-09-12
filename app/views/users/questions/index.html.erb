@@ -36,14 +36,14 @@
           </div>
         </div>
 
-        <div class="flex justify-end">
+        <div class="flex justify-end flex items-center">
           <%= md_button_to "Buscar questões", new_admin_question_path, method: :get, icon: "play_arrow", class: "font-bold" %>
         </div>
       <% end %>
 
 
-      <div class="flex flex-col gap-4 mt-6">
-        <%= render partial: "question", collection: @questions %>
+      <div class="place-self-stretch">
+        <%= render partial: "question" %>
       </div>
       <%= pagy_nav(@pagy).html_safe %>
     </div>

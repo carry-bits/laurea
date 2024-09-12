@@ -1,35 +1,34 @@
-<div class="w-screen h-fit md:h-screen background overflow-hidden">
-  <div class="md:flex overflow-hidden md:overflow-y-scroll gap-6 h-full w-full">
-    <div class="h-fit md:min-h-screen md:w-2/3 p-6 md:pr-0 space-y-6">
-      <table class="w-full rounded-t-lg border border-separate border-light-outline-variant dark:border-dark-outline-variant">
-        <tr class="bg-light-secondary-fixed-dim text-light-on-secondary-fixed-variant">
-          <th class="p-4 w-1/4 rounded-tl-lg">
-            <%= t "user.questions.name" %>
-          </th>
-          <th class="p-4 w-3/4 rounded-tr-lg">
-            <%= t "user.questions.infos" %>
-          </th>
-        </tr>
-        <tr class="odd:bg-light-surface-container-low even:bg-light-surface-container-high dark:odd:bg-dark-surface-container-low dark:even:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant">
-        <% @questions.each do |question| %>
-          <td class="font-medium justify-center p-6">
-            <%= link_to question.title, question_path(question, return_url: request.original_url), class: "w-full block text-center" %>
-          </td>
-          <td>
-            <div class="flex gap-4 flex-wrap justify-center">
-              <% question.tags.each do |tag| %>
-                <%= link_to question_path(question, return_url: request.original_url), class: "w-fit block" do %>
-                  <div class="bg-light-secondary-fixed-dim dark:bg-dark-secondary-fixed-dim text-light-on-secondary-fixed-variant dark:text-dark-on-secondary-fixed-variant rounded-lg py-2 pl-3 pr-4 flex w-fit text-sm font-medium space-x-2">
-                    <%= t("activerecord.attributes.tag/value.#{tag.value}") %>
-                  </div>
-                <% end %>
+<table class="w-full rounded-t-lg border border-none">
+  <thead>
+    <tr class="bg-light-primary-container dark:bg-dark-primary-container text-lime-800">
+      <th class="p-4 w-1/4 rounded-tl-lg">
+        <%= t "user.questions.name" %>
+      </th>
+      <th class="p-4 w-3/4 rounded-tr-lg">
+        <%= t "user.questions.infos" %>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @questions.each do |question| %>
+      <tr class="odd:bg-light-surface-container-low even:bg-light-surface-container-high dark:odd:bg-dark-surface-container-low dark:even:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant' %> justify-items-center last:rounded-bl-lg last:rounded-br-lg">
+        <td>
+          <p class="p-4 grid justify-center font-medium">
+            <%= link_to question.title, question_path(question, return_url: request.original_url), class: 'block text-center' %>
+          </p>
+        </td>
+        <td class="p-4 grid justify-center text-center font-medium">
+          <div class="flex gap-4 flex-wrap justify-center">
+            <% question.tags.each do |tag| %>
+              <%= link_to question_path(question, return_url: request.original_url), class: 'w-fit block' do %>
+                <div class="bg-light-secondary-fixed dark:bg-dark-secondary-fixed rounded-lg py-2 pl-3 pr-4 flex w-fit space-x-2">
+                  <%= t("activerecord.attributes.tag/value.#{tag.value}") %>
+                </div>
               <% end %>
-            </div>
-          </td>
-        </tr>
-        <% end %>
-      </table>
-    </div>
-  </div>
-</div>
-
+            <% end %>
+          </div>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
