@@ -71,6 +71,10 @@
     @apply text-light-on-surface-variant text-base dark:text-dark-on-surface-variant opacity-60;
   }
 
+  .input__text.error {
+    @apply border-light-error dark:border-dark-error;
+  }
+
   .link {
     @apply text-light-primary space-y-4 dark:text-dark-primary;
   }
