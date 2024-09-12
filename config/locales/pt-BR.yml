@@ -161,6 +161,7 @@ pt-BR:
         enter_email: Digite seu e-mail
         enter_full_name: Digite seu nome completo
         enter_password: Digite sua senha
+        enter_username: Digite seu username
         full_name: Nome completo
         re_enter_password: Digite novamente sua senha
         sign_up: Cadastrar
@@ -220,7 +221,9 @@ pt-BR:
       confirmation: não estão iguais
       invalid: é inválido(a)
       taken: já está em uso
-      too_short: muito curta
+      too_short: muito curto(a)
+      too_long: muito longo(a)
+      inappropriate_username: contém linguagem inadequada
   helpers:
     submit:
       create: "Criar %{model}"

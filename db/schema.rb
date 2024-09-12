@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2024_08_29_182558) do
+ActiveRecord::Schema[7.1].define(version: 2024_09_04_183429) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -195,9 +195,19 @@ ActiveRecord::Schema[7.1].define(version: 2024_08_29_182558) do
     t.index ["key"], name: "index_solid_queue_semaphores_on_key", unique: true
   end
 
+  create_table "solutions", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "question_id", null: false
+    t.string "title", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["question_id"], name: "index_solutions_on_question_id"
+    t.index ["user_id"], name: "index_solutions_on_user_id"
+  end
+
   create_table "states", force: :cascade do |t|
-    t.string "name", null: false
-    t.string "acronym", null: false
+    t.string "name"
+    t.string "acronym"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
@@ -249,11 +259,13 @@ ActiveRecord::Schema[7.1].define(version: 2024_08_29_182558) do
     t.datetime "updated_at", null: false
     t.string "stripe_customer_id"
     t.integer "city_id"
+    t.string "username"
     t.index ["city_id"], name: "index_users_on_city_id"
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
     t.index ["unlock_token"], name: "index_users_on_unlock_token", unique: true
+    t.index ["username"], name: "index_users_on_username", unique: true
   end
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
@@ -267,6 +279,8 @@ ActiveRecord::Schema[7.1].define(version: 2024_08_29_182558) do
   add_foreign_key "solid_queue_ready_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_recurring_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_scheduled_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
+  add_foreign_key "solutions", "questions"
+  add_foreign_key "solutions", "users"
   add_foreign_key "submissions", "questions"
   add_foreign_key "submissions", "users"
   add_foreign_key "users", "cities"

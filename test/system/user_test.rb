@@ -13,6 +13,7 @@ class UserRegistrationTest < ApplicationSystemTestCase
       click_on "Criar nova conta"
 
       fill_in "Nome completo", with: "Priscila Sabino"
+      fill_in "Username", with: "priscila.sabino"
       fill_in "E-mail", with: "teste@email.com"
       fill_in "Digite sua senha", with: "ValidPassword1!"
       fill_in "Digite novamente sua senha", with: "ValidPassword1!"
@@ -53,6 +54,7 @@ class UserRegistrationTest < ApplicationSystemTestCase
     visit new_user_registration_path
 
     fill_in "Nome completo", with: "Priscila Sabino"
+    fill_in "Username", with: "priscila.sabino"
     fill_in "E-mail", with: "teste@email.com"
     fill_in "Digite sua senha", with: "ValidPassword1!"
     fill_in "Digite novamente sua senha", with: "DifferentPassword1!"
