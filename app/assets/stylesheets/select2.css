@@ -70,7 +70,7 @@
 
 .select2-search__field {
   border-radius: 4px;
-  background: transparent !important
+  background: transparent !important;
 }
 
 .select2-search--dropdown {
@@ -90,23 +90,24 @@
   padding: 16px !important;
 }
 
-.select2-results__option--highlighted, .select2-results__option--selected {
+.select2-results__option--highlighted,
+.select2-results__option--selected {
   @media (prefers-color-scheme: light) {
-    background: rgb(var(--md-sys-light-on-surface)/0.08) !important;
+    background: rgb(var(--md-sys-light-on-surface) / 0.08) !important;
     color: rgb(var(--md-sys-light-on-surface)) !important;
   }
   @media (prefers-color-scheme: dark) {
-    background: rgb(var(--md-sys-dark-on-surface)/0.08) !important;
+    background: rgb(var(--md-sys-dark-on-surface) / 0.08) !important;
     color: rgb(var(--md-sys-dark-on-surface)) !important;
   }
 }
 
 .select2-results__option--selected {
-  font-weight: 600
+  font-weight: 600;
 }
 
 .select2-search__field:focus {
-  --tw-ring-inset: inset; !important;
+  --tw-ring-inset: inset !important;
   @media (prefers-color-scheme: light) {
     --tw-ring-color: rgb(var(--md-sys-light-primary)) !important;
     border-color: rgb(var(--md-sys-light-primary)) !important;
@@ -118,8 +119,9 @@
 }
 
 .select2-container.focused .select2-selection {
-  box-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
- @media (prefers-color-scheme: light) {
+  box-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width))
+    var(--tw-ring-color);
+  @media (prefers-color-scheme: light) {
     --tw-ring-color: rgb(var(--md-sys-light-primary)) !important;
     border-color: rgb(var(--md-sys-light-primary)) !important;
   }

@@ -5,7 +5,10 @@ class User < ApplicationRecord
          :trackable, :confirmable, :lockable, :omniauthable, omniauth_providers: [ :google_oauth2 ]
 
   validate :strong_password
-  validates :full_name, presence: true
+  validate :safe_username
+  validates :full_name, :username, presence: true
+  validates :username, uniqueness: true
+  validates :username, length: { in: 3..25 }, format: { with: Regex::USERNAME_ALLOWED_CHARACTERS, message: I18n.t("errors.messages.invalid_character") }, unless: Proc.new { |u| u.username.blank? }
 
   belongs_to :city, optional: true
   has_many :favorites, dependent: :destroy
@@ -78,6 +81,19 @@ class User < ApplicationRecord
     ).first.try(:[], "streak") || 0
   end
 
+  def generate_username
+    names = self.full_name.split
+    base_username = (names.length > 1 ? (names[0] + "." + names[-1]) : names[0]).downcase
+    username = base_username
+
+      while User.exists?(username: username)
+        random_number = rand(001..999).to_s
+        username = "#{base_username}#{random_number}"
+      end
+
+      self.update(username: username)
+  end
+
   private
 
   def create_stripe_customer
@@ -95,16 +111,35 @@ class User < ApplicationRecord
   def strong_password
     return if password.blank?
 
-    rules = {
-      /\d/ => I18n.t("devise.passwords.new.no_digit"),
-      /[a-z]/ => I18n.t("devise.passwords.new.no_lowercase"),
-      /[A-Z]/ => I18n.t("devise.passwords.new.no_uppercase"),
-      /[[:^alnum:]]/ => I18n.t("devise.passwords.new.no_special_character"),
-      /.{8,}/ => I18n.t("devise.passwords.new.too_short")
+    rules = [ /\d/, /[a-z]/, /[A-Z]/, /[[:^alnum:]]/, /.{8,}/ ]
+
+    rules.each do |regex|
+      errors.add(:password, "não atende aos requisitos de segurança") unless password.match?(regex)
+    end
+  end
+
+  def safe_username
+    return if username.blank?
+
+    denylist = YAML.load_file(Rails.root.join("config", "denylist.yml"))["denylist"]
+    normalized_username = normalize_special_characters(I18n.transliterate(username.downcase))
+
+    denylist.each do |word|
+      if normalized_username.include?(word)
+        errors.add(:username, I18n.t("errors.messages.inappropriate_username"))
+        break
+      end
+    end
+  end
+
+  def normalize_special_characters(word)
+    substitutions = {
+      "4" => "a", "3" => "e", "1" => "i", "0" => "o", "5" => "s", "7" => "t", "_" => "", "." => ""
     }
 
-    rules.each do |regex, message|
-      errors.add(:password, message) unless password.match?(regex)
+    substitutions.each do |char, letter|
+      word = word.gsub(char, letter)
     end
+    word
   end
 end
