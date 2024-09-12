@@ -1,26 +1,47 @@
 <div class="w-screen h-fit md:h-screen background overflow-hidden">
   <div class="md:flex overflow-hidden md:overflow-y-scroll gap-6 h-full w-full">
     <div class="h-fit md:min-h-screen md:w-2/3 p-6 md:pr-0 space-y-6">
-      <%= form_with url: questions_path, method: :get, class: "space-y-4" do |form| %>
-        <%= form.text_field :query, value: params[:query], class: "search-bar", placeholder: "O que você está procurando?", onchange: "this.form.submit();" %>
+      <div class="relative w-full flex items-center space-x-4">
+        <div class="relative w-full">
+          <%= form_with url: questions_path, method: :get do |form| %>
+            <div class="flex items-center">
+              <%= form.text_field :query, value: params[:query], class: "search-bar", placeholder: "O que você está procurando?" %>
+                <button type="submit" class="absolute right-0 p-5">
+                  <%= render "material_design/icons/icon", locals: { size: 24, icon: "search" } %>
+                </button>
+              </div>
+            </div>
+          <% end %>
+        <%= render "streak" %>
+      </div>
 
+      <h1 class="text-xl md:text-[26px] ml-4 text-lime-700 font-bold">Filtre questões e comece a praticar</h1>
+      <hr>
+
+      <%= form_with url: questions_path, method: :get, class: "space-y-4" do |form| %>
         <div class="grid md:grid-cols-2 gap-4">
           <div class="relative flex-col w-full">
             <%= form.label :exam, "Instituição", class: "input__label" %>
-            <%= form.select :exam, options_for_select(@exam_tag_values.map { |v| [t("activerecord.attributes.tag/value.#{v.value}"), v.value] }, selected: params[:exam]), { include_blank: 'Escolha a instituição' }, class: "input__text", onchange: "this.form.submit();" %>
+            <%= form.select :exam, options_for_select(@exam_tag_values.map { |v| [t("activerecord.attributes.tag/value.#{v.value}"), v.value] }, selected: params[:exam]), { include_blank: 'Escolha a instituição' }, class: "input__text text-stone-500" %>
           </div>
 
           <div class="relative flex-col w-full">
             <%= form.label :year, "Ano", class: "input__label" %>
-            <%= form.select :year, options_for_select(@year_tag_values.map { |v| [v.value, v.value] }, selected: params[:year]), { include_blank: 'Escolha o ano da prova' }, class: "input__text", onchange: "this.form.submit();" %>
+            <%= form.select :year, options_for_select(@year_tag_values.map { |v| [v.value, v.value] }, selected: params[:year]), { include_blank: 'Escolha o ano da prova' }, class: "input__text text-stone-500" %>
           </div>
 
           <div class="relative flex-col w-full mt-2">
             <%= form.label :subject, "Disciplina", class: "input__label" %>
-            <%= form.select :subject, options_for_select(@subject_tag_values.map { |v| [t("activerecord.attributes.tag/value.#{v.value}"), v.value] }, selected: params[:subject]), { include_blank: 'Escolha a disciplinha' }, class: "input__text", onchange: "this.form.submit();" %>
+            <%= form.select :subject, options_for_select(@subject_tag_values.map { |v| [t("activerecord.attributes.tag/value.#{v.value}"), v.value] }, selected: params[:subject]), { include_blank: 'Escolha a disciplinha' }, class: "input__text text-stone-500" %>
           </div>
         </div>
+
+        <div class="flex justify-end">
+          <%= md_button_to "Buscar questões", new_admin_question_path, method: :get, icon: "play_arrow", class: "font-bold" %>
+        </div>
       <% end %>
+
+
       <div class="flex flex-col gap-4 mt-6">
         <%= render partial: "question", collection: @questions %>
       </div>
