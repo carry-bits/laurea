@@ -271,6 +271,8 @@ pt-BR:
   user:
     questions:
       favorites: Favoritas
+      name: Nome da questão
+      infos: Informações
       filters:
         statuses:
           all: Todas

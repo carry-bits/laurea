@@ -2,7 +2,7 @@
     locals: { tabs: [{ label: t("user.questions.favorites"), path: profile_path }] } %>
 
 <% if @favorited_questions.any? %>
-  <%= render partial: "users/questions/question", collection: @favorited_questions %>
+  <%= render partial: "users/favorites/favorite_questions" %>
   <%= pagy_nav(@pagy).html_safe %>
 <% else %>
   <p>Você ainda não favoritou nenhuma questão.</p>

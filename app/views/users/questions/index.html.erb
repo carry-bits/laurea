@@ -1,45 +1,60 @@
 <div class="w-screen h-fit md:h-screen background overflow-hidden">
   <div class="md:flex overflow-hidden md:overflow-y-scroll gap-6 h-full w-full">
     <div class="h-fit md:min-h-screen md:w-2/3 p-6 md:pr-0 space-y-6">
-      <%= form_with url: questions_path, method: :get, class: "space-y-4" do |form| %>
-        <%= form.text_field :query, value: params[:query], class: "search-bar", placeholder: "O que você está procurando?", onchange: "this.form.submit();" %>
+      <div class="relative w-full flex items-center space-x-4">
+        <div class="relative w-full">
+          <%= form_with url: questions_path, method: :get do |form| %>
+            <div class="flex items-center">
+              <%= form.text_field :query, value: params[:query], class: "search-bar", placeholder: "O que você está procurando?" %>
+                <button type="submit" class="absolute right-0 p-5">
+                  <%= render "material_design/icons/icon", locals: { size: 24, icon: "search" } %>
+                </button>
+              </div>
+            </div>
+          <% end %>
+        <%= render "streak" %>
+      </div>
 
-        <div class="grid md:flex gap-4">
+      <h1 class="text-xl md:text-[26px] ml-4 text-light-secondary dark:text-dark-secondary font-bold">Filtre questões e comece a praticar</h1>
+      <hr>
+
+      <%= form_with url: questions_path, method: :get, class: "space-y-4" do |form| %>
+        <div>
+          <span class="text-sm p-4">Filtrar por:</label>
+
+          <div class="segmented-control">
+            <button class="active blue-hover">Todas</button>
+            <button class="blue-hover">Não respondi</button>
+            <button class="blue-hover">Já respondi</button>
+            <button class="blue-hover">Acertei</button>
+            <button class="blue-hover">Errei</button>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
           <div class="relative flex-col w-full">
             <%= form.label :exam, "Instituição", class: "input__label" %>
-            <%= form.select :exam, options_for_select(@exam_tag_values.map { |v| [t("activerecord.attributes.tag/value.#{v.value}"), v.value] }, selected: params[:exam]), { include_blank: 'Escolha uma instituição' }, class: "input__text", onchange: "this.form.submit();" %>
+            <%= form.select :exam, options_for_select(@exam_tag_values.map { |v| [t("activerecord.attributes.tag/value.#{v.value}"), v.value] }, selected: params[:exam]), { include_blank: 'Escolha a instituição' }, class: "input__text text-stone-500" %>
           </div>
 
           <div class="relative flex-col w-full">
             <%= form.label :year, "Ano", class: "input__label" %>
-            <%= form.select :year, options_for_select(@year_tag_values.map { |v| [v.value, v.value] }, selected: params[:year]), { include_blank: 'Escolha um ano' }, class: "input__text", onchange: "this.form.submit();" %>
+            <%= form.select :year, options_for_select(@year_tag_values.map { |v| [v.value, v.value] }, selected: params[:year]), { include_blank: 'Escolha o ano da prova' }, class: "input__text text-stone-500" %>
           </div>
 
-          <div class="relative flex-col w-full">
-            <%= form.label :status, class: "input__label" %>
-            <%= form.select :status, options_for_select([[t("user.questions.filters.statuses.to_do"), "to_do"], [t("user.questions.filters.statuses.solved"), 'solved'], [t("user.questions.filters.statuses.attempted"), 'attempted']], selected: params[:status]), { include_blank: t("user.questions.filters.statuses.all") }, class: "input__text", onchange: "this.form.submit();" %>
+          <div class="relative flex-col w-full mt-2">
+            <%= form.label :subject, "Disciplina", class: "input__label" %>
+            <%= form.select :subject, options_for_select(@subject_tag_values.map { |v| [t("activerecord.attributes.tag/value.#{v.value}"), v.value] }, selected: params[:subject]), { include_blank: 'Escolha a disciplinha' }, class: "input__text text-stone-500" %>
           </div>
         </div>
-        <div class="flex flex-wrap gap-4 justify-center mt-4">
-          <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "", label: t("activerecord.attributes.tag/value.all"), icon: "filter_alt_off" } %>
-          <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "art", label: t("activerecord.attributes.tag/value.art"), icon: "palette" } %>
-          <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "biology", label: t("activerecord.attributes.tag/value.biology"), icon: "microbiology" } %>
-          <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "spanish", label: t("activerecord.attributes.tag/value.spanish"), icon: "language" } %>
-          <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "physics", label: t("activerecord.attributes.tag/value.physics"), icon: "rocket_launch" } %>
-          <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "philosophy", label: t("activerecord.attributes.tag/value.philosophy"), icon: "psychology_alt" } %>
-          <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "geography", label: t("activerecord.attributes.tag/value.geography"), icon: "public" } %>
-          <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "history", label: t("activerecord.attributes.tag/value.history"), icon: "history_edu" } %>
-          <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "english", label: t("activerecord.attributes.tag/value.english"), icon: "language" } %>
-          <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "literature", label: t("activerecord.attributes.tag/value.literature"), icon: "auto_stories" } %>
-          <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "math", label: t("activerecord.attributes.tag/value.math"), icon: "calculate" } %>
-          <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "portuguese", label: t("activerecord.attributes.tag/value.portuguese"), icon: "abc" } %>
-          <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "chemistry", label: t("activerecord.attributes.tag/value.chemistry"), icon: "science" } %>
-          <%= render "shared/filter_chip", locals: { form: form, attribute: "subject", value: "sociology", label: t("activerecord.attributes.tag/value.sociology"), icon: "diversity_3" } %>
+
+        <div class="flex justify-end flex items-center">
+          <%= md_button_to "Buscar questões", new_admin_question_path, method: :get, icon: "play_arrow", class: "font-bold" %>
         </div>
       <% end %>
 
-      <div class="flex flex-col gap-4 mt-6">
-        <%= render partial: "question", collection: @questions %>
+      <div class="place-self-stretch">
+        <%= render partial: "question" %>
       </div>
       <%= pagy_nav(@pagy).html_safe %>
     </div>
