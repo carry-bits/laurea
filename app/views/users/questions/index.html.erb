@@ -18,33 +18,67 @@
       <h1 class="text-xl md:text-[26px] ml-4 text-light-secondary dark:text-dark-secondary font-bold">Filtre questões e comece a praticar</h1>
       <hr>
 
-      <%= form_with url: questions_path, method: :get, class: "space-y-4" do |form| %>
-        <div>
-          <span class="text-sm p-4">Filtrar por:</label>
+      <%= form_with url: questions_path, method: :get, class: "space-y-4", local: true do |form| %>
+        <div class="py-4">
+          <div class="text-sm p-4">Filtrar por:</div>
 
           <div class="segmented-control">
-            <button class="active grey-hover">Todas</button>
-            <button class="grey-hover">Não respondi</button>
-            <button class="grey-hover">Já respondi</button>
-            <button class="grey-hover">Acertei</button>
-            <button class="grey-hover">Errei</button>
+            <%= form.radio_button :status, "all", id: "status_all", checked: params[:status] == "all" %>
+            <%= form.label :status_all, class: "segmented-btn grey-hover #{params[:status] == 'all' || params[:status].nil? ? 'active' : ''}" do %>
+              <% if params[:status] == "all" || params[:status].nil? %>
+                <%= render "material_design/icons/icon", locals: { size: 18, icon: "check" } %>
+              <% end %>
+              Todas
+            <% end %>
+
+            <%= form.radio_button :status, "to_do", id: "status_to_do", checked: params[:status] == "to_do" %>
+            <%= form.label :status_to_do, class: "segmented-btn grey-hover #{params[:status] == 'to_do' ? 'active' : ''}" do %>
+              <% if params[:status] == "to_do" %>
+                <%= render "material_design/icons/icon", locals: { size: 18, icon: "check" } %>
+              <% end %>
+              Não respondi
+            <% end %>
+
+            <%= form.radio_button :status, "attempted", id: "status_attempted", checked: params[:status] == "attempted" %>
+            <%= form.label :status_attempted, class: "segmented-btn grey-hover #{params[:status] == 'attempted' ? 'active' : ''}" do %>
+              <% if params[:status] == "attempted" %>
+                <%= render "material_design/icons/icon", locals: { size: 18, icon: "check" } %>
+              <% end %>
+              Já respondi
+            <% end %>
+
+            <%= form.radio_button :status, "solved", id: "status_solved", checked: params[:status] == "solved" %>
+            <%= form.label :status_solved, class: "segmented-btn grey-hover #{params[:status] == 'solved' ? 'active' : ''}" do %>
+              <% if params[:status] == "solved" %>
+                <%= render "material_design/icons/icon", locals: { size: 18, icon: "check" } %>
+              <% end %>
+              Acertei
+            <% end %>
+
+            <%= form.radio_button :status, "unsolved", id: "status_unsolved", checked: params[:status] == "unsolved" %>
+            <%= form.label :status_unsolved, class: "segmented-btn grey-hover #{params[:status] == 'unsolved' ? 'active' : ''}" do %>
+              <% if params[:status] == "unsolved" %>
+                <%= render "material_design/icons/icon", locals: { size: 18, icon: "check" } %>
+              <% end %>
+              Errei
+            <% end %>
           </div>
         </div>
 
         <div class="grid md:grid-cols-2 gap-4">
           <div class="relative flex-col w-full">
             <%= form.label :exam, "Instituição", class: "input__label" %>
-            <%= form.select :exam, options_for_select(@exam_tag_values.map { |v| [t("activerecord.attributes.tag/value.#{v.value}"), v.value] }, selected: params[:exam]), { include_blank: 'Escolha a instituição' }, class: "input__text text-stone-500" %>
+            <%= form.select :exam, options_for_select(@exam_tag_values.map { |v| [t("activerecord.attributes.tag/value.#{v.value}"), v.value] }, selected: params[:exam]), { include_blank: "Escolha a instituição" }, class: "input__text text-stone-500" %>
           </div>
 
           <div class="relative flex-col w-full">
             <%= form.label :year, "Ano", class: "input__label" %>
-            <%= form.select :year, options_for_select(@year_tag_values.map { |v| [v.value, v.value] }, selected: params[:year]), { include_blank: 'Escolha o ano da prova' }, class: "input__text text-stone-500" %>
+            <%= form.select :year, options_for_select(@year_tag_values.map { |v| [v.value, v.value] }, selected: params[:year]), { include_blank: "Escolha o ano da prova" }, class: "input__text text-stone-500" %>
           </div>
 
           <div class="relative flex-col w-full mt-2">
             <%= form.label :subject, "Disciplina", class: "input__label" %>
-            <%= form.select :subject, options_for_select(@subject_tag_values.map { |v| [t("activerecord.attributes.tag/value.#{v.value}"), v.value] }, selected: params[:subject]), { include_blank: 'Escolha a disciplinha' }, class: "input__text text-stone-500" %>
+            <%= form.select :subject, options_for_select(@subject_tag_values.map { |v| [t("activerecord.attributes.tag/value.#{v.value}"), v.value] }, selected: params[:subject]), { include_blank: "Escolha a disciplinha" }, class: "input__text text-stone-500" %>
           </div>
         </div>
 

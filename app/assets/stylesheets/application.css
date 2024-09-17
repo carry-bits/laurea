@@ -168,29 +168,45 @@ body {
   width: fit-content;
 }
 
-.segmented-control button {
-  border: none;
-  color: #333;
+.segmented-control label {
+  display: flex;
+  align-items: center;
   padding: 10px 20px;
   cursor: pointer;
-  outline: none;
-  flex: none;
+  border-left: 1px solid #ccc;
   font-family: Arial, sans-serif;
   font-size: 14px;
-  border-left: 1px solid #ccc;
   transition: background-color 0.3s ease;
 }
 
-.segmented-control button:first-child {
+.segmented-control label:first-child {
   border-left: none;
   border-radius: 30px 0 0 30px;
 }
 
-.segmented-control button:last-child {
+.segmented-control label:last-child {
   border-radius: 0 30px 30px 0;
 }
 
-.segmented-control button.active {
+.segmented-control input[type="radio"] {
+  display: none;
+}
+
+.segmented-control input[type="radio"]:checked + label {
+  background-color: #dce7c7;
+  color: #333;
+}
+
+.checkmark {
+  margin-right: 8px;
+  visibility: hidden;
+}
+
+.segmented-control input[type="radio"]:checked + label .checkmark {
+  visibility: visible;
+}
+
+.segmented-control label.active {
   background-color: #dce7c7;
   color: #333;
 }

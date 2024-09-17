@@ -4,11 +4,10 @@
       <th class="p-4 w-1/4 rounded-tl-lg text-center">
         <%= t "user.questions.name" %>
       </th>
-      <th class="p-4 w-2/4 text-center">
+      <th class="p-4 w-3/4 text-center">
         <%= t "user.questions.infos" %>
       </th>
-      <th class="p-4 w-1/4 rounded-tr-lg text-center">
-        <%= t "user.questions.status" %>
+      <th class="p-4 w-1/4 rounded-tr-lg text-right">
       </th>
     </tr>
   </thead>
@@ -26,22 +25,21 @@
           <div class="flex gap-4 flex-wrap justify-center">
             <% question.tags.each do |tag| %>
               <%= link_to question_path(question, return_url: request.original_url), class: 'w-fit block' do %>
-                <div class="bg-light-secondary-fixed dark:bg-dark-secondary-fixed dark:text-light-on-surface-variant rounded-lg py-2 pl-3 pr-4 flex items-center">
+                <div class="bg-light-secondary-fixed dark:bg-dark-secondary-fixed dark:text-light-on-surface-variant rounded-lg py-2 pl-3 pr-4">
                   <%= t("activerecord.attributes.tag/value.#{tag.value}") %>
                 </div>
               <% end %>
             <% end %>
           </div>
         </td>
-        <td class="p-4 text-right">
-          <div class="flex justify-end items-center">
+        <td class="p-4 grid justify-end text-right">
             <% case question.status %>
             <% when "solved" %>
-              <span class="text-[#84cc16] dark:text-[#a3e635] flex items-center">
+              <span class="text-[#84cc16] dark:text-[#a3e635]" title="Questão resolvida">
                 <%= render "material_design/icons/icon", locals: { size: 24, icon: "check_circle" } %>
               </span>
             <% when "attempted" %>
-              <span class="text-[#eab308] dark:text-[#facc15] flex items-center">
+              <span class="text-[#DE5317] dark:text-[#facc15]" title="Tente novamente">
                 <%= render "material_design/icons/icon", locals: { size: 24, icon: "history" } %>
               </span>
             <% end %>
