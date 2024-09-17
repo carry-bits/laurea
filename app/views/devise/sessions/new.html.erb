@@ -8,9 +8,13 @@
         <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "input__text w-80", placeholder: t(".enter_valid_email") %>
       </div>
 
-      <div class="relative">
+      <div data-controller="password-toggle" class="relative">
         <%= f.label :password, class: "input__label" %>
-        <%= f.password_field :password, autocomplete: "current-password", class: "input__text w-80", placeholder: t(".enter_valid_password") %>
+        <%= f.password_field :password, autocomplete: "current-password", class: "input__text w-80", placeholder: t(".enter_valid_password"), data: { password_toggle_target: "input" } %>
+        <a data-action="click->password-toggle#togglePasswordVisibility" class="absolute inset-y-0 right-3 flex items-center cursor-pointer">
+          <span data-password-toggle-target="visibility" class="hidden text-stone-500"><%= render "material_design/icons/icon", locals: { size: 20, icon: "visibility" }, data: { password_toggle_target: "visibility" } %></span>
+          <span data-password-toggle-target="visibilityOff" class="text-stone-500"><%= render "material_design/icons/icon", locals: { size: 20, icon: "visibility_off" }, data: { password_toggle_target: "visibility_off" } %></span>
+        </a>
       </div>
 
       <% if devise_mapping.rememberable? %>
