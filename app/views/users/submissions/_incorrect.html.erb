@@ -14,7 +14,6 @@
     <% end %>
   </div>
 </div>
-
 <div class="border border-light-secondary-container dark:border-dark-secondary-container rounded-lg" id="results">
   <div class="h-16 bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-container dark:text-dark-on-surface-container p-4 flex items-center rounded-t-lg">
     <%= link_to params[:return_url], data: { turbo_frame: "_top" } do %>
@@ -22,49 +21,55 @@
     <% end %>
     <h1 class="text-xl md:text-[22px] ml-4"><%= question.title %></h1>
   </div>
-
-  <div class="flex-1 p-4 rounded-b-lg overflow-y-auto space-y-4" data-controller="submission">
-    <div class="button--icon flex justify-end space-x-2" data-controller="clipboard">
-      <div data-clipboard-target="source" class="hidden">
-        <span>
-          <%= question_url(@question) %>
-        </span>
-      </div>
-      <div>
-        <button data-clipboard-target="button" data-action="clipboard#copy" type="button" class="h-7 w-7 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container rounded-full text-sm flex items-center justify-center mr-2">
-          <%= render "material_design/icons/icon", locals: { size: 24, icon: "link" } %>
-        </button>
-        <span class="hidden" data-clipboard-target="copied">
-          <div class="h-7 w-7 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container rounded-full text-sm flex items-center justify-center mr-2">
-            <%= render "material_design/icons/icon", locals: { size: 16, icon:"check" } %>
-          </div>
-        </span>
-      </div>
-    </div>
-
-    <div class="flex space-x-2 mb-4">
-      <% question.tags.each do |tag| %>
-        <div class="bg-light-secondary-fixed-dim dark:bg-dark-secondary-fixed-dim text-light-on-secondary-fixed-variant dark:text-dark-on-secondary-fixed-variant rounded-lg py-2 pl-3 pr-4 flex w-fit text-sm font-medium space-x-2">
-          <%= t("activerecord.attributes.tag/value.#{tag.value}") %>
-        </div>
+  <%= turbo_frame_tag "card_content" do %>
+    <div class="secondary-tabs--container">
+      <%= link_to question_submission_path(question_id: question.id, submission_id: params[:submission_id]), class: class_names('secondary-tabs--tab', active: true) do %>
+        <%= render "material_design/typography/title_small", locals: { title: "Questão" } %>
+      <% end %>
+      <%= link_to question_solutions_path(question_id: question.id, submission_id: params[:submission_id] || params[:id]), class: class_names('secondary-tabs--tab w-full', active: false) do %>
+        <%= render "material_design/typography/title_small", locals: { title: "Soluções" } %>
       <% end %>
     </div>
-
-    <div class="mb-4">
-      <p class="text-lg break-words"><%= question.content %></p>
-    </div>
-
-    <div class="grid gap-4">
-      <% question.choices.each do |choice| %>
-        <div class="flex p-2.5 rounded-lg <%= selected == choice.identifier ? "dark:bg-dark-error-container bg-light-error-container" : "" %>" data-submission-target="choice" data-submission-choice-value="<%= choice.identifier == correct %>">
-          <div class="h-7 w-7 rounded-full text-sm text-light-on-primary dark:text-dark-on-primary flex items-center justify-center mr-2  shrink-0 <%= selected == choice.identifier ? "dark:bg-dark-error bg-light-error" : "bg-light-primary dark:bg-dark-primary" %>">
-            <%= choice.identifier %>
-          </div>
-          <p class="ml-2">
-            <%= choice.content %>
-          </p>
+    <div class="flex-1 p-4 rounded-b-lg overflow-y-auto space-y-4" data-controller="submission">
+      <div class="button--icon flex justify-end space-x-2" data-controller="clipboard">
+        <div data-clipboard-target="source" class="hidden">
+          <span>
+            <%= question_url(@question) %>
+          </span>
         </div>
-      <% end %>
+        <div>
+          <button data-clipboard-target="button" data-action="clipboard#copy" type="button" class="h-7 w-7 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container rounded-full text-sm flex items-center justify-center mr-2">
+            <%= render "material_design/icons/icon", locals: { size: 24, icon: "link" } %>
+          </button>
+          <span class="hidden" data-clipboard-target="copied">
+            <div class="h-7 w-7 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container rounded-full text-sm flex items-center justify-center mr-2">
+              <%= render "material_design/icons/icon", locals: { size: 16, icon:"check" } %>
+            </div>
+          </span>
+        </div>
+      </div>
+      <div class="flex space-x-2 mb-4">
+        <% question.tags.each do |tag| %>
+          <div class="bg-light-secondary-fixed-dim dark:bg-dark-secondary-fixed-dim text-light-on-secondary-fixed-variant dark:text-dark-on-secondary-fixed-variant rounded-lg py-2 pl-3 pr-4 flex w-fit text-sm font-medium space-x-2">
+            <%= t("activerecord.attributes.tag/value.#{tag.value}") %>
+          </div>
+        <% end %>
+      </div>
+      <div class="mb-4">
+        <p class="text-lg break-words"><%= question.content %></p>
+      </div>
+      <div class="grid gap-4">
+        <% question.choices.each do |choice| %>
+          <div class="flex p-2.5 rounded-lg <%= selected == choice.identifier ? "dark:bg-dark-error-container bg-light-error-container" : "" %>" data-submission-target="choice" data-submission-choice-value="<%= choice.identifier == correct %>">
+            <div class="h-7 w-7 rounded-full text-sm text-light-on-primary dark:text-dark-on-primary flex items-center justify-center mr-2  shrink-0 <%= selected == choice.identifier ? "dark:bg-dark-error bg-light-error" : "bg-light-primary dark:bg-dark-primary" %>">
+              <%= choice.identifier %>
+            </div>
+            <p class="ml-2">
+              <%= choice.content %>
+            </p>
+          </div>
+        <% end %>
+      </div>
     </div>
-  </div>
+  <% end %>
 </div>

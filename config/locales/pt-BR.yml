@@ -224,6 +224,7 @@ pt-BR:
       too_short: muito curto(a)
       too_long: muito longo(a)
       inappropriate_username: contém linguagem inadequada
+      invalid_character: aceita apenas letras, números, _ e .
   helpers:
     submit:
       create: "Criar %{model}"

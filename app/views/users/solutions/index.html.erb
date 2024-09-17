@@ -1,86 +1,30 @@
-<!--<div data-controller="bottom-drawer">-->
-<%#= md_button_tag t("user.solutions.index.new_solution"), "", data: { bottom_drawer_target: "button", action: "bottom-drawer#toggleDrawerVisibility" } %>
-<%#= @solutions.each do |solution| %>
-  <%#= solution.title %>
-  <%# end %>
-  <!--  <div data-bottom-drawer-target="drawer" class="fixed bottom-0 left-0 right-0 z-50 w-full transform translate-y-full transition-transform duration-300 bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-t-xl p-6">
-    <div class="flex w-full justify-end">
-      <button data-action="bottom-drawer#closeDrawer" class="text-light-primary dark:text-dark-primary">
-        <%#= render "material_design/icons/icon", locals: { icon: "close" } %>-->
-  <!--      </button>
-    </div>
-    <%#= render "new" %>-->
-  <!--  </div>
-</div>-->
-  <div class="border border-light-secondary-container dark:border-dark-secondary-container rounded-lg">
-    <div class="h-16 bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-container dark:text-dark-on-surface-container p-4 flex items-center rounded-t-lg">
-      <%= link_to "#", target: "_top" do %>
-        <%= render "material_design/icons/icon", locals: { size: 24, icon: "arrow_back" } %>
+<%= turbo_frame_tag "card_content" do %>
+  <div class="secondary-tabs--container">
+    <% if params[:submission_id] %>
+      <%= link_to question_submission_path(params[:question_id], params[:submission_id]), class: class_names('secondary-tabs--tab w-full', active: false) do %>
+        <%= render "material_design/typography/title_small", locals: { title: "Questão" } %>
       <% end %>
-      <h1 class="text-xl md:text-[22px] ml-4"><%= question.title %></h1>
-    </div>
-    <div>
-      <%= render "material_design/tabs/secondary",
-    locals: { tabs: [{ label: t("activerecord.models.question.one"), path: question_path(@question) }, { label: t("activerecord.models.solution.one"), path: question_solutions_path(@question) }] } %>
-    </div>
-    <div class="flex-1 p-4 rounded-b-lg overflow-y-auto">
-      <div class="button--icon flex justify-end space-x-2">
-        <%= turbo_frame_tag dom_id(@question, :favorite_button) do %>
-          <% if current_user.favorites.exists?(favoritable: @question) %>
-            <%= button_to favorite_path(favoritable_type: "Question", favoritable_id: @question.id), method: :delete, remote: true,
-              class: "favorite-button h-7 w-7 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container rounded-full text-sm flex items-center justify-center mr-2" do %>
-              <%= render "material_design/icons/icon", locals: { size: 20, icon: "favorite" } %>
-            <% end %>
-          <% else %>
-            <%= button_to favorites_path(favoritable_type: "Question", favoritable_id: @question.id), method: :post, remote: true,
-              class: "unfavorite-button h-7 w-7 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container rounded-full text-sm flex items-center justify-center mr-2" do %>
-              <%= render "material_design/icons/icon", locals: { size: 20, icon: "favorite_border" } %>
-            <% end %>
-          <% end %>
-        <% end %>
-        <div class="button--icon" data-controller="clipboard" >
-          <div data-clipboard-target="source" class="hidden">
-            <span>
-              <%= question_url(@question) %>
-            </span>
-          </div>
-          <div>
-            <button data-clipboard-target="button" data-action="clipboard#copy" type="button" class="h-7 w-7 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container rounded-full text-sm flex items-center justify-center mr-2">
-              <%= render "material_design/icons/icon", locals: { size: 24, icon: "link" } %>
-            </button>
-            <span class="hidden" data-clipboard-target="copied">
-              <div class="h-7 w-7 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container rounded-full text-sm flex items-center justify-center mr-2">
-                <%= render "material_design/icons/icon", locals: {size: 16, icon:"check"} %>
-              </div>
-            </span>
-          </div>
-        </div>
-      </div>
-      <div class="flex space-x-2 mb-4">
-        <% question.tags.each do |tag| %>
-          <div class="bg-light-secondary-fixed-dim dark:bg-dark-secondary-fixed-dim text-light-on-secondary-fixed-variant dark:text-dark-on-secondary-fixed-variant rounded-lg py-2 pl-3 pr-4 flex w-fit text-sm font-medium space-x-2">
-            <%= t("activerecord.attributes.tag/value.#{tag.value}") %>
-          </div>
-        <% end %>
-      </div>
-      <div class="mb-4">
-        <p class="text-lg break-words"><%= question.content %></p>
-      </div>
-      <%= form_with(model: @submission, url: question_submissions_path(question, return_url: params[:return_url]), method: :post, class: "grid gap-4", data: { controller: "choices" }) do |form| %>
-        <% question.choices.each do |choice| %>
-          <div class="group">
-            <%= form.label "choice_#{choice.id}", class: "flex p-2.5 rounded-lg cursor-pointer group-has-[:checked]:dark:bg-dark-secondary-container/60 group-has-[:checked]:bg-light-secondary-container hover:dark:bg-dark-on-surface/5 hover:bg-light-on-surface/5" do %>
-              <%= form.radio_button "submission[choice_ids][]", choice.id, class: "hidden", id: "choice_#{choice.id}", data: { choices_target: "radio", action: "choices#toggleButtonState" } %>
-              <div class="h-7 w-7 bg-light-primary dark:bg-dark-primary rounded-full text-sm text-light-on-primary dark:text-dark-on-primary flex items-center justify-center mr-2 shrink-0">
-                <%= choice.identifier %>
-              </div>
-              <p class="ml-2">
-                <%= choice.content %>
-              </p>
-            <% end %>
-          </div>
-        <% end %>
-        <%= md_button_to "Responder", {}, data: { choices_target: "button" } %>
+    <% else %>
+      <%= link_to question_path(params[:question_id]), class: class_names('secondary-tabs--tab w-full', active: false) do %>
+        <%= render "material_design/typography/title_small", locals: { title: "Questão" } %>
       <% end %>
+    <% end %>
+    <%= link_to question_solutions_path(params[:question_id]), class: class_names('secondary-tabs--tab w-full', active: true) do %>
+      <%= render "material_design/typography/title_small", locals: { title: "Soluções" } %>
+    <% end %>
+  </div>
+  <div data-controller="bottom-drawer">
+    <%= md_button_tag t("user.solutions.index.new_solution"), "", data: { bottom_drawer_target: "button", action: "bottom-drawer#toggleDrawerVisibility" } %>
+    <%= @solutions.each do |solution| %>
+      <%= solution.title %>
+    <% end %>
+    <div data-bottom-drawer-target="drawer" class="fixed bottom-0 left-0 right-0 z-50 w-full transform translate-y-full transition-transform duration-300 bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-t-xl p-6">
+      <div class="flex w-full justify-end">
+        <button data-action="bottom-drawer#closeDrawer" class="text-light-primary dark:text-dark-primary">
+          <%= render "material_design/icons/icon", locals: { icon: "close" } %>
+        </button>
+      </div>
+      <%= render "new" %>
     </div>
   </div>
+<% end %>
