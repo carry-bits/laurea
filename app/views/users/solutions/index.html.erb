@@ -13,11 +13,32 @@
       <%= render "material_design/typography/title_small", locals: { title: "Soluções" } %>
     <% end %>
   </div>
-  <div data-controller="bottom-drawer">
-    <%= md_button_tag t("user.solutions.index.new_solution"), "", data: { bottom_drawer_target: "button", action: "bottom-drawer#toggleDrawerVisibility" } %>
-    <%= @solutions.each do |solution| %>
-      <%= solution.title %>
-    <% end %>
+  <div data-controller="bottom-drawer" class="p-4 space-y-6">
+    <%= md_button_tag t("user.solutions.index.new_solution"), "", data: { bottom_drawer_target: "button", action: "bottom-drawer#toggleDrawerVisibility" }, icon: "add" %>
+    <div class="space-y-6">
+      <% @solutions.each do |solution| %>
+        <div class="p-4 border border-light-outline-variant dark:border-dark-outline-variant rounded-lg space-y-6 bg-white dark:bg-black">
+          <div class="flex justify-between">
+            <div class="flex space-x-2">
+              <div class="flex items-end justify-center h-10 w-10 shrink-0 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-primary dark:text-dark-primary">
+                <svg width="29" height="27" viewBox="0 0 29 27" fill="none" xmlns="http://www.w3.org/2000/svg" class="-mb-0.5">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M20.6887 6.5C20.6887 9.81371 18.0346 12.5 14.7606 12.5C11.4866 12.5 8.83247 9.81371 8.83247 6.5C8.83247 3.18629 11.4866 0.5 14.7606 0.5C18.0346 0.5 20.6887 3.18629 20.6887 6.5ZM18.7126 6.5C18.7126 8.70914 16.9432 10.5 14.7606 10.5C12.5779 10.5 10.8085 8.70914 10.8085 6.5C10.8085 4.29086 12.5779 2.5 14.7606 2.5C16.9432 2.5 18.7126 4.29086 18.7126 6.5Z" fill="#4E662A"/>
+                  <path d="M14.7606 15.5C8.36377 15.5 2.91354 19.3284 0.837402 24.692C1.34316 25.2004 1.87594 25.6812 2.43337 26.1321C3.97936 21.2077 8.82922 17.5 14.7606 17.5C20.6919 17.5 25.5418 21.2077 27.0878 26.1321C27.6452 25.6812 28.178 25.2004 28.6837 24.6921C26.6076 19.3284 21.1574 15.5 14.7606 15.5Z" fill="#4E662A"/>
+                </svg>
+              </div>
+              <div>
+                <p class="font-base font-medium"><%= solution.user.username %></p>
+                <p class="font-extralight text-xs"><%= time_ago_in_words(solution.created_at) %> atrás</p>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-4">
+            <p class="font-semibold"><%= solution.title %></p>
+            <p><%= solution.content %></p>
+          </div>
+        </div>
+      <% end %>
+    </div>
     <div data-bottom-drawer-target="drawer" class="fixed bottom-0 left-0 right-0 z-50 w-full transform translate-y-full transition-transform duration-300 bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-t-xl p-6">
       <div class="flex w-full justify-end">
         <button data-action="bottom-drawer#closeDrawer" class="text-light-primary dark:text-dark-primary">
