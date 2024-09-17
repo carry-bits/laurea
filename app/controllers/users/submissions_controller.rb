@@ -8,7 +8,6 @@ module Users
     end
 
     def show
-      p "OIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII", @question
       @selected = Choice.find(@submission.choice_ids.first).identifier
       @correct = @question.choices.find_by(score: 1).identifier
     end

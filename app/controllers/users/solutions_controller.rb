@@ -1,8 +1,9 @@
 module Users
   class SolutionsController < ApplicationController
-    before_action :set_solution, only: :show
+    before_action :set_solution, only: [ :show, :edit, :update ]
+    before_action :set_question, only: :index
     def index
-      @solutions = Solution.all
+      @solutions = @question.solutions
     end
 
     def new
@@ -10,8 +11,8 @@ module Users
     end
 
     def create
-      create_params
-      @solution = Solution.new(create_params)
+      solution_params
+      @solution = Solution.new(solution_params)
 
       if @solution.save
         redirect_to question_path(@solution.question_id)
@@ -20,17 +21,33 @@ module Users
       end
     end
 
+    def edit
+      @solution
+    end
+
+    def update
+      if @solution.update()
+        p "oba!"
+      else
+        p "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", @solution.errors
+      end
+    end
+
     def show
     end
 
     private
 
-    def create_params
+    def solution_params
       params.require(:solution).permit(:title, :content, :user_id, :question_id)
     end
 
     def set_solution
       @solution = Solution.find(params[:id])
+    end
+
+    def set_question
+      @question = Question.find(params[:question_id])
     end
   end
 end

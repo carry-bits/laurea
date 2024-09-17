@@ -1,5 +1,5 @@
 <div class="">
-  <%= form_with model: @solution, url: question_solutions_path do |form| %>
+  <%= form_with model: @solution, url: url || question_solutions_path, method: :get do |form| %>
     <div class="space-y-8 mt-8">
       <div class="space-y-8">
         <div class="relative flex-col">
