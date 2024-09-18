@@ -26,7 +26,9 @@
             <%= form.radio_button :status, "all", checked: params[:status] == "all" %>
             <%= form.label :status_all, class: "segmented-btn grey-hover #{params[:status] == 'all' || params[:status].nil? ? 'active' : ''}" do %>
               <% if params[:status] == "all" || params[:status].nil? %>
-                <%= render "material_design/icons/icon", locals: { size: 18, icon: "check" } %>
+                <div class="mr-2">
+                  <%= render "material_design/icons/icon", locals: { size: 18, icon: "check" } %>
+                </div>
               <% end %>
               Todas
             <% end %>
@@ -42,7 +44,9 @@
             <%= form.radio_button :status, "attempted", checked: params[:status] == "attempted" %>
             <%= form.label :status_attempted, class: "segmented-btn grey-hover #{params[:status] == 'attempted' ? 'active' : ''}" do %>
               <% if params[:status] == "attempted" %>
-                <%= render "material_design/icons/icon", locals: { size: 18, icon: "check" } %>
+                <div class="mr-2">
+                  <%= render "material_design/icons/icon", locals: { size: 18, icon: "check" } %>
+                </div>
               <% end %>
               Já respondi
             <% end %>
@@ -50,7 +54,9 @@
             <%= form.radio_button :status, "solved", checked: params[:status] == "solved" %>
             <%= form.label :status_solved, class: "segmented-btn grey-hover #{params[:status] == 'solved' ? 'active' : ''}" do %>
               <% if params[:status] == "solved" %>
-                <%= render "material_design/icons/icon", locals: { size: 18, icon: "check" } %>
+                <div class="mr-2">
+                  <%= render "material_design/icons/icon", locals: { size: 18, icon: "check" } %>
+                </div>
               <% end %>
               Acertei
             <% end %>
@@ -58,7 +64,9 @@
             <%= form.radio_button :status, "unsolved", checked: params[:status] == "unsolved" %>
             <%= form.label :status_unsolved, class: "segmented-btn grey-hover #{params[:status] == 'unsolved' ? 'active' : ''}" do %>
               <% if params[:status] == "unsolved" %>
-                <%= render "material_design/icons/icon", locals: { size: 18, icon: "check" } %>
+                <div class="mr-2">
+                  <%= render "material_design/icons/icon", locals: { size: 18, icon: "check" } %>
+                </div>
               <% end %>
               Errei
             <% end %>
