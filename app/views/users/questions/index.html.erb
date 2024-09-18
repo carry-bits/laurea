@@ -22,57 +22,13 @@
         <div class="py-4">
           <div class="text-sm p-4">Filtrar por:</div>
 
-          <div class="segmented-control">
-            <%= form.radio_button :status, "all", checked: params[:status] == "all" %>
-            <%= form.label :status_all, class: "segmented-btn grey-hover #{params[:status] == 'all' || params[:status].nil? ? 'active' : ''}" do %>
-              <% if params[:status] == "all" || params[:status].nil? %>
-                <div class="mr-2">
-                  <%= render "material_design/icons/icon", locals: { size: 18, icon: "check" } %>
-                </div>
-              <% end %>
-              Todas
-            <% end %>
-
-            <%= form.radio_button :status, "not_submitted", checked: params[:status] == "not_submitted" %>
-            <%= form.label :status_not_submitted, class: "segmented-btn grey-hover #{params[:status] == 'not_submitted' ? 'active' : ''}" do %>
-              <% if params[:status] == "not_submitted" %>
-                <div class="mr-2">
-                  <%= render "material_design/icons/icon", locals: { size: 18, icon: "check" } %>
-                </div>
-              <% end %>
-              Não respondi
-            <% end %>
-
-            <%= form.radio_button :status, "attempted", checked: params[:status] == "attempted" %>
-            <%= form.label :status_attempted, class: "segmented-btn grey-hover #{params[:status] == 'attempted' ? 'active' : ''}" do %>
-              <% if params[:status] == "attempted" %>
-                <div class="mr-2">
-                  <%= render "material_design/icons/icon", locals: { size: 18, icon: "check" } %>
-                </div>
-              <% end %>
-              Já respondi
-            <% end %>
-
-            <%= form.radio_button :status, "solved", checked: params[:status] == "solved" %>
-            <%= form.label :status_solved, class: "segmented-btn grey-hover #{params[:status] == 'solved' ? 'active' : ''}" do %>
-              <% if params[:status] == "solved" %>
-                <div class="mr-2">
-                  <%= render "material_design/icons/icon", locals: { size: 18, icon: "check" } %>
-                </div>
-              <% end %>
-              Acertei
-            <% end %>
-
-            <%= form.radio_button :status, "unsolved", checked: params[:status] == "unsolved" %>
-            <%= form.label :status_unsolved, class: "segmented-btn grey-hover #{params[:status] == 'unsolved' ? 'active' : ''}" do %>
-              <% if params[:status] == "unsolved" %>
-                <div class="mr-2">
-                  <%= render "material_design/icons/icon", locals: { size: 18, icon: "check" } %>
-                </div>
-              <% end %>
-              Errei
-            <% end %>
-          </div>
+          <%= render "shared/segmented_button", form: form, field_name: :status, options: [
+            { value: "all", label: "Todas", checked: params[:status] == "all" || params[:status].nil? },
+            { value: "not_submitted", label: "Não respondi", checked: params[:status] == "not_submitted" },
+            { value: "attempted", label: "Já respondi", checked: params[:status] == "attempted" },
+            { value: "solved", label: "Acertei", checked: params[:status] == "solved" },
+            { value: "unsolved", label: "Errei", checked: params[:status] == "unsolved" }]
+          %>
         </div>
 
         <div class="grid md:grid-cols-2 gap-4">
