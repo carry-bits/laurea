@@ -36,7 +36,9 @@
             <%= form.radio_button :status, "not_submitted", checked: params[:status] == "not_submitted" %>
             <%= form.label :status_not_submitted, class: "segmented-btn grey-hover #{params[:status] == 'not_submitted' ? 'active' : ''}" do %>
               <% if params[:status] == "not_submitted" %>
-                <%= render "material_design/icons/icon", locals: { size: 18, icon: "check" } %>
+                <div class="mr-2">
+                  <%= render "material_design/icons/icon", locals: { size: 18, icon: "check" } %>
+                </div>
               <% end %>
               Não respondi
             <% end %>

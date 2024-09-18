@@ -13,37 +13,33 @@
   </thead>
   <tbody>
     <% @questions.each do |question| %>
-      <tr class="odd:bg-light-surface-container-low even:bg-light-surface-container-high dark:odd:bg-dark-surface-container-low dark:even:bg-dark-surface-container-high grey-hover cursor-pointer">
+      <tr class="odd:bg-light-surface-container-low even:bg-light-surface-container-high dark:odd:bg-dark-surface-container-low dark:even:bg-dark-surface-container-high grey-hover cursor-pointer"
+          onclick='location.href="<%= question_path(question, return_url: request.original_url) %>"'>
         <td class="p-4 text-center">
-          <%= link_to question_path(question, return_url: request.original_url), class: 'block h-full w-full' do %>
-            <p class="font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
-              <%= question.title %>
-            </p>
-          <% end %>
+          <p class="font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <%= question.title %>
+          </p>
         </td>
         <td class="p-4 text-center">
           <div class="flex gap-4 flex-wrap justify-center">
             <% question.tags.each do |tag| %>
-              <%= link_to question_path(question, return_url: request.original_url), class: 'w-fit block' do %>
-                <div class="bg-light-secondary-fixed dark:bg-dark-secondary-fixed dark:text-light-on-surface-variant rounded-lg py-2 pl-3 pr-4">
-                  <%= t("activerecord.attributes.tag/value.#{tag.value}") %>
-                </div>
-              <% end %>
+              <div class="bg-light-secondary-fixed dark:bg-dark-secondary-fixed dark:text-light-on-surface-variant rounded-lg py-2 pl-3 pr-4">
+                <%= t("activerecord.attributes.tag/value.#{tag.value}") %>
+              </div>
             <% end %>
           </div>
         </td>
         <td class="p-4 grid justify-end text-right items-center">
-            <% case question.status %>
-            <% when "solved" %>
-              <span class="text-[#84cc16]" title="Questão resolvida">
-                <%= render "material_design/icons/icon", locals: { size: 24, icon: "check_circle" } %>
-              </span>
-            <% when "attempted" %>
-              <span class="text-[#DE5317]" title="Tente novamente">
-                <%= render "material_design/icons/icon", locals: { size: 24, icon: "history" } %>
-              </span>
-            <% end %>
-          </div>
+          <% case question.status %>
+          <% when "solved" %>
+            <span class="text-[#84cc16]" title="Questão resolvida">
+              <%= render "material_design/icons/icon", locals: { size: 24, icon: "check_circle" } %>
+            </span>
+          <% when "attempted" %>
+            <span class="text-[#DE5317]" title="Tente novamente">
+              <%= render "material_design/icons/icon", locals: { size: 24, icon: "history" } %>
+            </span>
+          <% end %>
         </td>
       </tr>
     <% end %>
