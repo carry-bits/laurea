@@ -10,7 +10,7 @@ export default class extends Controller {
     "criteria"
   ]
 
-  connect(){
+  connect() {
     this.hideCriteria();
   }
 
@@ -42,6 +42,6 @@ export default class extends Controller {
   }
 
   hideCriteria() {
-    this.criteriaTarget.classList.add('hidden')
+    this.criteriaTarget.classList.add('hidden');
   }
 }
