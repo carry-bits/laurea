@@ -1,35 +1,39 @@
 module Users
   class SolutionsController < ApplicationController
+    before_action :set_question, only: [ :index, :show, :new, :create,  :edit, :update ]
     before_action :set_solution, only: [ :show, :edit, :update ]
-    before_action :set_question, only: :index
     def index
-      @solutions = @question.solutions
+      @solutions = @question.solutions.order(created_at: :desc)
     end
 
     def new
-      @solution = Solution.new
+      @solution = @question.solutions.new
     end
 
     def create
       solution_params
-      @solution = Solution.new(solution_params)
+      @solution = @question.solutions.new(solution_params)
 
-      if @solution.save
-        redirect_to question_path(@solution.question_id)
-      else
-        p "aaaaaaaaaaaaaaaaaaaaa", @solution.errors
+      respond_to do |format|
+        if @solution.save
+          format.turbo_stream
+        else
+          format.html { render :new, status: :unprocessable_entity }
+        end
       end
     end
 
     def edit
-      @solution
+      @question.solutions.find(@solution.id)
     end
 
     def update
-      if @solution.update()
-        p "oba!"
-      else
-        p "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", @solution.errors
+      respond_to do |format|
+        if @solution.update(solution_params)
+          format.turbo_stream { render turbo_stream: turbo_stream.update(@solution) }
+        else
+          format.html { render :edit, status: :unprocessable_entity }
+        end
       end
     end
 

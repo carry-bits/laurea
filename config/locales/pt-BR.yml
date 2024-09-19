@@ -241,6 +241,9 @@ pt-BR:
       question:
         content: Conteúdo
         title: Título
+      solution:
+        title: Título
+        content: Solução
       tag/value:
         all: Todas
         art: Artes
@@ -300,6 +303,10 @@ pt-BR:
     solutions:
       index:
         new_solution: Adicionar solução
+      form:
+        cancel: Cancelar
+        new: Criar solução
+        edit: Salvar alterações
   admin:
     choices:
       edit:
