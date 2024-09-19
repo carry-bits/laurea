@@ -6,8 +6,21 @@ export default class extends Controller {
     "lowercaseError", "lowercaseCheck",
     "uppercaseError", "uppercaseCheck",
     "numberError", "numberCheck",
-    "symbolError", "symbolCheck"
+    "symbolError", "symbolCheck",
+    "criteria"
   ]
+
+  connect(){
+    this.hideCriteria();
+  }
+
+  showCriteriaOnFocus() {
+    this.criteriaTarget.classList.remove('hidden');
+  }
+
+  hideCriteriaOnBlur() {
+    this.criteriaTarget.classList.add('hidden');
+  }
 
   updateCriteria(e) {
     const password = e.target.value;
@@ -26,5 +39,9 @@ export default class extends Controller {
       errorIcon.classList.remove('hidden');
       checkIcon.classList.add('hidden');
     }
+  }
+
+  hideCriteria() {
+    this.criteriaTarget.classList.add('hidden')
   }
 }

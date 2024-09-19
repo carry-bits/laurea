@@ -32,41 +32,43 @@
       </div>
       <div data-controller="password-validation">
         <div data-controller="password-toggle" class="relative">
-          <%= f.password_field :password, id: "new-password", autocomplete: "new-password", class: class_names("input__text w-full pr-10", { error: resource.errors[:password].any? }), placeholder: t(".enter_password"), data: { action: "password-validation#updateCriteria", password_toggle_target: "input" } %>
+          <%= f.password_field :password, id: "new-password", autocomplete: "new-password", class: class_names("input__text w-full pr-10", { error: resource.errors[:password].any? }), placeholder: t(".enter_password"), data: { action: "password-validation#updateCriteria password-validation#showCriteriaOnFocus focus->password-validation#showCriteriaOnFocus blur->password-validation#hideCriteriaOnBlur", password_toggle_target: "input" } %>
           <%= f.label :password, class: "input__label" %>
           <a data-action="click->password-toggle#togglePasswordVisibility" class="absolute inset-y-0 right-3 flex items-center cursor-pointer">
             <span data-password-toggle-target="visibility" class="hidden text-stone-500"><%= render "material_design/icons/icon", locals: { size: 20, icon: "visibility" }, data: { password_toggle_target: "visibility" }  %></span>
             <span data-password-toggle-target="visibilityOff" class="text-stone-500"><%= render "material_design/icons/icon", locals: { size: 20, icon: "visibility_off" }, data: { password_toggle_target: "visibility_off" }  %></span>
           </a>
         </div>
-        <span class="text-sm"><%= t('devise.registrations.new.password_must_have') %>:</span>
-        <ul>
-          <li id="min-length" class="criteria flex items-center gap-2 py-1 text-sm font-light">
-            <span class="icon text-red-500" data-password-validation-target="minLengthError"><%= render "material_design/icons/icon", locals: { size: 20, icon: "error" } %></span>
-            <span class="icon text-green-500 hidden" data-password-validation-target="minLengthCheck"><%= render "material_design/icons/icon", locals: { size: 20, icon: "check_circle" } %></span>
-            <%= t("devise.passwords.new.too_short") %>
-          </li>
-          <li id="lowercase" class="criteria flex items-center gap-2 py-1 text-sm font-light">
-            <span class="icon text-red-500" data-password-validation-target="lowercaseError"><%= render "material_design/icons/icon", locals: { size: 20, icon: "error" } %></span>
-            <span class="icon text-green-500 hidden" data-password-validation-target="lowercaseCheck"><%= render "material_design/icons/icon", locals: { size: 20, icon: "check_circle" } %></span>
-            <%= t("devise.passwords.new.no_lowercase") %>
-          </li>
-          <li id="uppercase" class="criteria flex items-center gap-2 py-1 text-sm font-light">
-            <span class="icon text-red-500" data-password-validation-target="uppercaseError"><%= render "material_design/icons/icon", locals: { size: 20, icon: "error" } %></span>
-            <span class="icon text-green-500 hidden" data-password-validation-target="uppercaseCheck"><%= render "material_design/icons/icon", locals: { size: 20, icon: "check_circle" } %></span>
-            <%= t("devise.passwords.new.no_uppercase") %>
-          </li>
-          <li id="number" class="criteria flex items-center gap-2 py-1 text-sm font-light">
-            <span class="icon text-red-500" data-password-validation-target="numberError"><%= render "material_design/icons/icon", locals: { size: 20, icon: "error" } %></span>
-            <span class="icon text-green-500 hidden" data-password-validation-target="numberCheck"><%= render "material_design/icons/icon", locals: { size: 20, icon: "check_circle" } %></span>
-            <%= t("devise.passwords.new.no_digit") %>
-          </li>
-          <li id="symbol" class="criteria flex items-center gap-2 py-1 text-sm font-light">
-            <span class="icon text-red-500" data-password-validation-target="symbolError"><%= render "material_design/icons/icon", locals: { size: 20, icon: "error" } %></span>
-            <span class="icon text-green-500 hidden" data-password-validation-target="symbolCheck"><%= render "material_design/icons/icon", locals: { size: 20, icon: "check_circle" } %></span>
-            <%= t("devise.passwords.new.no_symbol") %>
-          </li>
-        </ul>
+        <div data-password-validation-target="criteria" class="hidden">
+          <span class="text-sm"><%= t('devise.registrations.new.password_must_have') %>:</span>
+          <ul>
+            <li id="min-length" class="criteria flex items-center gap-2 py-1 text-sm font-light">
+              <span class="icon text-red-500" data-password-validation-target="minLengthError"><%= render "material_design/icons/icon", locals: { size: 20, icon: "error" } %></span>
+              <span class="icon text-green-500 hidden" data-password-validation-target="minLengthCheck"><%= render "material_design/icons/icon", locals: { size: 20, icon: "check_circle" } %></span>
+              <%= t("devise.passwords.new.too_short") %>
+            </li>
+            <li id="lowercase" class="criteria flex items-center gap-2 py-1 text-sm font-light">
+              <span class="icon text-red-500" data-password-validation-target="lowercaseError"><%= render "material_design/icons/icon", locals: { size: 20, icon: "error" } %></span>
+              <span class="icon text-green-500 hidden" data-password-validation-target="lowercaseCheck"><%= render "material_design/icons/icon", locals: { size: 20, icon: "check_circle" } %></span>
+              <%= t("devise.passwords.new.no_lowercase") %>
+            </li>
+            <li id="uppercase" class="criteria flex items-center gap-2 py-1 text-sm font-light">
+              <span class="icon text-red-500" data-password-validation-target="uppercaseError"><%= render "material_design/icons/icon", locals: { size: 20, icon: "error" } %></span>
+              <span class="icon text-green-500 hidden" data-password-validation-target="uppercaseCheck"><%= render "material_design/icons/icon", locals: { size: 20, icon: "check_circle" } %></span>
+              <%= t("devise.passwords.new.no_uppercase") %>
+            </li>
+            <li id="number" class="criteria flex items-center gap-2 py-1 text-sm font-light">
+              <span class="icon text-red-500" data-password-validation-target="numberError"><%= render "material_design/icons/icon", locals: { size: 20, icon: "error" } %></span>
+              <span class="icon text-green-500 hidden" data-password-validation-target="numberCheck"><%= render "material_design/icons/icon", locals: { size: 20, icon: "check_circle" } %></span>
+              <%= t("devise.passwords.new.no_digit") %>
+            </li>
+            <li id="symbol" class="criteria flex items-center gap-2 py-1 text-sm font-light">
+              <span class="icon text-red-500" data-password-validation-target="symbolError"><%= render "material_design/icons/icon", locals: { size: 20, icon: "error" } %></span>
+              <span class="icon text-green-500 hidden" data-password-validation-target="symbolCheck"><%= render "material_design/icons/icon", locals: { size: 20, icon: "check_circle" } %></span>
+              <%= t("devise.passwords.new.no_symbol") %>
+            </li>
+          </ul>
+        </div>
       </div>
       <div data-controller="password-toggle" class="relative">
         <%= f.password_field :password_confirmation, id: "new-password-confirmation", autocomplete: "new-password", class: class_names("input__text w-80", { error: resource.errors[:password_confirmation].any? }),  placeholder: t(".re_enter_password"), data: { password_toggle_target: "input"} %>
