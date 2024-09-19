@@ -11,15 +11,21 @@ export default class extends Controller {
   ]
 
   connect() {
-    this.hideCriteria();
+    document.addEventListener('click', this.hideCriteriaOnClickOutside.bind(this));
+  }
+
+  disconnect() {
+    document.removeEventListener('click', this.hideCriteriaOnClickOutside.bind(this));
   }
 
   showCriteriaOnFocus() {
     this.criteriaTarget.classList.remove('hidden');
   }
 
-  hideCriteriaOnBlur() {
-    this.criteriaTarget.classList.add('hidden');
+  hideCriteriaOnClickOutside(event) {
+    if (!this.element.contains(event.target) && !event.target.closest('.password-toggle')) {
+      this.criteriaTarget.classList.add('hidden');
+    }
   }
 
   updateCriteria(e) {
@@ -39,9 +45,5 @@ export default class extends Controller {
       errorIcon.classList.remove('hidden');
       checkIcon.classList.add('hidden');
     }
-  }
-
-  hideCriteria() {
-    this.criteriaTarget.classList.add('hidden');
   }
 }

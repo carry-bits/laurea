@@ -55,10 +55,10 @@
                   <% end %>
                 </div>
                 <div data-controller="password-validation">
-                  <div data-controller="password-toggle" class="relative">
-                    <%= f.password_field :password, class: class_names("input__text bg-light-surface-container dark:bg-dark-surface-container", { error: resource.errors[:password].any? }), placeholder: t(".enter_new_password"), data: { action: "password-validation#updateCriteria password-validation#showCriteriaOnFocus focus->password-validation#showCriteriaOnFocus blur->password-validation#hideCriteriaOnBlur", password_toggle_target: "input" } %>
+                  <div data-controller="password-toggle" class="relative password-toggle">
+                    <%= f.password_field :password, class: class_names("input__text bg-light-surface-container dark:bg-dark-surface-container", { error: resource.errors[:password].any? }), placeholder: t(".enter_new_password"), data: { action: "password-validation#updateCriteria password-validation#showCriteriaOnFocus focus->password-validation#showCriteriaOnFocus", password_toggle_target: "input" } %>
                     <%= f.label :password, class: "input__label bg-light-surface-container dark:bg-dark-surface-container" %>
-                    <a data-action="click->password-toggle#togglePasswordVisibility" class="absolute inset-y-0 right-3 flex items-center cursor-pointer">
+                    <a data-action="click->password-toggle#togglePasswordVisibility" class="absolute inset-y-0 right-3 flex items-center cursor-pointer password-toggle">
                       <span data-password-toggle-target="visibility" class="hidden text-stone-500"><%= render "material_design/icons/icon", locals: { size: 20, icon: "visibility" }, data: { password_toggle_target: "visibility" }  %></span>
                       <span data-password-toggle-target="visibilityOff" class="text-stone-500"><%= render "material_design/icons/icon", locals: { size: 20, icon: "visibility_off" }, data: { password_toggle_target: "visibility_off" }  %></span>
                     </a>
