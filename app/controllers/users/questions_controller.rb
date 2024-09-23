@@ -17,7 +17,6 @@ module Users
                                        .order(:title),
                                        page: params[:page])
 
-<<<<<<< HEAD
       @exam_tag_values = Tag
       .where(key: "exam")
       .select(:value)
@@ -27,11 +26,6 @@ module Users
       .where(key: "year")
       .select(:value)
       .distinct
-=======
-      @exam_tag_values = Tag.where(key: "exam").select(:value).distinct
-      @year_tag_values = Tag.where(key: "year").select(:value).order(value: :desc).distinct
-      @subject_tag_values = Tag.where(key: "subject").select(:value).distinct
->>>>>>> be4103789fc258fb1a09f2e4b15deed963a39d7b
 
       @favorite_questions = Question.joins(favorites: :users).where(favorites: { user_id: current_user.id })
     end
