@@ -44,7 +44,7 @@
 
           <div class="relative flex-col w-full mt-2">
             <%= form.label :subject, "Disciplina", class: "input__label" %>
-            <%= form.select :subject, options_for_select(@subject_tag_values.map { |v| [t("activerecord.attributes.tag/value.#{v.value}"), v.value] }, selected: params[:subject]), { include_blank: "Escolha a disciplinha" }, class: "input__text text-stone-500" %>
+            <%= form.select :subject, options_for_select(@subject_tag_values.map { |v| [t("activerecord.attributes.tag/value.#{v.value}"), v.value] }, selected: params[:subject]), { include_blank: "Escolha a disciplina" }, class: "input__text text-stone-500" %>
           </div>
         </div>
 
