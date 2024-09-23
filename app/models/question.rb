@@ -30,17 +30,10 @@ class Question < ApplicationRecord
       all
     end
   }
-<<<<<<< HEAD
   scope :attempted_by, ->(user_id) { left_outer_joins(submissions: :choices).where(submissions: { user_id: user_id }).where(choices: { score: 0 })
                                       .where.not(id: solved_by(user_id).ids) }
   scope :solved_by, ->(user_id) { joins(submissions: :choices).where(submissions: { user_id: user_id }).where(choices: { score: 1 }) }
   scope :not_submited_by, ->(user_id) { left_outer_joins(:submissions)
-=======
-  scope :attempted_by, -> (user_id) { joins(submissions: :choices).where(submissions: { user_id: user_id }).distinct }
-  scope :solved_by, -> (user_id) { joins(submissions: :choices).where(submissions: { user_id: user_id }).where(choices: { score: 1 }).distinct }
-  scope :unsolved_by, -> (user_id) { joins(submissions: :choices).where(submissions: { user_id: user_id }).where(choices: { score: 0 }).where.not(id: solved_by(user_id).ids).distinct }
-  scope :not_submitted_by, -> (user_id) { left_outer_joins(:submissions)
->>>>>>> be4103789fc258fb1a09f2e4b15deed963a39d7b
                                          .where("submissions.user_id IS NULL OR submissions.user_id != ?", user_id)
                                          .where.not(id: Submission.select(:question_id).where(user_id: user_id)) }
 
