@@ -2,3 +2,5 @@
   <%= turbo_frame_tag "solutions", src: question_solutions_path %>
 <% end %>
 
+<%= turbo_stream.prepend "flash", partial: "layouts/flash" %>
+

@@ -1,5 +1,8 @@
 <% flash.each do | flash_type, message | %>
-  <div class="snackbar--notice">
+  <div class="snackbar--notice" data-controller="flash" data-flash-target="snackbar">
     <%= message %>
+    <button data-action="flash#closeSnackbar">
+      <%= render "material_design/icons/icon", locals: { icon: "close" } %>
+    </button>
   </div>
 <% end %>
