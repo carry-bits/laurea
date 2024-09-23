@@ -306,6 +306,7 @@ pt-BR:
       form:
         cancel: Cancelar
         new: Criar solução
+        create: Criar solução
         edit: Salvar alterações
   admin:
     choices:

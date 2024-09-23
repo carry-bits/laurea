@@ -5,19 +5,23 @@
       <div class="relative flex-col">
         <%= form.label :title, class: "input__label" %>
         <%= form.text_field :title, class: "input__text" %>
-        <% @solution.errors.full_messages_for(:title).each do |message|%>
-          <%= message%>
+        <% @solution.errors.full_messages_for(:title).each do |message| %>
+          <p class="error-message">
+            <%= message %>
+          </p>
         <% end %>
       </div>
       <div class="relative flex-col">
         <%= form.label :content, class: "input__label" %>
         <%= form.rich_text_area :content, data: { controller: "trix" } %>
-        <% @solution.errors.full_messages_for(:content).each do |message|%>
-          <%= message%>
+        <% @solution.errors.full_messages_for(:content).each do |message| %>
+          <p class="error-message">
+            <%= message %>
+          </p>
         <% end %>
       </div>
       <div class="flex justify-end space-x-3">
-        <%= md_button_tag t("user.solutions.form.cancel"), "", {} %>
+        <%= md_button_tag t("user.solutions.form.cancel"), "", data: { action: "bottom-drawer#toggleDrawerVisibility" } %>
         <%= md_button_to t("user.solutions.form.#{action_name}") %>
       </div>
     </div>

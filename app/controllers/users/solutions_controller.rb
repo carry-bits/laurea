@@ -1,6 +1,6 @@
 module Users
   class SolutionsController < ApplicationController
-    before_action :set_question, only: [ :index, :show, :new, :create,  :edit, :update ]
+    before_action :set_question, only: [ :index, :show, :new, :create, :edit, :update, :destroy ]
     before_action :set_solution, only: [ :show, :edit, :update ]
     def index
       @solutions = @question.solutions.order(created_at: :desc)
@@ -38,6 +38,15 @@ module Users
     end
 
     def show
+    end
+
+    def destroy
+      @solution = @question.solutions.find(params[:id])
+      @solution.destroy
+
+      respond_to do |format|
+        format.turbo_stream { render turbo_stream: turbo_stream.remove(@solution) }
+      end
     end
 
     private
