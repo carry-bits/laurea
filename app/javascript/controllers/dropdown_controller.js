@@ -31,7 +31,6 @@ export default class extends Controller {
   }
 
   toggleDropdown() {
-    console.log("aaaaaaaaaaaaaaaaaaaaaaaaaaaa");
     if (this.menuTarget.classList.contains("hidden")) {
       this.openDropdown();
     } else {

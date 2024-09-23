@@ -44,7 +44,13 @@ module Admin
       @choice.destroy
 
       respond_to do |format|
-        format.turbo_stream { render turbo_stream: turbo_stream.remove(@choice) }
+        format.turbo_stream do
+          render turbo_stream: [
+            turbo_stream.remove(@choice),
+            turbo_stream.prepend("flash", partial: "layouts/flash"),
+            flash.now[:notice] = "Quote was successfully created."
+          ]
+        end
       end
     end
 
