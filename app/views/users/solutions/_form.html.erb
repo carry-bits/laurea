@@ -25,8 +25,8 @@
         <% end %>
       </div>
       <div class="flex justify-end space-x-3">
-        <%= md_button_tag t("user.solutions.form.cancel"), "", data: { action: "bottom-drawer#toggleDrawerVisibility" } %>
-        <%= md_button_to t("user.solutions.form.#{action_name}"), {}, type: "button" %>
+        <%= md_button_tag t("user.solutions.form.cancel"), "", type: "button", data: { action: "bottom-drawer#toggleDrawerVisibility" }, variant: "outlined" %>
+        <%= md_button_to t("user.solutions.form.#{action_name}") %>
       </div>
     </div>
   </div>
