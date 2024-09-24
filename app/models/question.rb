@@ -6,7 +6,6 @@ class Question < ApplicationRecord
   has_many :tags, as: :taggable, dependent: :destroy
   has_many :choices, dependent: :destroy
   has_many :submissions, dependent: :destroy
-  has_many :solutions, dependent: :destroy
   has_many :favorites, as: :favoritable, dependent: :destroy
 
   scope :search_by, ->(query) { where("action_text_rich_texts.body LIKE :query OR questions.title LIKE :query", query: "%#{query}%") if query.present? }
@@ -30,10 +29,10 @@ class Question < ApplicationRecord
       all
     end
   }
-  scope :attempted_by, ->(user_id) { left_outer_joins(submissions: :choices).where(submissions: { user_id: user_id }).where(choices: { score: 0 })
-                                      .where.not(id: solved_by(user_id).ids) }
-  scope :solved_by, ->(user_id) { joins(submissions: :choices).where(submissions: { user_id: user_id }).where(choices: { score: 1 }) }
-  scope :not_submited_by, ->(user_id) { left_outer_joins(:submissions)
+  scope :attempted_by, ->(user_id) { joins(submissions: :choices).where(submissions: { user_id: user_id }).distinct }
+  scope :solved_by, ->(user_id) { joins(submissions: :choices).where(submissions: { user_id: user_id }).where(choices: { score: 1 }).distinct }
+  scope :unsolved_by, ->(user_id) { joins(submissions: :choices).where(submissions: { user_id: user_id }).where(choices: { score: 0 }).where.not(id: solved_by(user_id).ids).distinct }
+  scope :not_submitted_by, ->(user_id) { left_outer_joins(:submissions)
                                          .where("submissions.user_id IS NULL OR submissions.user_id != ?", user_id)
                                          .where.not(id: Submission.select(:question_id).where(user_id: user_id)) }
 
