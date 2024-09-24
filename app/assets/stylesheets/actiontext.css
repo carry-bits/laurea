@@ -68,7 +68,7 @@ trix-toolbar .trix-button-group {
 trix-editor {
   border-radius: 4px;
   width: 100%;
-  max-height: 320px;
+  max-height: 160px;
   overflow: auto;
 
   @media (prefers-color-scheme: light) {
@@ -97,8 +97,17 @@ trix-editor:focus {
   }
 }
 
+.trix-button-row {
+  gap: 4px;
+}
+
 .trix-button {
   border: none !important;
+  display: flex;
+  justify-content: center;
+  width: 32px !important;
+  height: 32px !important;
+  padding: 0 2px !important;
 }
 
 .trix-button--icon-attach::before,

@@ -16,7 +16,7 @@ module Users
 
       respond_to do |format|
         if @solution.save
-          flash.now[:notice] = "Solução enviada com sucesso"
+          flash.now[:notice] = t("messages.solution.create.success")
           format.turbo_stream
         else
           format.html { render :new, status: :unprocessable_entity }
@@ -31,13 +31,8 @@ module Users
     def update
       respond_to do |format|
         if @solution.update(solution_params)
-          flash.now[:notice] = "Solução atualizada com sucesso"
-          format.turbo_stream do
-            render turbo_stream: [
-              turbo_stream.update(@solution),
-              turbo_stream.prepend("flash", partial: "layouts/flash")
-            ]
-          end
+          flash.now[:notice] = t("messages.solution.update.success")
+          format.turbo_stream
         else
           format.html { render :edit, status: :unprocessable_entity }
         end
@@ -52,10 +47,8 @@ module Users
       @solution.destroy
 
       respond_to do |format|
-        flash.now[:notice] = "Solução removida com sucesso"
-        format.turbo_stream do
-          render turbo_stream: [ turbo_stream.remove(@solution), turbo_stream.prepend("flash", partial: "layouts/flash") ]
-        end
+        flash.now[:notice] = t("messages.solution.destroy.success")
+        format.turbo_stream
       end
     end
 

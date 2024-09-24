@@ -310,6 +310,7 @@ pt-BR:
         new: Criar solução
         create: Criar solução
         edit: Salvar alterações
+        update: Salvar alterações
   admin:
     choices:
       edit:
@@ -353,6 +354,14 @@ pt-BR:
         cancel: Cancelar
       show:
         delete: Deletar
+  messages:
+    solution:
+      create:
+        success: Solução adicionada com sucesso!
+      update:
+        success: Solução atualizada com sucesso!
+      destroy:
+        success: Solução excluída com sucesso!
   pages:
     home:
       logout: Sair
