@@ -124,6 +124,18 @@ trix-editor:focus {
   background-image: none !important;
 }
 
+trix-editor:empty:not(:focus)::before {
+  opacity: 0.6;
+  font-size: 17px;
+  @media (prefers-color-scheme: light) {
+    color: rgb(var(--md-sys-light-on-surface-variant)) !important;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    color: rgb(var(--md-sys-dark-on-surface-variant)) !important;
+  }
+}
+
 .trix-button:hover {
   @media (prefers-color-scheme: light) {
     background-color: rgb(

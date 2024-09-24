@@ -2,6 +2,8 @@ module Users
   class SolutionsController < ApplicationController
     before_action :set_question, only: [ :index, :show, :new, :create, :edit, :update, :destroy ]
     before_action :set_solution, only: [ :show, :edit, :update ]
+    before_action :check_if_question_answered, only: [ :index ]
+
     def index
       @solutions = @question.solutions.order(created_at: :desc)
     end
@@ -11,7 +13,6 @@ module Users
     end
 
     def create
-      solution_params
       @solution = @question.solutions.new(solution_params)
 
       respond_to do |format|
@@ -64,6 +65,10 @@ module Users
 
     def set_question
       @question = Question.find(params[:question_id])
+    end
+
+    def check_if_question_answered
+      @question_answered = @question.submissions.where(user_id: current_user.id).exists?
     end
   end
 end

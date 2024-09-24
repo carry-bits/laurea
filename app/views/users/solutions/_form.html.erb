@@ -5,7 +5,7 @@
       <div class="relative flex-col">
         <%= form.label :title, class: "input__label" %>
         <div data-controller="character-counter">
-          <%= form.text_field :title, class: "input__text ", maxLength: 255, data: { character_counter_target: "input", action: "character-counter#countCharacters"}  %>
+          <%= form.text_field :title, class: "input__text ", maxLength: 255, placeholder: t("activerecord.attributes.solution.title"), data: { character_counter_target: "input", action: "character-counter#countCharacters"}  %>
           <div class="absolute bottom-1 right-2 text-[10px] text-light-primary dark:text-dark-primary" data-character-counter-target="display">
             <span data-character-counter-target="count"></span>/255
           </div>
@@ -26,7 +26,7 @@
       </div>
       <div class="flex justify-end space-x-3">
         <%= md_button_tag t("user.solutions.form.cancel"), "", data: { action: "bottom-drawer#toggleDrawerVisibility" } %>
-        <%= md_button_to t("user.solutions.form.#{action_name}") %>
+        <%= md_button_to t("user.solutions.form.#{action_name}"), {}, type: "button" %>
       </div>
     </div>
   </div>
