@@ -4,7 +4,7 @@ export default class extends Controller {
   static targets = ["snackbar"];
   connect() {
     setTimeout(() => {
-      this.snackbarTarget.classList.add("hidden");
+      this.closeSnackbar();
     }, 5000);
   }
 
