@@ -281,6 +281,7 @@ pt-BR:
       favorites: Favoritas
       name: Nome da questão
       infos: Informações
+      acceptance: Taxa de acerto
       filters:
         statuses:
           all: Todas

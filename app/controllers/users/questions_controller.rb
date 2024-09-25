@@ -4,6 +4,7 @@ module Users
 
     def index
       @pagy, @questions = pagy(Question.joins(:rich_text_content).distinct
+                                       .select(:id, :title, :total_attempts, :correct_attempts)
                                        .select_status(current_user.id)
                                        .search_by(filter_params[:query])
                                        .filter_by_year(filter_params[:year])
@@ -20,8 +21,6 @@ module Users
       @exam_tag_values = Tag.where(key: "exam").select(:value).distinct
       @year_tag_values = Tag.where(key: "year").select(:value).order(value: :desc).distinct
       @subject_tag_values = Tag.where(key: "subject").select(:value).distinct
-
-      @favorite_questions = Question.joins(favorites: :users).where(favorites: { user_id: current_user.id })
     end
 
     def show
