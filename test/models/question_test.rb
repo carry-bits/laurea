@@ -1,4 +1,6 @@
 require "test_helper"
+require "minitest/autorun"
+require "minitest/mock"
 
 class QuestionTest < ActiveSupport::TestCase
   def setup
@@ -29,13 +31,21 @@ class QuestionTest < ActiveSupport::TestCase
   end
 
   test "acceptance rate for question with mixed correct and incorrect submissions" do
+    @user3 = create(:user)
+    @user4 = create(:user)
+    @user5 = create(:user)
+    @user6 = create(:user)
     @correct_choice = create(:correct_choice, question: @question)
     @incorrect_choice = create(:choice, question: @question, score: 0)
 
     create(:submission, user: @user1, question: @question, choices: [ @correct_choice ])
     create(:submission, user: @user2, question: @question, choices: [ @incorrect_choice ])
+    create(:submission, user: @user3, question: @question, choices: [ @incorrect_choice ])
+    create(:submission, user: @user4, question: @question, choices: [ @correct_choice ])
+    create(:submission, user: @user5, question: @question, choices: [ @incorrect_choice ])
+    create(:submission, user: @user6, question: @question, choices: [ @incorrect_choice ])
 
-    assert_equal 50, @question.acceptance_rate
+    assert_equal 33.3, @question.acceptance_rate.round(1)
   end
 
   test "acceptance rate with multiple submissions from same user count only first submission" do
@@ -75,5 +85,20 @@ class QuestionTest < ActiveSupport::TestCase
 
     assert_equal 1, @question.total_attempts
     assert_equal 1, @question.correct_attempts
+  end
+
+  test "submission is not created if question update fails" do
+    @correct_choice = create(:correct_choice, question: @question)
+
+    @question.stub(:update_attempts, -> { raise ActiveRecord::RecordInvalid.new(@question) }) do
+      assert_no_difference "Submission.count" do
+        assert_raises(ActiveRecord::RecordInvalid) do
+          Submission.create!(user: @user1, question: @question, choices: [@correct_choice])
+        end
+      end
+    end
+
+    assert_equal 0, @question.total_attempts
+    assert_equal 0, @question.correct_attempts
   end
 end

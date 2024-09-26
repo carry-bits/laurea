@@ -12,6 +12,9 @@ class Submission < ApplicationRecord
   end
 
   def update_questions_attempts
-    question.update_attempts
+    Question.transaction do
+      question.update_attempts
+      raise ActiveRecord::Rollback unless question.valid?
+    end
   end
 end
