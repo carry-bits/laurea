@@ -1,6 +1,5 @@
 import { Controller } from "@hotwired/stimulus";
 
-// Connects to data-controller="bottom-drawer"
 export default class extends Controller {
   static targets = ["button", "drawer"];
 

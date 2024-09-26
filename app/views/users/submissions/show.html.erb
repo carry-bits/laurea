@@ -1,4 +1,3 @@
 <%= turbo_frame_tag "card_container" do %>
-  params: <%= params %>
-  <%= render "result", submission: @submission, selected: @selected, correct: @correct, question: @question  %>
+  <%= render "result", submission: @submission, selected_choice_identifier: @selected_choice_identifier, correct_choice_identifier: @correct_choice_identifier, question: @question  %>
 <% end %>

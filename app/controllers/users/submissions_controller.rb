@@ -8,8 +8,8 @@ module Users
     end
 
     def show
-      @selected = Choice.find(@submission.choice_ids.first).identifier
-      @correct = @question.choices.find_by(score: 1).identifier
+      @selected_choice_identifier = Choice.find(@submission.choice_ids.first).identifier
+      @correct_choice_identifier = @question.choices.find_by(score: 1).identifier
     end
 
     def new
@@ -22,6 +22,7 @@ module Users
         @submission.choices = Choice.where(id: submission_params[:choice_ids])
 
         if @submission.save
+          p "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@", params.inspect
           redirect_to question_path(@question, submission_id: @submission, return_url: params[:return_url])
         else
           render :new, status: :unprocessable_entity

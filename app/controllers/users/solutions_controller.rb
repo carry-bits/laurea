@@ -1,6 +1,6 @@
 module Users
   class SolutionsController < ApplicationController
-    before_action :set_question, only: [ :index, :show, :new, :create, :edit, :update, :destroy ]
+    before_action :set_question
     before_action :set_solution, only: [ :show, :edit, :update ]
     before_action :check_if_question_answered, only: [ :index ]
 
@@ -25,6 +25,9 @@ module Users
       end
     end
 
+    def show
+    end
+
     def edit
       @question.solutions.find(@solution.id)
     end
@@ -38,9 +41,6 @@ module Users
           format.html { render :edit, status: :unprocessable_entity }
         end
       end
-    end
-
-    def show
     end
 
     def destroy

@@ -5,7 +5,7 @@
         <%= render "material_design/typography/title_small", locals: { title: "Questão" } %>
       <% end %>
     <% else %>
-      <%= link_to question_path(params[:question_id]), class: class_names('secondary-tabs--tab w-full', active: false) do %>
+      <%= link_to question_path(params[:question_id], return_url: params[:return_url]), class: class_names('secondary-tabs--tab w-full', active: false) do %>
         <%= render "material_design/typography/title_small", locals: { title: "Questão" } %>
       <% end %>
     <% end %>
