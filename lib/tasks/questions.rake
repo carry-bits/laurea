@@ -1,6 +1,6 @@
 namespace :questions do
   desc "Backfill total_attempts and correct_attempts for existing questions"
-  task backfill_attempts :environment do
+  task backfill_attempts: :environment do
     Question.find_each do |question|
       first_submissions = question.submissions.where(id: question.submissions.select('MIN(id)').group(:user_id))
 
