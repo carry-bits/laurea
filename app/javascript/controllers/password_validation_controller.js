@@ -6,8 +6,27 @@ export default class extends Controller {
     "lowercaseError", "lowercaseCheck",
     "uppercaseError", "uppercaseCheck",
     "numberError", "numberCheck",
-    "symbolError", "symbolCheck"
+    "symbolError", "symbolCheck",
+    "criteria"
   ]
+
+  connect() {
+    document.addEventListener('click', this.hideCriteriaOnClickOutside.bind(this));
+  }
+
+  disconnect() {
+    document.removeEventListener('click', this.hideCriteriaOnClickOutside.bind(this));
+  }
+
+  showCriteriaOnFocus() {
+    this.criteriaTarget.classList.remove('hidden');
+  }
+
+  hideCriteriaOnClickOutside(event) {
+    if (!this.element.contains(event.target) && !event.target.closest('.password-toggle')) {
+      this.criteriaTarget.classList.add('hidden');
+    }
+  }
 
   updateCriteria(e) {
     const password = e.target.value;
