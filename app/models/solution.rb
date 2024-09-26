@@ -6,8 +6,4 @@ class Solution < ApplicationRecord
   belongs_to :question
 
   has_rich_text :content
-
-  def question_answered?
-    question.submissions.where(user_id: current_user.id).count >= 1
-  end
 end

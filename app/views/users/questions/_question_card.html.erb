@@ -8,7 +8,7 @@
   <%= turbo_frame_tag "card_content" do %>
     <div>
       <div class="secondary-tabs--container">
-        <%= link_to question_path(params[:id], return_url: params[:return_url]), class: class_names('secondary-tabs--tab w-full border-2 border-pink-700', active: true) do %>
+        <%= link_to question_path(params[:id], return_url: params[:return_url]), class: class_names('secondary-tabs--tab w-full', active: true) do %>
           <%= render "material_design/typography/title_small", locals: { title: "Questão" } %>
         <% end %>
         <%= link_to question_solutions_path(params[:id], submission_id: (params[:submission_id] if params[:submission_id]), return_url: params[:return_url]), class: class_names('secondary-tabs--tab w-full', active: false) do %>
