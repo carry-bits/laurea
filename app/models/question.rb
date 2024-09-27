@@ -3,10 +3,11 @@ class Question < ApplicationRecord
 
   has_rich_text :content
 
-  has_many :tags, as: :taggable, dependent: :destroy
   has_many :choices, dependent: :destroy
-  has_many :submissions, dependent: :destroy
   has_many :favorites, as: :favoritable, dependent: :destroy
+  has_many :solutions, dependent: :destroy
+  has_many :submissions, dependent: :destroy
+  has_many :tags, as: :taggable, dependent: :destroy
 
   scope :search_by, ->(query) { where("action_text_rich_texts.body LIKE :query OR questions.title LIKE :query", query: "%#{query}%") if query.present? }
   scope :filter_by_exam, ->(exam) { joins("INNER JOIN tags exam_tags ON exam_tags.taggable_id = questions.id AND exam_tags.taggable_type = 'Question' AND exam_tags.key = 'exam'")

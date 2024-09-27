@@ -1,0 +1,51 @@
+<%= turbo_frame_tag "card_content" do %>
+  <div class="secondary-tabs--container">
+    <% if params[:submission_id] %>
+      <%= link_to question_submission_path(params[:question_id], params[:submission_id]), class: class_names('secondary-tabs--tab w-full', active: false) do %>
+        <%= render "material_design/typography/title_small", locals: { title: "Questão" } %>
+      <% end %>
+    <% else %>
+      <%= link_to question_path(params[:question_id], return_url: params[:return_url]), class: class_names('secondary-tabs--tab w-full', active: false) do %>
+        <%= render "material_design/typography/title_small", locals: { title: "Questão" } %>
+      <% end %>
+    <% end %>
+    <%= link_to question_solutions_path(params[:question_id]), class: class_names('secondary-tabs--tab w-full', active: true) do %>
+      <%= render "material_design/typography/title_small", locals: { title: "Soluções" } %>
+    <% end %>
+  </div>
+  <div data-controller="bottom-drawer" class="relative">
+    <% unless @question_answered %>
+      <div class="flex items-start pt-20 justify-center h-full w-full absolute z-10 backdrop-blur-sm">
+        <div class="flex flex-col items-center justify-start w-2/3 gap-4 p-6 bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.3),0_1px_3px_1px_rgba(0,0,0,0.15)] text-light-primary dark:text-dark-primary ">
+          <%= render "material_design/icons/icon", locals: { icon: "lock", size: 77 }%>
+          <p class="text-center">Tente resolver a questão antes de conferir as soluções</p>
+        </div>
+      </div>
+    <% end %>
+    <div class="<%= class_names("p-4", "min-h-[320px] sm:min-h-[290px] h-fit": !@question_answered) %>">
+      <%= link_to new_question_solution_path, class: "flex button--container button__filled--primary", data: { bottom_drawer_target: "button", action: "bottom-drawer#toggleDrawerVisibility", turbo_frame: "drawer_content" } do %>
+        <div class="layer-state layer-state__filled">
+          <p class="button--content">
+            <%= render "material_design/icons/icon", locals: { icon: "add", size: 18 } %>
+            <%= t("user.solutions.index.new_solution") %>
+          </p>
+        </div>
+      <% end %>
+      <%= turbo_frame_tag "solutions" do %>
+        <div class="grid space-y-6 mt-6">
+          <% @solutions.each do |solution| %>
+            <%= render solution %>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+    <div data-bottom-drawer-target="drawer" class="fixed bottom-0 left-0 right-0 z-30 w-full transform translate-y-full transition-transform duration-300 bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-t-xl p-6">
+      <div class="flex w-full justify-end">
+        <button data-action="bottom-drawer#closeDrawer" class="text-light-primary dark:text-dark-primary">
+          <%= render "material_design/icons/icon", locals: { icon: "close" } %>
+        </button>
+      </div>
+      <%= turbo_frame_tag "drawer_content" %>
+    </div>
+  </div>
+<% end %>
