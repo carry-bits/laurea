@@ -84,7 +84,7 @@
   }
 
   .snackbar--notice {
-    @apply z-50 w-full rounded p-4 bg-light-inverse-surface dark:bg-dark-inverse-surface text-light-inverse-on-surface dark:text-dark-inverse-on-surface flex;
+    @apply z-50 w-full rounded p-4 bg-light-inverse-surface dark:bg-dark-inverse-surface text-light-inverse-on-surface dark:text-dark-inverse-on-surface flex items-center min-w-[344px] gap-4 justify-between;
   }
 
   .search-bar {

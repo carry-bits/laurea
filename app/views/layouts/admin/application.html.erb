@@ -14,7 +14,6 @@
     <%= stylesheet_link_tag "pagy", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
-
   <body>
     <main class="flex">
       <%= render "navigation/navigation_rail", locals: {
@@ -42,12 +41,9 @@
         ]
       } %>
       <div data-controller="flash" data-flash-target="snackbar" class="fixed z-50 right-6 bottom-4 md:bottom-6 space-y-2 lg:w-fit lg:max-w-[50%]">
-        <% if notice.present? %>
-          <p class="snackbar--notice"><%= notice %></p>
-        <% end %>
-        <% if alert.present? %>
-          <p class="snackbar--alert"><%= alert %></p>
-        <% end %>
+        <div id="flash" class="fixed z-50 right-6 bottom-4 md:bottom-6 space-y-2 lg:w-fit lg:max-w-[50%]">
+          <%= render "layouts/flash" %>
+        </div>
       </div>
       <%= yield %>
     </main>

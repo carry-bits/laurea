@@ -1,0 +1,33 @@
+<%= form_with(model: [@question, @solution], target: "_top") do |form| %>
+  <div class="space-y-8 mt-8">
+    <div class="space-y-8">
+      <%= form.hidden_field :user_id, value: current_user.id %>
+      <div class="relative flex-col">
+        <%= form.label :title, class: "input__label" %>
+        <div data-controller="character-counter">
+          <%= form.text_field :title, class: "input__text ", maxLength: 255, placeholder: t("activerecord.attributes.solution.title"), data: { character_counter_target: "input", action: "character-counter#countCharacters"}  %>
+          <div class="absolute bottom-1 right-2 text-[10px] text-light-primary dark:text-dark-primary" data-character-counter-target="display">
+            <span data-character-counter-target="count"></span>/255
+          </div>
+        </div>
+        <% @solution.errors.full_messages_for(:title).each do |message| %>
+          <p class="error-message">
+            <%= message %>
+          </p>
+        <% end %>
+      </div>
+      <div class="relative flex-col">
+        <%= form.rich_text_area :content, data: { controller: "trix" }, placeholder: "Escreva aqui sua solução" %>
+        <% @solution.errors.full_messages_for(:content).each do |message| %>
+          <p class="error-message">
+            <%= message %>
+          </p>
+        <% end %>
+      </div>
+      <div class="flex justify-end space-x-3">
+        <%= md_button_tag t("user.solutions.form.cancel"), "", type: "button", data: { action: "bottom-drawer#toggleDrawerVisibility" }, variant: "outlined" %>
+        <%= md_button_to t("user.solutions.form.#{action_name}") %>
+      </div>
+    </div>
+  </div>
+<% end %>

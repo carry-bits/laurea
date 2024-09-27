@@ -1,10 +1,8 @@
 <%= content_for :javascript_links  do %>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.7.6/lottie.min.js" defer></script>
 <% end %>
-
 <% if submission.correct? %>
-  <%= render "users/submissions/correct", question: question, selected: selected %>
+  <%= render "users/submissions/correct", question: question, selected_choice_identifier: selected_choice_identifier %>
 <% else %>
-  <%= render "users/submissions/incorrect", question: question, selected: selected, correct: correct %>
+  <%= render "users/submissions/incorrect", question: question, selected_choice_identifier: selected_choice_identifier, correct_choice_identifier: correct_choice_identifier, submission: submission %>
 <% end %>
-

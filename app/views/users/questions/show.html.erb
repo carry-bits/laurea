@@ -2,9 +2,9 @@
   <div class="md:flex md:overflow-y-auto overflow-hidden gap-6 h-full w-full">
     <div class="h-fit md:min-h-screen md:w-2/3 p-6 md:pr-0">
       <% if params[:submission_id] %>
-        <%= render "users/submissions/result", submission: @submission, question: @question, selected: @selected, correct: @correct %>
+        <%= render "users/submissions/result", submission: @submission, question: @question, selected_choice_identifier: @selected_choice_identifier, correct_choice_identifier: @correct_choice_identifier %>
       <% else %>
-        <%= render "question_card", question: @question, return_url: params[:return_url] %>
+        <%= render "question_card", question: @question %>
       <% end %>
     </div>
     <div class="sticky top-0 h-fit hidden md:flex md:flex-col md:gap-5 md:w-1/3 p-6 md:pl-0">

@@ -7,7 +7,10 @@ module Users
       @submissions = @question.submissions
     end
 
-    def show; end
+    def show
+      @selected_choice_identifier = Choice.find(@submission.choice_ids.first).identifier
+      @correct_choice_identifier = @question.choices.find_by(score: 1).identifier
+    end
 
     def new
       @submission = @question.submissions.new
@@ -29,7 +32,7 @@ module Users
     private
 
     def set_submission
-      @submission = @question.submissions.find(params[:submission_id])
+      @submission = @question.submissions.find(params[:submission_id] || params[:id])
     end
 
     def set_question

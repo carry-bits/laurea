@@ -17,8 +17,8 @@
   display: none;
 }
 
-.trix-content .attachment-gallery>action-text-attachment,
-.trix-content .attachment-gallery>.attachment {
+.trix-content .attachment-gallery > action-text-attachment,
+.trix-content .attachment-gallery > .attachment {
   flex: 1 0 33%;
   padding: 0 0.5em;
   max-width: 33%;
@@ -32,10 +32,14 @@
   text-decoration: underline;
 }
 
-.trix-content .attachment-gallery.attachment-gallery--2>action-text-attachment,
-.trix-content .attachment-gallery.attachment-gallery--2>.attachment,
-.trix-content .attachment-gallery.attachment-gallery--4>action-text-attachment,
-.trix-content .attachment-gallery.attachment-gallery--4>.attachment {
+.trix-content
+  .attachment-gallery.attachment-gallery--2
+  > action-text-attachment,
+.trix-content .attachment-gallery.attachment-gallery--2 > .attachment,
+.trix-content
+  .attachment-gallery.attachment-gallery--4
+  > action-text-attachment,
+.trix-content .attachment-gallery.attachment-gallery--4 > .attachment {
   flex-basis: 50%;
   max-width: 50%;
 }
@@ -64,7 +68,7 @@ trix-toolbar .trix-button-group {
 trix-editor {
   border-radius: 4px;
   width: 100%;
-  max-height: 320px;
+  max-height: 160px;
   overflow: auto;
 
   @media (prefers-color-scheme: light) {
@@ -78,8 +82,19 @@ trix-editor {
   }
 }
 
+trix-editor:empty:not(:focus)::before {
+  @media (prefers-color-scheme: light) {
+    color: #8f9186 !important;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    color: #7d8075 !important;
+  }
+}
+
 trix-editor:focus {
-  box-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+  box-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width))
+    var(--tw-ring-color);
 
   @media (prefers-color-scheme: light) {
     border-color: rgb(var(--md-sys-light-primary));
@@ -92,8 +107,17 @@ trix-editor:focus {
   }
 }
 
+.trix-button-row {
+  gap: 4px;
+}
+
 .trix-button {
   border: none !important;
+  display: flex;
+  justify-content: center;
+  width: 32px !important;
+  height: 32px !important;
+  padding: 0 2px !important;
 }
 
 .trix-button--icon-attach::before,
@@ -112,14 +136,19 @@ trix-editor:focus {
 
 .trix-button:hover {
   @media (prefers-color-scheme: light) {
-    background-color: rgb(var(--md-sys-light-on-surface)/ var(--md-sys-light-state-hover-state-layer-opacity)) !important;
+    background-color: rgb(
+      var(--md-sys-light-on-surface) /
+        var(--md-sys-light-state-hover-state-layer-opacity)
+    ) !important;
   }
 
   @media (prefers-color-scheme: dark) {
-    background-color: rgb(var(--md-sys-dark-on-surface)/ var(--md-sys-dark-state-hover-state-layer-opacity)) !important;
+    background-color: rgb(
+      var(--md-sys-dark-on-surface) /
+        var(--md-sys-dark-state-hover-state-layer-opacity)
+    ) !important;
   }
 }
-
 
 .trix-button.trix-active,
 .trix-button.trix-active:hover {
@@ -131,7 +160,6 @@ trix-editor:focus {
     background-color: rgb(var(--md-sys-dark-secondary-container)) !important;
   }
 }
-
 
 svg {
   height: 100%;

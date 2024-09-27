@@ -1,0 +1,35 @@
+import { Controller } from "@hotwired/stimulus";
+
+export default class extends Controller {
+  static targets = ["input", "display", "count"];
+
+  connect() {
+    this.countCharacters();
+  }
+
+  countCharacters() {
+    const count = this.inputTarget.value.length;
+
+    this.countTarget.innerText = count;
+
+    if (count === 255) {
+      this.displayTarget.classList.add(
+        "text-light-error",
+        "dark:text-dark-error"
+      );
+      this.displayTarget.classList.remove(
+        "text-light-primary",
+        "dark:text-dark-primary"
+      );
+    } else {
+      this.displayTarget.classList.add(
+        "text-light-primary",
+        "dark:text-dark-primary"
+      );
+      this.displayTarget.classList.remove(
+        "text-light-error",
+        "dark:text-dark-error"
+      );
+    }
+  }
+}
