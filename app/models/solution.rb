@@ -5,5 +5,14 @@ class Solution < ApplicationRecord
   belongs_to :user
   belongs_to :question
 
+  has_many :votes
   has_rich_text :content
+
+  def upvotes
+    self.votes.where(action: 1).count
+  end
+
+  def downvotes
+    self.votes.where(action: -1).count
+  end
 end

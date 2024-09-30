@@ -11,6 +11,7 @@ class User < ApplicationRecord
   validates :username, length: { in: 3..25 }, format: { with: Regex::USERNAME_ALLOWED_CHARACTERS, message: I18n.t("errors.messages.invalid_character") }, unless: Proc.new { |u| u.username.blank? }
 
   belongs_to :city, optional: true
+  has_one :vote, ->(solution_id) { where(solution_id: solution_id) }, class_name: "Vote"
   has_many :favorites, dependent: :destroy
   has_many :favorited_questions, through: :favorites, source: :favoritable, source_type: "Question"
   has_many :submissions, dependent: :destroy
