@@ -286,7 +286,7 @@ pt-BR:
   user:
     questions:
       favorites: Favoritas
-      name: Nome da questão
+      name: Questões
       infos: Informações
       filters:
         statuses:

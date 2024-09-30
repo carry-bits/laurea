@@ -41,7 +41,7 @@
             <%= form.select :subject, options_for_select(@subject_tag_values.map { |v| [t("activerecord.attributes.tag/value.#{v.value}"), v.value] }, selected: params[:subject]), { include_blank: "Escolha a disciplina" }, class: "input__text text-stone-500" %>
           </div>
         </div>
-        <div class="flex justify-end flex items-center">
+        <div class="flex justify-end items-center">
           <%= md_button_to "Buscar questões", new_admin_question_path, method: :get, icon: "play_arrow", class: "font-bold" %>
         </div>
       <% end %>
