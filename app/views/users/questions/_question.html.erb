@@ -51,11 +51,11 @@
           <td class="p-4 text-right align-middle">
             <% case question.status %>
             <% when "solved" %>
-              <span class="text-[#507C52] dark:text-[#66BB6A]" title="Questão resolvida">
+              <span class="--md-sys-light-primary dark:text-[#66BB6A]" title="Questão resolvida">
                 <%= render "material_design/icons/icon", locals: { size: 24, icon: "check_circle" } %>
               </span>
             <% when "attempted" %>
-              <span class="text-[#DE5317]" title="Tente novamente">
+              <span class="text-orange-600" title="Tente novamente">
                 <%= render "material_design/icons/icon", locals: { size: 24, icon: "history" } %>
               </span>
             <% end %>

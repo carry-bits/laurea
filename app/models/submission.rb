@@ -14,7 +14,7 @@ class Submission < ApplicationRecord
   def update_questions_attempts
     Question.transaction do
       question.update_attempts
-      raise ActiveRecord::Rollback unless question.valid?
+      return unless question.valid?
     end
   end
 end
