@@ -14,7 +14,6 @@ class Submission < ApplicationRecord
   def update_questions_attempts
     Question.transaction do
       question.update_attempts
-      return unless question.valid?
     end
   end
 end

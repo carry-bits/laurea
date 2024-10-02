@@ -62,10 +62,9 @@ class Question < ApplicationRecord
   end
 
   def update_attempts
-    first_submission = submissions.where(id: submissions.select("MIN(id)").group(:user_id))
+    self.total_attempts = submissions.where(id: submissions.select("MIN(id)").group(:user_id)).count
 
-    self.total_attempts = first_submission.count
-    self.correct_attempts = first_submission.joins(:choices).where(choices: { score: 1 }).count
+    self.correct_attempts = submissions.joins(:choices).where(choices: { score: 1 }, id: submissions.select("MIN(id)").group(:user_id)).count
 
     save!
   end
