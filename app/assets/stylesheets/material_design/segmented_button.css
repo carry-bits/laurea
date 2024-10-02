@@ -12,9 +12,8 @@
     padding: 10px 20px;
     cursor: pointer;
     border-left: 1px solid #ccc;
-    font-family: Arial, sans-serif;
-    font-size: 14px;
     transition: background-color 0.3s ease;
+    white-space: nowrap;
   }
 
   .segmented-control label:first-child {
@@ -49,6 +48,14 @@
     color: #333;
   }
 
+  @media (max-width: 600px) {
+    .segmented-control label {
+      padding: 6px 10px;
+      font-size: 8px;
+    }
+  }
+
   .grey-hover:hover {
     background-color: rgba(117, 120, 108, .25);
   }
+

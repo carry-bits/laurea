@@ -2,10 +2,10 @@
   <thead>
     <tr class="bg-light-primary-container dark:bg-dark-primary-container text-light-on-surface-variant dark:text-dark-on-surface-variant">
       <th class="p-4 w-1/4 rounded-tl-lg text-center">
-        <%= t "user.questions.name" %>
+        <%= t "user.questions.questions" %>
       </th>
       <th class="p-4 w-3/4 text-center">
-        <%= t "user.questions.infos" %>
+        <%= t "user.questions.tags" %>
       </th>
       <th class="p-4 w-1/4 rounded-tr-lg text-right">
       </th>
@@ -23,7 +23,7 @@
         <td class="p-4 text-center">
           <div class="flex gap-4 flex-wrap justify-center">
             <% question.tags.each do |tag| %>
-              <div class="bg-light-secondary-fixed dark:bg-dark-secondary-fixed dark:text-light-on-surface-variant rounded-lg py-2 pl-3 pr-4">
+              <div class="chip bg-light-secondary-fixed dark:bg-dark-secondary-fixed dark:text-light-on-surface-variant">
                 <%= t("activerecord.attributes.tag/value.#{tag.value}") %>
               </div>
             <% end %>
