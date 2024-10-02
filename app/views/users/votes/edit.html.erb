@@ -1,0 +1,23 @@
+<%= turbo_frame_tag @vote do %>
+  <%= form_with model: [@question, @solution, @vote], url: question_solution_vote_path(solution_id: @solution.id, id: @vote.id), target: @vote do |form| %>
+    <%= form.hidden_field :user_id, value: current_user.id %>
+    <% if @vote.action == "upvote" %>
+      <%= form.radio_button :action, "upvote", onclick: "this.form.requestSubmit()"  %>
+      <%= @solution.upvotes %>
+      <%= form.label :action_upvote, "upvote" %>
+    <% else %>
+      <%= link_to question_solution_vote_path(solution_id: @solution.id, id: @vote.id), data: {turbo_method: :delete}, class: "border border-red-600" do %>
+        <%= @solution.upvotes%>
+      <% end %>
+    <% end %>
+    <% if @vote.action == "downvote" %>
+      <%= form.radio_button :action, "downvote", onclick: "this.form.requestSubmit()" %>
+      <%= @solution.downvotes %>
+      <%= form.label :action_downvote, "downvote" %>
+    <% else %>
+      <%= link_to question_solution_vote_path(solution_id: @solution.id, id: @vote.id), data: {turbo_method: :delete}, class: "border border-red-600" do %>
+        <%= @solution.downvotes%>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>

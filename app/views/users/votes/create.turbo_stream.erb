@@ -1,0 +1,3 @@
+<%= turbo_stream.replace "new_vote" do %>
+  <%= turbo_frame_tag @vote, src: edit_question_solution_vote_path(@solution.question, @solution, @vote) %>
+<% end %>

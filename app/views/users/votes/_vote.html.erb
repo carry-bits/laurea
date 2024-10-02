@@ -1,0 +1,7 @@
+<div id="<%= solution.votes.find_by(user_id: current_user.id) ? "vote_#{solution.votes.find_by(user_id: current_user.id).id}" : "new_vote" %>">
+  <% if solution.votes.find_by(user_id: current_user.id).present? %>
+    <%= turbo_frame_tag solution.votes.find_by(user_id: current_user.id), src: edit_question_solution_vote_path(solution_id: solution.id, id: solution.votes.find_by(user_id: current_user.id).id) %>
+  <% else %>
+    <%= turbo_frame_tag "new_vote", src: new_question_solution_vote_path(solution_id: solution.id) %>
+  <% end %>
+</div>

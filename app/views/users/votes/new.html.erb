@@ -1,0 +1,11 @@
+<%= turbo_frame_tag @vote do %>
+  <%= form_with model: [@question, @solution, @vote], url: question_solution_votes_path(@solution), target: @vote do |form| %>
+    <%= form.hidden_field :user_id, value: current_user.id %>
+    <%= form.radio_button :action, "upvote", onclick: "this.form.requestSubmit()" %>
+    <%= @solution.upvotes %>
+    <%= form.label :action_upvote, "upvote" %>
+    <%= form.radio_button :action, "downvote", onclick: "this.form.requestSubmit()" %>
+    <%= @solution.downvotes %>
+    <%= form.label :action_downvote, "downvote" %>
+  <% end %>
+<% end %>
