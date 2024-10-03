@@ -35,15 +35,15 @@
           </td>
           <td class="p-4 text-center align-middle">
             <% if question.acceptance_rate.to_f >= 70 %>
-              <span class="text-[#507C52] dark:text-[#66BB6A] font-bold">
+              <span class="text-light-primary dark:text-dark-primary font-bold">
                 <%= number_to_percentage(question.acceptance_rate, precision: 1) %>
               </span>
             <% elsif question.acceptance_rate.to_f >= 30 && question.acceptance_rate.to_f < 70 %>
-              <span class="text-[#DE5317] font-bold">
+              <span class="text-light-warning dark:text-dark-warning font-bold">
                 <%= number_to_percentage(question.acceptance_rate, precision: 1) %>
               </span>
             <% else %>
-              <span class="text-[#F44336] font-bold">
+              <span class="text-light-error dark:text-dark-error font-bold">
                 <%= number_to_percentage(question.acceptance_rate, precision: 1) %>
               </span>
             <% end %>
@@ -51,11 +51,11 @@
           <td class="p-4 text-right align-middle">
             <% case question.status %>
             <% when "solved" %>
-              <span class="--md-sys-light-primary dark:text-[#66BB6A]" title="Questão resolvida">
+              <span class="text-light-primary dark:text-dark-primary" title="Questão resolvida">
                 <%= render "material_design/icons/icon", locals: { size: 24, icon: "check_circle" } %>
               </span>
             <% when "attempted" %>
-              <span class="text-orange-600" title="Tente novamente">
+              <span class="text-light-warning dark:text-dark-warning" title="Tente novamente">
                 <%= render "material_design/icons/icon", locals: { size: 24, icon: "history" } %>
               </span>
             <% end %>

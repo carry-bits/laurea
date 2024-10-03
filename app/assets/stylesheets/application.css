@@ -27,6 +27,10 @@
   --md-sys-light-on-error: 255 255 255;
   --md-sys-light-error-container: 255 218 214;
   --md-sys-light-on-error-container: 65 0 2;
+  --md-sys-light-warning: 222 83 23;
+  --md-sys-light-on-warning: 255 255 255;
+  --md-sys-light-warning-container: 255 218 193;
+  --md-sys-light-on-warning-container: 85 29 0;
   --md-sys-light-background: 250 250 238;
   --md-sys-light-on-background: 26 28 22;
   --md-sys-light-surface: 250 250 238;
@@ -78,6 +82,10 @@
   --md-sys-dark-on-error: 105 0 5;
   --md-sys-dark-error-container: 147 0 10;
   --md-sys-dark-on-error-container: 255 218 214;
+  --md-sys-dark-warning: 255 112 67;
+  --md-sys-dark-on-warning: 250 250 250;
+  --md-sys-dark-warning-container: 139 69 19;
+  --md-sys-dark-on-warning-container: 255 215 181;
   --md-sys-dark-background: 18 20 14;
   --md-sys-dark-on-background: 226 227 216;
   --md-sys-dark-surface: 18 20 14;
