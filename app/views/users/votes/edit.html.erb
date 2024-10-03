@@ -1,21 +1,35 @@
 <%= turbo_frame_tag @vote do %>
-  <%= form_with model: [@question, @solution, @vote], url: question_solution_vote_path(solution_id: @solution.id, id: @vote.id), target: @vote do |form| %>
+  <%= form_with model: [@question, @solution, @vote], url: question_solution_vote_path(solution_id: @solution.id, id: @vote.id), class:"flex gap-2" do |form| %>
     <%= form.hidden_field :user_id, value: current_user.id %>
-    <% if @vote.action == "upvote" %>
-      <%= form.radio_button :action, "upvote", onclick: "this.form.requestSubmit()"  %>
-      <%= @solution.upvotes %>
-      <%= form.label :action_upvote, "upvote" %>
+    <% if @vote.action == "downvote" %>
+      <%= form.label "upvote_#{@solution.id}" do %>
+        <%= form.radio_button :action, "upvote", id:"vote_upvote_#{@solution.id}", class: "hidden", onclick: "this.form.requestSubmit()" %>
+        <div class="votes">
+          <div class="size-6 flex items-center justify-center shrink-0">
+            <%= render "material_design/icons/icon", locals: {icon: "shift", size: 18}%>
+          </div>
+          <%= @solution.upvotes %>
+        </div>
+      <% end %>
     <% else %>
-      <%= link_to question_solution_vote_path(solution_id: @solution.id, id: @vote.id), data: {turbo_method: :delete}, class: "border border-red-600" do %>
+      <%= link_to question_solution_vote_path(solution_id: @solution.id, id: @vote.id), data: {turbo_method: :delete}, class: class_names("votes", {active: true}) do %>
+        <div class="size-6 flex items-center justify-center shrink-0">
+          <%= render "material_design/icons/icon", locals: {icon: "shift_filled", size: 18}%>
+        </div>
         <%= @solution.upvotes%>
       <% end %>
     <% end %>
-    <% if @vote.action == "downvote" %>
-      <%= form.radio_button :action, "downvote", onclick: "this.form.requestSubmit()" %>
-      <%= @solution.downvotes %>
-      <%= form.label :action_downvote, "downvote" %>
+    <% if @vote.action == "upvote" %>
+      <%= form.label "downvote_#{@solution.id}" do %>
+        <%= form.radio_button :action, "downvote", id: "vote_downvote_#{@solution.id}", class: "hidden", onclick: "this.form.requestSubmit()" %>
+        <div class="votes">
+          <div class="rotate-180 size-6 flex items-center justify-center shrink-0"><%= render "material_design/icons/icon", locals: {icon: "shift", size: 18}%></div>
+          <%= @solution.downvotes %>
+        </div>
+      <% end %>
     <% else %>
-      <%= link_to question_solution_vote_path(solution_id: @solution.id, id: @vote.id), data: {turbo_method: :delete}, class: "border border-red-600" do %>
+      <%= link_to question_solution_vote_path(solution_id: @solution.id, id: @vote.id), data: {turbo_method: :delete}, class: class_names("votes", {active: true}) do %>
+        <div class="rotate-180 size-6 flex items-center justify-center shrink-0"><%= render "material_design/icons/icon", locals: {icon: "shift_filled", size: 18}%></div>
         <%= @solution.downvotes%>
       <% end %>
     <% end %>

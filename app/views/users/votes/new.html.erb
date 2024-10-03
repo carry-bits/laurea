@@ -1,11 +1,21 @@
-<%= turbo_frame_tag @vote do %>
-  <%= form_with model: [@question, @solution, @vote], url: question_solution_votes_path(@solution), target: @vote do |form| %>
+<%= turbo_frame_tag "new_vote_solution_#{@solution.id}" do %>
+  <%= form_with model: [@question, @solution, @vote], url: question_solution_votes_path(@solution), id:"form_#{@solution.id}", data: { controller: "votes", votes_target: "form"}, class: "flex gap-2" do |form| %>
     <%= form.hidden_field :user_id, value: current_user.id %>
-    <%= form.radio_button :action, "upvote", onclick: "this.form.requestSubmit()" %>
-    <%= @solution.upvotes %>
-    <%= form.label :action_upvote, "upvote" %>
-    <%= form.radio_button :action, "downvote", onclick: "this.form.requestSubmit()" %>
-    <%= @solution.downvotes %>
-    <%= form.label :action_downvote, "downvote" %>
+    <%= form.label "upvote_#{@solution.id}", class: "group" do %>
+      <%= form.radio_button :action, "upvote", id: "vote_upvote_#{@solution.id}", class: "hidden", onclick: "this.form.requestSubmit()", disabled: @solution.user_id == current_user.id %>
+      <div class="votes">
+        <div class="size-6 flex items-center justify-center shrink-0"><%= render "material_design/icons/icon", locals: { icon: "shift", size: 18 }%></div>
+        <%= @solution.upvotes %>
+      </div>
+    <% end %>
+    <%= form.label "downvote_#{@solution.id}", class: "group" do %>
+      <%= form.radio_button :action, "downvote", class: "hidden", id: "vote_downvote_#{@solution.id}", onclick: "this.form.requestSubmit()", disabled: @solution.user_id == current_user.id %>
+      <div class="votes">
+        <div class="rotate-180 size-6 flex items-center justify-center shrink-0">
+          <%= render "material_design/icons/icon", locals: { icon: "shift", size: 18 }%>
+        </div>
+        <%= @solution.downvotes %>
+      </div>
+    <% end %>
   <% end %>
 <% end %>

@@ -30,7 +30,9 @@
     <div>
       <p class="font-semibold break-all"><%= solution.title %></p>
       <p class="mt-2"><%= solution.content %></p>
+      <div class="pt-2">
+        <%= render "users/votes/vote", solution: solution %>
+      </div>
     </div>
-    <%= render "users/votes/vote", solution: solution %>
   </div>
 <% end %>

@@ -94,7 +94,7 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
   gem "factory_bot_rails"
-  gem 'stripe-ruby-mock'
+  gem "stripe-ruby-mock"
 end
 
 gem "devise", "~> 4.9"
