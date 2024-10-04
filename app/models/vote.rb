@@ -1,6 +1,6 @@
 class Vote < ApplicationRecord
   belongs_to :user
-  belongs_to :solution, dependent: :destroy
+  belongs_to :solution
 
   enum action: { downvote: -1, upvote: 1 }
 
