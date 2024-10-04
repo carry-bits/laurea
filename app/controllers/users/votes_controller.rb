@@ -13,12 +13,12 @@ class Users::VotesController < ApplicationController
   def create
     @vote = @solution.votes.new(vote_params)
 
-    if @vote.save
-      respond_to do |format|
+    respond_to do |format|
+      if @vote.save
         format.turbo_stream
+      else
+        format.html { render :new, status: :unprocessable_entity }
       end
-    else
-      p "errrrrrrrrrrrrrrrrrrrrrrrrrrooooooooooooooooooo", @vote.errors
     end
   end
 
@@ -26,13 +26,12 @@ class Users::VotesController < ApplicationController
   end
 
   def update
-    if @vote.update(vote_params)
-      respond_to do |format|
-        format.html { redirect_to edit_question_solution_vote_url(solution_id: @solution.id, id: @vote.id), notice: "successfully created" }
+    respond_to do |format|
+      if @vote.update(vote_params)
+        format.html { redirect_to edit_question_solution_vote_url(solution_id: @solution.id, id: @vote.id) }
+      else
+        format.html { render :edit, status: :unprocessable_entity }
       end
-      p "deuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu"
-    else
-      p "errrrrrrrrrrrrrrrrrrrrrrrrrrooooooooooooooooooo", @vote.errors
     end
   end
 
@@ -40,7 +39,6 @@ class Users::VotesController < ApplicationController
     @vote.destroy
 
     respond_to do |format|
-      flash.now[:notice] = t("messages.vote.destroy.success")
       format.turbo_stream
     end
   end

@@ -6,31 +6,43 @@
         <%= form.radio_button :action, "upvote", id:"vote_upvote_#{@solution.id}", class: "hidden", onclick: "this.form.requestSubmit()" %>
         <div class="votes">
           <div class="size-6 flex items-center justify-center shrink-0">
-            <%= render "material_design/icons/icon", locals: {icon: "shift", size: 18}%>
+            <%= render "material_design/icons/icon", locals: { icon: "shift", size: 20 } %>
           </div>
-          <%= @solution.upvotes %>
+          <p class="min-w-6 h-6 flex justify-center">
+            <%= @solution.upvotes %>
+          </p>
         </div>
       <% end %>
     <% else %>
-      <%= link_to question_solution_vote_path(solution_id: @solution.id, id: @vote.id), data: {turbo_method: :delete}, class: class_names("votes", {active: true}) do %>
+      <%= link_to question_solution_vote_path(solution_id: @solution.id, id: @vote.id), data: { turbo_method: :delete }, class: class_names("votes", { active: true }) do %>
         <div class="size-6 flex items-center justify-center shrink-0">
-          <%= render "material_design/icons/icon", locals: {icon: "shift_filled", size: 18}%>
+          <%= render "material_design/icons/icon", locals: { icon: "shift_filled", size: 18 } %>
         </div>
-        <%= @solution.upvotes%>
+        <p class="min-w-6 h-6 flex justify-center">
+          <%= @solution.upvotes %>
+        </p>
       <% end %>
     <% end %>
     <% if @vote.action == "upvote" %>
       <%= form.label "downvote_#{@solution.id}" do %>
         <%= form.radio_button :action, "downvote", id: "vote_downvote_#{@solution.id}", class: "hidden", onclick: "this.form.requestSubmit()" %>
         <div class="votes">
-          <div class="rotate-180 size-6 flex items-center justify-center shrink-0"><%= render "material_design/icons/icon", locals: {icon: "shift", size: 18}%></div>
-          <%= @solution.downvotes %>
+          <div class="rotate-180 size-6 flex items-center justify-center shrink-0">
+            <%= render "material_design/icons/icon", locals: { icon: "shift", size: 18 } %>
+          </div>
+          <p class="min-w-6 h-6 flex justify-center">
+            <%= @solution.downvotes %>
+          </p>
         </div>
       <% end %>
     <% else %>
-      <%= link_to question_solution_vote_path(solution_id: @solution.id, id: @vote.id), data: {turbo_method: :delete}, class: class_names("votes", {active: true}) do %>
-        <div class="rotate-180 size-6 flex items-center justify-center shrink-0"><%= render "material_design/icons/icon", locals: {icon: "shift_filled", size: 18}%></div>
-        <%= @solution.downvotes%>
+      <%= link_to question_solution_vote_path(solution_id: @solution.id, id: @vote.id), data: {turbo_method: :delete}, class: class_names("votes", { active: true }) do %>
+        <div class="rotate-180 size-6 flex items-center justify-center shrink-0">
+          <%= render "material_design/icons/icon", locals: { icon: "shift_filled", size: 18 } %>
+        </div>
+        <p class="min-w-6 h-6 flex justify-center">
+          <%= @solution.downvotes %>
+        </p>
       <% end %>
     <% end %>
   <% end %>

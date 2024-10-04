@@ -5,7 +5,7 @@ class Solution < ApplicationRecord
   belongs_to :user
   belongs_to :question
 
-  has_many :votes
+  has_many :votes, dependent: :destroy
   has_rich_text :content
 
   def upvotes
