@@ -13,7 +13,7 @@
   </thead>
   <tbody>
     <% @questions.each do |question| %>
-      <tr class="odd:bg-light-surface-container-low even:bg-light-surface-container-high dark:odd:bg-dark-surface-container-low dark:even:bg-dark-surface-container-high grey-hover cursor-pointer"
+      <tr class="odd:bg-light-surface-container-low even:bg-light-surface-container-high dark:odd:bg-dark-surface-container-low dark:even:bg-dark-surface-container-high hover:bg-light-surface-dim dark:hover:bg-dark-surface-dim cursor-pointer"
           onclick='location.href="<%= question_path(question, return_url: request.original_url) %>"'>
         <td class="p-4 text-center">
           <p class="font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
