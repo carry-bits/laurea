@@ -23,8 +23,7 @@
         <td class="p-4 text-center">
           <div class="flex gap-4 flex-wrap justify-center">
             <% question.tags.each do |tag| %>
-              <%= render "material_design/chip", locals: { label: t("activerecord.attributes.tag/value.#{tag.value}"), class: "bg-light-secondary-fixed dark:bg-dark-secondary-fixed dark:text-light-on-surface-variant" } %>
-
+              <%= render "material_design/chip", locals: { label: t("activerecord.attributes.tag/value.#{tag.value}") } %>
             <% end %>
           </div>
         </td>
