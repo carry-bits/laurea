@@ -30,11 +30,11 @@
         <td class="p-4 grid justify-end text-right items-center">
           <% case question.status %>
           <% when "solved" %>
-            <span class="text-[#84cc16]" title="Questão resolvida">
+            <span class="text-light-primary dark:text-dark-primary" title="Questão resolvida">
               <%= render "material_design/icons/icon", locals: { size: 24, icon: "check_circle" } %>
             </span>
           <% when "attempted" %>
-            <span class="text-[#DE5317]" title="Tente novamente">
+            <span class="text-light-warning dark:text-dark-warning" title="Tente novamente">
               <%= render "material_design/icons/icon", locals: { size: 24, icon: "history" } %>
             </span>
           <% end %>
