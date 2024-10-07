@@ -12,7 +12,9 @@
             </div>
           <% end %>
         </div>
-        <%= render "streak" %>
+        <div class="hidden md:block">
+          <%= render "streak" %>
+        </div>
       </div>
       <h1 class="text-xl md:text-[26px] text-light-secondary dark:text-dark-secondary font-bold my-2">Filtre questões e comece a praticar</h1>
       <%= form_with url: questions_path, method: :get, class: "space-y-4", local: true do |form| %>
