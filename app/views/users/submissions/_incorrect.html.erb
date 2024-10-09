@@ -50,9 +50,7 @@
       </div>
       <div class="flex space-x-2 mb-4">
         <% question.tags.each do |tag| %>
-          <div class="bg-light-secondary-fixed-dim dark:bg-dark-secondary-fixed-dim text-light-on-secondary-fixed-variant dark:text-dark-on-secondary-fixed-variant rounded-lg py-2 pl-3 pr-4 flex w-fit text-sm font-medium space-x-2">
-            <%= t("activerecord.attributes.tag/value.#{tag.value}") %>
-          </div>
+          <%= render "material_design/chip", locals: { label: t("activerecord.attributes.tag/value.#{tag.value}") } %>
         <% end %>
       </div>
       <div class="mb-4">

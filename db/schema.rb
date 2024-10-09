@@ -197,6 +197,16 @@ ActiveRecord::Schema[7.1].define(version: 2024_09_25_133506) do
     t.index ["key"], name: "index_solid_queue_semaphores_on_key", unique: true
   end
 
+  create_table "solutions", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "question_id", null: false
+    t.string "title", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["question_id"], name: "index_solutions_on_question_id"
+    t.index ["user_id"], name: "index_solutions_on_user_id"
+  end
+
   create_table "states", force: :cascade do |t|
     t.string "name", null: false
     t.string "acronym", null: false
@@ -271,6 +281,8 @@ ActiveRecord::Schema[7.1].define(version: 2024_09_25_133506) do
   add_foreign_key "solid_queue_ready_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_recurring_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_scheduled_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
+  add_foreign_key "solutions", "questions"
+  add_foreign_key "solutions", "users"
   add_foreign_key "submissions", "questions"
   add_foreign_key "submissions", "users"
   add_foreign_key "users", "cities"
