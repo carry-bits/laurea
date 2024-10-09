@@ -1,6 +1,6 @@
 <div class="segmented-control">
   <% options.each do |option| %>
-    <%= form.radio_button field_name, option[:value], checked: option[:checked], id: "#{field_name}_#{option[:value]}" %>
+    <%= form.radio_button field_name, option[:value], checked: option[:checked], id: "#{field_name}_#{option[:value]}", onchange: "this.form.submit();" %>
     <%= form.label "#{field_name}_#{option[:value]}", class: "segmented-btn grey-hover #{option[:checked] ? 'active' : '' }" do %>
       <% if option[:checked] %>
         <div class="mr-2">

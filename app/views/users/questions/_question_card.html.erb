@@ -17,7 +17,7 @@
       </div>
     </div>
     <div class="flex-1 p-4 rounded-b-lg overflow-y-auto">
-      <div class="button--icon flex justify-end space-x-2">
+      <div class="button--icon flex justify-end space-x-2 py-4">
         <%= turbo_frame_tag dom_id(question, :favorite_button) do %>
           <% if current_user.favorites.exists?(favoritable: question) %>
             <%= button_to favorite_path(favoritable_type: "Question", favoritable_id: question.id), method: :delete, remote: true,
@@ -51,9 +51,7 @@
       </div>
       <div class="flex space-x-2 mb-4">
         <% question.tags.each do |tag| %>
-          <div class="bg-light-secondary-fixed-dim dark:bg-dark-secondary-fixed-dim text-light-on-secondary-fixed-variant dark:text-dark-on-secondary-fixed-variant rounded-lg py-2 pl-3 pr-4 flex w-fit text-sm font-medium space-x-2">
-            <%= t("activerecord.attributes.tag/value.#{tag.value}") %>
-          </div>
+          <%= render "material_design/chip", locals: { label: t("activerecord.attributes.tag/value.#{tag.value}") } %>
         <% end %>
       </div>
       <div class="mb-4">

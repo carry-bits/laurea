@@ -7,11 +7,11 @@
         </p>
         <% case question.status %>
         <% when "solved" %>
-          <span class="text-[#84cc16] dark:text-[#a3e635]">
+          <span class="text-light-primary dark:text-dark-primary" title="Questão resolvida">
             <%= render "material_design/icons/icon", locals: { size: 24, icon: "check_circle" } %>
           </span>
         <% when "attempted" %>
-          <span class="text-[#eab308] dark:text-[#facc15]">
+          <span class="text-light-warning dark:text-dark-warning" title="Tente novamente">
             <%= render "material_design/icons/icon", locals: { size: 24, icon: "history" } %>
           </span>
         <% end %>
@@ -20,11 +20,9 @@
       <div class="line-clamp-3">
         <%= question.content %>
       </div>
-      <div class="flex gap-4 flex-wrap">
+      <div class="flex-wrap">
         <% question.tags.each do |tag| %>
-          <div class="bg-light-secondary-fixed-dim dark:bg-dark-secondary-fixed-dim text-light-on-secondary-fixed-variant dark:text-dark-on-secondary-fixed-variant rounded-lg py-2 pl-3 pr-4 flex w-fit text-sm font-medium space-x-2">
-            <%= t("activerecord.attributes.tag/value.#{tag.value}") %>
-          </div>
+          <%= render "material_design/chip", locals: { label: t("activerecord.attributes.tag/value.#{tag.value}") } %>
         <% end %>
       </div>
     </div>
