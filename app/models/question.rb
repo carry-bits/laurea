@@ -54,4 +54,18 @@ class Question < ApplicationRecord
             SQL
             .group("questions.id, questions.title")
   end
+
+  def acceptance_rate
+    return 0 if total_attempts == 0
+
+    (correct_attempts.to_f / total_attempts) * 100
+  end
+
+  def update_attempts
+    self.total_attempts = submissions.where(id: submissions.select("MIN(id)").group(:user_id)).count
+
+    self.correct_attempts = submissions.joins(:choices).where(choices: { score: 1 }, id: submissions.select("MIN(id)").group(:user_id)).count
+
+    save!
+  end
 end

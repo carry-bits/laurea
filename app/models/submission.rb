@@ -5,8 +5,15 @@ class Submission < ApplicationRecord
   belongs_to :user
 
   has_and_belongs_to_many :choices
+  after_create :update_questions_attempts
 
   def correct?
     choices.where(score: 1).any?
+  end
+
+  def update_questions_attempts
+    Question.transaction do
+      question.update_attempts
+    end
   end
 end

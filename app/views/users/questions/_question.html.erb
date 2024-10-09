@@ -1,44 +1,67 @@
-<table class="w-full min-w-full rounded-t-lg border border-none">
-  <thead>
-    <tr class="bg-light-primary-container dark:bg-dark-primary-container text-light-on-surface-variant dark:text-dark-on-surface-variant">
-      <th class="p-4 w-1/4 rounded-tl-lg text-center">
-        <%= t "user.questions.questions" %>
-      </th>
-      <th class="p-4 w-3/4 text-center">
-        <%= t "user.questions.tags" %>
-      </th>
-      <th class="p-4 w-1/4 rounded-tr-lg text-right"></th>
-    </tr>
-  </thead>
-  <tbody>
-    <% @questions.each do |question| %>
-      <tr class="odd:bg-light-surface-container-low even:bg-light-surface-container-high dark:odd:bg-dark-surface-container-low dark:even:bg-dark-surface-container-high hover:bg-light-surface-dim dark:hover:bg-dark-surface-dim cursor-pointer"
-          onclick='location.href="<%= question_path(question, return_url: request.original_url) %>"'>
-        <td class="p-4 text-center">
-          <p class="font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
-            <%= question.title %>
-          </p>
-        </td>
-        <td class="p-4 text-center">
-          <div class="flex gap-4 flex-wrap justify-center">
-            <% question.tags.each do |tag| %>
-              <%= render "material_design/chip", locals: { label: t("activerecord.attributes.tag/value.#{tag.value}") } %>
-            <% end %>
-          </div>
-        </td>
-        <td class="p-4 grid justify-end text-right items-center">
-          <% case question.status %>
-          <% when "solved" %>
-            <span class="text-light-primary dark:text-dark-primary" title="Questão resolvida">
-              <%= render "material_design/icons/icon", locals: { size: 24, icon: "check_circle" } %>
-            </span>
-          <% when "attempted" %>
-            <span class="text-light-warning dark:text-dark-warning" title="Tente novamente">
-              <%= render "material_design/icons/icon", locals: { size: 24, icon: "history" } %>
-            </span>
-          <% end %>
-        </td>
+<div class="overflow-x-auto">
+  <table class="w-full min-w-full rounded-t-lg border border-none">
+    <thead>
+      <tr class="bg-light-primary-container dark:bg-dark-primary-container text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <th class="p-4 rounded-tl-lg text-center">
+          <%= t "user.questions.name" %>
+        </th>
+        <th class="p-4 text-center">
+          <%= t "user.questions.infos" %>
+        </th>
+        <th class="p-4 text-center">
+          <%= t "user.questions.acceptance" %>
+        </th>
+        <th class="p-4 rounded-tr-lg text-right"></th>
       </tr>
-    <% end %>
-  </tbody>
-</table>
+    </thead>
+    <tbody>
+      <% @questions.each do |question| %>
+        <tr class="odd:bg-light-surface-container-low even:bg-light-surface-container-high dark:odd:bg-dark-surface-container-low dark:even:bg-dark-surface-container-high grey-hover cursor-pointer"
+            onclick='location.href="<%= question_path(question, return_url: request.original_url) %>"'>
+          <td class="p-4 text-center align-middle">
+            <p class="font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <%= question.title %>
+            </p>
+          </td>
+
+          <td class="p-4 text-center align-middle">
+            <div class="flex gap-2 flex-wrap justify-center items-center">
+              <% question.tags.each do |tag| %>
+                <div class="bg-light-secondary-fixed dark:bg-dark-secondary-fixed dark:text-light-on-surface-variant rounded-lg py-1 px-2">
+                  <%= t("activerecord.attributes.tag/value.#{tag.value}") %>
+                </div>
+              <% end %>
+            </div>
+          </td>
+          <td class="p-4 text-center align-middle">
+            <% if question.acceptance_rate.to_f >= 70 %>
+              <span class="text-light-primary dark:text-dark-primary font-bold">
+                <%= number_to_percentage(question.acceptance_rate, precision: 1) %>
+              </span>
+            <% elsif question.acceptance_rate.to_f >= 30 && question.acceptance_rate.to_f < 70 %>
+              <span class="text-light-warning dark:text-dark-warning font-bold">
+                <%= number_to_percentage(question.acceptance_rate, precision: 1) %>
+              </span>
+            <% else %>
+              <span class="text-light-error dark:text-dark-error font-bold">
+                <%= number_to_percentage(question.acceptance_rate, precision: 1) %>
+              </span>
+            <% end %>
+          </td>
+          <td class="p-4 text-right align-middle">
+            <% case question.status %>
+            <% when "solved" %>
+              <span class="text-light-primary dark:text-dark-primary" title="Questão resolvida">
+                <%= render "material_design/icons/icon", locals: { size: 24, icon: "check_circle" } %>
+              </span>
+            <% when "attempted" %>
+              <span class="text-light-warning dark:text-dark-warning" title="Tente novamente">
+                <%= render "material_design/icons/icon", locals: { size: 24, icon: "history" } %>
+              </span>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
