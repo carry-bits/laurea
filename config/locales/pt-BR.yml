@@ -288,6 +288,7 @@ pt-BR:
       favorites: Favoritas
       questions: Questões
       tags: Categorias
+      acceptance: Taxa de acerto
       filters:
         statuses:
           all: Todas
