@@ -1,15 +1,8 @@
 require "test_helper"
-require "minitest/autorun"
-require "minitest/mock"
 
 class FavoriteQuestionTest < ActiveSupport::TestCase
   def setup
-    @stripe_customer_mock = Minitest::Mock.new
-    @stripe_customer_mock.expect :id, "abc_123456789"
-
-    Stripe::Customer.stub(:create, @stripe_customer_mock) do
-      @user = create(:user)
-    end
+    @user = create(:user)
     @question = create(:question)
     @question_two = create(:question)
   end

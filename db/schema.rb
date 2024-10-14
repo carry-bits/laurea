@@ -89,6 +89,8 @@ ActiveRecord::Schema[7.1].define(version: 2024_09_27_135615) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "title", null: false
+    t.integer "total_attempts", default: 0
+    t.integer "correct_attempts", default: 0
     t.index ["title"], name: "index_questions_on_title"
   end
 

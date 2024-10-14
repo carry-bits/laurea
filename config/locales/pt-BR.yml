@@ -286,8 +286,9 @@ pt-BR:
   user:
     questions:
       favorites: Favoritas
-      name: Nome da questão
-      infos: Informações
+      questions: Questões
+      tags: Categorias
+      acceptance: Taxa de acerto
       filters:
         statuses:
           all: Todas
