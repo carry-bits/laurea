@@ -54,7 +54,7 @@ gem "material_design"
 
 gem "litestack"
 
-gem "solid_queue"
+gem "solid_queue", "~> 0.3.1"
 
 gem "mission_control-jobs"
 

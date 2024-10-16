@@ -8,14 +8,13 @@ class Solution < ApplicationRecord
   has_many :votes, dependent: :destroy
   has_rich_text :content
 
-  scope :upvotes, -> { where(action: :upvote) }
-  scope :downvotes, -> { where(action: :downvote) }
+
 
   def upvotes
-    upvotes.count
+    self.votes.where(action: :upvote).count
   end
 
   def downvotes
-   downvotes.count
+    self.votes.where(action: :downvote).count
   end
 end
