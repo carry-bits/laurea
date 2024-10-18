@@ -1,0 +1,5 @@
+<%= turbo_stream.replace @vote do %>
+  <%= turbo_frame_tag "new_vote_solution_#{@solution.id}", src: new_question_solution_vote_path(@solution.question, @solution) do %>
+    <%= render "users/votes/skeleton" %>
+  <% end %>
+<% end %>

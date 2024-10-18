@@ -102,4 +102,12 @@
   .typography__headline {
     @apply text-2xl sm:text-[32px];
   }
+
+  .votes {
+    @apply flex items-center justify-center text-light-outline dark:text-dark-outline rounded-lg p-1 cursor-pointer font-medium hover:bg-light-on-surface/10 hover:dark:bg-dark-on-surface/10 group-has-[:disabled]:text-light-outline/30 group-has-[:disabled]:dark:text-dark-outline/30 group-has-[:disabled]:hover:bg-transparent group-has-[:disabled]:cursor-default;
+  }
+
+  .votes.active {
+    @apply text-light-primary dark:text-dark-primary font-semibold;
+  }
 }

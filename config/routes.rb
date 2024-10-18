@@ -37,7 +37,9 @@ Rails.application.routes.draw do
         get "favorites", to: "questions#favorites"
       end
       resources :submissions
-      resources :solutions
+      resources :solutions do
+        resources :votes, except: [ :show ]
+      end
     end
     get "/profile", to: "profiles#profile"
     get "/rank", to: "profiles#rank"

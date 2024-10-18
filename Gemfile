@@ -54,7 +54,7 @@ gem "material_design"
 
 gem "litestack"
 
-gem "solid_queue"
+gem "solid_queue", "~> 0.3.1"
 
 gem "mission_control-jobs"
 
@@ -94,7 +94,7 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
   gem "factory_bot_rails"
-  gem 'stripe-ruby-mock'
+  gem "stripe-ruby-mock"
 end
 
 gem "devise", "~> 4.9"

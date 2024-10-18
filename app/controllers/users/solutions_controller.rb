@@ -1,7 +1,7 @@
 module Users
   class SolutionsController < ApplicationController
     before_action :set_question
-    before_action :set_solution, only: [ :show, :edit, :update ]
+    before_action :set_solution, only: [ :show, :edit, :update, :destroy ]
     before_action :check_if_question_answered, only: [ :index ]
 
     def index
@@ -44,7 +44,6 @@ module Users
     end
 
     def destroy
-      @solution = @question.solutions.find(params[:id])
       @solution.destroy
 
       respond_to do |format|
