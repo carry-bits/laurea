@@ -17,39 +17,47 @@
         </div>
       </div>
       <h1 class="text-xl md:text-[26px] text-light-secondary dark:text-dark-secondary font-bold my-2">Filtre questões e comece a praticar</h1>
-      <%= form_with url: questions_path, method: :get, class: "space-y-4", local: true do |form| %>
-        <div class="inline-flex flex-wrap gap-2 py-2">
-          <% options = [
-            { value: "all", label: "Todas", checked: params[:status] == "all" || params[:status].nil? },
-            { value: "not_submitted", label: "Não respondi", checked: params[:status] == "not_submitted" },
-            { value: "attempted", label: "Já respondi", checked: params[:status] == "attempted" },
-            { value: "solved", label: "Acertei", checked: params[:status] == "solved" },
-            { value: "unsolved", label: "Errei", checked: params[:status] == "unsolved" }
-          ] %>
-
-          <% options.each do |option| %>
-            <%= render "shared/filter_chip", locals: { form: form, attribute: "status", value: option[:value],
-                                                      label: option[:label],
-                                                      icon: option[:checked] ? "check" : nil } %>
+      <%= form_with url: questions_path, method: :get, local: true do |form| %>
+                  <%= md_filter_chip params[:status] ? t("user.questions.filters.statuses.#{params[:status]}") : "Status", 
+                                                leading_icon: (params[:status] ? "check" : nil), selected: params[:status].present? do %>
+            <%= md_menu menu_options: [
+              { onchange: "this.form.submit();", value: "all", label: "Todas", checked: params[:status] == "all" || params[:status].nil? },
+              { onchange: "this.form.submit();", value: "not_submitted", label: "À fazer", checked: params[:status] == "not_submitted" },
+              { onchange: "this.form.submit();", value: "attempted", label: "Já respondi", checked: params[:status] == "attempted" },
+              { onchange: "this.form.submit();", value: "solved", label: "Acertei", checked: params[:status] == "solved" },
+              { onchange: "this.form.submit();", value: "unsolved", label: "Errei", checked: params[:status] == "unsolved" }
+            ], attribute: "status", form: form %>
           <% end %>
-        </div>
-        <div class="grid md:grid-cols-3 gap-4">
-          <div class="relative flex-col w-full">
-            <%= form.label :exam, "Instituição", class: "input__label" %>
-            <%= form.select :exam, options_for_select(@exam_tag_values.map { |v| [t("activerecord.attributes.tag/value.#{v.value}"), v.value] }, selected: params[:exam]), { include_blank: "Escolha a instituição" }, class: "input__text text-stone-500" %>
-          </div>
-          <div class="relative flex-col w-full">
-            <%= form.label :year, "Ano", class: "input__label" %>
-            <%= form.select :year, options_for_select(@year_tag_values.map { |v| [v.value, v.value] }, selected: params[:year]), { include_blank: "Escolha o ano da prova" }, class: "input__text text-stone-500" %>
-          </div>
-          <div class="relative flex-col w-full">
-            <%= form.label :subject, "Disciplina", class: "input__label" %>
-            <%= form.select :subject, options_for_select(@subject_tag_values.map { |v| [t("activerecord.attributes.tag/value.#{v.value}"), v.value] }, selected: params[:subject]), { include_blank: "Escolha a disciplina" }, class: "input__text text-stone-500" %>
-          </div>
-        </div>
-        <div class="flex justify-end items-center">
-          <%= md_button_to "Buscar questões", new_admin_question_path, method: :get, icon: "play_arrow", class: "font-bold" %>
-        </div>
+
+          <% selected_exam = @exam_tag_values.find { |v| v.value == params[:exam] } %>
+            <%= md_filter_chip selected_exam ? t("activerecord.attributes.tag/value.#{selected_exam.value}") : "Instituição",
+                                                leading_icon: (selected_exam ? "check" : nil), selected: selected_exam.present? do %>
+              <%= md_menu menu_options: @exam_tag_values.map { |v|
+                { value: v.value, label: t("activerecorde.attributes.tag/value.#{v.value}".upcase),
+                  checked: params[:exam] == v.value,
+                  onchange: "this.form.submit();" }}, 
+                  form: form, attribute: :exam %>
+          <% end %>
+
+      <% selected_year = @year_tag_values.find { |v| v.value == params[:year] } %>
+            <%= md_filter_chip selected_year ? t("activerecord.attributes.tag/value.#{selected_year.value}") : "Ano de prova",
+                                                leading_icon: (selected_year ? "check" : nil), selected: selected_year.present? do %>
+              <%= md_menu menu_options: @year_tag_values.map { |v|
+                { value: v.value, label: t("activerecorde.attributes.tag/value.#{v.value}"),
+                  checked: params[:year] == v.value,
+                  onchange: "this.form.submit();" }}, 
+                  form: form, attribute: :year %>
+          <% end %>
+
+        <% selected_subject = @subject_tag_values.find { |v| v.value == params[:subject] } %>
+            <%= md_filter_chip selected_subject ? t("activerecord.attributes.tag/value.#{selected_subject.value}") : "Disciplina",
+                                                leading_icon: (selected_subject ? "check" : nil), selected: selected_subject.present? do %>
+              <%= md_menu menu_options: @subject_tag_values.map { |v|
+                { value: v.value, label: t("subjects.#{v.value}"),
+                  checked: params[:subject] == v.value,
+                  onchange: "this.form.submit();" }}, 
+                  form: form, attribute: :subject %>
+          <% end %>
       <% end %>
     </div>
     <div class="flex-grow overflow-y-auto p-6">

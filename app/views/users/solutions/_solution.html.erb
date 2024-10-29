@@ -15,16 +15,17 @@
       </div>
       <% if solution.user_id == current_user.id %>
         <%= render "shared/dropdown_menu/dropdown_menu",
-                    locals: { button_icon: "more_horiz",
-                      menu_options: [
-                        { icon: "edit", label: "Editar solução", path: edit_question_solution_path(params[:question_id], solution.id),
-                        data: { turbo_frame: "drawer_content",
-                                bottom_drawer_target: "button",
-                                action: "bottom-drawer#toggleDrawerVisibility dropdown#closeDropdown"} },
-                        { icon: "delete", label: "Excluir solução", path: question_solution_path(params[:question_id], solution.id), method: :delete, data: { turbo_method: :delete,
-                                turbo_confirm: "Tem certeza que deseja deletar essa solução?" }  }
-                      ]
-                    } %>
+            locals: { button_icon: "more_horiz",
+              menu_options: [
+                { icon: "edit", label: "Editar solução", path: edit_question_solution_path(params[:question_id], solution.id),
+                data: { turbo_frame: "drawer_content",
+                        bottom_drawer_target: "button",
+                        action: "bottom-drawer#toggleDrawerVisibility dropdown#closeDropdown"}, 
+                        divider: true },
+                { icon: "delete", label: "Excluir solução", path: question_solution_path(params[:question_id], solution.id), method: :delete, data: { turbo_method: :delete,
+                        turbo_confirm: "Tem certeza que deseja deletar essa solução?" }  }
+              ]
+            } %>
       <% end %>
     </div>
     <div>
