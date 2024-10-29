@@ -26,7 +26,6 @@
             { value: "solved", label: "Acertei", checked: params[:status] == "solved" },
             { value: "unsolved", label: "Errei", checked: params[:status] == "unsolved" }
           ] %>
-
           <% options.each do |option| %>
             <%= render "shared/filter_chip", locals: { form: form, attribute: "status", value: option[:value],
                                                       label: option[:label],

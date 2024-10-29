@@ -8,7 +8,13 @@
         <th class="p-4 text-center">
           <%= t "user.questions.infos" %>
         </th>
-        <th class="p-4 text-center">
+        <th class="flex justify-center p-4 items-center cursor-pointer gap-1" data-controller="order-table">
+          <div class="<%= class_names("flex", "hidden": params[:order] == "acceptance_rate")%>">
+            <%= render "material_design/icons/icon", locals: { icon: "swap_vert", size: 18 } %>
+          </div>
+          <div class="<%= class_names("hidden": params[:order] != "acceptance_rate" , "block" => params[:order] == "acceptance_rate" && params[:direction] == "asc", "block rotate-180" => params[:order] == "acceptance_rate" && params[:direction] == "asc") %>">
+            <%= render "material_design/icons/icon", locals: { icon: "arrow_downward", size: 18 } %>
+          </div>
           <%= t "user.questions.acceptance" %>
         </th>
         <th class="p-4 rounded-tr-lg text-right"></th>
@@ -23,7 +29,6 @@
               <%= question.title %>
             </p>
           </td>
-
           <td class="p-4 text-center align-middle">
             <div class="flex gap-2 flex-wrap justify-center items-center">
               <% question.tags.each do |tag| %>
