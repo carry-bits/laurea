@@ -32,17 +32,17 @@
                   { onchange: "this.form.submit();", value: "unsolved", label: "Errei", checked: params[:status] == "unsolved" }
                 ], form: form , attribute: "status" %>
               <% end %>
-
               <% selected_exam = @exam_tag_values.find { |v| v.value == params[:exam] } %>
-              <%= md_filter_chip(selected_exam ? t("activerecord.attributes.tag/value.#{selected_exam.value}") : "Instituição",
+              <%= md_filter_chip(selected_exam ? t("activerecord.attributes.tag/value.#{selected_exam.value}").upcase : "Instituição",
                                 leading_icon: (selected_exam ? "check" : nil), selected: selected_exam.present?) do %>
+              <div class="uppercase">
                 <%= md_menu menu_options: @exam_tag_values.map { |v|
                   { value: v.value, label: t("activerecorde.attributes.tag/value.#{v.value}".upcase),
                     checked: params[:exam] == v.value,
                     onchange: "this.form.submit();" }
                 }, form: form, attribute: :exam %>
               <% end %>
-
+              </div>
               <% selected_year = @year_tag_values.find { |v| v.value == params[:year] } %>
               <%= md_filter_chip(selected_year ? t("activerecord.attributes.tag/value.#{selected_year.value}") : "Ano de prova",
                                 leading_icon: (selected_year ? "check" : nil), selected: selected_year.present?) do %>
@@ -63,11 +63,11 @@
                 }, form: form, attribute: :subject %>
               <% end %>
             </div>
-            <%= link_to "Remover filtros", questions_path, class: "text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant rounded-full px-4 py-1 block hover:bg-light-secondary-container/50 dark:hover:bg-dark-secondary-container/50 active:bg-light-on-secondary-container/10 dark:active:bg-dark-on-secondary-container/10" %>
+            <%= link_to "Remover filtros", questions_path, class: "text-sm font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant rounded-full px-4 py-1 block hover:bg-light-secondary-container/50 dark:hover:bg-dark-secondary-container/50 active:bg-light-on-secondary-container/10 dark:active:bg-dark-on-secondary-container/10" %>
         </div>
       <% end %>
     </div>
-    <div class="flex-grow overflow-y-auto px-4 py-2">
+    <div class="flex-grow overflow-y-auto px-6 py-2">
       <div class="place-self-stretch">
         <%= render partial: "question" %>
       </div>
