@@ -4,12 +4,5 @@
       <%= render "material_design/icons/icon", locals: { icon: locals[:button_icon] } %>
     </button>
   </div>
-  <div class= "grid right-0 top-8 min-w-[200px] w-max-content rounded absolute z-20 bg-light-surface-container dark:bg-dark-surface-container shadow-[0_1px_2px_rgba(0,0,0,0.3),0_2px_6px_2px_rgba(0,0,0,0.15)]" data-dropdown-target="menu" data-dropdown-open-value="false">
-    <% locals[:menu_options].each do |option|%>
-      <%= link_to option[:path], class: "flex gap-3 px-3 py-4 hover:bg-light-on-surface/[.08] dark:hover:bg-dark-on-surface/[.08] active:bg-light-surface-container-highest dark:active:bg-dark-surface-container-highest", data: option[:data], method: option[:method] do %>
-        <%= render "material_design/icons/icon", locals: { icon: option[:icon] } %>
-        <%= option[:label] %>
-      <% end %>
-    <% end %>
-  </div>
+  <%= md_menu menu_options: locals[:menu_options], data: { dropdown_target: "menu", dropdown_open_value: "false" } %>
 </div>

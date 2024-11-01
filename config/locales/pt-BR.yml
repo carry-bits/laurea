@@ -289,12 +289,14 @@ pt-BR:
       questions: Questões
       tags: Categorias
       acceptance: Taxa de acerto
+      infos: Categoria
       filters:
         statuses:
           all: Todas
-          attempted: Tentada
-          solved: Resolvida
-          to_do: A fazer
+          not_submitted: À fazer
+          attempted: Já respondi
+          solved: Acertei
+          unsolved: Errei
     rankings:
       show:
         questions:
