@@ -82,7 +82,7 @@ class UserRoutesTest < ApplicationSystemTestCase
     visit root_path
 
     assert_current_path root_path
-    assert page.has_content? "Instituição"
+    assert page.has_content? "Provas"
     assert page.has_content? "Ano"
     assert page.has_content? "Disciplina"
   end
@@ -92,7 +92,7 @@ class UserRoutesTest < ApplicationSystemTestCase
     visit user_session_path
 
     assert_current_path questions_path
-    assert page.has_content? "Instituição"
+    assert page.has_content? "Provas"
     assert page.has_content? "Ano"
     assert page.has_content? "Disciplina"
   end
@@ -102,8 +102,8 @@ class UserRoutesTest < ApplicationSystemTestCase
     visit new_user_registration_path
 
     assert_current_path root_path
-    assert page.has_content? "Instituição"
-    assert page.has_content? "Ano"
+    assert page.has_content? "Provas"
+    assert page.has_content? "Ano de prova"
     assert page.has_content? "Disciplina"
   end
 end
