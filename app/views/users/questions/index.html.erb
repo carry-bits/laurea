@@ -15,7 +15,9 @@
             <%= render "streak" %>
           </div>
         </div>
-        <h1 class="text-xl md:text-[26px] text-light-secondary dark:text-dark-secondary font-bold my-2">Filtre questões e comece a praticar</h1>
+        <h1 class="text-xl md:text-[26px] text-light-secondary dark:text-dark-secondary font-bold my-4">
+          Filtre questões e comece a praticar
+        </h1>
         <div class="flex flex-wrap justify-between items-center mt-4">
           <div class="flex flex-wrap gap-2">
             <%= md_filter_chip(params[:status] ? t("user.questions.filters.statuses.#{params[:status]}") : "Status",
