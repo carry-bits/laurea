@@ -21,49 +21,51 @@
       </h1>
       <%= form_with url: questions_path, method: :get, local: true do |form| %>
         <div class="flex flex-wrap justify-between items-center mt-4">
-            <div class="flex flex-wrap gap-2">
-              <%= md_filter_chip(params[:status] ? t("user.questions.filters.statuses.#{params[:status]}") : "Status",
+          <div class="flex flex-wrap gap-2">
+            <%= md_filter_chip(params[:status] ? t("user.questions.filters.statuses.#{params[:status]}") : "Status",
                                 leading_icon: (params[:status] ? "check" : nil), selected: params[:status].present?) do %>
-                <%= md_menu menu_options: [
-                  { onchange: "this.form.submit();", value: "all", label: "Todas", checked: params[:status] == "all" },
-                  { onchange: "this.form.submit();", value: "not_submitted", label: "À fazer", checked: params[:status] == "not_submitted" },
-                  { onchange: "this.form.submit();", value: "attempted", label: "Já respondi", checked: params[:status] == "attempted" },
-                  { onchange: "this.form.submit();", value: "solved", label: "Acertei", checked: params[:status] == "solved" },
-                  { onchange: "this.form.submit();", value: "unsolved", label: "Errei", checked: params[:status] == "unsolved" }
-                ], form: form , attribute: "status" %>
-              <% end %>
-              <%= md_filter_chip(params[:exam] ? t("activerecord.attributes.tag/value.#{params[:exam]}") : "Prova",
-                                leading_icon: (params[:exam] ? "check" : nil), selected: params[:exam].present?) do %>
-                <%= md_menu menu_options: [
-                  { onchange: "this.form.submit();", value: "all", label: "Todas", checked: params[:exam] == "all" }
-                ] + @exam_tag_values.map { |v| 
-                  { value: v.value, label: t("activerecord.attributes.tag/value.#{v.value}").upcase,
-                    checked: params[:exam] == v.value,
-                    onchange: "this.form.submit();" }
-                }, form: form, attribute: :exam %>
-              <% end %>
-              <%= md_filter_chip(params[:year] ? t("activerecord.attributes.tag/value.#{params[:year]}") : "Ano de prova",
+              <%= md_menu menu_options: [
+                { onchange: "this.form.submit();", value: "all", label: "Todas", checked: params[:status] == "all" },
+                { onchange: "this.form.submit();", value: "not_submitted", label: "À fazer", checked: params[:status] == "not_submitted" },
+                { onchange: "this.form.submit();", value: "attempted", label: "Já respondi", checked: params[:status] == "attempted" },
+                { onchange: "this.form.submit();", value: "solved", label: "Acertei", checked: params[:status] == "solved" },
+                { onchange: "this.form.submit();", value: "unsolved", label: "Errei", checked: params[:status] == "unsolved" }
+              ], form: form, attribute: "status" %>
+            <% end %>
+
+            <%= md_filter_chip((params[:exam] == "all" ? "Todas as provas" : (params[:exam] ? t("activerecord.attributes.tag/value.#{params[:exam]}") : "Provas")),
+                                leading_icon: (params[:exam].present? ? "check" : nil), selected: params[:exam].present?) do %>
+              <%= md_menu menu_options: [
+                { onchange: "this.form.submit();", value: "all", label: "Todas as provas", checked: params[:exam] == "all" }
+              ] + @exam_tag_values.map { |v| 
+                { value: v.value, label: t("activerecord.attributes.tag/value.#{v.value}").upcase,
+                  checked: params[:exam] == v.value,
+                  onchange: "this.form.submit();" } 
+              }, form: form, attribute: :exam %>
+            <% end %>
+
+            <%= md_filter_chip((params[:year] == "all" ? "Todos os anos" : (params[:year] ? t("activerecord.attributes.tag/value.#{params[:year]}") : "Ano de prova")),
                                 leading_icon: (params[:year] ? "check" : nil), selected: params[:year].present?) do %>
-                <%= md_menu menu_options: [
-                  { onchange: "this.form.submit();", value: "all", label: "Todos", checked: params[:year] == "all" }
-                ] + @year_tag_values.map { |v| 
-                  { value: v.value, label: t("activerecord.attributes.tag/value.#{v.value}"),
-                    checked: params[:year] == v.value,
-                    onchange: "this.form.submit();" }
-                }, form: form, attribute: :year %>
-              <% end %>
-              <%= md_filter_chip(params[:subject] ? t("activerecord.attributes.tag/value.#{params[:subject]}") : "Disciplina",
+              <%= md_menu menu_options: [
+                { onchange: "this.form.submit();", value: "all", label: "Todos os anos", checked: params[:year] == "all" }
+              ] + @year_tag_values.map { |v| 
+                { value: v.value, label: t("activerecord.attributes.tag/value.#{v.value}"),
+                  checked: params[:year] == v.value,
+                  onchange: "this.form.submit();" }
+              }, form: form, attribute: :year %>
+            <% end %>
+
+            <%= md_filter_chip((params[:subject] == "all" ? "Todas as disciplinas" : (params[:subject] ? t("activerecord.attributes.tag/value.#{params[:subject]}") : "Disciplina")),
                                 leading_icon: (params[:subject] ? "check" : nil), selected: params[:subject].present?) do %>
-                <%= md_menu menu_options: [
-                  { onchange: "this.form.submit();", value: "all", label: "Todas", checked: params[:subject] == "all" }
-                ] + @subject_tag_values.map { |v| 
-                  { value: v.value, label: t("activerecord.attributes.tag/value.#{v.value}"),
-                    checked: params[:subject] == v.value,
-                    onchange: "this.form.submit();" }
-                }, form: form, attribute: :subject %>
-              <% end %>
-            </div>
-            <%= link_to "Remover filtros", questions_path, class: "text-sm font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant rounded-full px-4 py-1 block hover:bg-light-secondary-container/50 dark:hover:bg-dark-secondary-container/50 active:bg-light-on-secondary-container/10 dark:active:bg-dark-on-secondary-container/10" %>
+              <%= md_menu menu_options: [
+                { onchange: "this.form.submit();", value: "all", label: "Todas as disciplinas", checked: params[:subject] == "all" }
+              ] + @subject_tag_values.map { |v| 
+                { value: v.value, label: t("activerecord.attributes.tag/value.#{v.value}"),
+                  checked: params[:subject] == v.value,
+                  onchange: "this.form.submit();" }
+              }, form: form, attribute: :subject %>
+            <% end %>
+          </div>
         </div>
       <% end %>
     </div>
