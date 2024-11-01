@@ -7,12 +7,9 @@ export default class extends Controller {
     initial: String,
   };
 
-  connect() {
-    console.log("oi");
-    this.test();
-  }
+  connect() {}
 
-  test() {
-    console.log("Click");
+  submit() {
+    this.formTarget.submit();
   }
 }
