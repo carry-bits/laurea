@@ -75,7 +75,7 @@
                   <th class="p-4 text-center">
                     <%= t "user.questions.infos" %>
                   </th>
-                  <th data-action="click->sort#toggleOrder" class="p-4 flex items-center justify-center gap-1 cursor-pointer">
+                  <th data-action="click->sort#toggleSort" class="p-4 flex items-center justify-center gap-1 cursor-pointer">
                     <%= form.hidden_field :order, value: params[:order], name: "order", data: { sort_target: "order" } %>
                     <%= form.hidden_field :direction, value: params[:direction], name: "direction", data: { sort_target: "direction" } %>
                     <% if params[:order] != "acceptance_rate" %>

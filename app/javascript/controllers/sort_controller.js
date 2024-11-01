@@ -3,7 +3,7 @@ import { Controller } from "@hotwired/stimulus";
 export default class extends Controller {
   static targets = ["form", "order", "direction"];
 
-  toggleOrder() {
+  toggleSort() {
     const orderTarget = this.orderTarget;
     const directionTarget = this.directionTarget;
 
