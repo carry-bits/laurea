@@ -2,31 +2,13 @@ module Users
   class QuestionsController < ApplicationController
     before_action :set_question, only: %i[show]
 
-    # def index
-    #   @pagy, @questions = pagy(Question.joins(:rich_text_content).distinct
-    #                                    .select(:id, :title, :total_attempts, :correct_attempts)
-    #                                    .select_status(current_user.id)
-    #                                    .search_by(filter_params[:query])
-    #                                    .filter_by_year(filter_params[:year])
-    #                                    .filter_by_exam(filter_params[:exam])
-    #                                    .filter_by_subject(filter_params[:subject])
-    #                                    .filter_by_status(current_user.id, filter_params[:status])
-    #                                    .joins("INNER JOIN tags year_tags ON year_tags.taggable_id = questions.id AND year_tags.taggable_type = 'Question' AND year_tags.key = 'year'")
-    #                                    .joins("INNER JOIN tags exam_tags ON exam_tags.taggable_id = questions.id AND exam_tags.taggable_type = 'Question' AND exam_tags.key = 'exam'")
-    #                                    .order("year_tags.value DESC")
-    #                                    .order("exam_tags.value ASC")
-    #                                    .order(:title),
-    #                                    page: params[:page])
-
-    #   @exam_tag_values = Tag.where(key: "exam").select(:value).distinct
-    #   @year_tag_values = Tag.where(key: "year").select(:value).order(value: :desc).distinct
-    #   @subject_tag_values = Tag.where(key: "subject").select(:value).distinct
-    # end
-
     def index
       allowed_columns = %w[title total_attempts correct_attempts]
-      order = allowed_columns.include?(params[:order]) ? params[:order] : "title"
+      virtual_columns = %w[acceptance_rate]
+      order = allowed_columns.include?(params[:order]) || virtual_columns.include?(params[:order]) ? params[:order] : "title"
       direction = %w[asc desc].include?(params[:direction]) ? params[:direction] : "asc"
+
+      p "Orderrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr", order, direction
       @pagy, @questions = pagy(
         Question.joins(:rich_text_content).distinct
                 .select(:id, :title, :total_attempts, :correct_attempts)
@@ -40,14 +22,18 @@ module Users
                 .joins("INNER JOIN tags exam_tags ON exam_tags.taggable_id = questions.id AND exam_tags.taggable_type = 'Question' AND exam_tags.key = 'exam'")
                 .order("year_tags.value DESC")
                 .order("exam_tags.value ASC")
-                .order(Arel.sql("#{order} #{direction}")),
+                .order("title DESC"),
         page: params[:page]
       )
       # Ordenamos manualmente por acceptance_rate, caso seja solicitado
-      if params[:order] == "acceptance_rate"
-        @questions = @questions.sort_by(&:acceptance_rate)
-        @questions.reverse! if params[:direction] == "desc"
-      end
+      # if virtual_columns.include?(order)
+      #   @questions = @questions.sort_by(&order.to_sym)
+      #   @questions.reverse! if params[:direction] == "desc"
+      # else
+      #   @questions = @questions.order(Arel.sql("#{order} #{direction}"))
+      #   p "euuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu", "#{order} #{direction}"
+      # end
+
 
       @exam_tag_values = Tag.where(key: "exam").select(:value).distinct
       @year_tag_values = Tag.where(key: "year").select(:value).order(value: :desc).distinct
