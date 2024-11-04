@@ -26,8 +26,6 @@ class Question < ApplicationRecord
       not_submitted_by(user_id)
     when "unsolved"
       unsolved_by(user_id)
-    when "all"
-      all
     end
   }
   scope :attempted_by, ->(user_id) { joins(submissions: :choices).where(submissions: { user_id: user_id }).distinct }
