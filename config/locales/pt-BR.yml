@@ -285,11 +285,10 @@ pt-BR:
         other: Soluções
   user:
     questions:
-      favorites: Favoritas
-      questions: Questões
-      tags: Categorias
-      acceptance: Taxa de acerto
-      infos: Categoria
+      favorite_questions_tab: Favoritas
+      question_header: Questão
+      categories_header: Categorias
+      acceptance_rate_header: Taxa de acerto
       filters:
         statuses:
           all: Todas

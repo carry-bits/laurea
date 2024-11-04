@@ -1,5 +1,5 @@
 <%= render "material_design/tabs/secondary",
-    locals: { tabs: [{ label: t("user.questions.favorites"), path: profile_path }] } %>
+    locals: { tabs: [{ label: t("user.questions.favorite_questions_tab"), path: profile_path }] } %>
 
 <% if @favorited_questions.any? %>
   <%= render partial: "users/favorites/favorite_questions" %>
