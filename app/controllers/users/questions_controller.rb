@@ -3,25 +3,39 @@ module Users
     before_action :set_question, only: %i[show]
 
     def index
-      @pagy, @questions = pagy(Question.joins(:rich_text_content).distinct
-                                       .select(:id, :title, :total_attempts, :correct_attempts)
-                                       .select_status(current_user.id)
-                                       .search_by(filter_params[:query])
-                                       .filter_by_year(filter_params[:year])
-                                       .filter_by_exam(filter_params[:exam])
-                                       .filter_by_subject(filter_params[:subject])
-                                       .filter_by_status(current_user.id, filter_params[:status])
-                                       .joins("INNER JOIN tags year_tags ON year_tags.taggable_id = questions.id AND year_tags.taggable_type = 'Question' AND year_tags.key = 'year'")
-                                       .joins("INNER JOIN tags exam_tags ON exam_tags.taggable_id = questions.id AND exam_tags.taggable_type = 'Question' AND exam_tags.key = 'exam'")
-                                       .order("year_tags.value DESC")
-                                       .order("exam_tags.value ASC")
-                                       .order(:title),
-                                       page: params[:page])
+      sortable_columns = %w[question_id title total_attempts correct_attempts]
+      sortable_virtual_columns = %w[acceptance_rate]
+
+      sort_order = sortable_columns.include?(params[:order]) || sortable_virtual_columns.include?(params[:order]) ? params[:order] : "question_id"
+      sort_direction = %w[asc desc].include?(params[:direction]) ? params[:direction] : "desc"
+
+      @pagy, @questions = pagy(
+        Question.joins(:rich_text_content).distinct
+                .select("questions.id AS question_id, questions.title, questions.total_attempts, questions.correct_attempts")
+                .select_status(current_user.id)
+                .search_by(filter_params[:query])
+                .filter_by_year(filter_params[:year])
+                .filter_by_exam(filter_params[:exam])
+                .filter_by_subject(filter_params[:subject])
+                .filter_by_status(current_user.id, filter_params[:status])
+                .joins("INNER JOIN tags year_tags ON year_tags.taggable_id = questions.id AND year_tags.taggable_type = 'Question' AND year_tags.key = 'year'")
+                .joins("INNER JOIN tags exam_tags ON exam_tags.taggable_id = questions.id AND exam_tags.taggable_type = 'Question' AND exam_tags.key = 'exam'"),
+        page: params[:page]
+      )
+
+      if sortable_virtual_columns.include?(sort_order)
+        @questions = @questions.sort_by(&sort_order.to_sym)
+        @questions.reverse! if sort_direction == "desc"
+      else
+        @questions = @questions.order(Arel.sql("#{sort_order} #{sort_direction}"))
+      end
 
       @exam_tag_values = Tag.where(key: "exam").select(:value).distinct
       @year_tag_values = Tag.where(key: "year").select(:value).order(value: :desc).distinct
       @subject_tag_values = Tag.where(key: "subject").select(:value).distinct
     end
+
+
 
     def show
       if params[:submission_id]
@@ -175,7 +189,7 @@ module Users
     end
 
     def filter_params
-      params.permit(:query, :year, :exam, :subject, :status)
+      params.permit(:query, :year, :exam, :subject, :status, :order, :direction)
     end
   end
 end
