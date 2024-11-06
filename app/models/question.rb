@@ -63,7 +63,10 @@ class Question < ApplicationRecord
     self.total_attempts = submissions.where(id: submissions.select("MIN(id)").group(:user_id)).count
 
     self.correct_attempts = submissions.joins(:choices).where(choices: { score: 1 }, id: submissions.select("MIN(id)").group(:user_id)).count
-
     save!
+  end
+
+  def incorrect_attempts
+    self.total_attempts - self.correct_attempts
   end
 end
