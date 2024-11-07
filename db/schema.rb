@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2024_09_27_135615) do
+ActiveRecord::Schema[7.1].define(version: 2024_11_07_140105) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -73,6 +73,19 @@ ActiveRecord::Schema[7.1].define(version: 2024_09_27_135615) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["state_id"], name: "index_cities_on_state_id"
+  end
+
+  create_table "experience_gains", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "submission_id", null: false
+    t.string "type"
+    t.integer "value"
+    t.boolean "first_time"
+    t.integer "duration"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["submission_id"], name: "index_experience_gains_on_submission_id"
+    t.index ["user_id"], name: "index_experience_gains_on_user_id"
   end
 
   create_table "favorites", force: :cascade do |t|
@@ -284,6 +297,8 @@ ActiveRecord::Schema[7.1].define(version: 2024_09_27_135615) do
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "choices", "questions"
   add_foreign_key "cities", "states"
+  add_foreign_key "experience_gains", "submissions"
+  add_foreign_key "experience_gains", "users"
   add_foreign_key "favorites", "users"
   add_foreign_key "solid_queue_blocked_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_claimed_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
