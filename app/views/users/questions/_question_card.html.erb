@@ -58,6 +58,7 @@
         <p class="text-lg break-words"><%= question.content %></p>
       </div>
       <%= form_with(model: @submission, url: question_submissions_path(question, return_url: params[:return_url]), method: :post, class: "grid gap-4", data: { controller: "choices", turbo_frame: "_top" }) do |form| %>
+        <%= form.hidden_field "submission[started_at]", value: started_at %>
         <% question.choices.each do |choice| %>
           <div class="group">
             <%= form.label "choice_#{choice.id}", class: "flex p-2.5 rounded-lg cursor-pointer group-has-[:checked]:dark:bg-dark-secondary-container/60 group-has-[:checked]:bg-light-secondary-container hover:dark:bg-dark-on-surface/5 hover:bg-light-on-surface/5" do %>

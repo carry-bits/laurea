@@ -44,6 +44,7 @@ module Users
 
 
     def show
+      @accessed_at = Time.current
       if params[:submission_id]
         @submission = @question.submissions.find(params[:submission_id])
         @selected_choice_identifier = Choice.find(@submission.choice_ids.first).identifier
