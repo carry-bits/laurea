@@ -296,13 +296,19 @@ pt-BR:
           attempted: Já respondi
           solved: Acertei
           unsolved: Errei
+      show:
+        incorrect_attempts_label:
+          one: "%{count} pessoa errou essa questão"
+          other: "%{count} pessoas erraram essa questão"
+        correct_attempts_label:
+          one: "%{count} pessoa acertou essa questão"
+          other: "%{count} pessoas acertaram essa questão"
     rankings:
       show:
         questions:
           one: questão
           other: questões
         user: Usuário
-        score: Acertos
         position: Posição
         experience: Experiência
       position:

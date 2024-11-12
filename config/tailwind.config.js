@@ -39,7 +39,8 @@ module.exports = {
         "light-warning": "rgb(var(--md-sys-light-warning))",
         "light-on-warning": "rgb(var(--md-sys-light-on-warning))",
         "light-warning-container": "rgb(var(--md-sys-light-on-warning))",
-        "light-on-warning-container": "rgb(var(--md-sys-light-on-warning-container))",
+        "light-on-warning-container":
+          "rgb(var(--md-sys-light-on-warning-container))",
         "light-background": "rgb(var(--md-sys-light-background))",
         "light-on-background": "rgb(var(--md-sys-light-on-background))",
         "light-surface": "rgb(var(--md-sys-light-surface))",
@@ -84,6 +85,11 @@ module.exports = {
           "rgb(var(--md-sys-light-surface-container-high))",
         "light-surface-container-highest":
           "rgb(var(--md-sys-light-surface-container-highest))",
+        "light-success": "rgb(var(--md-sys-light-success))",
+        "light-on-success": "rgb(var(--md-sys-light-on-success))",
+        "light-success-container": "rgb(var(--md-sys-light-success-container))",
+        "light-on-success-container":
+          "rgb(var(--md-sys-light-on-success-container))",
         "dark-primary": "rgb(var(--md-sys-dark-primary))",
         "dark-surface-tint": "rgb(var(--md-sys-dark-surface-tint))",
         "dark-on-primary": "rgb(var(--md-sys-dark-on-primary))",
@@ -108,7 +114,8 @@ module.exports = {
         "dark-warning": "rgb(var(--md-sys-dark-warning))",
         "dark-on-warning": "rgb(var(--md-sys-dark-on-warning))",
         "dark-warning-container": "rgb(var(--md-sys-dark-on-warning))",
-        "dark-on-warning-container": "rgb(var(--md-sys-dark-on-warning-container))",
+        "dark-on-warning-container":
+          "rgb(var(--md-sys-dark-on-warning-container))",
         "dark-background": "rgb(var(--md-sys-dark-background))",
         "dark-on-background": "rgb(var(--md-sys-dark-on-background))",
         "dark-surface": "rgb(var(--md-sys-dark-surface))",
@@ -152,6 +159,11 @@ module.exports = {
         "light-ranking-yellow": "rgb(var(--md-sys-light-ranking-yellow))",
         "light-ranking-gray": "rgb(var(--md-sys-light-ranking-gray))",
         "light-ranking-orange": "rgb(var(--md-sys-light-ranking-orange))",
+        "dark-success": "rgb(var(--md-sys-dark-success))",
+        "dark-on-success": "rgb(var(--md-sys-dark-on-success))",
+        "dark-success-container": "rgb(var(--md-sys-dark-success-container))",
+        "dark-on-success-container":
+          "rgb(var(--md-sys-dark-on-success-container))",
       },
     },
   },

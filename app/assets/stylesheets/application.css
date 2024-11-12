@@ -63,6 +63,10 @@
   --md-sys-light-surface-container: 238 239 227;
   --md-sys-light-surface-container-high: 232 233 222;
   --md-sys-light-surface-container-highest: 226 227 216;
+  --md-sys-light-success: 60 105 57;
+  --md-sys-light-on-success: 255 255 255;
+  --md-sys-light-success-container: 188 240 180;
+  --md-sys-light-on-success-container: 0 34 4;
 
   /* Dark scheme */
   --md-sys-dark-primary: 180 208 136;
@@ -121,6 +125,10 @@
   --md-sys-light-ranking-yellow: 255 221 40;
   --md-sys-light-ranking-gray: 199 212 216;     
   --md-sys-light-ranking-orange: 247 186 130;
+  --md-sys-dark-success: 161 211 154;
+  --md-sys-dark-on-success: 10 57 15;
+  --md-sys-dark-success-container: 36 80 36;
+  --md-sys-dark-on-success-container: 188 240 180;
 }
 
 body {
