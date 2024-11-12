@@ -149,6 +149,9 @@ module.exports = {
           "rgb(var(--md-sys-dark-surface-container-high))",
         "dark-surface-container-highest":
           "rgb(var(--md-sys-dark-surface-container-highest))",
+        "light-ranking-yellow": "rgb(var(--md-sys-light-ranking-yellow))",
+        "light-ranking-gray": "rgb(var(--md-sys-light-ranking-gray))",
+        "light-ranking-orange": "rgb(var(--md-sys-light-ranking-orange))",
       },
     },
   },

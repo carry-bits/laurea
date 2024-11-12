@@ -118,6 +118,9 @@
   --md-sys-dark-surface-container: 30 32 25;
   --md-sys-dark-surface-container-high: 41 43 35;
   --md-sys-dark-surface-container-highest: 51 54 46;
+  --md-sys-light-ranking-yellow: 255 221 40;
+  --md-sys-light-ranking-gray: 199 212 216;     
+  --md-sys-light-ranking-orange: 247 186 130;
 }
 
 body {
