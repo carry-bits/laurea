@@ -23,6 +23,6 @@ class Submission < ApplicationRecord
   end
 
   def calculate_experience_points
-    EvaluateSubmissionJob.perform_later(self.id)
+    QuestionExperienceGain.create_when_submitted(self) if self.correct?
   end
 end
