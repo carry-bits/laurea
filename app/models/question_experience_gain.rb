@@ -31,7 +31,7 @@ class QuestionExperienceGain < ExperienceGain
       elsif submission_duration > bonus_duration && submission_duration <= penalty_free_duration
         base_experience
       else
-        penalty_duration = duration - penalty_free_duration
+        penalty_duration = submission_duration - penalty_free_duration
         penalty_interval = 30
         discounted_experience = 1
 

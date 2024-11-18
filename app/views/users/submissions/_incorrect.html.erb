@@ -1,4 +1,4 @@
-<div class="w-screen h-fit md:h-screen overflow-hidden background">
+<div class="w-screen h-fit md:h-screen overflow-hidden background" data-controller="scroll-to-result">
   <div class="md:overflow-y-auto overflow-hidden h-full w-full">
     <div class="md:flex gap-6">
       <div class="h-fit md:min-h-screen md:w-2/3 p-6 md:pr-0">
@@ -60,7 +60,7 @@
           <% end %>
         </div>
       </div>
-      <div class="sticky top-0 h-fit hidden md:flex md:flex-col md:gap-5 md:w-1/3 p-6 md:pl-0">
+      <div class="sticky top-0 h-full overflow-y-auto overflow-x-hidden hidden md:flex md:flex-col md:gap-5 md:w-1/3 p-6 md:pl-0">
         <%= render "users/info/user_info" %>
         <div class="space-y-2 text-sm">
           <div class="flex flex-row items-center gap-2 p-4 rounded-xl bg-light-success/10 dark:bg-dark-success/10 text-light-success dark:text-dark-success">
@@ -75,16 +75,16 @@
         <%= turbo_frame_tag dom_id(current_user, :questions_summary), class: "rounded-xl h-screen aria-[busy=true]:dark:bg-stone-600 aria-[busy=true]:bg-stone-200 aria-[busy=true]:animate-pulse", src: summary_questions_path %>
       </div>
     </div>
-    <div class="flex items-center justify-between w-full text-light-on-error-container bg-light-error-container dark:text-dark-on-error-container dark:bg-dark-error-container rounded-t-xl py-14 px-4">
-      <div class="flex items-center gap-6">
-        <div data-controller="lottie" data-lottie-path-value="/animations/incorrect_v2.json" class="-ml-2 size-[85px]"></div>
+    <div class="flex flex-col md:flex-row items-center justify-between w-full text-light-on-error-container bg-light-error-container dark:text-dark-on-error-container dark:bg-dark-error-container rounded-t-xl py-14 px-4 z-100" data-scroll-to-result-target="result">
+      <div class="flex items-center gap-2 md:gap-6">
+        <div data-controller="lottie" data-lottie-path-value="/animations/incorrect_v2.json" class="md:-ml-2 md:size-[85px] size-8"></div>
         <div>
-          <p class="text-xl font-bold">Que pena, você errou! 😔</p>
+          <p class="md:text-xl font-bold">Que pena, você errou! 😔</p>
           <p class="text-xs font-medium">Você não ganhou xp desta vez</p>
         </div>
       </div>
-      <div data-submission-target="buttons" class="flex gap-2.5 mt-4">
-        <%= link_to question_path(@question, return_url: params[:return_url]), class: "button--container button__filled--error" do %>
+      <div class="grid items-center md:flex gap-2.5 mt-4">
+        <%= link_to question_path(@question, return_url: params[:return_url]), class: "button--container button__filled--error", style: "width: 100%" do %>
           <div class="layer-state layer-state__filled">
             <p class="button--content">
               <%= render "material_design/icons/icon", locals: { icon:"replay", size: 18 } %>
@@ -92,7 +92,7 @@
             </p>
           </div>
         <% end %>
-        <%= link_to "{question_path(question.id + 1, return_url: params[:return_url])#result}", class: "border-light-on-error-container button--container button__outlined--error",  target: "_top" do %>
+        <%= link_to question_path(question.id + 1, return_url: params[:return_url]), class: "border-light-on-error-container button--container button__outlined--error",  target: "_top" do %>
           <div class="layer-state layer-state__filled">
             <p class="button--content">
               <%= render "material_design/icons/icon", locals: { icon: "arrow_forward", size: 18 } %>

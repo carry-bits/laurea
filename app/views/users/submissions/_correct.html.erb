@@ -1,4 +1,4 @@
-<div class="w-screen h-fit md:h-screen overflow-hidden background">
+<div class="w-screen h-fit md:h-screen overflow-hidden background" data-controller="scroll-to-result">
   <div class="md:overflow-y-auto overflow-hidden gap-6 h-full w-full">
     <div class="md:flex gap-6">
       <div class="h-fit md:min-h-screen md:w-2/3 p-6 md:pr-0">
@@ -75,10 +75,10 @@
         <%= turbo_frame_tag dom_id(current_user, :questions_summary), class: "rounded-xl h-screen aria-[busy=true]:dark:bg-stone-600 aria-[busy=true]:bg-stone-200 aria-[busy=true]:animate-pulse", src: summary_questions_path %>
       </div>
     </div>
-    <div class="flex items-center justify-between w-full text-light-primary bg-light-success-container dark:text-dark-primary dark:bg-dark-success-container rounded-t-xl py-14 px-4">
-      <div class="flex gap-6 items-center">
-        <div data-controller="lottie" data-lottie-path-value="/animations/correct_v2.json" class="-ml-4 size-24"></div>
-        <p class="text-xl font-bold">Você acertou! 🎉</p>
+    <div class="flex flex-col md:flex-row items-center justify-between w-full text-light-primary bg-light-success-container dark:text-dark-primary dark:bg-dark-success-container rounded-t-xl py-14 px-4 gap-4" data-scroll-to-result-target="result">
+      <div class="flex gap-2 md:gap-6 items-center">
+        <div data-controller="lottie" data-lottie-path-value="/animations/correct_v2.json" class="md:-ml-4 md:size-24 size-10"></div>
+        <p class="md:text-xl font-bold">Você acertou! 🎉</p>
       </div>
       <div class="flex gap-6">
         <div class="bg-light-surface-container-low w-32 p-2.5 flex flex-col items-center text-sm font-medium text-light-on-success-container gap-1 rounded-xl">
@@ -86,7 +86,7 @@
           <% question_experience = QuestionExperienceGain.find_by(submission_id: params[:submission_id])%>
           <p class="font-bold">+ <%= [question_experience.value, 25].min %>xp</p>
         </div>
-        <% if question_experience.duration <= 300 && question_experience.first_time %>
+        <% if question_experience.duration <= 180 && question_experience.first_time %>
           <div class="bg-light-surface-container-low w-32 p-2.5 flex flex-col items-center text-sm font-medium text-light-on-success-container gap-1 rounded-xl">
             <p><span class="text-lg">🕐</span> Tempo</p>
             <div class="flex items-center gap-2">
@@ -96,7 +96,7 @@
           </div>
         <% end %>
       </div>
-      <%= link_to "{question_path(question.id + 1, return_url: params[:return_url])#result}", class: "button--container button__filled--primary",  target: "_top" do %>
+      <%= link_to question_path(question.id + 1, return_url: params[:return_url]), class: "button--container button__filled--primary",  target: "_top" do %>
         <div class="layer-state layer-state__filled">
           <p class="button--content">
             <%= render "material_design/icons/icon", locals: { icon: "arrow_forward", size: 18 } %>

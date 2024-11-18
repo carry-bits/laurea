@@ -9,7 +9,6 @@
           <div class="flex flex-col justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant flex-grow">
             <p class="text-lg font-semibold"><%= @user.full_name %></p>
             <p class="text-sm w-full truncate"><%= @user.email %></p>
-            <p class="text-sm w-full truncate font-semibold"><%= @user.total_experience %> XP</p>
           </div>
         </div>
         <%= md_button_to "Gerenciar assinatura", billing_portals_path, method: :get, data: { turbo: false }, style: "width: 100%", variant: "text" %>
