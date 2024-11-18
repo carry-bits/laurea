@@ -7,7 +7,7 @@ class QuestionExperienceGain < ExperienceGain
                      .any?(&:correct?)
 
     experience_value = calculate_experience(submission, first_time)
-    duration = (submission.created_at - submission.started_at).to_i
+    duration = submission.duration
 
     create!(
       user: user,
@@ -24,7 +24,7 @@ class QuestionExperienceGain < ExperienceGain
       bonus_duration = 180
       bonus_points = 5
       penalty_free_duration = 300
-      submission_duration = (submission.created_at - submission.started_at).to_i
+      submission_duration = submission.duration
 
       if submission_duration <= bonus_duration
         base_experience + bonus_points

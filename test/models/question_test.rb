@@ -15,8 +15,8 @@ class QuestionTest < ActiveSupport::TestCase
   test "acceptance rate for question with all correct submissions is 100" do
     @correct_choice = create(:correct_choice, question: @question)
 
-    create(:submission, user: @user1, question: @question, choices: [ @correct_choice ])
-    create(:submission, user: @user2, question: @question, choices: [ @correct_choice ])
+    create(:submission, user: @user1, question: @question, choices: [ @correct_choice ], started_at: Time.current)
+    create(:submission, user: @user2, question: @question, choices: [ @correct_choice ], started_at: Time.current)
 
     assert_equal 100, @question.acceptance_rate
   end
@@ -24,8 +24,8 @@ class QuestionTest < ActiveSupport::TestCase
   test "acceptance rate for question with all incorrect submission is zero" do
     @incorrect_choice = create(:choice, question: @question, score: 0)
 
-    create(:submission, user: @user1, question: @question, choices: [ @incorrect_choice ])
-    create(:submission, user: @user2, question: @question, choices: [ @incorrect_choice ])
+    create(:submission, user: @user1, question: @question, choices: [ @incorrect_choice ], started_at: Time.current)
+    create(:submission, user: @user2, question: @question, choices: [ @incorrect_choice ], started_at: Time.current)
 
     assert_equal 0, @question.acceptance_rate
   end
@@ -38,12 +38,12 @@ class QuestionTest < ActiveSupport::TestCase
     @correct_choice = create(:correct_choice, question: @question)
     @incorrect_choice = create(:choice, question: @question, score: 0)
 
-    create(:submission, user: @user1, question: @question, choices: [ @correct_choice ])
-    create(:submission, user: @user2, question: @question, choices: [ @incorrect_choice ])
-    create(:submission, user: @user3, question: @question, choices: [ @incorrect_choice ])
-    create(:submission, user: @user4, question: @question, choices: [ @correct_choice ])
-    create(:submission, user: @user5, question: @question, choices: [ @incorrect_choice ])
-    create(:submission, user: @user6, question: @question, choices: [ @incorrect_choice ])
+    create(:submission, user: @user1, question: @question, choices: [ @correct_choice ], started_at: Time.current)
+    create(:submission, user: @user2, question: @question, choices: [ @incorrect_choice ], started_at: Time.current)
+    create(:submission, user: @user3, question: @question, choices: [ @incorrect_choice ], started_at: Time.current)
+    create(:submission, user: @user4, question: @question, choices: [ @correct_choice ], started_at: Time.current)
+    create(:submission, user: @user5, question: @question, choices: [ @incorrect_choice ], started_at: Time.current)
+    create(:submission, user: @user6, question: @question, choices: [ @incorrect_choice ], started_at: Time.current)
 
     assert_equal 33.3, @question.acceptance_rate.round(1)
   end
@@ -52,8 +52,8 @@ class QuestionTest < ActiveSupport::TestCase
     @correct_choice = create(:correct_choice, question: @question)
     @incorrect_choice = create(:choice, question: @question, score: 0)
 
-    create(:submission, user: @user1, question: @question, choices: [ @incorrect_choice ])
-    create(:submission, user: @user1, question: @question, choices: [ @correct_choice ])
+    create(:submission, user: @user1, question: @question, choices: [ @incorrect_choice ], started_at: Time.current)
+    create(:submission, user: @user1, question: @question, choices: [ @correct_choice ], started_at: Time.current)
 
     assert_equal 0.0, @question.acceptance_rate
   end
@@ -66,8 +66,8 @@ class QuestionTest < ActiveSupport::TestCase
   test "after create updates question attempts" do
     @correct_choice = create(:correct_choice, question: @question)
     @incorrect_choice = create(:choice, question: @question)
-    create(:submission, user: @user1, question: @question, choices: [ @incorrect_choice, @correct_choice ])
-    create(:submission, user: @user2, question: @question, choices: [ @incorrect_choice ])
+    create(:submission, user: @user1, question: @question, choices: [ @incorrect_choice, @correct_choice ], started_at: Time.current)
+    create(:submission, user: @user2, question: @question, choices: [ @incorrect_choice ], started_at: Time.current)
 
     @question.update_attempts
 
@@ -78,8 +78,8 @@ class QuestionTest < ActiveSupport::TestCase
   test "multiple submissions from the same user only count once" do
     @correct_choice = create(:correct_choice, question: @question)
     @incorrect_choice = create(:choice, question: @question)
-    create(:submission, user: @user1, question: @question, choices: [ @correct_choice ])
-    create(:submission, user: @user1, question: @question, choices: [ @incorrect_choice ])
+    create(:submission, user: @user1, question: @question, choices: [ @correct_choice ], started_at: Time.current)
+    create(:submission, user: @user1, question: @question, choices: [ @incorrect_choice ], started_at: Time.current)
 
     @question.update_attempts
 
@@ -93,7 +93,7 @@ class QuestionTest < ActiveSupport::TestCase
     @question.stub(:update_attempts, -> { raise ActiveRecord::RecordInvalid.new(@question) }) do
       assert_no_difference "Submission.count" do
         assert_raises(ActiveRecord::RecordInvalid) do
-          Submission.create!(user: @user1, question: @question, choices: [@correct_choice])
+          Submission.create!(user: @user1, question: @question, choices: [ @correct_choice ], started_at: Time.current)
         end
       end
     end
