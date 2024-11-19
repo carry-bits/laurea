@@ -16,7 +16,7 @@
         <% end %>
       </div>
     </div>
-    <div class="flex-1 p-4 rounded-b-lg overflow-y-auto">
+    <div class="flex-1 p-4 rounded-b-lg">
       <div class="button--icon flex justify-end space-x-2 py-4">
         <%= turbo_frame_tag dom_id(question, :favorite_button) do %>
           <% if current_user.favorites.exists?(favoritable: question) %>
@@ -49,7 +49,7 @@
           </div>
         </div>
       </div>
-      <div class="flex space-x-2 mb-4">
+      <div class="flex space-x-0 md:space-x-2 gap-2 md:gap-0 md mb-4 flex-wrap md:flex-none">
         <% question.tags.each do |tag| %>
           <%= render "material_design/chip", locals: { label: t("activerecord.attributes.tag/value.#{tag.value}") } %>
         <% end %>
