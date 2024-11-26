@@ -11,7 +11,7 @@
       <div class="border border-light-outline dark:border-dark-outline rounded-lg">
         <table class="w-full">
           <tr class="bg-light-primary-fixed-dim dark:bg-dark-inverse-primary text-light-on-secondary-fixed-variant dark:text-dark-on-surface-variant">
-            <th class="p-4 w-1/4 rounded-l-lg">
+            <th class="p-4 md:p-0 w-1/4 rounded-l-lg">
               <%= t "user.rankings.show.position" %>
             </th>
             <th class="p-4 w-3/4 rounded-r-lg">
@@ -25,19 +25,9 @@
           <div class="p-1.5 min-w-full inline-block align-middle">
             <div class="border rounded-lg shadow overflow-hidden border-light-outline-variant dark:border-dark-outline">
               <table class="w-full">
-                <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline">
+                <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline text-light-on-surface-variant dark:text-dark-on-surface-variant">
                   <% @ranking.each_with_index do |line, index| %>
-                    <% background_color = case index
-                      when 0 %>
-                      <% "bg-light-ranking-yellow/20" %>
-                    <% when 1 %>
-                      <% "bg-light-ranking-gray/20" %>
-                    <% when 2 %>
-                      <% "bg-light-ranking-orange/20"%>
-                    <%else%>
-                      <%"bg-light-surface dark:bg-dark-surface"%>
-                    <% end %>
-                    <tr class="<%= line["user_id"] == current_user.id ? "bg-light-primary-container dark:bg-dark-primary-container" : "#{background_color} text-light-on-surface-variant dark:text-dark-on-surface-variant" %> justify-items-center text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    <tr class="<%= class_names("justify-items-center": line["user_id"] == current_user.id, "ranking-first-place": index == 0, "ranking-second-place": index == 1, "ranking-third-place": index == 2) %>" >
                       <td class="w-1/4">
                         <p class="p-4 grid justify-center font-bold">
                           <%= line["rank"] %>º
