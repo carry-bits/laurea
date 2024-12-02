@@ -3,6 +3,9 @@ class QuestionExperienceGain < ExperienceGain
   BONUS_POINTS = 5
   BONUS_DURATION = 180
   PENALTY_FREE_DURATION = 300
+  PENALTY_INTERVAL = 30
+  DISCOUNTED_EXPERIENCE = 1
+  REPEAT_ATTEMPT_EXPERIENCE = 5
 
   def self.create_when_submitted(submission)
     user = submission.user
@@ -12,7 +15,6 @@ class QuestionExperienceGain < ExperienceGain
                      .any?(&:correct?)
 
     experience_value = calculate_experience(submission, first_time)
-    duration = submission.duration
 
     create!(
       user: user,
@@ -24,25 +26,18 @@ class QuestionExperienceGain < ExperienceGain
 
   def self.calculate_experience(submission, first_time)
     if first_time
-      submission_duration = submission.duration
-
-      if submission_duration <= BONUS_DURATION
+      if submission.duration <= BONUS_DURATION
         BASE_EXPERIENCE + BONUS_POINTS
-      elsif submission_duration > BONUS_DURATION && submission_duration <= PENALTY_FREE_DURATION
+      elsif submission.duration > BONUS_DURATION && submission.duration <= PENALTY_FREE_DURATION
         BASE_EXPERIENCE
       else
-        penalty_duration = submission_duration - PENALTY_FREE_DURATION
-        penalty_interval = 30
-        discounted_experience = 1
-
-        penalty = (penalty_duration / penalty_interval) * discounted_experience
+        penalty_duration = submission.duration - PENALTY_FREE_DURATION
+        penalty = (penalty_duration / PENALTY_INTERVAL) * DISCOUNTED_EXPERIENCE
 
         [ BASE_EXPERIENCE - penalty, 15 ].max
       end
     else
-      repeat_attempt_experience = 5
-
-      repeat_attempt_experience
+      REPEAT_ATTEMPT_EXPERIENCE
     end
   end
 end
