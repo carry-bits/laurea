@@ -77,7 +77,7 @@
     </div>
     <div class="flex flex-col md:flex-row items-center justify-between w-full text-light-primary bg-light-success-container dark:text-dark-primary dark:bg-dark-success-container rounded-t-xl py-14 px-4 gap-4" data-scroll-to-result-target="result">
       <div class="flex gap-2 md:gap-6 items-center">
-        <div data-controller="lottie" data-lottie-path-value="/animations/correct_v2.json" class="md:-ml-4 md:size-24 size-10"></div>
+        <div data-controller="lottie" data-lottie-path-value="/animations/correct.json" class="md:-ml-4 md:size-24 size-10"></div>
         <p class="md:text-xl font-bold">Você acertou! 🎉</p>
       </div>
       <div class="flex gap-6">
@@ -86,11 +86,11 @@
           <% question_experience = QuestionExperienceGain.find_by(submission_id: params[:submission_id])%>
           <p class="font-bold">+ <%= [question_experience.value, 25].min %>xp</p>
         </div>
-        <% if question_experience.duration <= 180 && question_experience.first_time %>
+        <% if submission.duration <= 180 && question_experience.first_time %>
           <div class="bg-light-surface-container-low w-32 p-2.5 flex flex-col items-center text-sm font-medium text-light-on-success-container gap-1 rounded-xl">
             <p><span class="text-lg">🕐</span> Tempo</p>
             <div class="flex items-center gap-2">
-              <p class="text-xs font-medium"> <%= Time.at(question_experience.duration).strftime("%M:%S") %></p>
+              <p class="text-xs font-medium"> <%= Time.at(submission.duration).strftime("%M:%S") %></p>
               <p class="font-bold">+ 5xp</p>
             </div>
           </div>

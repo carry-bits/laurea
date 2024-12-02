@@ -1,15 +1,18 @@
 class Submission < ApplicationRecord
+  attr_accessor :started_at
   validates :choices, presence: true
 
   belongs_to :question
   belongs_to :user
 
   has_and_belongs_to_many :choices
+  before_validation :calculate_duration
   after_create :update_questions_attempts
   after_create :calculate_experience_points
 
-  def duration
-    (created_at - started_at).to_i
+  def calculate_duration
+    parsed_started_at = Time.parse(started_at)
+    self.duration = (Time.current - parsed_started_at).to_i
   end
 
   def correct?

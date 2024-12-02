@@ -6,7 +6,6 @@ class CreateExperienceGains < ActiveRecord::Migration[7.1]
       t.string :type
       t.integer :value
       t.boolean :first_time
-      t.integer :duration
 
       t.timestamps
     end

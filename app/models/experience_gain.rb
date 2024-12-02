@@ -3,7 +3,7 @@ class ExperienceGain < ApplicationRecord
   belongs_to :submission, optional: true
   after_create :update_user_total_experience
 
-  validates :value, :duration, presence: true
+  validates :value, presence: true
 
   private
 

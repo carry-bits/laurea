@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2024_11_07_192752) do
+ActiveRecord::Schema[7.1].define(version: 2024_12_02_135800) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -81,7 +81,6 @@ ActiveRecord::Schema[7.1].define(version: 2024_11_07_192752) do
     t.string "type"
     t.integer "value"
     t.boolean "first_time"
-    t.integer "duration"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["submission_id"], name: "index_experience_gains_on_submission_id"
@@ -232,7 +231,7 @@ ActiveRecord::Schema[7.1].define(version: 2024_11_07_192752) do
     t.integer "user_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.datetime "started_at"
+    t.integer "duration"
     t.index ["question_id"], name: "index_submissions_on_question_id"
     t.index ["user_id"], name: "index_submissions_on_user_id"
   end
