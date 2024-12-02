@@ -1,11 +1,19 @@
 class Submission < ApplicationRecord
+  attr_accessor :started_at
   validates :choices, presence: true
 
   belongs_to :question
   belongs_to :user
 
   has_and_belongs_to_many :choices
+  before_validation :calculate_duration
   after_create :update_questions_attempts
+  after_create :calculate_experience_points
+
+  def calculate_duration
+    parsed_started_at = Time.parse(started_at)
+    self.duration = (Time.current - parsed_started_at).to_i
+  end
 
   def correct?
     choices.where(score: 1).any?
@@ -15,5 +23,9 @@ class Submission < ApplicationRecord
     Question.transaction do
       question.update_attempts
     end
+  end
+
+  def calculate_experience_points
+    QuestionExperienceGain.create_when_submitted(self) if self.correct?
   end
 end

@@ -12,11 +12,10 @@
           </div>
         </div>
         <%= md_button_to "Gerenciar assinatura", billing_portals_path, method: :get, data: { turbo: false }, style: "width: 100%", variant: "text" %>
-      <%= md_button_to "Editar Perfil", edit_user_registration_path, method: :get, style: "width: 100%" %>
+        <%= md_button_to "Editar Perfil", edit_user_registration_path, method: :get, style: "width: 100%" %>
       </div>
     </div>
   <% end %>
-
   <div class="flex sm:space-x-4">
     <div class="hidden gap-6 mb-6 md:flex">
       <%= render "streak" %>
