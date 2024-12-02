@@ -110,4 +110,16 @@
   .votes.active {
     @apply text-light-primary dark:text-dark-primary font-semibold;
   }
+
+  .ranking-first-place {
+    @apply bg-light-ranking-gold/20 dark:bg-dark-ranking-gold;
+  }
+
+  .ranking-second-place {
+    @apply bg-light-ranking-silver/20 dark:bg-dark-ranking-silver;
+  }
+
+  .ranking-third-place {
+    @apply bg-light-ranking-bronze/20 dark:bg-dark-ranking-bronze;
+  }
 }

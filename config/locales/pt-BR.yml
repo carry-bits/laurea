@@ -309,8 +309,11 @@ pt-BR:
           one: questão
           other: questões
         user: Usuário
-        score: Acertos
         position: Posição
+        experience: Experiência
+      position:
+        content: Resolva questões para se manter no topo
+        title: Ranking
     solutions:
       index:
         new_solution: Adicionar solução
