@@ -1,11 +1,11 @@
 <div class="w-screen h-fit md:h-screen background overflow-hidden">
   <div class="md:flex overflow-hidden md:overflow-y-scroll gap-6 h-full w-full">
     <div class="h-fit md:min-h-screen md:w-2/3 p-6 md:pl-20 md:pr-0 space-y-6">
-      <div class="flex gap-2 font-medium text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant h-fit">
+      <div class="flex items-center gap-2 text-light-on-surface-variant dark:text-dark-on-surface-variant h-fit">
         <%= render "material_design/icons/icon", locals: { icon: "leaderboard", size: 24 } %>
-        <%= t "user.rankings.position.title" %><br/>
+        <h1 class="font-bold text-[22px]"><%= t "user.rankings.position.title" %></h1>
       </div>
-      <div class="text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      <div class="text-light-on-surface-variant dark:text-dark-on-surface-variant font-medium">
         <%= t "user.rankings.position.content" %>
       </div>
       <div class="border border-light-outline dark:border-dark-outline rounded-lg">
@@ -27,39 +27,30 @@
         <div class="-m-1.5 overflow-x-auto">
           <div class="p-1.5 min-w-full inline-block align-middle">
             <div class="border rounded-lg shadow overflow-hidden border-light-outline-variant dark:border-dark-outline">
-              <table class="w-full font-medium text-sm md:text-base">
+              <table class="w-full text-sm md:text-base">
                 <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline text-light-on-surface-variant dark:text-dark-on-surface-variant">
                   <% @ranking.each_with_index do |line, index| %>
-                    <tr class="<%= class_names(
-                      line["user_id"] == current_user.id && index >= 4 ? "justify-items-center bg-light-secondary-container dark:bg-dark-secondary-container font-bold" : nil,
-                      "ranking-first-place": index == 0 && @first_page,
-                      "ranking-second-place": index == 1 && @first_page,
-                      "ranking-third-place": index == 2 && @first_page
-                    ) %>">
-                      <td class="w-1/4">
-                        <p class="p-4 grid justify-center">
-                          <%= line["rank"] %>º
-                        </p>
-                      </td>
-                      <td class="w-full py-4 md:pl-10 2-xl:pl-20 flex gap-2 items-center">
-                        <p>
-                          @<%= line["username"] %>
-                        </p>
-                        <% if @first_page %>
-                          <% case index %>
-                          <% when 0 %>
-                            <span><%=image_tag "https://laurea-public.s3.amazonaws.com/images/Gold_Medal.svg" %></span>
-                          <% when 1 %><span><%=image_tag "https://laurea-public.s3.amazonaws.com/images/Silver_Medal.svg" %></span>
-                          <% when 2 %><span><%=image_tag "https://laurea-public.s3.amazonaws.com/images/Bronze_Medal.svg" %></span>
-                          <% end %>
-                        <% end %>
-                      </td>
-                      <td class="w-1/4">
-                        <p class="p-4 grid justify-center">
-                          <%= line["total_experience"] == nil ? 0 : line["total_experience"] %> XP
-                        </p>
-                      </td>
-                    </tr>
+                    <% if @first_page && index <= 2 %>
+                      <%= render "podium", line: line, index: index %>
+                    <% else %>
+                      <tr class="<%= class_names("ranking-current-user": line["user_id"] == current_user.id) %>">
+                        <td class="w-1/4">
+                          <p class="p-4 grid justify-center">
+                            <%= line["rank"] %>º
+                          </p>
+                        </td>
+                        <td class="w-full py-4 md:pl-10 2-xl:pl-20 flex gap-2 items-center">
+                          <p>
+                            @<%= line["username"] %>
+                          </p>
+                        </td>
+                        <td class="w-1/4">
+                          <p class="p-4 grid justify-center">
+                            <%= line["total_experience"] == nil ? 0 : line["total_experience"] %> XP
+                          </p>
+                        </td>
+                      </tr>
+                    <% end %>
                   <% end %>
                 </tbody>
               </table>

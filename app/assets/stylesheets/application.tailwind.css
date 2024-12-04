@@ -122,4 +122,8 @@
   .ranking-third-place {
     @apply bg-light-ranking-bronze/20 dark:bg-dark-ranking-bronze;
   }
+
+  .ranking-current-user {
+    @apply bg-light-secondary-container dark:bg-dark-secondary-container font-bold;
+  }
 }
