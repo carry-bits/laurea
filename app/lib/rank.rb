@@ -3,7 +3,11 @@ class Rank
     query =
       <<~SQL
         WITH ranked_scores AS (
-          SELECT id as user_id, username, total_experience, RANK() OVER (ORDER BY total_experience DESC) AS rank
+          SELECT
+            id AS user_id,
+            username,
+            COALESCE(total_experience, 0) AS total_experience,
+            RANK() OVER (ORDER BY COALESCE(total_experience, 0) DESC) AS rank
           FROM Users
           ORDER BY total_experience DESC
         )
