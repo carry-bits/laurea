@@ -1,7 +1,7 @@
 namespace :submissions do
   desc "Backfill experience for submissions with nil duration"
   task backfill_experience: :environment do
-    submissions = Submission.where(duration: 0)
+    submissions = Submission.where(duration: nil)
 
     submissions.group_by(&:user_id).each do |user_id, user_submissions|
       user_submissions.group_by(&:question_id).each do |question_id, question_submissions|
