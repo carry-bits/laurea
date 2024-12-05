@@ -11,6 +11,8 @@ class Submission < ApplicationRecord
   after_create :calculate_experience_points
 
   def calculate_duration
+    return if started_at.nil?
+
     parsed_started_at = Time.parse(started_at)
     self.duration = (Time.current - parsed_started_at).to_i
   end
