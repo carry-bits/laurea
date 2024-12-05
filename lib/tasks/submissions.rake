@@ -14,7 +14,7 @@ namespace :submissions do
             user: submission.user,
             submission: submission,
             value: QuestionExperienceGain.calculate_experience(submission, first_time),
-            first_time: first_time!
+            first_time: first_time
           )
         end
       end
