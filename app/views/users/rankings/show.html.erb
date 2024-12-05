@@ -11,13 +11,13 @@
       <div class="border border-light-outline dark:border-dark-outline rounded-lg">
         <table class="w-full text-xs md:text-base">
           <tr class="bg-light-primary-fixed-dim dark:bg-dark-inverse-primary text-light-on-secondary-fixed-variant dark:text-dark-on-surface-variant">
-            <th class="p-4 md:p-0 w-1/4 rounded-l-lg">
+            <th class="p-4 w-2/12 rounded-l-lg">
               <%= t "user.rankings.show.position" %>
             </th>
-            <th class="p-4 w-2/4">
+            <th class="p-4 w-8/12">
               <%= t "user.rankings.show.user" %>
             </th>
-            <th class="p-4 w-1/4 rounded-r-lg">
+            <th class="p-4 w-2/12 rounded-r-lg">
               <%= t "user.rankings.show.experience" %>
             </th>
           </tr>
@@ -34,18 +34,19 @@
                       <%= render "podium", line: line, index: index %>
                     <% else %>
                       <tr class="<%= class_names("ranking-current-user": line["user_id"] == current_user.id) %>">
-                        <td class="w-1/4">
-                          <p class="p-4 grid justify-center">
+                        <td class="w-1/4 md:w-2/12 py-4 text-center">
+                          <p>
                             <%= line["rank"] %>º
                           </p>
                         </td>
-                        <td class="w-full py-4 md:pl-10 2-xl:pl-20 flex gap-2 items-center">
+                        <td class="hidden lg:block sm:w-1/12 2xl:w-3/12 py-4"></td>
+                        <td class="py-4 w-2/4 xl:w-5/12">
                           <p>
                             @<%= line["username"] %>
                           </p>
                         </td>
-                        <td class="w-1/4">
-                          <p class="p-4 grid justify-center">
+                        <td class="w-1/4 md:w-2/12 py-4 text-center">
+                          <p>
                             <%= line["total_experience"]%> XP
                           </p>
                         </td>
