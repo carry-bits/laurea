@@ -3,6 +3,8 @@ namespace :submissions do
   task backfill_experience: :environment do
     submissions = Submission.where(duration: nil)
 
+    submissions.update!(duration: 0)
+
     submissions.group_by(&:user_id).each do |user_id, user_submissions|
       user_submissions.group_by(&:question_id).each do |question_id, question_submissions|
         correct_submissions = question_submissions.select(&:correct?)
