@@ -1,0 +1,38 @@
+<tr class="<%= class_names("#{line["user_id"] == current_user.id ? "font-bold" : "font-normal"}",
+               "ranking-first-place": index == 0,
+               "ranking-second-place": index == 1,
+               "ranking-third-place": index == 2
+               ) %>">
+  <td class="w-1/4 md:w-2/12 py-4 text-center">
+    <p>
+      <%= line["rank"] %>º
+    </p>
+  </td>
+  <td class="hidden lg:block sm:w-1/12 2xl:w-3/12 py-4"></td>
+  <td class="w-2/4 xl:w-5/12 py-4">
+    <div class="flex gap-1 items-center">
+      <p>
+        @<%= line["username"] %>
+      </p>
+      <% case index %>
+      <% when 0 %>
+        <span>
+          <%=image_tag "https://laurea-public.s3.amazonaws.com/images/Gold_Medal.svg", class:"size-5 lg:size-7" %>
+        </span>
+      <% when 1 %>
+        <span>
+          <%=image_tag "https://laurea-public.s3.amazonaws.com/images/Silver_Medal.svg", class:"size-5 lg:size-7" %>
+        </span>
+      <% when 2 %>
+        <span>
+          <%=image_tag "https://laurea-public.s3.amazonaws.com/images/Bronze_Medal.svg", class:"size-5 lg:size-7" %>
+        </span>
+      <% end %>
+    </div>
+  </td>
+  <td class="w-1/4 md:w-2/12 py-4 text-center">
+    <p>
+      <%= line["total_experience"]%> XP
+    </p>
+  </td>
+</tr>
