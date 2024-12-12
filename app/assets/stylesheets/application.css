@@ -68,7 +68,7 @@
   --md-sys-light-success-container: 188 240 180;
   --md-sys-light-on-success-container: 0 34 4;
   --md-sys-light-ranking-gold: 255 221 40;
-  --md-sys-light-ranking-silver: 199 212 216;     
+  --md-sys-light-ranking-silver: 199 212 216;
   --md-sys-light-ranking-bronze: 247 186 130;
 
   /* Dark scheme */
@@ -126,7 +126,7 @@
   --md-sys-dark-surface-container-high: 41 43 35;
   --md-sys-dark-surface-container-highest: 51 54 46;
   --md-sys-dark-ranking-gold: 78 72 0;
-  --md-sys-dark-ranking-silver: 0 78 91;     
+  --md-sys-dark-ranking-silver: 0 78 91;
   --md-sys-dark-ranking-bronze: 99 63 0;
   --md-sys-dark-success: 161 211 154;
   --md-sys-dark-on-success: 10 57 15;
@@ -180,4 +180,39 @@ body {
   font-family: "Roboto", sans-serif;
   font-weight: 300;
   font-style: normal;
+}
+
+.image {
+  display: flex;
+  max-width: 100%;
+  height: 600px;
+  width: 600px;
+}
+
+.image-container > cropper-canvas {
+  max-width: 100%;
+  height: 600px;
+  width: 600px;
+  /* display: none; */
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  justify-items: center;
+}
+
+.cropper-selection {
+  border: 4px solid red;
+}
+
+.cropper-container {
+  width: 600px;
+  height: 600px;
+}
+
+/* Caso queira forçar o crop box também a ser redimensionado para 600x600 */
+.cropper-crop-box {
+  width: 600px;
+  height: 600px;
 }
