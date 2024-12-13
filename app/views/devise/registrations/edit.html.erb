@@ -1,5 +1,6 @@
 <% content_for :javascript_links do %>
   <%= stylesheet_link_tag "https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" %>
+  <%= stylesheet_link_tag "https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css" %>
   <%= stylesheet_link_tag "select2" %>
 <% end %>
 <%= turbo_frame_tag(current_user, "profile") do %>
@@ -8,17 +9,16 @@
       <div class="w-full flex flex-col gap-4 items-center">
         <div class="flex flex-col w-full">
           <div class="bg-light-surface-container dark:bg-dark-surface-container rounded-xl space-y-4">
-            <h2 class="text-light-primary dark:text-dark-primary"><%= t("devise.registrations.edit.title") %></h2>
             <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put, class: "flex flex-col gap-4" }) do |f| %>
               <% image_url = current_user.avatar.attached? ? url_for(current_user.avatar) : "" %>
               <div data-controller="avatar-cropper" data-avatar-cropper-url="<%= image_url %>" data-avatar-cropper-id="<%= current_user.id %>" class="flex justify-center">
                 <div class="flex relative">
                   <% if current_user.avatar.attached? %>
                     <div class="image-container">
-                      <%= image_tag(url_for(current_user.avatar), class: "flex rounded-full size-[105px] shrink-0", id: "output", data: { avatar_cropper_target: "output" }) %>
+                      <%= image_tag(url_for(current_user.avatar), class: "flex rounded-full size-[140px] shrink-0", id: "output", data: { avatar_cropper_target: "output" }) %>
                     </div>
                   <% else %>
-                    <div class="size-[105px] shrink-0 bg-light-primary dark:bg-dark-primary rounded-full flex items-center text-3xl text-bold justify-center text-light-on-primary dark:text-dark-on-primary">
+                    <div class="size-[140px] shrink-0 bg-light-primary dark:bg-dark-primary rounded-full flex items-center text-3xl text-bold justify-center text-light-on-primary dark:text-dark-on-primary" data-avatar-cropper-target="output">
                       <%= current_user.full_name.first %>
                     </div>
                   <% end %>
@@ -26,19 +26,20 @@
                     <%= render "material_design/icons/icon", locals: { icon:"photo_camera", size: 20 } %>
                   </button>
                   <div data-avatar-cropper-target="overlay" class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 bg-stone-950/60 flex justify-center items-center w-full h-full md:inset-0 max-h-full">
-                    <div class="flex p-10 bg-white rounded-lg ">
-                      <div class="image-container">
-                        <img id="source" data-avatar-cropper-target="source" class="image" alt="Crop Image">
-                        <div class="flex justify-between">
-                          <button type="button" data-action="avatar-cropper#closeModal" data-avatar-cropper-target="cropButton">Cancelar</button>
-                          <button type="button" data-action="avatar-cropper#click" data-avatar-cropper-target="cropButton">Cortar</button>
-                        </div>
+                    <div class="flex flex-col justify-center p-6 bg-light-surface-container dark:bg-dark-surface-container rounded-xl w-10/12 max-h-[80%] sm:w-[600px] gap-6">
+                      <div class=" h-[300px] md:h-[600px]">
+                        <img id="source" data-avatar-cropper-target="source" class="">
+                      </div>
+                      <div class="flex w-full justify-between">
+                        <%= md_button_tag "Cancelar", "", type: "button", data: { action: "avatar-cropper#closeModal" }, variant: "outlined" %>
+                        <%= md_button_tag "Cortar", "", type: "button", data: { action: "avatar-cropper#click", avatar_cropper_target: "cropButton" } %>
                       </div>
                     </div>
                   </div>
                   <%= f.file_field :avatar, data: { avatar_cropper_target: "fileInput", action: "avatar-cropper#loadImage" }, class: "hidden" %>
                 </div>
               </div>
+              <h2 class="text-light-primary dark:text-dark-primary"><%= t("devise.registrations.edit.title") %></h2>
               <div class="relative">
                 <%= f.label :full_name, t("activerecord.attributes.user.full_name"), class: "input__label bg-light-surface-container dark:bg-dark-surface-container" %>
                 <%= f.text_field :full_name, class: class_names("input__text bg-light-surface-container dark:bg-dark-surface-container", { error: resource.errors[:full_name].any? }), placeholder: t("devise.registrations.edit.full_name_placeholder"), autofocus: true %>

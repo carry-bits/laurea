@@ -1,26 +1,20 @@
 import { Controller } from "@hotwired/stimulus";
 import Cropper from "cropperjs";
-import CropperCanvas from "@cropper/element-canvas";
-import CropperImage from "@cropper/element-image";
-import CropperHandle from "@cropper/element-handle";
+import "https://unpkg.com/cropperjs@2.0.0-rc.2/dist/cropper.js";
 
 export default class extends Controller {
   static targets = ["source", "output", "cropButton", "fileInput", "overlay"];
 
-  connect() {
-    CropperCanvas.$define();
-    CropperImage.$define();
-    CropperHandle.$define();
-  }
+  connect() {}
 
   createCropper() {
     console.log("oi", document.querySelector("cropper-canvas"));
     this.cropper = new Cropper(this.sourceTarget, {
-      initialCoverage: 1,
-      aspectRatio: 1, // Definindo a razão de aspecto como 1 para corte quadrado
-      viewMode: 1,
-      "drag-mode": "crop",
-      responsive: true,
+      aspectRatio: 1,
+      viewMode: 2,
+      dragMode: "move",
+      zoomable: false,
+      guides: false,
       background: false,
     });
   }
@@ -32,15 +26,12 @@ export default class extends Controller {
   click(e) {
     e.preventDefault();
 
-    this.outputTarget.src = this.cropper
-      .getCropperSelection()
-      .$toCanvas()
-      .then((canvas) => {
-        this.outputTarget.src = canvas.toDataURL();
-        canvas.toBlob((blob) => {
-          this.updateFileInput(blob);
-        }, "image/jpeg");
-      });
+    const croppedCanvas = this.cropper.getCroppedCanvas(); // Obtenha o canvas cortado
+    this.outputTarget.src = croppedCanvas.toDataURL(); // Obtenha a URL da imagem cortada
+    croppedCanvas.toBlob((blob) => {
+      // Use croppedCanvas aqui
+      this.updateFileInput(blob);
+    }, "image/jpeg");
 
     this.closeModal();
   }

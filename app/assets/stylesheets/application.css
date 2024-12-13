@@ -182,37 +182,14 @@ body {
   font-style: normal;
 }
 
-.image {
-  display: flex;
-  max-width: 100%;
-  height: 600px;
+.cropper-view-box {
   width: 600px;
-}
-
-.image-container > cropper-canvas {
-  max-width: 100%;
   height: 600px;
-  width: 600px;
-  /* display: none; */
-}
-
-.container {
-  display: flex;
-  justify-content: center;
-  justify-items: center;
-}
-
-.cropper-selection {
-  border: 4px solid red;
+  border-radius: 300px;
 }
 
 .cropper-container {
-  width: 600px;
-  height: 600px;
-}
-
-/* Caso queira forçar o crop box também a ser redimensionado para 600x600 */
-.cropper-crop-box {
-  width: 600px;
-  height: 600px;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  position: relative !important;
 }
