@@ -4,7 +4,9 @@
       <div class="bg-light-surface-container dark:bg-dark-surface-container w-full flex flex-col justify-between rounded-xl text-[#FF9900] p-6 gap-4 truncate">
         <div class="flex flex-col items-center gap-4">
           <div class="relative flex items-center justify-center size-[140px] shrink-0">
-            <%= image_tag "https://laurea-public.s3.amazonaws.com/images/gold_II_avatar_frame.svg", class:"size-[140px] shrink-0 absolute top-0" %>
+            <% if @user.total_experience %>
+              <%= render "shared/avatar_level_frame", experience: @user.total_experience %>
+            <% end %>
             <% if current_user.avatar.attached? %>
               <%= image_tag current_user.avatar.variant(resize_to_limit: [105, 105]), class: "flex rounded-full size-[105px] shrink-0" %>
             <% else %>
@@ -12,7 +14,6 @@
                 <%= current_user.full_name.first %>
               </div>
             <% end %>
-            <%#= image_tag current_user.cropped_avatar, class: "flex rounded-full size-[105px] shrink-0" %>
           </div>
           <div class="text-center text-light-on-surface-variant dark:text-dark-on-surface-variant flex-grow">
             <p class="text-lg font-semibold"><%= @user.full_name %></p>

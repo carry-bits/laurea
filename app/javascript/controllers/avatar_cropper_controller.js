@@ -1,7 +1,17 @@
 import { Controller } from "@hotwired/stimulus";
 import Cropper from "cropperjs";
 export default class extends Controller {
-  static targets = ["cropButton", "fileInput", "output", "overlay", "source"];
+  static targets = [
+    "cropButton",
+    "defaultAvatar",
+    "fileInput",
+    "firstAvatarOutput",
+    "output",
+    "overlay",
+    "source",
+  ];
+
+  static values = { firstAvatar: Boolean };
 
   createCropper() {
     this.cropper = new Cropper(this.sourceTarget, {
@@ -22,7 +32,13 @@ export default class extends Controller {
     e.preventDefault();
 
     const croppedCanvas = this.cropper.getCroppedCanvas();
-    this.outputTarget.src = croppedCanvas.toDataURL();
+    if (this.firstAvatarValue) {
+      this.firstAvatarOutputTarget.classList.remove("hidden");
+      this.defaultAvatarTarget.classList.add("hidden");
+      this.firstAvatarOutputTarget.src = croppedCanvas.toDataURL();
+    } else {
+      this.outputTarget.src = croppedCanvas.toDataURL();
+    }
     croppedCanvas.toBlob((blob) => {
       this.updateFileInput(blob);
     }, "image/jpeg");

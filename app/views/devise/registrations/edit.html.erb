@@ -9,18 +9,18 @@
       <div class="w-full flex flex-col gap-4 items-center">
         <div class="flex flex-col w-full">
           <div class="bg-light-surface-container dark:bg-dark-surface-container rounded-xl space-y-4">
-            <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put, class: "flex flex-col gap-4" }) do |f| %>
-              <% image_url = current_user.avatar.attached? ? url_for(current_user.avatar) : "" %>
-              <div data-controller="avatar-cropper" data-avatar-cropper-url="<%= image_url %>" data-avatar-cropper-id="<%= current_user.id %>" class="flex justify-center">
+            <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put, class: "flex flex-col gap-4" }, data: { turbo_frame: "_top"} ) do |f| %>
+              <div data-controller="avatar-cropper" data-avatar-cropper-url="<%= current_user.avatar.attached? ? url_for(current_user.avatar) : "" %>" data-avatar-cropper-id="<%= current_user.id %>" class="flex justify-center" data-avatar-cropper-first-avatar-value="<%= !current_user.avatar.attached? %>">
                 <div class="flex relative">
                   <% if current_user.avatar.attached? %>
                     <div class="image-container">
-                      <%= image_tag(url_for(current_user.avatar), class: "flex rounded-full size-[140px] shrink-0", id: "output", data: { avatar_cropper_target: "output" }) %>
+                      <%= image_tag(url_for(current_user.avatar), class: "flex rounded-full size-[105px] shrink-0", id: "output", data: { avatar_cropper_target: "output" }) %>
                     </div>
                   <% else %>
-                    <div class="size-[140px] shrink-0 bg-light-primary dark:bg-dark-primary rounded-full flex items-center text-3xl text-bold justify-center text-light-on-primary dark:text-dark-on-primary" data-avatar-cropper-target="output">
+                    <div class="size-[105px] shrink-0 bg-light-primary dark:bg-dark-primary rounded-full flex items-center text-3xl text-bold justify-center text-light-on-primary dark:text-dark-on-primary" data-avatar-cropper-target="defaultAvatar">
                       <%= current_user.full_name.first %>
                     </div>
+                    <img src="" class="hidden flex rounded-full size-[105px] shrink-0" data-avatar-cropper-target="firstAvatarOutput">
                   <% end %>
                   <button class="absolute flex justify-center items-center bottom-0 right-0 bg-gray-400 rounded-full size-8 text-white" type="button" data-action="avatar-cropper#openFileInput">
                     <%= render "material_design/icons/icon", locals: { icon:"photo_camera", size: 20 } %>

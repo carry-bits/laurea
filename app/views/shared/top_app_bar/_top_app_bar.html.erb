@@ -22,13 +22,18 @@
     </span>
     <div class="flex gap-4">
       <%= render "streak" %>
-      <button class="h-9 w-9 shrink-0 rounded-full flex items-center justify-center bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-semibold" data-action="modal#openModal">
-        <%= current_user.full_name.slice(0) %>
+      <button class="size-9" data-action="modal#openModal" id="top-bar-avatar">
+        <% if current_user.avatar.attached? %>
+          <%= image_tag current_user.avatar.variant(resize_to_limit: [105, 105]), class: "flex rounded-full size-9 shrink-0" %>
+        <% else %>
+          <div class="size-9 shrink-0 bg-light-primary dark:bg-dark-primary rounded-full flex items-center justify-center text-light-on-primary dark:text-dark-on-primary">
+            <%= current_user.full_name.first %>
+          </div>
+        <% end %>
       </button>
     </div>
   </div>
   <div class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 bg-stone-950/60 flex justify-center items-center w-full h-full md:inset-0 max-h-full" data-modal-target="overlay">
-
     <div class="bg-light-surface dark:bg-dark-surface rounded-lg m-6 p-4 h-fit w-full space-y-3" data-modal-target="content">
       <div class="flex w-full justify-end">
         <button data-action="modal#closeModal" class="text-light-on-surface dark:text-dark-on-surface" type="button">
@@ -36,14 +41,23 @@
         </button>
       </div>
       <div class="w-full h-full">
-        <div class="bg-light-surface-container dark:bg-dark-surface-container h-[164px] w-full flex flex-col justify-between rounded-xl p-6 gap-4 truncate">
-          <div class="flex items-center gap-2">
-            <div class="h-10 w-10 shrink-0 bg-light-primary dark:bg-dark-primary rounded-full flex items-center justify-center text-light-on-primary dark:text-dark-on-primary">
-              <%= current_user.full_name.first %>
+        <div class="bg-light-surface-container dark:bg-dark-surface-container h-fit w-full flex flex-col justify-between rounded-xl p-6 gap-4 truncate">
+          <div class="flex flex-col items-center gap-2">
+            <div class="relative flex items-center justify-center size-[140px] shrink-0">
+              <% if current_user.total_experience %>
+                <%= render "shared/avatar_level_frame", experience: current_user.total_experience %>
+              <% end %>
+              <% if current_user.avatar.attached? %>
+                <%= image_tag current_user.avatar.variant(resize_to_limit: [105, 105]), class: "flex rounded-full size-[105px] shrink-0" %>
+              <% else %>
+                <div class="size-[105px] shrink-0 bg-light-primary dark:bg-dark-primary rounded-full flex items-center text-3xl text-bold justify-center text-light-on-primary dark:text-dark-on-primary">
+                  <%= current_user.full_name.first %>
+                </div>
+              <% end %>
             </div>
-            <div class="flex flex-col justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant flex-grow">
+            <div class="flex flex-col justify-center items-center text-light-on-surface-variant dark:text-dark-on-surface-variant flex-grow">
               <p class="text-base font-semibold"><%= current_user.full_name %></p>
-              <p class="text-xs w-full truncate"><%= current_user.email %></p>
+              <p class="text-xs">@<%= current_user.username %></p>
             </div>
           </div>
           <%= md_button_to "Ir para o perfil", profile_path, method: :get, variant: "outlined", style: "width: 100%" %>
