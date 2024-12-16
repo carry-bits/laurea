@@ -3,6 +3,10 @@
 @tailwind utilities;
 
 @layer components {
+  .avatar-frame {
+    @apply size-[140px] shrink-0 absolute top-0;
+  }
+
   .background {
     @apply bg-light-background dark:bg-dark-background;
   }
@@ -15,6 +19,10 @@
     @apply bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary;
   }
 
+  .button--icon {
+    @apply text-light-on-secondary-container dark:text-dark-primary;
+  }
+
   .button--outlined {
     @apply border border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary;
   }
@@ -23,16 +31,12 @@
     @apply bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container;
   }
 
-  .button--icon {
-    @apply text-light-on-secondary-container dark:text-dark-primary;
+  .card--elevated {
+    @apply bg-light-surface-container-low dark:bg-dark-surface-container-low shadow-[0_1px_3px_1px_rgba(0,0,0,0.15)] rounded-xl;
   }
 
   .card--filled {
     @apply rounded-xl bg-light-secondary-container dark:bg-dark-secondary-container;
-  }
-
-  .card--elevated {
-    @apply bg-light-surface-container-low dark:bg-dark-surface-container-low shadow-[0_1px_3px_1px_rgba(0,0,0,0.15)] rounded-xl;
   }
 
   .error-message {
@@ -79,6 +83,22 @@
     @apply text-light-primary space-y-4 dark:text-dark-primary;
   }
 
+  .ranking-first-place {
+    @apply bg-light-ranking-gold/20 dark:bg-dark-ranking-gold;
+  }
+
+  .ranking-second-place {
+    @apply bg-light-ranking-silver/20 dark:bg-dark-ranking-silver;
+  }
+
+  .ranking-third-place {
+    @apply bg-light-ranking-bronze/20 dark:bg-dark-ranking-bronze;
+  }
+
+  .ranking-current-user {
+    @apply bg-light-secondary-container dark:bg-dark-secondary-container font-bold;
+  }
+
   .snackbar--alert {
     @apply z-50 w-full rounded p-4 bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container flex;
   }
@@ -109,21 +129,5 @@
 
   .votes.active {
     @apply text-light-primary dark:text-dark-primary font-semibold;
-  }
-
-  .ranking-first-place {
-    @apply bg-light-ranking-gold/20 dark:bg-dark-ranking-gold;
-  }
-
-  .ranking-second-place {
-    @apply bg-light-ranking-silver/20 dark:bg-dark-ranking-silver;
-  }
-
-  .ranking-third-place {
-    @apply bg-light-ranking-bronze/20 dark:bg-dark-ranking-bronze;
-  }
-
-  .ranking-current-user {
-    @apply bg-light-secondary-container dark:bg-dark-secondary-container font-bold;
   }
 }

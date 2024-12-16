@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2024_12_02_135800) do
+ActiveRecord::Schema[7.1].define(version: 2024_12_16_162233) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -275,7 +275,7 @@ ActiveRecord::Schema[7.1].define(version: 2024_12_02_135800) do
     t.string "stripe_customer_id"
     t.integer "city_id"
     t.string "username"
-    t.integer "total_experience"
+    t.integer "total_experience", default: 0
     t.index ["city_id"], name: "index_users_on_city_id"
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
