@@ -50,6 +50,7 @@ module Users
         @selected_choice_identifier = Choice.find(@submission.choice_ids.first).identifier
         @correct_choice_identifier = @question.choices.find_by(score: 1).identifier
       end
+      @subject_tag_values = Tag.where(key: "subject").select(:value).distinct
     end
 
     def summary

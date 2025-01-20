@@ -15,7 +15,7 @@
             <%= render "streak" %>
           </div>
         </div>
-        <h1 class="text-xl md:text-[26px] text-light-secondary dark:text-dark-secondary font-bold my-4">
+        <h1 class="text-lg md:text-[26px] text-light-secondary dark:text-dark-secondary font-bold my-4">
           Filtre questões e comece a praticar
         </h1>
         <div class="flex flex-wrap justify-between items-center mt-4">
@@ -70,7 +70,7 @@
       <div class="overflow-y-auto p-6 pt-0">
         <div class="place-self-stretch">
           <div class="overflow-x-auto">
-            <table class="w-full min-w-full rounded-t-lg border-none">
+            <table class="w-full min-w-full rounded-t-lg border-none gap-4">
               <thead>
                 <tr class="bg-light-primary-container dark:bg-dark-primary-container text-light-on-surface-variant dark:text-dark-on-surface-variant">
                   <th class="p-4 rounded-tl-lg text-center">
@@ -79,7 +79,7 @@
                   <th class="p-4 text-center">
                     <%= t "user.questions.categories_header" %>
                   </th>
-                  <th data-action="click->sort#toggleSort" class="p-4 flex items-center justify-center gap-1 cursor-pointer">
+                  <th data-action="click->sort#toggleSort" class="p-4 items-center justify-center gap-1 cursor-pointer">
                     <%= form.hidden_field :order, value: params[:order], name: "order", data: { sort_target: "order" } %>
                     <%= form.hidden_field :direction, value: params[:direction], name: "direction", data: { sort_target: "direction" } %>
                     <% if params[:order] != "acceptance_rate" %>
