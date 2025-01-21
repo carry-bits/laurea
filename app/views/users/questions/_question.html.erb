@@ -6,17 +6,13 @@
       </p>
     </td>
     <td class="p-4 text-center align-middle">
-      <div data-controller="filters">
-        <div>
-          <% question.tags.each_with_index do |tag, index| %>
-            <div 
-        class="filter-item" data-filters-target="filter" data-visible="<%= index < 3 %>"
-        style="<%= index < 3 ? '' : 'display: none;' %>">
-              <%= t("activerecord.attributes.tag/value.#{tag.value}") %>
-            </div>
-          <% end %>
-        </div>
-        <button class="font-bold text-blue-600" data-action="filters#subject" data-filters-target="toggleButton">+</button>
+      <div class="flex gap-2" data-controller="filters">
+        <% question.tags.each_with_index do |tag, index| %>
+          <div class="rounded-lg bg-gray-300 filter-item" data-filters-target="filter" data-visible="<%= index < 2 %>" style="<%= index < 2 ? '' : 'display: none;' %>">
+            <%= t("activerecord.attributes.tag/value.#{tag.value}") %>
+          </div>
+        <% end %>
+        <button class="font-bold bg-gray-300 text-light-on-surface-variant dark:text-dark-on-surface-variant w-8 rounded-lg align-items" data-action="filters#subject" data-filters-target="toggleButton">+</button>
       </div>
     </td>
     <td class="p-4 text-center align-middle">
