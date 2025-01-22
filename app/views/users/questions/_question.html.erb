@@ -12,7 +12,7 @@
         <div class="p-4 text-center align-middle justify-center w-1/4">
           <div class="flex gap-2 items-center">
             <% question.tags.each do |tag| %>
-              <div class="bg-light-secondary-fixed dark:bg-dark-secondary-fixed dark:text-light-on-surface-variant rounded-lg py-1 px-2">
+              <div class="bg-light-secondary-fixed dark:bg-dark-secondary-fixed dark:text-light-on-surface-variant rounded-lg py-1 px-2 text-xs font-medium">
                 <%= t("activerecord.attributes.tag/value.#{tag.value}") %>
               </div>
             <% end %>
