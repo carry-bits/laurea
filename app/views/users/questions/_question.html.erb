@@ -1,6 +1,6 @@
 <tbody class="odd:bg-light-surface-container-low even:bg-light-surface-container-high dark:odd:bg-dark-surface-container-low dark:even:bg-dark-surface-container-high grey-hover cursor-pointer" onclick='location.href="<%= question_path(question, return_url: request.original_url) %>"'>
   <tr class="w-full">
-    <td class="p-4 text-wrap md:text-normal">
+    <td class="p-4 text-nowrap" >
       <a href="<%= question_path(question.id) %>" class="block w-full h-full">
         <p class="font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
           <%= question.title %>
@@ -8,7 +8,7 @@
       </a>
     </td>
     <td class="p-4 align-middle">
-      <a href="<%= question_path(question.id) %>" class="block w-full h-full">
+      <a href="<%= question_path(question.id) %>" class="w-full">
         <div class="flex gap-2 items-center">
           <% question.tags.each do |tag| %>
             <div class="bg-light-secondary-fixed dark:bg-dark-secondary-fixed dark:text-light-on-surface-variant rounded-lg py-1 px-2">
@@ -19,7 +19,7 @@
       </a>
     </td>
     <td class="p-4 gap-2">
-      <a href="<%= question_path(question.id) %>" class="flex w-full items-center justify-center">
+      <a href="<%= question_path(question.id) %>" class="flex w-full h-full items-center justify-center">
         <% if question.acceptance_rate.to_f >= 70 %>
           <span class="text-light-primary dark:text-dark-primary font-bold">
             <%= number_to_percentage(question.acceptance_rate, precision: 1) %>
@@ -46,6 +46,7 @@
       </a>
     </td>
     <td class="text-center gap-2 items-center justify-center align-middle">
-    </td>
-  </tr>
-</tbody>
+      <a href="<%= question_path(question.id) %>" class="w-full h-full"><a>
+        </td>
+      </tr>
+    </tbody>
