@@ -1,5 +1,6 @@
 @ufpr_math_question.tags.create!(key: "year", value: "2024")
-@ufpr_math_question.tags.create!(key: "subject", value: "math")
+@ufpr_math_question.tags.create!(key: "subject", value: "literature")
+@ufpr_math_question.tags.create!(key: "subject", value: "portuguese")
 @ufpr_math_question.tags.create!(key: "exam", value: "ufpr")
 
 @ufpr_physics_question.tags.create!(key: "year", value: "2024")
