@@ -72,14 +72,14 @@
           <div class="overflow-x-auto">
             <table class="w-full min-w-full rounded-t-lg border-none gap-4">
               <thead>
-                <tr class="bg-light-primary-container dark:bg-dark-primary-container text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                  <th class="p-4 rounded-tl-lg text-center">
+                <tr class="text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  <th class="p-4 text-center rounded-tl-lg bg-light-primary-container dark:bg-dark-primary-container">
                     <%= t "user.questions.question_header" %>
                   </th>
-                  <th class="p-4 text-center">
+                  <th class="p-4 text-center bg-light-primary-container dark:bg-dark-primary-container">
                     <%= t "user.questions.categories_header" %>
                   </th>
-                  <th data-action="click->sort#toggleSort" class="p-4 items-center justify-center gap-1 cursor-pointer">
+                  <th data-action="click->sort#toggleSort" class="p-4 flex items-center justify-center gap-1 bg-light-primary-container hover:bg-light-primary-container/80 dark:bg-dark-primary-container hover:dark:bg-dark-primary-container/70">
                     <%= form.hidden_field :order, value: params[:order], name: "order", data: { sort_target: "order" } %>
                     <%= form.hidden_field :direction, value: params[:direction], name: "direction", data: { sort_target: "direction" } %>
                     <% if params[:order] != "acceptance_rate" %>
@@ -91,9 +91,9 @@
                         <%= render "material_design/icons/icon", locals: { size: 18, icon: "arrow_upward" } %>
                       <% end %>
                     <% end %>
-                    <p class="flex text-nowrap"><%= t "user.questions.acceptance_rate_header" %></p>
+                    <p class="flex text-nowrap cursor-pointer"><%= t "user.questions.acceptance_rate_header" %></p>
                   </th>
-                  <th class="p-4 text-center rounded-tr-lg">
+                  <th class="p-4 text-center rounded-tr-lg bg-light-primary-container dark:bg-dark-primary-container">
                   </th>
                 </tr>
               </thead>

@@ -31,7 +31,7 @@
 @ufpr_literature_question = Question.create!(title: "UFPR - 007/2024",
                                        content: "Assinale a alternativa correta a respeito de Morte e vida severina, de João Cabral de Melo Neto.")
 
-@ufpr_portuguese_question = Question.create!(title: "Português - UFPR",
+@ufpr_portuguese_question = Question.create!(title: "UFPR - 008/2024",
                                        content: "Assinale a alternativa corretamente pontuada.")
 
 @ufpr_sociology_question = Question.create!(title: "UFPR - 001/2023",
@@ -56,7 +56,7 @@
                                             (Available in: https://www.bbc.com/news/blogs-the-papers-51581385.)
                                             The headline in a British newspaper refers to: ")
 
-@ufpr_arts_question = Question.create!(title: "Artes - ENEM",
+@ufpr_arts_question = Question.create!(title: "ENEM - 001/2024",
                                  content: "Leandro Aparecido Ferreira, o MC Fioti, compôs em 2017 a música Bum bum tam tam,
                                           que gerou, em nove meses, 480 milhões de visualizações no YouTube.
                                           É o funk brasileiro mais ouvido na história do site.
