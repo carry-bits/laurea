@@ -1,6 +1,6 @@
 <tbody class="odd:bg-light-surface-container-low even:bg-light-surface-container-high dark:odd:bg-dark-surface-container-low dark:even:bg-dark-surface-container-high grey-hover cursor-pointer" onclick='location.href="<%= question_path(question, return_url: request.original_url) %>"'>
   <tr class="w-full">
-    <td class="p-4 text-nowrap h-full" >
+    <td class="p-4 text-nowrap" >
       <a href="<%= question_path(question.id) %>" class="block w-full h-full">
         <p class="font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
           <%= question.title %>
