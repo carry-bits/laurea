@@ -8,7 +8,7 @@
       </a>
     </td>
     <td class="p-4 align-middle">
-      <a href="<%= question_path(question.id) %>" class="w-full">
+      <a href="<%= question_path(question.id) %>" class="flex w-full">
         <div class="flex gap-2 items-center">
           <% question.tags.each do |tag| %>
             <div class="bg-light-secondary-fixed dark:bg-dark-secondary-fixed dark:text-light-on-surface-variant rounded-lg py-1 px-2">
@@ -33,20 +33,23 @@
             <%= number_to_percentage(question.acceptance_rate, precision: 1) %>
           </span>
         <% end %>
-        <% case question.status %>
-        <% when "solved" %>
-          <span class="text-light-primary dark:text-dark-primary" title="Questão resolvida">
-            <%= render "material_design/icons/icon", locals: { size: 24, icon: "check_circle" } %>
-          </span>
-        <% when "attempted" %>
-          <span class="text-light-warning dark:text-dark-warning" title="Tente novamente">
-            <%= render "material_design/icons/icon", locals: { size: 24, icon: "history" } %>
-          </span>
-        <% end %>
       </a>
     </td>
-    <td class="text-center gap-2 items-center justify-center align-middle">
-      <a href="<%= question_path(question.id) %>" class="w-full h-full"><a>
-        </td>
-      </tr>
-    </tbody>
+    <td class="px-4 h-full">
+      <a href="<%= question_path(question.id) %>" class="flex text-center items-center justify-center">
+        <div>
+          <% case question.status %>
+          <% when "solved" %>
+            <span class="text-light-primary dark:text-dark-primary" title="Questão resolvida">
+              <%= render "material_design/icons/icon", locals: { size: 24, icon: "check_circle" } %>
+            </span>
+          <% when "attempted" %>
+            <span class="text-light-warning dark:text-dark-warning" title="Tente novamente">
+              <%= render "material_design/icons/icon", locals: { size: 24, icon: "history" } %>
+            </span>
+          <% end %>
+        </div>
+      </a>
+    </td>
+  </tr>
+</tbody>
