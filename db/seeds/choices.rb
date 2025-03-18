@@ -10,7 +10,7 @@ Choice.create!(content: "𝜆 = 175 mm", question_id: @ufpr_physics_question.id,
 @physics_choice_d = Choice.create!(content: "𝜆 = 7 mm", question_id: @ufpr_physics_question.id, score: 1, identifier: "D")
 Choice.create!(content: "𝜆 = 7 km", question_id: @ufpr_physics_question.id, score: 0, identifier: "E")
 
-Choice.create!(content: "Sal e sal.", question_id: @ufpr_chemistry_question.id, score: 0, identifier: "A")
+@chemistry_choice_a = Choice.create!(content: "Sal e sal.", question_id: @ufpr_chemistry_question.id, score: 0, identifier: "A")
 @chemistry_choice_b = Choice.create!(content: "Base e sal.", question_id: @ufpr_chemistry_question.id, score: 0, identifier: "B")
 @chemistry_choice_c = Choice.create!(content: "Sal e óxido.", question_id: @ufpr_chemistry_question.id, score: 1, identifier: "C")
 Choice.create!(content: "Óxido e base.", question_id: @ufpr_chemistry_question.id, score: 0, identifier: "D")
