@@ -11,7 +11,7 @@ class CorrectInSubjectAndTimeChallenge < Challenge
         challenge_progress.value += 1
       elsif challenge_progress.duration > self.time_limit
         challenge_progress.duration = submission.duration
-        challenge_progress.value += 1
+        challenge_progress.value = 1
       end
     end
   end
