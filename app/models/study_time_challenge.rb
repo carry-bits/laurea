@@ -1,0 +1,2 @@
+class StudyTimeChallenge < Challenge
+end
