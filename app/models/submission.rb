@@ -21,6 +21,13 @@ class Submission < ApplicationRecord
     choices.where(score: 1).any?
   end
 
+  def subject
+    question = Question.find(self.question_id)
+    subject = question.tags.find_by(key: "subject")&.value
+
+    subject
+  end
+
   def update_questions_attempts
     Question.transaction do
       question.update_attempts

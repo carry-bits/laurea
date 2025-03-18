@@ -1,0 +1,2 @@
+class CorrectPerAcceptanceRateChallenge < Challenge
+end

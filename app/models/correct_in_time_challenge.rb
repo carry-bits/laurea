@@ -1,0 +1,2 @@
+class CorrectInTimeChallenge < Challenge
+end
