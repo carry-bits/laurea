@@ -4,7 +4,7 @@ class ReviewAttemptedChallenge < Challenge
     submission = Submission.find(submission_id)
 
     if submission.reviewed? # método .reviewed na pr da pri - ver se ele considera a ultima submissao
-        challenge_progress.value += 1
+        challenge_progress.done += 1
     end
   end
 end
