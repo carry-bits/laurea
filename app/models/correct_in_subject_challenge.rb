@@ -7,7 +7,7 @@ class CorrectInSubjectChallenge < Challenge
     submission = Submission.find(submission_id)
 
     if challenge_subject == submission.subject && submission.correct?
-      challenge_progress.value += 1
+      challenge_progress.done += 1
     end
   end
 end

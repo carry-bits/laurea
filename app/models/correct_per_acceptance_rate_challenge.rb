@@ -5,6 +5,6 @@ class CorrectPerAcceptanceRateChallenge < Challenge
   question_acceptance_rate = Question.find(submission.question_id).acceptance_rate
 
   if question_acceptance_rate > self.min_acceptance_rate && question_acceptance_rate < self.max_acceptance_rate && submission.correct?
-    challenge_progress.value += 1
+    challenge_progress.done += 1
   end
 end

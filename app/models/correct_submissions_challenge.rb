@@ -4,7 +4,7 @@ class CorrectSubmissionsChallenge < Challenge
     submission = Submission.find(submission_id)
 
     if submission.correct?
-      challenge_progress.value += 1
+      challenge_progress.done += 1
     end
   end
 end
