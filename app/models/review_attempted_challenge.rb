@@ -1,5 +1,5 @@
 class ReviewAttemptedChallenge < Challenge
-  def self.validation(submission_id)
+  def self.update_progress(submission_id)
     challenge_progress = ChallengeProgress.find_by(challenge_id: self.id)
     submission = Submission.find(submission_id)
 

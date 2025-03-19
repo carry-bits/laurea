@@ -9,6 +9,7 @@ class Submission < ApplicationRecord
   before_validation :calculate_duration
   after_create :update_questions_attempts
   after_create :calculate_experience_points
+  after_create :update_challenges_progresses
 
   def calculate_duration
     return if started_at.nil?
@@ -36,5 +37,13 @@ class Submission < ApplicationRecord
 
   def calculate_experience_points
     QuestionExperienceGain.create_when_submitted(self) if self.correct?
+  end
+
+  def update_challenges_progresses
+    challenges = self.user.challenges.daily
+
+    challenges.each do |challenge|
+      challenge.update_progress(self.id)
+    end
   end
 end

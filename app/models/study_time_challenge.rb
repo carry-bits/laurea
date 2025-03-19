@@ -1,4 +1,4 @@
 class StudyTimeChallenge < Challenge
-  def self.validation(submission_id)
+  def self.update_progress(submission_id)
   end
 end
