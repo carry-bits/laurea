@@ -51,7 +51,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_03_19_113846) do
 
   create_table "challenge_progresses", force: :cascade do |t|
     t.integer "challenge_id", null: false
-    t.integer "done"
+    t.integer "done", default: 0, null: false
     t.integer "duration"
     t.integer "initial_exp"
     t.datetime "created_at", null: false
@@ -61,15 +61,16 @@ ActiveRecord::Schema[7.1].define(version: 2025_03_19_113846) do
 
   create_table "challenges", force: :cascade do |t|
     t.integer "user_id", null: false
-    t.date "date"
-    t.string "type"
-    t.integer "goal"
+    t.date "date", null: false
+    t.string "type", null: false
+    t.integer "goal", null: false
     t.integer "subject"
     t.integer "time_limit"
     t.integer "min_acceptance_rate"
     t.integer "max_acceptance_rate"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["date"], name: "index_challenges_on_date"
     t.index ["user_id"], name: "index_challenges_on_user_id"
   end
 
