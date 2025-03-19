@@ -5,7 +5,7 @@ class CreateChallenges < ActiveRecord::Migration[7.1]
       t.date :date
       t.string :type
       t.integer :goal
-      t.string :subject
+      t.integer :subject
       t.integer :time_limit
       t.integer :min_acceptance_rate
       t.integer :max_acceptance_rate
