@@ -17,6 +17,8 @@ class User < ApplicationRecord
   has_many :favorited_questions, through: :favorites, source: :favoritable, source_type: "Question"
   has_many :submissions, dependent: :destroy
   has_many :experience_gains
+  has_many :challenges
+  has_many :challenge_progresses, through: :challenges
 
   after_create :create_stripe_customer
   after_create :notify_creation
