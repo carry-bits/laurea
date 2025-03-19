@@ -12,7 +12,7 @@ class Submission < ApplicationRecord
 
   scope :correct, -> { joins(:choices).where(choices: { score: 1 }) }
 
-  scope :incorrect, -> { joins(:choices).where(choices: { score: 1 }) }
+  scope :incorrect, -> { joins(:choices).where(choices: { score: 0 }) }
 
   scope :reviewed, -> { joins(:choices).where(choices: { score: 1 }).where(
       <<-SQL
