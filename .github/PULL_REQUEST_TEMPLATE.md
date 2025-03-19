@@ -14,17 +14,9 @@
 
 [Add visual references if there were UI changes.]
 
-## Author Checklist
-
-- [ ] Code has been manually tested and works as expected
-- [ ] Validations are correct
-- [ ] Database column data types are appropriate
-- [ ] Indexes created when needed
-- [ ] Seeds file updated (if applicable)
-
 ## Additional Notes
 
-- [Anything else that might help reviewers or future readers.]
+[Anything else that might help reviewers or future readers.]
 
 <details>
 <summary><b>✅ Code Review Checklist</b></summary>
@@ -35,6 +27,7 @@
 - [ ] Each method has a single responsibility (SRP)
 - [ ] Code avoids unnecessary repetition (DRY)
 - [ ] Code is optimized for performance where possible
+- [ ] Validations are correct
 - [ ] Queries are efficient and avoid N+1 issues (use of `includes`, `joins`, `pluck`, etc.)
 - [ ] Indentation, spacing, and formatting are consistent
 - [ ] No leftover comments or dead code
@@ -43,4 +36,5 @@
 - [ ] Error messages are clear and helpful
 - [ ] Business logic is correctly placed in models
 - [ ] No sensitive data (passwords, tokens, API keys) is exposed in code or logs
+- [ ] Seeds file updated (if applicable)
 </details>
