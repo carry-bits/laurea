@@ -60,13 +60,13 @@ ActiveRecord::Schema[7.1].define(version: 2025_03_19_192108) do
   end
 
   create_table "challenge_progresses", force: :cascade do |t|
-    t.integer "challenges_id", null: false
+    t.integer "challenge_id", null: false
     t.integer "done"
     t.integer "duration"
     t.integer "initial_exp"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["challenges_id"], name: "index_challenge_progresses_on_challenges_id"
+    t.index ["challenge_id"], name: "index_challenge_progresses_on_challenge_id"
   end
 
   create_table "challenges", force: :cascade do |t|
@@ -340,7 +340,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_03_19_192108) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
-  add_foreign_key "challenge_progresses", "challenges", column: "challenges_id"
+  add_foreign_key "challenge_progresses", "challenges"
   add_foreign_key "challenges", "users"
   add_foreign_key "choices", "questions"
   add_foreign_key "cities", "states"
