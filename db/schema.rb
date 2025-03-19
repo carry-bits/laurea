@@ -59,6 +59,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_03_19_192108) do
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
   end
 
+<<<<<<< HEAD
   create_table "challenge_progresses", force: :cascade do |t|
     t.integer "challenge_id", null: false
     t.integer "done"
@@ -83,6 +84,8 @@ ActiveRecord::Schema[7.1].define(version: 2025_03_19_192108) do
     t.index ["user_id"], name: "index_challenges_on_user_id"
   end
 
+=======
+>>>>>>> 028d035 (fix: deleted some locales, included index and null false in migration and changed association in model)
   create_table "choices", force: :cascade do |t|
     t.integer "question_id"
     t.datetime "created_at", null: false
@@ -340,8 +343,11 @@ ActiveRecord::Schema[7.1].define(version: 2025_03_19_192108) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+<<<<<<< HEAD
   add_foreign_key "challenge_progresses", "challenges"
   add_foreign_key "challenges", "users"
+=======
+>>>>>>> 028d035 (fix: deleted some locales, included index and null false in migration and changed association in model)
   add_foreign_key "choices", "questions"
   add_foreign_key "cities", "states"
   add_foreign_key "experience_gains", "submissions"

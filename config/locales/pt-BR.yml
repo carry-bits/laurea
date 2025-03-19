@@ -217,7 +217,6 @@ pt-BR:
       inappropriate_username: contém linguagem inadequada
       invalid_character: aceita apenas letras, números, _ e .
       invalid: é inválido(a)
-      max_greater_than_min: "O valor de max_acceptance_rate deve ser maior que min_acceptance_rate"
       not_found: não encontrado
       not_locked: não foi bloqueado
       not_saved:
