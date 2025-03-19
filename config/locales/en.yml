@@ -147,16 +147,17 @@ en:
   errors:
     messages:
       already_confirmed: was already confirmed, please try signing in
+      blank: can't be blank
       confirmation_period_expired: needs to be confirmed within %{period}, please request a new one
+      confirmation: need to be confirmed
       expired: has expired, please request a new one
+      invalid: is invalid
+      max_greater_than_min: "O valor de max_acceptance_rate deve ser maior que min_acceptance_rate"
       not_found: not found
       not_locked: was not locked
       not_saved:
         one: "1 error prohibited this %{resource} from being saved:"
         other: "%{count} errors prohibited this %{resource} from being saved:"
-      blank: can't be blank
-      confirmation: need to be confirmed
-      invalid: is invalid
       taken: is already taken
       too_short: too short
   helpers:

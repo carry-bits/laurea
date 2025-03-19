@@ -210,21 +210,22 @@ pt-BR:
   errors:
     messages:
       already_confirmed: já foi confirmado
+      blank: não pode ficar em branco
       confirmation_period_expired: É necessário ser confirmado dentro do período %{period}, por favor requisite um novo usuário.
+      confirmation: não estão iguais
       expired: expirou, por favor solicite uma nova
+      inappropriate_username: contém linguagem inadequada
+      invalid_character: aceita apenas letras, números, _ e .
+      invalid: é inválido(a)
+      max_greater_than_min: "O valor de max_acceptance_rate deve ser maior que min_acceptance_rate"
       not_found: não encontrado
       not_locked: não foi bloqueado
       not_saved:
         one: "Não foi possível salvar %{resource}: 1 erro"
         other: "Não foi possível salvar %{resource}: %{count} erros."
-      blank: não pode ficar em branco
-      confirmation: não estão iguais
-      invalid: é inválido(a)
       taken: já está em uso
-      too_short: muito curto(a)
       too_long: muito longo(a)
-      inappropriate_username: contém linguagem inadequada
-      invalid_character: aceita apenas letras, números, _ e .
+      too_short: muito curto(a)
   helpers:
     submit:
       create: "Criar %{model}"
