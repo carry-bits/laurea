@@ -1,5 +1,5 @@
 class CorrectInTimeChallenge < Challenge
-   validates :time_limit, presence: true
+  validates :time_limit, presence: true
 
   def update_progress(submission_id)
     return if self.completed?
