@@ -4,7 +4,7 @@ class CreateChallengeProgresses < ActiveRecord::Migration[7.1]
       t.references :challenge, foreign_key: true, null: false
       t.integer :done, null: false, default: 0
       t.integer :duration
-      t.integer :initial_exp
+      t.integer :initial_xp
 
       t.timestamps
     end
