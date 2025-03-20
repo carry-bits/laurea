@@ -10,6 +10,25 @@ class Submission < ApplicationRecord
   after_create :update_questions_attempts
   after_create :calculate_experience_points
 
+  scope :correct, -> { joins(:choices).where(choices: { score: 1 }) }
+
+  scope :incorrect, -> { joins(:choices).where(choices: { score: 0 }) }
+
+  scope :reviewed, -> { joins(:choices).where(choices: { score: 1 }).where(
+      <<-SQL
+        EXISTS (
+          SELECT 1
+          FROM submissions AS previous_submission
+          JOIN choices_submissions AS cs ON cs.submission_id = previous_submission.id
+          JOIN choices AS wrong_choices ON wrong_choices.id = cs.choice_id
+          WHERE previous_submission.user_id = submissions.user_id
+            AND previous_submission.question_id = submissions.question_id
+            AND wrong_choices.score = 0
+            AND previous_submission.created_at < submissions.created_at
+        )
+      SQL
+      ) }
+
   def calculate_duration
     return if started_at.nil?
 
