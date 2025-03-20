@@ -1,13 +1,24 @@
 class CorrectInSubjectChallenge < Challenge
   validates :subject, presence: true
 
-  def self.update_progress(submission_id)
-    challenge_progress = ChallengeProgress.find_by(challenge_id: self.id)
+  def update_progress(submission_id)
+    return if self.completed?
+
+    challenge_progress = ChallengeProgress.find_or_create_by(challenge_id: self.id) do |cp|
+      cp.done = 0
+    end
+
     challenge_subject = self.subject
     submission = Submission.find(submission_id)
 
     if challenge_subject == submission.subject && submission.correct?
       challenge_progress.done += 1
+
+      challenge_progress.save!
     end
+  end
+
+  def description
+    "Resolva #{self.goal} questões de #{I18n.t("subjects.#{self.subject}")}."
   end
 end
