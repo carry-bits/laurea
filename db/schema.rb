@@ -264,6 +264,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_03_19_192108) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["achievement_id"], name: "index_user_achievements_on_achievement_id"
+    t.index ["user_id", "achievement_id"], name: "index_user_achievements_on_user_id_and_achievement_id", unique: true
     t.index ["user_id"], name: "index_user_achievements_on_user_id"
   end
 

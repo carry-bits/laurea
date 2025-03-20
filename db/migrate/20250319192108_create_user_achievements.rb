@@ -6,5 +6,6 @@ class CreateUserAchievements < ActiveRecord::Migration[7.1]
 
       t.timestamps
     end
+    add_index :user_achievements, [ :user_id, :achievement_id ], unique: true
   end
 end
