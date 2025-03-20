@@ -53,7 +53,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_03_19_113846) do
     t.integer "challenge_id", null: false
     t.integer "done", default: 0, null: false
     t.integer "duration"
-    t.integer "initial_exp"
+    t.integer "initial_xp"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["challenge_id"], name: "index_challenge_progresses_on_challenge_id"
