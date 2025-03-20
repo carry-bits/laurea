@@ -6,8 +6,6 @@ class CorrectSubmissionChallenge < Challenge
       cp.done = 0
     end
 
-    p "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA✅✅✅✅✅✅✅✅✅✅✅✅", challenge_progress
-
     submission = Submission.find(submission_id)
 
     if submission.correct?
