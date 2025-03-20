@@ -237,8 +237,7 @@ pt-BR:
       achievement:
         name: Nome
         description: Descrição
-        type: Tipo de Conquista
-        types:
+        type:
           question_achievement: Maratonista
           exp_achievement: Voz da Sabedoria
           review_achievement: Máquina de Revisão
