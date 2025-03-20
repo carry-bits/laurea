@@ -65,4 +65,12 @@ class Submission < ApplicationRecord
       challenge.update_progress(self.id)
     end
   end
+
+  def reviewed?
+    Submission.joins(:choices)
+      .where(user_id: user_id, question_id: question_id)
+      .where("submissions.created_at < ?", created_at)
+      .where("choices.score = 0")
+      .exists?
+  end
 end

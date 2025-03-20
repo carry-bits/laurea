@@ -31,7 +31,7 @@ Choice.create!(content: "A principal via de transmissão da Aids/HIV é a sexual
                 question_id: @ufpr_biology_question.id, score: 0, identifier: "D")
 @biology_choice_e = Choice.create!(content: "A melhoria de condições ambientais, como o saneamento básico,
                                             contribui para a prevenção da poliomielite, causada pelo poliovírus.",
-                                  question_id: @ufpr_biology_question.id, score: 1, identifier: "E")
+                question_id: @ufpr_biology_question.id, score: 1, identifier: "E")
 
 Choice.create!(content: "Com a globalização, as migrações com motivação econômica foram reduzidas,
                         enquanto os conflitos étnicos ganharam predominância como causa.",

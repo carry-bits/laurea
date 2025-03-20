@@ -8,26 +8,19 @@ class StudyTimeChallenge < Challenge
     end
     submission = Submission.find(submission_id)
 
-    if challenge.duration == 0 && challenge_progress.done == 0
+    if challenge_progress.duration == 0 && challenge_progress.done == 0
       challenge_progress.duration = submission.duration
     else
-      challenge_progress.duration += (Time.now - challenge_progress.updated_at).to_i
+      time_passed = (Time.now - challenge_progress.updated_at).floor
+      challenge_progress.duration += time_passed
     end
 
-    if challenge_progress.duration <= self.time_limit && submission.correct?
-      challenge_progress.done += 1
-
-      challenge_progress.save!
-    elsif challenge_progress.duration > self.time_limit
-      challenge_progress.duration = submission.duration
-      challenge_progress.done = 1
-      challenge_progress.save!
-    end
+    challenge_progress.done = challenge_progress.duration / 60
+    challenge_progress.save!
   end
 
-  def description
-    goal_in_minutes = self.goal/60
 
-    "Estude por #{goal_in_minutes} minutos."
+  def description
+    "Estude por #{self.goal} minutos."
   end
 end
