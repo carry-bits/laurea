@@ -1,10 +1,21 @@
 class ReviewAttemptedChallenge < Challenge
-  def self.update_progress(submission_id)
-    challenge_progress = ChallengeProgress.find_by(challenge_id: self.id)
+  def update_progress(submission_id)
+    return if self.completed?
+
+    challenge_progress = ChallengeProgress.find_or_create_by(challenge_id: self.id) do |cp|
+      cp.done = 0
+    end
+
     submission = Submission.find(submission_id)
 
-    if submission.reviewed? # método .reviewed na pr da pri - ver se ele considera a ultima submissao
-        challenge_progress.done += 1
+    if submission.reviewed?
+      challenge_progress.done += 1
+
+      challenge_progress.save!
     end
+  end
+
+  def description
+    "Resolva #{self.goal} questões erradas."
   end
 end
