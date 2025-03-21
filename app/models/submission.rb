@@ -9,6 +9,7 @@ class Submission < ApplicationRecord
   before_validation :calculate_duration
   after_create :update_questions_attempts
   after_create :calculate_experience_points
+  after_commit :check_achievements, on: :create
 
   def calculate_duration
     return if started_at.nil?
@@ -29,5 +30,11 @@ class Submission < ApplicationRecord
 
   def calculate_experience_points
     QuestionExperienceGain.create_when_submitted(self) if self.correct?
+  end
+
+  private
+
+  def check_achievements
+    AchievementService.new(self).call
   end
 end
