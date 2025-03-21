@@ -214,9 +214,11 @@ pt-BR:
       confirmation_period_expired: É necessário ser confirmado dentro do período %{period}, por favor requisite um novo usuário.
       confirmation: não estão iguais
       expired: expirou, por favor solicite uma nova
+      greater_than_or_equal_to: deve ser maior ou igual a %{count}
       inappropriate_username: contém linguagem inadequada
       invalid_character: aceita apenas letras, números, _ e .
       invalid: é inválido(a)
+      less_than_or_equal_to: deve ser menor ou igual a %{count}
       not_found: não encontrado
       not_locked: não foi bloqueado
       not_saved:
@@ -225,12 +227,20 @@ pt-BR:
       taken: já está em uso
       too_long: muito longo(a)
       too_short: muito curto(a)
+      must_be_greater_than_min: tem que ser maior que a mínima
   helpers:
     submit:
       create: "Criar %{model}"
       update: Salvar alterações
   activerecord:
     attributes:
+      challenge:
+        date: data
+        goal: Objetivo
+        max_acceptance_rate: Taxa de acerto máxima
+        min_acceptance_rate: Taxa de acerto mínima
+        subject: Matéria
+        time_limit: Limite de tempo
       checkout/recurring/interval:
         month: mês
         year: ano
