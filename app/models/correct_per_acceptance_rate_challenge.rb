@@ -31,8 +31,11 @@ class CorrectPerAcceptanceRateChallenge < Challenge
     else
       previous_correct_attempts = question.correct_attempts
     end
+
     previous_total_attempts = question.total_attempts - 1
+
     return 0 if previous_total_attempts == 0
-    ((previous_correct_attempts / previous_total_attempts) * 100)
+
+    (previous_correct_attempts / previous_total_attempts) * 100
   end
 end
