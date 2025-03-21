@@ -45,6 +45,5 @@ class CorrectPerAcceptanceRateChallenge < Challenge
     if self.min_acceptance_rate >= self.max_acceptance_rate
       errors.add(:max_acceptance_rate, :must_be_greater_than_min)
     end
-    # p "oi", self.errors.full_messages
   end
 end
