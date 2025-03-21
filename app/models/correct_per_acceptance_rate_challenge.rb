@@ -11,7 +11,8 @@ class CorrectPerAcceptanceRateChallenge < Challenge
       cp.done = 0
     end
     submission = Submission.find(submission_id)
-    question_acceptance_rate = Question.find(submission.question_id).acceptance_rate
+    question = Question.find(submission.question_id)
+    question_acceptance_rate = calculate_previous_acceptance_rate(question, submission)
 
     if question_acceptance_rate >= self.min_acceptance_rate && question_acceptance_rate <= self.max_acceptance_rate && submission.correct?
       challenge_progress.done += 1
@@ -24,12 +25,14 @@ class CorrectPerAcceptanceRateChallenge < Challenge
     "Resolva #{self.goal} questões com taxa de acerto com menos de #{self.max_acceptance_rate}%"
   end
 
-  def max_is_greater_than_min
-    return if min_acceptance_rate.nil? || max_acceptance_rate.nil?
-
-    if self.min_acceptance_rate >= self.max_acceptance_rate
-      errors.add(:max_acceptance_rate, :must_be_greater_than_min)
+  def calculate_previous_acceptance_rate(question, submission)
+    if submission.correct?
+      previous_correct_attempts = question.correct_attempts - 1
+    else
+      previous_correct_attempts = question.correct_attempts
     end
-    # p "oi", self.errors.full_messages
+    previous_total_attempts = question.total_attempts - 1
+    return 0 if previous_total_attempts == 0
+    ((previous_correct_attempts / previous_total_attempts) * 100)
   end
 end
