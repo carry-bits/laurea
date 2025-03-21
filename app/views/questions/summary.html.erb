@@ -1,8 +1,10 @@
 <%= turbo_frame_tag dom_id(current_user, :questions_summary) do %>
-  <div class="flex flex-col border-2 border-cyan-600">
+  <div class="flex flex-col border-2 border-cyan-600 gap-4 p-4">
     <% current_user.challenges.daily.each do |challenge| %>
-      <p><%= challenge.description %></p>
-      <p><%= challenge.progress&.done || 0 %>/<%= challenge.goal %></p>
+      <div class="grid border border-cyan-600 text-sm">
+        <p><%= challenge.description %></p>
+        <p><%= challenge.progress&.done || 0 %>/<%= challenge.goal %></p>
+      </div>
     <% end %>
   </div>
   <div class="flex flex-wrap justify-around gap-4 bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-xl p-4">
