@@ -16,6 +16,6 @@ class CorrectSubmissionChallenge < Challenge
   end
 
   def description
-    "Acerte #{self.goal} questões."
+    I18n.t("challenges.descriptions.correct_submission", goal: self.goal)
   end
 end

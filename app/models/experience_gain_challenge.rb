@@ -24,6 +24,6 @@ class ExperienceGainChallenge < Challenge
   end
 
   def description
-    "Ganhe #{self.goal} pontos de experiência."
+    I18n.t("challenges.descriptions.experience_gain", goal: self.goal)
   end
 end

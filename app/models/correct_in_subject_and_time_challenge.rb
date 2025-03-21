@@ -28,6 +28,7 @@ class CorrectInSubjectAndTimeChallenge < Challenge
   end
 
   def description
-    "Resolva #{self.goal} questões de #{I18n.t("subjects.#{self.subject}")} em #{self.time_limit/60} minutos."
+    time_in_minutes = time_limit / 60
+    I18n.t("challenges.descriptions.correct_in_subject_and_time", goal: self.goal, subject: I18n.t("subjects.#{self.subject}"), time_limit: time_in_minutes)
   end
 end

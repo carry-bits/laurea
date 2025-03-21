@@ -16,6 +16,6 @@ class ReviewAttemptedChallenge < Challenge
   end
 
   def description
-    "Resolva #{self.goal} questões erradas."
+    I18n.t("challenges.descriptions.review_attempted", goal: self.goal)
   end
 end
