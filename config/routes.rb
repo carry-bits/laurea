@@ -1,4 +1,7 @@
 Rails.application.routes.draw do
+  get "achievements/index"
+  get "achievements/show"
+  get "achievements/edit"
   get "up" => "rails/health#show", as: :rails_health_check
   mount MissionControl::Jobs::Engine, at: "/jobs"
 
