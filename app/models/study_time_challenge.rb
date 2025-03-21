@@ -22,6 +22,6 @@ class StudyTimeChallenge < Challenge
   end
 
   def description
-    "Estude por #{self.goal} minutos."
+    I18n.t("challenges.descriptions.study_time", goal: self.goal)
   end
 end

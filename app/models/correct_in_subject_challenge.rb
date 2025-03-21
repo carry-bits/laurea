@@ -19,6 +19,6 @@ class CorrectInSubjectChallenge < Challenge
   end
 
   def description
-    "Resolva #{self.goal} questões de #{I18n.t("subjects.#{self.subject}")}."
+    I18n.t("challenges.descriptions.correct_in_subject", goal: self.goal, subject: I18n.t("subjects.#{self.subject}"))
   end
 end

@@ -22,7 +22,7 @@ class CorrectPerAcceptanceRateChallenge < Challenge
   end
 
   def description
-    "Resolva #{self.goal} questões com taxa de acerto com menos de #{self.max_acceptance_rate}%"
+    I18n.t("challenges.descriptions.correct_per_acceptance_rate", goal: self.goal, max_acceptance_rate: self.max_acceptance_rate)
   end
 
   def calculate_previous_acceptance_rate(question, submission)
