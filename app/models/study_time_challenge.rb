@@ -14,9 +14,7 @@ class StudyTimeChallenge < Challenge
     end
 
     challenge_progress_in_minutes = challenge_progress.duration / 60
-
-    challenge_progress.done = challenge_progress_in_minutes
-    challenge_progress.save!
+    challenge_progress.update!(done: [ challenge_progress_in_minutes, self.goal ].min)
   end
 
   def description

@@ -8,9 +8,7 @@ class ExperienceGainChallenge < Challenge
     current_xp = self.user.total_experience
     xp_gained = current_xp - initial_xp
 
-    challenge_progress.done = [ self.goal, xp_gained ].min
-
-    challenge_progress.save!
+    challenge_progress.update!(done: [ xp_gained, self.goal ].min)
   end
 
   def description

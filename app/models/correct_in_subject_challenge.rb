@@ -5,14 +5,11 @@ class CorrectInSubjectChallenge < Challenge
     return if self.completed?
 
     challenge_progress = self.progress
-
     challenge_subject = self.subject
     submission = Submission.find(submission_id)
 
     if challenge_subject == submission.subject && submission.correct?
-      challenge_progress.done += 1
-
-      challenge_progress.save!
+      challenge_progress.update!(done: [ challenge_progress.done + 1, self.goal ].min)
     end
   end
 

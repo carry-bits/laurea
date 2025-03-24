@@ -13,9 +13,7 @@ class CorrectPerAcceptanceRateChallenge < Challenge
     question_acceptance_rate = calculate_previous_acceptance_rate(question, submission)
 
     if question_acceptance_rate >= self.min_acceptance_rate && question_acceptance_rate <= self.max_acceptance_rate && submission.correct?
-      challenge_progress.done += 1
-
-      challenge_progress.save!
+      challenge_progress.update!(done: [ challenge_progress.done + 1, self.goal ].min)
     end
   end
 
