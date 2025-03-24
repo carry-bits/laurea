@@ -1,26 +1,16 @@
 class ExperienceGainChallenge < Challenge
-  after_create :initialize_progress
-
   def update_progress(submission_id)
     return if self.completed?
 
-    challenge_progress = ChallengeProgress.find_by(challenge_id: self.id)
+    challenge_progress = self.progress
 
     initial_xp = challenge_progress.initial_xp
     current_xp = self.user.total_experience
     xp_gained = current_xp - initial_xp
 
-    challenge_progress.done = xp_gained > self.goal ? self.goal : xp_gained
+    challenge_progress.done = [ self.goal, xp_gained ].min
 
     challenge_progress.save!
-  end
-
-  def initialize_progress
-    ChallengeProgress.create!(
-      challenge_id: self.id,
-      initial_xp: self.user.total_experience,
-      done: 0
-    )
   end
 
   def description

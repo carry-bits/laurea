@@ -7,9 +7,7 @@ class CorrectPerAcceptanceRateChallenge < Challenge
   def update_progress(submission_id)
     return if self.completed?
 
-    challenge_progress = ChallengeProgress.find_or_create_by(challenge_id: self.id) do |cp|
-      cp.done = 0
-    end
+    challenge_progress = self.progress
     submission = Submission.find(submission_id)
     question = Question.find(submission.question_id)
     question_acceptance_rate = calculate_previous_acceptance_rate(question, submission)
