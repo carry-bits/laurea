@@ -1,0 +1,33 @@
+module Admin
+  class AchievementsController < ApplicationController
+    def index
+      @achievements = Achievement.all
+    end
+
+    def show
+      @achievement = Achievement.find_by(params[:id])
+    end
+
+    def new
+      @achievement = Achievement.new
+    end
+
+    def create
+      @achievement = Achievement.new(achievement_params)
+      if @achievement.save
+        redirect_to @achievement
+      else
+        render :new, status: :unprocessable_entity
+      end
+    end
+
+    def edit
+      @achievement = Achievement.find_by(params[:id])
+    end
+
+    private
+      def achievement_params
+        achievement.expect(achievement: [ :name ])
+      end
+  end
+end

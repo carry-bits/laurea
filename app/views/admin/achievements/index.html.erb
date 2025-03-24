@@ -1,0 +1,16 @@
+<div class="md:flex background justify-center w-full md:overflow-hidden h-screen gap-6">
+  <div class="p-6 md:pr-0 space-y-4">
+    <h1 class="text-light-on-surface-variant p-6 text-xl">Conquistas</h1>
+    <div class="p-4 m-8">
+      <div class="border rounded-lg h-full">
+        <div class="flex" id="achievements">
+          <% @achievements.each do |achievement| %>
+            <div class="p-2 text-light-on-surface-variant">
+              <%= link_to achievement.name, admin_achievement_path(achievement.id) %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
