@@ -5,10 +5,7 @@ class CorrectInTimeChallenge < Challenge
     return if self.completed?
 
     submission = Submission.find(submission_id)
-    challenge_progress = ChallengeProgress.find_or_create_by(challenge_id: self.id) do |cp|
-      cp.done = 0
-      cp.duration = 0
-    end
+    challenge_progress = self.progress
 
     if challenge_progress.done == 0
       challenge_progress.duration = submission.duration
