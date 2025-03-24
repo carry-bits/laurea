@@ -46,7 +46,7 @@ module Admin
 
     private
       def achievement_params
-        achievement.expect(achievement: [ :name ])
+        params.require(:achievement).permit(:name, :badge_image)
       end
 >>>>>>> 45dec1f (feat: implement achievements index)
   end
