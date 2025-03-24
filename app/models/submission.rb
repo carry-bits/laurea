@@ -68,11 +68,11 @@ class Submission < ApplicationRecord
 
   def reviewed?
     previous_submission = Submission
-      .where(user_id: user_id, question_id: question_id)
-      .where("created_at < ?", created_at)
-      .order(created_at: :desc)
-      .limit(1)
+    .where(user_id: user_id, question_id: question_id)
+    .where("submissions.created_at < ?", created_at)
+    .order("submissions.created_at DESC")
+    .limit(1)
 
-    previous_submission.joins(:choices).where("choices.score = 0").exists?
+  previous_submission.joins(:choices).where("choices.score = 0").exists?
   end
 end

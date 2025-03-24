@@ -14,14 +14,16 @@ class CorrectInSubjectAndTimeChallenge < Challenge
     end
 
     if challenge_progress.duration <= self.time_limit && submission.subject == self.subject && submission.correct?
-      challenge_progress.done += 1
-
-      challenge_progress.save!
-    elsif challenge_progress.duration > self.time_limit
+      challenge_progress.done = [ challenge_progress.done + 1, self.goal ].min
+    elsif challenge_progress.duration > self.time_limit && submission.subject == self.subject && submission.correct?
       challenge_progress.duration = submission.duration
       challenge_progress.done = 1
-      challenge_progress.save!
+    elsif challenge_progress.duration > self.time_limit
+      challenge_progress.duration = 0
+      challenge_progress.done = 0
     end
+
+    challenge_progress.save!
   end
 
   def description
