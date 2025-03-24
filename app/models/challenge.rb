@@ -23,8 +23,6 @@ class Challenge < ApplicationRecord
   }
 
   def completed?
-    challenge_progress = ChallengeProgress.find_by(challenge_id: self.id)
-
-    challenge_progress&.done.to_i >= self.goal
+    self.progress&.done.to_i >= self.goal
   end
 end
