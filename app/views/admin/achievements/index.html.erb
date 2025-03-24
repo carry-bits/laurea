@@ -6,6 +6,9 @@
         <div class="flex" id="achievements">
           <% @achievements.each do |achievement| %>
             <div class="p-2 text-light-on-surface-variant">
+              <% if achievement.badge_image.attached? %>
+                <%= image_tag achievement.badge_image, class: "w-48 h-48" %>
+              <% end %>
               <%= link_to achievement.name, admin_achievement_path(achievement.id) %>
             </div>
           <% end %>
