@@ -22,6 +22,7 @@ module Admin
     end
 
     def edit
+<<<<<<< HEAD
       @achievement = Achievement.find(params[:id])
     end
 
@@ -39,5 +40,14 @@ module Admin
     def achievement_params
       params.require(:achievement).permit(:name, :badge_image, :type, :description, :level, :score)
     end
+=======
+      @achievement = Achievement.find_by(params[:id])
+    end
+
+    private
+      def achievement_params
+        achievement.expect(achievement: [ :name ])
+      end
+>>>>>>> 45dec1f (feat: implement achievements index)
   end
 end
