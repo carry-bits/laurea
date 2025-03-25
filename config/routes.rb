@@ -41,6 +41,7 @@ Rails.application.routes.draw do
         resources :votes, except: [ :show ]
       end
     end
+    get "/challenges", to: "challenges#index"
     get "/profile", to: "profiles#profile"
     get "/rank", to: "profiles#rank"
     get "/ranking", to: "rankings#show"

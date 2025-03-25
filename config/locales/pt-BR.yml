@@ -299,6 +299,11 @@ pt-BR:
         one: Solução
         other: Soluções
   user:
+    challenges:
+      index:
+        content: Complete os desafios para ganhar gemas!
+        title: Desafios
+        sub_title: Desafios diários
     questions:
       favorite_questions_tab: Favoritas
       question_header: Questão
