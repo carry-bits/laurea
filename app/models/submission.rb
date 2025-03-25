@@ -9,6 +9,7 @@ class Submission < ApplicationRecord
   before_validation :calculate_duration
   after_create :update_questions_attempts
   after_create :calculate_experience_points
+  after_create :update_challenges_progresses
 
   scope :correct, -> { joins(:choices).where(choices: { score: 1 }) }
 
@@ -40,6 +41,13 @@ class Submission < ApplicationRecord
     choices.where(score: 1).any?
   end
 
+  def subject
+    question = Question.find(self.question_id)
+    subject = question.tags.find_by(key: "subject")&.value
+
+    subject
+  end
+
   def update_questions_attempts
     Question.transaction do
       question.update_attempts
@@ -48,5 +56,23 @@ class Submission < ApplicationRecord
 
   def calculate_experience_points
     QuestionExperienceGain.create_when_submitted(self) if self.correct?
+  end
+
+  def update_challenges_progresses
+    challenges = self.user.challenges.daily
+
+    challenges.each do |challenge|
+      challenge.update_progress(self.id)
+    end
+  end
+
+  def reviewed?
+    previous_submission = Submission
+    .where(user_id: user_id, question_id: question_id)
+    .where("submissions.created_at < ?", created_at)
+    .order("submissions.created_at DESC")
+    .limit(1)
+
+  previous_submission.joins(:choices).where("choices.score = 0").exists?
   end
 end

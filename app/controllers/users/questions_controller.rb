@@ -41,8 +41,6 @@ module Users
       @subject_tag_values = Tag.where(key: "subject").select(:value).distinct
     end
 
-
-
     def show
       @accessed_at = Time.current
       if params[:submission_id]
