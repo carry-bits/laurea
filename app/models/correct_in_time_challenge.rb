@@ -30,4 +30,11 @@ class CorrectInTimeChallenge < Challenge
     time_in_minutes = self.time_limit / 60
     I18n.t("challenges.descriptions.correct_in_time", goal: self.goal, time_limit: time_in_minutes)
   end
+
+  def self.create_for(user_id, date)
+    goal = rand(3..8)
+    time_limit = goal * 180
+
+    self.create!(user_id: user_id, date: date, goal: goal, time_limit: time_limit)
+  end
 end
