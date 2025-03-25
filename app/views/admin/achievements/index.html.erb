@@ -1,19 +1,15 @@
-<div class="md:flex background justify-center w-full md:overflow-hidden h-screen gap-6">
-  <div class="p-6 md:pr-0 space-y-4">
-    <h1 class="text-light-on-surface-variant p-6 text-xl">Conquistas</h1>
-    <div class="p-4 m-8">
-      <div class="border rounded-lg h-full">
-        <div class="flex" id="achievements">
-          <% @achievements.each do |achievement| %>
-            <div class="p-2 text-light-on-surface-variant">
-              <% if achievement.badge_image.attached? %>
-                <%= image_tag achievement.badge_image, class: "w-48 h-48" %>
-              <% end %>
-              <%= link_to achievement.name, admin_achievement_path(achievement.id) %>
-            </div>
+<div class="w-full h-screen p-6">
+  <h1 class="text-light-on-surface-variant text-xl mb-4">Conquistas</h1>
+  <div class="border rounded-lg">
+    <div class="grid grid-cols-3 gap-6" id="achievements">
+      <% @achievements.each do |achievement| %>
+        <div class="flex flex-col items-center text-light-on-surface-variant">
+          <% if achievement.badge_image.attached? %>
+            <%= image_tag achievement.badge_image, class: "w-28 h-28" %>
           <% end %>
+          <%= link_to achievement.name, admin_achievement_path(achievement.id), class: "mt-2 text-center" %>
         </div>
-      </div>
+      <% end %>
     </div>
   </div>
 </div>

@@ -246,6 +246,10 @@ pt-BR:
         min_acceptance_rate: Taxa de acerto mínima
         subject: Matéria
         time_limit: Limite de tempo
+        description:
+          question_achievement_message: Você respondeu 2 questões na Laurea. Continue assim!
+          review_achievement_message: Você corrigiu 2 questões na Laurea. Revisar é evoluir!
+          exp_achievement_message: Você alcançou 100 de XP na Laurea. Sabedoria é treino diário!
       checkout/recurring/interval:
         month: mês
         year: ano

@@ -1,2 +1,17 @@
-<h1><%= @achievement.name %></h1>
-<%= link_to :back %>
+<div class="text-light-on-surface-variant p-4">
+  <button>
+    <%= link_to "Voltar", admin_achievements_path %>
+  </button>
+  <div class="border rounded-lg">
+    <h1 class="p-4 font-medium"><%= @achievement.name %></h1>
+    <div class="flex flex-col items-center text-light-on-surface-variant">
+      <%= image_tag @achievement.badge_image, class: "w-42 h-42" %>
+    </div>
+    <p><%= @achievement.description %></p>
+    <div class="font-medium">
+      <p><%= link_to "Editar", admin_achievement_path(@achievement), data: {
+                    turbo_method: :edit,
+                  } %></p>
+    </div>
+  </div>
+</div>

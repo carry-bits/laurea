@@ -26,8 +26,9 @@ module Admin
     end
 
     private
-      def achievement_params
-        params.require(:achievement).permit(:name, :badge_image)
-      end
+
+    def achievement_params
+      params.require(:achievement).permit(:name, :badge_image, :type, :description, :level, :score)
+    end
   end
 end
