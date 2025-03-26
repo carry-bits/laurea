@@ -1,4 +1,3 @@
-
 <%= form_with model: @achievement,
               url: @achievement.persisted? ? admin_achievement_path(@achievement) : admin_achievements_path,
               method: @achievement.persisted? ? :patch : :post,
@@ -24,14 +23,22 @@
         <% end %>
       </div>
       <div class="relative flex-col">
+        <<<<<<< HEAD
         <%= form.label :description, class: "input__label" %>
         <%= form.text_area :description, class: "input__text" %>
         <% @achievement.errors.full_messages_for(:description).each do |message| %>
+=======
+        <%= form.label :content, class: "input__label" do %>
+        <% end %>
+        <%= form.rich_text_area :content, data: { controller: "trix" } %>
+        <% @achievement.errors.full_messages_for(:content).each do |message| %>
+>>>>>>> be51e6c (fix: updated achievements view)
           <div class="error-message">
             <%= message %>
           </div>
         <% end %>
       </div>
+      <<<<<<< HEAD
       <div class="relative flex-col">
         <%= form.label :level, class: "input__label" %>
         <%= form.number_field :level, min: 1, class: "input__text" %>
@@ -57,17 +64,29 @@
         <%= image_tag @achievement.badge_image, class: "w-32 h-32" %>
       <% end %>
       <%= form.file_field :badge_image, class: "input__text" %>
+      =======
+      >>>>>>> be51e6c (fix: updated achievements view)
     </div>
     <div class="flex justify-end space-x-3">
       <%= link_to :back, class: "button--container button__outlined--primary",  target: "_top" do %>
         <div class="layer-state layer-state__outlined">
           <p class="button--content">
+            <<<<<<< HEAD
             <%= t("admin.achievements.edit.cancel") %>
           </p>
+            </div>
+          <% end %>
+          <%= md_button_to t("admin.achievements.edit.save") %>
         </div>
-      <% end %>
-      <%= md_button_to t("admin.achievements.edit.save") %>
-    </div>
-  </div>
+      </div>
+    <% end %>
+    =======
+    <%= t(".cancel") %>
+  </p>
+</div>
 <% end %>
-
+<%= md_button_to t("admin.achievement.form.edit") %>
+</div>
+</div>
+<% end %>
+>>>>>>> be51e6c (fix: updated achievements view)
