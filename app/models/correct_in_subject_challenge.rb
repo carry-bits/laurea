@@ -17,7 +17,7 @@ class CorrectInSubjectChallenge < Challenge
     I18n.t("challenges.descriptions.correct_in_subject", goal: self.goal, subject: I18n.t("subjects.#{self.subject}"))
   end
 
-  def create_for(user_id, date)
+  def self.create_for(user_id, date)
     random_subject = Challenge.subjects.keys.sample
     goal = rand(3..8)
 

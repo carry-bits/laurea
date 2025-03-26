@@ -5,7 +5,7 @@ default: &default
       recurring_tasks:
         create_daily_challenges:
           class: CreateDailyChallengesJob
-          schedule: every day at 7:38pm
+          schedule: every day at 23pm
   workers:
     - queues: "*"
       threads: 3
