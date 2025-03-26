@@ -1,0 +1,37 @@
+<%= form_with model: @achievement, url: admin_achievement_path(@achievement), method: :post do |form| %>
+  <div class="space-y-8 mt-8">
+    <div class="space-y-8">
+      <div class="relative flex-col">
+        <%= form.label :name, class:"input__label" do %>
+          <%= t(".name") %>
+        <% end %>
+        <%= form.text_field :name, class:"input__text" %>
+        <% @achievement.errors.full_messages_for(:name).each do |message| %>
+          <div class= "error-message">
+            <%= message %>
+          </div>
+        <% end %>
+      </div>
+      <div class="relative flex-col">
+        <%= form.label :content, class: "input__label" do %>
+        <% end %>
+        <%= form.rich_text_area :content, data: { controller: "trix" } %>
+        <% @achievement.errors.full_messages_for(:content).each do |message| %>
+          <div class="error-message">
+            <%= message %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+    <div class="flex justify-end space-x-3">
+      <%= link_to :back, class: "button--container button__outlined--primary",  target: "_top" do %>
+        <div class="layer-state layer-state__outlined">
+          <p class="button--content">
+            <%= t(".cancel") %>
+          </p>
+        </div>
+      <% end %>
+      <%= md_button_to t("admin.achievement.form.edit") %>
+    </div>
+  </div>
+<% end %>
