@@ -1,4 +1,4 @@
-  <% if params[:submission_id] %>
+<% if params[:submission_id] %>
   <%= render "users/submissions/result", submission: @submission, question: @question, selected_choice_identifier: @selected_choice_identifier, correct_choice_identifier: @correct_choice_identifier %>
 <% else %>
   <div class="w-screen h-fit md:h-screen overflow-hidden background">
@@ -23,3 +23,12 @@
     </div>
   </div>
 <% end %>
+<% if @new_achievements.present? %>
+  <% @new_achievements.each do |achievement| %>
+    <%= turbo_stream.append "achievement-modal" do %>
+      <%= render partial: "users/achievements/modal", locals: { achievement: achievement } %>
+    <% end %>
+  <% end %>
+<% end %>
+
+
