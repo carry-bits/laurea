@@ -6,7 +6,7 @@ class ReviewAttemptedChallenge < Challenge
 
     submission = Submission.find(submission_id)
 
-    if submission.reviewed?
+    if submission.reviewed? && submission.correct?
       challenge_progress.update!(done: [ challenge_progress.done + 1, self.goal ].min)
     end
   end
