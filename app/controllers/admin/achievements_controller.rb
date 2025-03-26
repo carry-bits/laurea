@@ -5,7 +5,7 @@ module Admin
     end
 
     def show
-      @achievement = Achievement.find_by(params[:id])
+      @achievement = Achievement.find(params[:id])
     end
 
     def new

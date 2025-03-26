@@ -1,15 +1,28 @@
-<div class="w-full h-screen p-6">
-  <h1 class="text-light-on-surface-variant text-xl mb-4">Conquistas</h1>
-  <div class="border rounded-lg">
-    <div class="grid grid-cols-3 gap-6" id="achievements">
-      <% @achievements.each do |achievement| %>
-        <div class="flex flex-col items-center text-light-on-surface-variant">
-          <% if achievement.badge_image.attached? %>
-            <%= image_tag achievement.badge_image, class: "w-28 h-28" %>
-          <% end %>
-          <%= link_to achievement.name, admin_achievement_path(achievement.id), class: "mt-2 text-center" %>
-        </div>
-      <% end %>
+<div class="background w-full h-screen p-6">
+  <h1 class="text-xl md:text-[26px] text-light-secondary dark:text-dark-secondary font-bold my-4 p-4">
+    Conquistas
+  </h1>
+  <% @achievements.group_by(&:type).each do |type, achievements| %>
+    <div class="border rounded-lg drop-shadow-lg m-4 p-4">
+      <h2 class="text-lg font-semibold text-light-on-surface-variant mb-2">
+        <%= t("activerecord.attributes.achievement.type.#{type.underscore}") %>
+      </h2>
+      <div class="grid grid-cols-3 gap-6" id="achievements">
+        <% achievements.each do |achievement| %>
+          <div class="flex items-center justify-center">
+            <div class="flex flex-col text-light-on-surface-variant">
+              <%= link_to admin_achievement_path(achievement.id) do %>
+                  <% if achievement.badge_image.attached? %>
+                    <%= image_tag achievement.badge_image, class: "w-42 h-42" %>
+                  <% end %>
+                  <div class="flex justify-center mb-4 font-semibold">
+                    <%= md_button_to "#{achievement.name} #{achievement.level}" %>
+                  </div>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+      </div>
     </div>
-  </div>
+  <% end %>
 </div>
