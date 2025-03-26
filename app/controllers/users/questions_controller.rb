@@ -41,14 +41,16 @@ module Users
       @subject_tag_values = Tag.where(key: "subject").select(:value).distinct
     end
 
-
-
     def show
       @accessed_at = Time.current
       if params[:submission_id]
         @submission = @question.submissions.find(params[:submission_id])
         @selected_choice_identifier = Choice.find(@submission.choice_ids.first).identifier
         @correct_choice_identifier = @question.choices.find_by(score: 1).identifier
+      end
+
+      if session[:achievement_ids].present?
+        @new_achievements = Achievement.where(id: session.delete(:achievement_ids))
       end
     end
 

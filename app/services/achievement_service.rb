@@ -1,7 +1,10 @@
 class AchievementService
+  attr_reader :new_achievements
+
   def initialize(submission)
     @submission = submission
     @user = submission.user
+    @new_achievements = []
   end
 
   def call
@@ -47,5 +50,7 @@ class AchievementService
 
   def create_user_achievement(achievement)
     UserAchievement.create!(user_id: @user.id, achievement_id: achievement.id)
+
+    @new_achievements << achievement
   end
 end

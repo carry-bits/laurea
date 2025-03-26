@@ -22,6 +22,10 @@ module Users
         @submission.choices = Choice.where(id: submission_params[:choice_ids])
 
         if @submission.save
+          service = AchievementService.new(@submission)
+          service.call
+
+          session[:achievement_ids] = service.new_achievements.map(&:id)
           redirect_to question_path(@question, submission_id: @submission, return_url: params[:return_url])
         else
           render :new, status: :unprocessable_entity
