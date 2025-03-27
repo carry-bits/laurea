@@ -2,7 +2,7 @@
   <div id="achievement-modal" data-controller="modal" class="fixed inset-0 flex items-center justify-center z-50">
     <div data-modal-target="content" class="background rounded-2xl shadow-xl px-6 pt-6 pb-4 w-[340px] text-center space-y-4 animate-fade-in relative">
       <p class="text-2xl text-left font-semibold">Você alcançou uma conquista!</p>
-        <%= image_tag achievement.badge_image, class: "w-64 h-64 mx-auto object-contain" if achievement.badge_image.attached? %>
+        <%= image_tag achievement.badge_image, class: "w-40 h-40 mx-auto" if achievement.badge_image.attached? %>
       <div>
         <p class="font-medium">
           <%= achievement.description %>
