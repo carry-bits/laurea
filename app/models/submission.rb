@@ -81,8 +81,4 @@ class Submission < ApplicationRecord
       challenge.update_progress(self.id)
     end
   end
-
-  def check_achievements
-    AchievementService.new(self).call
-  end
 end
