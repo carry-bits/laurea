@@ -23,7 +23,7 @@ class CreateDailyChallengesJob < ApplicationJob
     challenge_date = Date.tomorrow.to_s
 
     challenge_types.each do |challenge|
-      challenge.create_for(user_id, challenge_date)
+      ChallengeCreatorService.new(challenge, user_id, challenge_date).call
     end
   end
 end

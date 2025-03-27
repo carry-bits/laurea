@@ -22,14 +22,6 @@ class Challenge < ApplicationRecord
     spanish: 12
   }
 
-  def self.create!(attributes, &block)
-    ActiveRecord::Base.transaction do
-      challenge = super(attributes, &block)
-      ChallengeProgress.create!(challenge: challenge, initial_xp: challenge.user.total_experience)
-      challenge
-    end
-  end
-
   def completed?
     self.progress.done.to_i >= self.goal
   end

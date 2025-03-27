@@ -42,11 +42,4 @@ class CorrectPerAcceptanceRateChallenge < Challenge
       errors.add(:max_acceptance_rate, :must_be_greater_than_min)
     end
   end
-
-  def self.create_for(user_id, date)
-    random_goal = rand(3..8)
-    random_max_acceptance_rate = rand(30..80)
-
-    self.create!(user_id: user_id, date: date, goal: random_goal, min_acceptance_rate: 0, max_acceptance_rate: random_max_acceptance_rate)
-  end
 end

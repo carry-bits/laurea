@@ -14,10 +14,4 @@ class ExperienceGainChallenge < Challenge
   def description
     I18n.t("challenges.descriptions.experience_gain", goal: self.goal)
   end
-
-  def self.create_for(user_id, date)
-    random_goal = rand(90...240)
-
-    self.create!(user_id: user_id, date: date, goal: random_goal)
-  end
 end

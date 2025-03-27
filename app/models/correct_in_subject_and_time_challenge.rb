@@ -37,12 +37,4 @@ class CorrectInSubjectAndTimeChallenge < Challenge
       challenge_progress.done = 0
     end
   end
-
-  def self.create_for(user_id, date)
-    random_subject = Challenge.subjects.keys.sample
-    goal = rand(3..8)
-    time_limit = goal * 180
-
-    self.create!(user_id: user_id, date: date, subject: random_subject, goal: goal, time_limit: time_limit)
-  end
 end
