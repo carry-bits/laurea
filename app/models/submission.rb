@@ -59,6 +59,16 @@ class Submission < ApplicationRecord
     QuestionExperienceGain.create_when_submitted(self) if self.correct?
   end
 
+  def reviewed?
+    previous_submission = Submission
+    .where(user_id: user_id, question_id: question_id)
+    .where("submissions.created_at < ?", created_at)
+    .order("submissions.created_at DESC")
+    .limit(1)
+
+    previous_submission.joins(:choices).where("choices.score = 0").exists?
+  end
+
   private
 
   def check_achievements
@@ -73,13 +83,7 @@ class Submission < ApplicationRecord
     end
   end
 
-  def reviewed?
-    previous_submission = Submission
-    .where(user_id: user_id, question_id: question_id)
-    .where("submissions.created_at < ?", created_at)
-    .order("submissions.created_at DESC")
-    .limit(1)
-
-  previous_submission.joins(:choices).where("choices.score = 0").exists?
+  def check_achievements
+    AchievementService.new(self).call
   end
 end

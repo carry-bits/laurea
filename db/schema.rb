@@ -59,19 +59,11 @@ ActiveRecord::Schema[7.1].define(version: 2025_03_19_192108) do
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
   end
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-  create_table "challenge_progresses", force: :cascade do |t|
-    t.integer "challenge_id", null: false
-    t.integer "done"
-    t.integer "duration"
-    t.integer "initial_exp"
-=======
   create_table "challenge_progresses", force: :cascade do |t|
     t.integer "challenge_id", null: false
     t.integer "done", default: 0, null: false
     t.integer "duration"
-    t.integer "initial_exp"
+    t.integer "initial_xp"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["challenge_id"], name: "index_challenge_progresses_on_challenge_id"
@@ -79,33 +71,19 @@ ActiveRecord::Schema[7.1].define(version: 2025_03_19_192108) do
 
   create_table "challenges", force: :cascade do |t|
     t.integer "user_id", null: false
-<<<<<<< HEAD
-    t.date "date"
-    t.string "type"
-    t.integer "goal"
-=======
     t.date "date", null: false
     t.string "type", null: false
     t.integer "goal", null: false
->>>>>>> 2c13175 (fix: changed column name in table challenge progresses)
     t.integer "subject"
     t.integer "time_limit"
     t.integer "min_acceptance_rate"
     t.integer "max_acceptance_rate"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-<<<<<<< HEAD
-    t.index ["user_id"], name: "index_challenges_on_user_id"
-  end
-
-=======
->>>>>>> 028d035 (fix: deleted some locales, included index and null false in migration and changed association in model)
-=======
     t.index ["date"], name: "index_challenges_on_date"
     t.index ["user_id"], name: "index_challenges_on_user_id"
   end
 
->>>>>>> 2c13175 (fix: changed column name in table challenge progresses)
   create_table "choices", force: :cascade do |t|
     t.integer "question_id"
     t.datetime "created_at", null: false
@@ -363,16 +341,8 @@ ActiveRecord::Schema[7.1].define(version: 2025_03_19_192108) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
-<<<<<<< HEAD
-<<<<<<< HEAD
   add_foreign_key "challenge_progresses", "challenges"
   add_foreign_key "challenges", "users"
-=======
->>>>>>> 028d035 (fix: deleted some locales, included index and null false in migration and changed association in model)
-=======
-  add_foreign_key "challenge_progresses", "challenges"
-  add_foreign_key "challenges", "users"
->>>>>>> 2c13175 (fix: changed column name in table challenge progresses)
   add_foreign_key "choices", "questions"
   add_foreign_key "cities", "states"
   add_foreign_key "experience_gains", "submissions"
