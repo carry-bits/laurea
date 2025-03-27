@@ -235,6 +235,7 @@ pt-BR:
   activerecord:
     attributes:
       achievement:
+        description: Descrição
         type: 
           question_achievement: Maratonista
           exp_achievement: Voz da Sabedoria
@@ -348,6 +349,10 @@ pt-BR:
         edit: Salvar alterações
         update: Salvar alterações
   admin:
+    achievements:
+      edit:
+        save: Editar
+        cancel: Cancelar
     choices:
       edit:
         cancel: Cancelar

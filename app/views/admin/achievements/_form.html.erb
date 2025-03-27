@@ -1,11 +1,9 @@
-<%= form_with model: @achievement, url: admin_achievement_path(@achievement), method: :post do |form| %>
+<%= form_with model: [:admin, @achievement], url: admin_achievement_path(@achievement), method: :patch do |form| %>
   <div class="space-y-8 mt-8">
     <div class="space-y-8">
       <div class="relative flex-col">
-        <%= form.label :name, class:"input__label" do %>
-          <%= t(".name") %>
-        <% end %>
-        <%= form.text_field :name, class:"input__text" %>
+        <%= form.label :name, class: "input__label" %>
+        <%= form.text_field :name, class: "input__text" %>
         <% @achievement.errors.full_messages_for(:name).each do |message| %>
           <div class= "error-message">
             <%= message %>
@@ -13,10 +11,18 @@
         <% end %>
       </div>
       <div class="relative flex-col">
-        <%= form.label :content, class: "input__label" do %>
+        <%= form.label :description, class: "input__label" %>
+        <%= form.text_area :description, class: "input__text" %>
+        <% @achievement.errors.full_messages_for(:description).each do |message| %>
+          <div class="error-message">
+            <%= message %>
+          </div>
         <% end %>
-        <%= form.rich_text_area :content, data: { controller: "trix" } %>
-        <% @achievement.errors.full_messages_for(:content).each do |message| %>
+      </div>
+      <div class="relative flex-col">
+        <%= form.label :level, class: "input__label" %>
+        <%= form.number_field :level, class: "input__text" %>
+        <% @achievement.errors.full_messages_for(:level).each do |message| %>
           <div class="error-message">
             <%= message %>
           </div>
@@ -27,11 +33,11 @@
       <%= link_to :back, class: "button--container button__outlined--primary",  target: "_top" do %>
         <div class="layer-state layer-state__outlined">
           <p class="button--content">
-            <%= t(".cancel") %>
+            <%= t("admin.achievements.edit.cancel") %>
           </p>
         </div>
       <% end %>
-      <%= md_button_to t("admin.achievement.form.edit") %>
+      <%= md_button_to t("admin.achievements.edit.save") %>
     </div>
   </div>
 <% end %>

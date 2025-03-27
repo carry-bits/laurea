@@ -22,7 +22,16 @@ module Admin
     end
 
     def edit
-      @achievement = Achievement.find_by(params[:id])
+      @achievement = Achievement.find(params[:id])
+    end
+
+    def update
+      @achievement = Achievement.find(params[:id])
+      if @achievement.update(achievement_params)
+        redirect_to @achievement
+      else
+        render :edit, status: :unprocessable_entity
+      end
     end
 
     private
