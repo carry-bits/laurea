@@ -41,4 +41,8 @@ class CorrectPerAcceptanceRateChallenge < Challenge
       errors.add(:max_acceptance_rate, :must_be_greater_than_min)
     end
   end
+
+  def image
+    "challenge_performance_image"
+  end
 end

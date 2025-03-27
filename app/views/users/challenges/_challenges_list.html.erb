@@ -1,20 +1,28 @@
-<div class="w-full h-full border border-light-outline dark:border-dark-outline rounded-lg mt-4">
-  <table class="w-full h-full border-collapse">
-    <tbody>
-      <% current_user.challenges.daily.each do |challenge| %>
-        <tr class="border-b border-light-outline dark:border-dark-outline">
-          <td class="p-2 gap-2">
-            <div class="p-2 text-left">
-              <p class="font-bold text-light-primary dark:text-dark-primary"><%= challenge.description %></p>
-            </div>
-            <div class="w-full bg-gray-200 rounded-full h-4">
-              <% percentage = challenge.goal > 0 ? (challenge.progress.done.to_f / challenge.goal * 100).round : 0 %>
-              <div class="bg-light-primary-container dark:bg-dark-primary-container h-4 rounded-full transition-all duration-300" style="width: <%= percentage %>%;"></div>
-            </div>
-            <p class="text-light-on-surface-variant dark:text-dark-on-surface-variant text-right"><%= challenge.progress.done %>/<%= challenge.goal %></p>
-          </td>
-        </tr>
-      <% end %>
-    </tbody>
-  </table>
+<div class="w-full divide-y divide-light-outline border border-light-outline dark:border-dark-outline rounded-lg mt-4">
+  <% current_user.challenges.daily.each do |challenge| %>
+    <div class=" border-light-outline dark:border-dark-outline">
+      <div class="py-2 px-4 gap-2 flex items-center">
+        <div>
+          <%= image_tag "https://laurea-public.s3.amazonaws.com/images/#{challenge.image}.svg" %>
+        </div>
+        <div class="w-full">
+          <div class="p-2 text-left">
+            <p class="font-bold text-light-primary dark:text-dark-primary"><%= challenge.description %></p>
+          </div>
+          <div class="w-full bg-gray-200 rounded-full h-4">
+            <div class="bg-light-primary dark:bg-dark-primary h-4 rounded-full transition-all duration-300" style="width: <%= challenge.progress_percentage %>%;"></div>
+          </div>
+          <div class="flex w-full h-full justify-end pt-1">
+            <% if challenge.completed? %>
+              <div class="text-light-success dark:text-dark-success">
+                <%= render "material_design/icons/icon", locals: { icon: "check_circle", size: 16 } %>
+              </div>
+            <% else %>
+              <p class="text-light-on-surface-variant dark:text-dark-on-surface-variant"><%= challenge.progress.done %>/<%= challenge.goal %></p>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% end %>
 </div>

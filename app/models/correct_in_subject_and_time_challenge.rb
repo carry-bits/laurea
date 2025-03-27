@@ -36,4 +36,8 @@ class CorrectInSubjectAndTimeChallenge < Challenge
       self.progress.done = 0
     end
   end
+
+  def image
+    "clock"
+  end
 end

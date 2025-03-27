@@ -15,4 +15,8 @@ class CorrectInSubjectChallenge < Challenge
   def description
     I18n.t("challenges.descriptions.correct_in_subject", goal: self.goal, subject: I18n.t("subjects.#{self.subject}"))
   end
+
+  def image
+    "challenge_quality_image"
+  end
 end

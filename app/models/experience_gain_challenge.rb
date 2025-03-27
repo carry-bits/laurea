@@ -12,4 +12,8 @@ class ExperienceGainChallenge < Challenge
   def description
     I18n.t("challenges.descriptions.experience_gain", goal: self.goal)
   end
+
+  def image
+    "challenge_performance_image"
+  end
 end
