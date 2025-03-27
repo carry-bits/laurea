@@ -1,4 +1,4 @@
-<div class="background w-full h-screen p-6">
+<div class="background w-full h-screen p-6 overflow-hidden overflow-y-scroll">
   <h1 class="text-xl md:text-[26px] text-light-secondary dark:text-dark-secondary font-bold my-4 p-4">
     Conquistas
   </h1>
@@ -12,12 +12,12 @@
           <div class="flex items-center justify-center">
             <div class="flex flex-col text-light-on-surface-variant">
               <%= link_to admin_achievement_path(achievement.id) do %>
-                  <% if achievement.badge_image.attached? %>
-                    <%= image_tag achievement.badge_image, class: "w-42 h-42" %>
-                  <% end %>
-                  <div class="flex justify-center mb-4 font-semibold">
-                    <%= md_button_to "#{achievement.name} #{achievement.level}" %>
-                  </div>
+                <% if achievement.badge_image.attached? %>
+                  <%= image_tag achievement.badge_image, class: "w-42 h-42" %>
+                <% end %>
+                <div class="flex justify-center mb-4 font-semibold">
+                  <%= md_button_to "#{achievement.name} #{achievement.level}" %>
+                </div>
               <% end %>
             </div>
           </div>

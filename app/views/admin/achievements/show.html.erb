@@ -1,22 +1,19 @@
-<div class="container background border border-light-secondary-container dark:border-dark-secondary-container rounded-lg">
-  <div class="h-16 bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-container dark:text-dark-on-surface-container p-4 flex items-center rounded-t-lg">
-    <%= link_to params[:return_url], target: "_top" do %>
-      <%= render "material_design/icons/icon", locals: { size: 24, icon: "arrow_back" } %>
-    <% end %>
-    <h1 class="text-xl md:text-[22px] ml-4"><%= @achievement.name %></h1>
-  </div>
-  <div class="flex flex-col items-center p-4 md:p-8">
-    <div class="w-full space-y-8 p-4">
-      <div class="border rounded-lg">
-        <div class="flex justify-start p-8">
-          <%= link_to admin_achievements_path, target: "_top" do %>
-            <%= render "material_design/icons/icon", locals: { size: 24, icon: "arrow_back" } %>
-          <% end %>
-        </div>
+<div class="container background p-6">
+  <div class="border border-light-secondary-container dark:border-dark-secondary-container rounded-lg">
+    <div class="bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-container dark:text-dark-on-surface-container p-4 flex items-center rounded-t-lg">
+      <%= link_to admin_achievements_path, params[:return_url], target: "_top" do %>
+        <%= render "material_design/icons/icon", locals: { size: 24, icon: "arrow_back" } %>
+      <% end %>
+      <h1 class="text-xl md:text-[22px] ml-4"><%= @achievement.name %></h1>
+    </div>
+    <div class="flex flex-col items-center p-4 md:p-8">
+      <div class="w-full space-y-8 p-4">
         <div class="flex flex-col items-center text-light-on-surface-variant">
           <%= image_tag @achievement.badge_image, class: "w-42 h-42" if @achievement.badge_image.present? %>
         </div>
-        <%= @achievement.description %>
+        <div class="text-center">
+          <%= @achievement.description %>
+        </div>
         <div class="flex space-x-2.5 justify-end">
           <%= md_button_to "Editar", edit_admin_achievement_path, method: :get %>
         </div>
