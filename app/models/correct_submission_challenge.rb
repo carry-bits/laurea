@@ -12,10 +12,4 @@ class CorrectSubmissionChallenge < Challenge
   def description
     I18n.t("challenges.descriptions.correct_submission", goal: self.goal)
   end
-
-  def self.create_for(user_id, date)
-    random_goal = rand(3..8)
-
-    self.create!(user_id: user_id, date: date, goal: random_goal)
-  end
 end

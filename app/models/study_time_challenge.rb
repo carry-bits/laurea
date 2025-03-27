@@ -18,10 +18,4 @@ class StudyTimeChallenge < Challenge
   def description
     I18n.t("challenges.descriptions.study_time", goal: self.goal)
   end
-
-  def self.create_for(user_id, date)
-    random_goal = rand(5..25)
-
-    self.create!(user_id: user_id, date: date, goal: random_goal)
-  end
 end
