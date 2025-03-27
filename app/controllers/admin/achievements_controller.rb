@@ -28,7 +28,7 @@ module Admin
     def update
       @achievement = Achievement.find(params[:id])
       if @achievement.update(achievement_params)
-        redirect_to @achievement
+        redirect_to admin_achievement_path(@achievement)
       else
         render :edit, status: :unprocessable_entity
       end

@@ -235,8 +235,10 @@ pt-BR:
   activerecord:
     attributes:
       achievement:
+        name: Nome
         description: Descrição
-        type: 
+        type: Tipo de Conquista
+        types:
           question_achievement: Maratonista
           exp_achievement: Voz da Sabedoria
           review_achievement: Máquina de Revisão
@@ -251,6 +253,7 @@ pt-BR:
           question_achievement_message: Você respondeu 2 questões na Laurea. Continue assim!
           review_achievement_message: Você corrigiu 2 questões na Laurea. Revisar é evoluir!
           exp_achievement_message: Você alcançou 100 de XP na Laurea. Sabedoria é treino diário!
+        badge_image: Emblema da Conquista
       checkout/recurring/interval:
         month: mês
         year: ano

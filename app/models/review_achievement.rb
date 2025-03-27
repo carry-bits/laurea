@@ -1,5 +1,5 @@
 class ReviewAchievement < Achievement
-  def name
-    I18n.t("activerecord.attributes.achievement.type.review_achievement")
+  def achievement_name
+    I18n.t("activerecord.attributes.achievement.types.review_achievement")
   end
 end

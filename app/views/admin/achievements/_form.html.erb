@@ -1,6 +1,19 @@
-<%= form_with model: [:admin, @achievement], url: admin_achievement_path(@achievement), method: :patch do |form| %>
+
+<%= form_with model: @achievement,
+              url: @achievement.persisted? ? admin_achievement_path(@achievement) : admin_achievements_path,
+              method: @achievement.persisted? ? :patch : :post,
+              scope: :achievement do |form| %>
   <div class="space-y-8 mt-8">
     <div class="space-y-8">
+      <div class="relative flex-col">
+        <%= form.label :type, class: "input__label" %>
+        <%= form.select :type, Achievement.distinct.pluck(:type).map { |type| [t("activerecord.attributes.achievement.types.#{type.underscore}"), type] }, { selected: params[:type] }, class: "input__text" %>
+        <% @achievement.errors.full_messages_for(:type).each do |message| %>
+          <div class= "error-message">
+            <%= message %>
+          </div>
+        <% end %>
+      </div>
       <div class="relative flex-col">
         <%= form.label :name, class: "input__label" %>
         <%= form.text_field :name, class: "input__text" %>
@@ -21,13 +34,29 @@
       </div>
       <div class="relative flex-col">
         <%= form.label :level, class: "input__label" %>
-        <%= form.number_field :level, class: "input__text" %>
+        <%= form.number_field :level, min: 1, class: "input__text" %>
         <% @achievement.errors.full_messages_for(:level).each do |message| %>
           <div class="error-message">
             <%= message %>
           </div>
         <% end %>
       </div>
+      <div class="relative flex-col">
+        <%= form.label :score, class: "input__label" %>
+        <%= form.number_field :score, min: 0, class: "input__text" %>
+        <% @achievement.errors.full_messages_for(:score).each do |message| %>
+          <div class="error-message">
+            <%= message %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+    <div class="relative flex-col">
+      <%= form.label :badge_image, class: "input__label" %>
+      <% if @achievement.badge_image.attached? %>
+        <%= image_tag @achievement.badge_image, class: "w-32 h-32" %>
+      <% end %>
+      <%= form.file_field :badge_image, class: "input__text" %>
     </div>
     <div class="flex justify-end space-x-3">
       <%= link_to :back, class: "button--container button__outlined--primary",  target: "_top" do %>
@@ -41,3 +70,4 @@
     </div>
   </div>
 <% end %>
+
