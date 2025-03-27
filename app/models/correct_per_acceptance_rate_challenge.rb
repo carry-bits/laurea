@@ -33,4 +33,12 @@ class CorrectPerAcceptanceRateChallenge < Challenge
 
     (previous_correct_attempts / previous_total_attempts) * 100
   end
+
+  def max_is_greater_than_min
+    return if min_acceptance_rate.nil? || max_acceptance_rate.nil?
+
+    if self.min_acceptance_rate >= self.max_acceptance_rate
+      errors.add(:max_acceptance_rate, :must_be_greater_than_min)
+    end
+  end
 end
