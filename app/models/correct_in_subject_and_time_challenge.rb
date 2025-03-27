@@ -5,12 +5,11 @@ class CorrectInSubjectAndTimeChallenge < Challenge
     return if self.completed?
 
     submission = Submission.find(submission_id)
-    challenge_progress = self.progress
 
-    update_duration(challenge_progress, submission)
-    update_done_count(challenge_progress, submission)
+    update_duration(submission)
+    update_done_count(submission)
 
-    challenge_progress.save!
+    self.progress.save!
   end
 
   def description
@@ -18,23 +17,23 @@ class CorrectInSubjectAndTimeChallenge < Challenge
     I18n.t("challenges.descriptions.correct_in_subject_and_time", goal: self.goal, subject: I18n.t("subjects.#{self.subject}"), time_limit: time_in_minutes)
   end
 
-  def update_duration(challenge_progress, submission)
-    if challenge_progress.done.zero?
-      challenge_progress.duration = submission.duration
+  def update_duration(submission)
+    if self.progress.done.zero?
+      self.progress.duration = submission.duration
     else
-      challenge_progress.duration += (Time.now - challenge_progress.updated_at).to_i
+      self.progress.duration += (Time.now - self.progress.updated_at).to_i
     end
   end
 
-  def update_done_count(challenge_progress, submission)
-    if challenge_progress.duration <= self.time_limit && submission.subject == self.subject && submission.correct?
-      challenge_progress.done = [ challenge_progress.done + 1, self.goal ].min
-    elsif challenge_progress.duration > self.time_limit && submission.subject == self.subject && submission.correct?
-      challenge_progress.duration = submission.duration
-      challenge_progress.done = 1
-    elsif challenge_progress.duration > self.time_limit
-      challenge_progress.duration = 0
-      challenge_progress.done = 0
+  def update_done_count(submission)
+    if self.progress.duration <= self.time_limit && submission.subject == self.subject && submission.correct?
+      self.progress.done = [ self.progress.done + 1, self.goal ].min
+    elsif self.progress.duration > self.time_limit && submission.subject == self.subject && submission.correct?
+      self.progress.duration = submission.duration
+      self.progress.done = 1
+    elsif self.progress.duration > self.time_limit
+      self.progress.duration = 0
+      self.progress.done = 0
     end
   end
 

@@ -7,13 +7,12 @@ class CorrectPerAcceptanceRateChallenge < Challenge
   def update_progress(submission_id)
     return if self.completed?
 
-    challenge_progress = self.progress
     submission = Submission.find(submission_id)
     question = Question.find(submission.question_id)
     question_acceptance_rate = calculate_previous_acceptance_rate(question, submission)
 
     if question_acceptance_rate >= self.min_acceptance_rate && question_acceptance_rate <= self.max_acceptance_rate && submission.correct?
-      challenge_progress.update!(done: [ challenge_progress.done + 1, self.goal ].min)
+      self.progress.update!(done: [ self.progress.done + 1, self.goal ].min)
     end
   end
 
