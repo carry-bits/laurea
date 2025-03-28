@@ -1,5 +1,5 @@
 class ChallengeProgress < ApplicationRecord
-  belongs_to :challenge
+  belongs_to :challenge, dependent: :destroy
   has_one :user, through: :challenge
 
   after_save :check_user_rewards

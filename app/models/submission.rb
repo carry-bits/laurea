@@ -43,12 +43,7 @@ class Submission < ApplicationRecord
   end
 
   def subject
-<<<<<<< HEAD
-    question = Question.find(self.question_id)
-    subject = question.tags.find_by(key: "subject")&.value
-=======
     subject = Tag.where(question_id: self.question_id).find_by(key: "subject")&.value
->>>>>>> 2b936d06a826550f02137b6823c552e97ea0c0b1
 
     subject
   end
@@ -63,17 +58,6 @@ class Submission < ApplicationRecord
     QuestionExperienceGain.create_when_submitted(self) if self.correct?
   end
 
-<<<<<<< HEAD
-  def update_challenges_progresses
-    challenges = self.user.challenges.daily
-
-    challenges.each do |challenge|
-      challenge.update_progress(self.id)
-    end
-  end
-
-=======
->>>>>>> 2b936d06a826550f02137b6823c552e97ea0c0b1
   def reviewed?
     previous_submission = Submission
     .where(user_id: user_id, question_id: question_id)
@@ -81,9 +65,6 @@ class Submission < ApplicationRecord
     .order("submissions.created_at DESC")
     .limit(1)
 
-<<<<<<< HEAD
-  previous_submission.joins(:choices).where("choices.score = 0").exists?
-=======
     previous_submission.joins(:choices).where("choices.score = 0").exists?
   end
 
@@ -99,6 +80,5 @@ class Submission < ApplicationRecord
     challenges.each do |challenge|
       challenge.update_progress(self.id)
     end
->>>>>>> 2b936d06a826550f02137b6823c552e97ea0c0b1
   end
 end
