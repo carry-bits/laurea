@@ -210,21 +210,24 @@ pt-BR:
   errors:
     messages:
       already_confirmed: já foi confirmado
+      blank: não pode ficar em branco
       confirmation_period_expired: É necessário ser confirmado dentro do período %{period}, por favor requisite um novo usuário.
+      confirmation: não estão iguais
       expired: expirou, por favor solicite uma nova
+      greater_than_or_equal_to: deve ser maior ou igual a %{count}
+      inappropriate_username: contém linguagem inadequada
+      invalid_character: aceita apenas letras, números, _ e .
+      invalid: é inválido(a)
+      less_than_or_equal_to: deve ser menor ou igual a %{count}
       not_found: não encontrado
       not_locked: não foi bloqueado
       not_saved:
         one: "Não foi possível salvar %{resource}: 1 erro"
         other: "Não foi possível salvar %{resource}: %{count} erros."
-      blank: não pode ficar em branco
-      confirmation: não estão iguais
-      invalid: é inválido(a)
       taken: já está em uso
-      too_short: muito curto(a)
       too_long: muito longo(a)
-      inappropriate_username: contém linguagem inadequada
-      invalid_character: aceita apenas letras, números, _ e .
+      too_short: muito curto(a)
+      must_be_greater_than_min: tem que ser maior que a mínima
   helpers:
     submit:
       create: "Criar %{model}"
@@ -236,6 +239,13 @@ pt-BR:
           question_achievement: Maratonista
           exp_achievement: Voz da Sabedoria
           review_achievement: Máquina de Revisão
+      challenge:
+        date: data
+        goal: Objetivo
+        max_acceptance_rate: Taxa de acerto máxima
+        min_acceptance_rate: Taxa de acerto mínima
+        subject: Matéria
+        time_limit: Limite de tempo
       checkout/recurring/interval:
         month: mês
         year: ano
@@ -454,9 +464,19 @@ pt-BR:
     geography: Geografia
     history: História
     literature: Literatura
+    math: Matemática
     philosophy: Filosofia
     physics: Física
     portuguese: Português
     sociology: Sociologia
     spanish: Espanhol
-    math: Matemática
+  challenges:
+    descriptions:
+      correct_in_subject_and_time: Resolva %{goal} questões de %{subject} em %{time_limit} minutos.
+      correct_in_subject: Resolva %{goal} questões de %{subject}.
+      correct_in_time: Resolva %{goal} questões em %{time_limit} minutos.
+      correct_per_acceptance_rate: Resolva %{goal} questões com taxa de acerto com menos de %{max_acceptance_rate}%.
+      correct_submission: Acerte %{goal} questões.
+      experience_gain: Ganhe %{goal} pontos de experiência.
+      review_attempted: Resolva %{goal} questões erradas.
+      study_time: Estude por %{goal} minutos.
