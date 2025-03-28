@@ -5,25 +5,24 @@ class CorrectInTimeChallenge < Challenge
     return if self.completed?
 
     submission = Submission.find(submission_id)
-    challenge_progress = self.progress
 
-    if challenge_progress.done == 0
-      challenge_progress.duration = submission.duration
+    if self.progress.done == 0
+      self.progress.duration = submission.duration
     else
-      challenge_progress.duration += (Time.now - challenge_progress.updated_at).to_i
+      self.progress.duration += (Time.now - self.progress.updated_at).to_i
     end
 
-    if challenge_progress.duration <= self.time_limit && submission.correct?
-      challenge_progress.done = [ challenge_progress.done + 1, self.goal ].min
-    elsif challenge_progress.duration > self.time_limit && submission.correct?
-      challenge_progress.duration = submission.duration
-      challenge_progress.done = 1
-    elsif challenge_progress.duration > self.time_limit
-      challenge_progress.duration = 0
-      challenge_progress.done = 0
+    if self.progress.duration <= self.time_limit && submission.correct?
+      self.progress.done = [ self.progress.done + 1, self.goal ].min
+    elsif self.progress.duration > self.time_limit && submission.correct?
+      self.progress.duration = submission.duration
+      self.progress.done = 1
+    elsif self.progress.duration > self.time_limit
+      self.progress.duration = 0
+      self.progress.done = 0
     end
 
-    challenge_progress.save!
+    self.progress.save!
   end
 
   def description

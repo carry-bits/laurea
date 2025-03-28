@@ -21,7 +21,7 @@ class Challenge < ApplicationRecord
     sociology: 11,
     spanish: 12
   }
-
+  
   def completed?
     self.progress.done.to_i >= self.goal
   end

@@ -2,19 +2,17 @@ class StudyTimeChallenge < Challenge
   def update_progress(submission_id)
     return if self.completed?
 
-    challenge_progress = self.progress
-
     submission = Submission.find(submission_id)
 
-    if challenge_progress.duration == nil
-      challenge_progress.duration = submission.duration
+    if self.progress.duration == nil
+      self.progress.duration = submission.duration
     else
-      time_passed = (Time.now - challenge_progress.updated_at).floor
-      challenge_progress.duration += time_passed
+      time_passed = (Time.now - self.progress.updated_at).floor
+      self.progress.duration += time_passed
     end
 
-    challenge_progress_in_minutes = challenge_progress.duration / 60
-    challenge_progress.update!(done: [ challenge_progress_in_minutes, self.goal ].min)
+    challenge_progress_in_minutes = self.progress.duration / 60
+    self.progress.update!(done: [ challenge_progress_in_minutes, self.goal ].min)
   end
 
   def description
