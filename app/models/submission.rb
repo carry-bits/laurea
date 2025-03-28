@@ -28,6 +28,7 @@ class Submission < ApplicationRecord
         )
       SQL
       ) }
+  after_create :update_challenges_progresses
 
   def calculate_duration
     return if started_at.nil?
@@ -38,6 +39,12 @@ class Submission < ApplicationRecord
 
   def correct?
     choices.where(score: 1).any?
+  end
+
+  def subject
+    subject = Tag.where(question_id: self.question_id).find_by(key: "subject")&.value
+
+    subject
   end
 
   def update_questions_attempts

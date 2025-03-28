@@ -19,6 +19,8 @@ class User < ApplicationRecord
   has_many :experience_gains
   has_many :user_achievements
   has_many :achievements, through: :user_achievements
+  has_many :challenges
+  has_many :challenge_progresses, through: :challenges
 
   after_create :create_stripe_customer
   after_create :notify_creation
