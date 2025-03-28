@@ -24,7 +24,7 @@ module Users
         if @submission.save
           achievements_creation = AchievementCreatorService.new(@submission).call
 
-          session[:achievement_ids] = achievements_creation.new_achievements.map(&:id)
+          session[:achievement_modal] = achievements_creation.new_achievements.map(&:id)
           redirect_to question_path(@question, submission_id: @submission, return_url: params[:return_url])
         else
           render :new, status: :unprocessable_entity
