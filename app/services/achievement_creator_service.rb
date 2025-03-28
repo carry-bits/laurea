@@ -1,4 +1,4 @@
-class AchievementService
+class AchievementCreatorService
   attr_reader :new_achievements
 
   def initialize(submission)
