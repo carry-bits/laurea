@@ -15,7 +15,7 @@ module Admin
     def create
       @achievement = Achievement.new(achievement_params)
       if @achievement.save
-        redirect_to @achievement
+        redirect_to admin_achievement_path(@achievement)
       else
         render :new, status: :unprocessable_entity
       end

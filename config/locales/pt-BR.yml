@@ -248,14 +248,11 @@ pt-BR:
         min_acceptance_rate: Taxa de acerto mínima
         subject: Matéria
         time_limit: Limite de tempo
-<<<<<<< HEAD
         description:
           question_achievement_message: Você respondeu 2 questões na Laurea. Continue assim!
           review_achievement_message: Você corrigiu 2 questões na Laurea. Revisar é evoluir!
           exp_achievement_message: Você alcançou 100 de XP na Laurea. Sabedoria é treino diário!
         badge_image: Emblema da Conquista
-=======
->>>>>>> 0571579 (fix: delete test files and adjust yml file)
       checkout/recurring/interval:
         month: mês
         year: ano
@@ -355,6 +352,8 @@ pt-BR:
         update: Salvar alterações
   admin:
     achievements:
+      index:
+        new_achievement: Nova Conquista
       edit:
         save: Editar
         cancel: Cancelar

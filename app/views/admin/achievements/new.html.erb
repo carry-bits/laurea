@@ -1,10 +1,11 @@
-<h1>New achievements</h1>
-<%= form_with model: @achievement do |form| %>
-  <div>
-    <%= form.label :name %>
-    <%= form.text_field :name %>
+<div class="background flex flex-col items-center justify-center w-full min-h-screen p-4 md:p-16">
+  <div class="text-light-primary dark:text-dark-primary text-left w-full md:w-1/2">
+    <%= render "material_design/typography/title_large", locals: { title: "Nova conquista" } %>
   </div>
-  <div>
-    <%= form.submit %>
+  <div class="w-full md:w-1/2 h-full">
+    <hr class="my-4 hr" />
+    <div>
+      <%= render "form" %>
+    </div>
   </div>
-<% end %>
+</div>
