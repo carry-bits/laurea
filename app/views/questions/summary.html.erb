@@ -1,7 +1,7 @@
 <%= turbo_frame_tag dom_id(current_user, :questions_summary) do %>
   <%= turbo_frame_tag "challenges", src: challenges_path %>
 
-  <div class="flex flex-wrap justify-around gap-4 bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-xl p-4">
+  <div class="flex flex-wrap justify-around gap-4 mt-4 bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-xl p-4">
     <div class="flex flex-col items-center w-40 bg-light-surface-container-high dark:bg-dark-surface-container-high p-4 rounded-md">
       <div class="flex gap-1 items-center text-red-400">
         <%= render "material_design/icons/icon", locals: { icon: "palette", size: 18 } %>

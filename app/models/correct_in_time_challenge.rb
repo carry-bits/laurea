@@ -31,6 +31,6 @@ class CorrectInTimeChallenge < Challenge
   end
 
   def image
-    "clock"
+    "challenge_time_image"
   end
 end
