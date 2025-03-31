@@ -14,6 +14,6 @@ class ReviewAttemptedChallenge < Challenge
   end
 
   def image
-    "challenge_performance_image"
+    "challenge_performance_image.svg"
   end
 end

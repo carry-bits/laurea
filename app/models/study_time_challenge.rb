@@ -20,6 +20,6 @@ class StudyTimeChallenge < Challenge
   end
 
   def image
-    "challenge_time_image"
+    "challenge_time_image.svg"
   end
 end

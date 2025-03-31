@@ -17,6 +17,6 @@ class CorrectInSubjectChallenge < Challenge
   end
 
   def image
-    "challenge_quality_image"
+    "challenge_quality_image.svg"
   end
 end
