@@ -302,8 +302,8 @@ pt-BR:
     challenges:
       index:
         content: Complete os desafios para ganhar XP!
-        title: Desafios
         subtitle: Desafios diários
+        title: Desafios
     questions:
       favorite_questions_tab: Favoritas
       question_header: Questão
