@@ -5,7 +5,7 @@
       <div class="mr-2">
         <%= render "material_design/icons/icon", locals: { icon: "schedule", size: 16 } %>          
       </div>
-      <p><%= t "challenges.remaining_time" %> <%= distance_of_time_in_words_to_now(Date.tomorrow)  %></p>
+      <p><%= t "challenges.remaining_time" %> <%= distance_of_time_in_words_to_now(Date.tomorrow.in_time_zone)  %></p>
     </span>
   </div>
   <%= turbo_frame_tag "challenges", src: challenges_path %>
