@@ -485,3 +485,11 @@ pt-BR:
       experience_gain: Ganhe %{goal} pontos de experiência.
       review_attempted: Resolva %{goal} questões erradas.
       study_time: Estude por %{goal} minutos.
+    time_duration:
+      hours:
+        one: "%{count} hora restante"
+        other: "%{count} horas restantes"
+      minutes: 
+        one: "%{count} minuto restante"
+        other: "%{count} minutos restantes"
+

@@ -12,8 +12,14 @@
           <%= image_tag "https://laurea-public.s3.amazonaws.com/images/treasure.svg" %>
         </div>
       </div>
-      <div class="flex justify-between items-center mt-4 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      <div class="flex justify-between items-center text-light-on-surface-variant dark:text-dark-on-surface-variant">
         <h3 class="font-regular text-[22px]"><%= t "user.challenges.index.subtitle" %></h3>
+        <span class="text-[14px] font-medium text-light-warning dark:text-dark-warning flex items-center">
+          <div class="mr-2">
+            <%= render "material_design/icons/icon", locals: { icon: "schedule", size: 16 } %>          
+          </div>
+          <p><%= @time_remaining %></p>
+        </span>
       </div>
       <%= turbo_frame_tag "challenges", class: "w-full" do %>
         <%= render "challenges_list" %>
