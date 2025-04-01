@@ -50,7 +50,6 @@ class ChallengeCreatorService
     )
   end
 
-  
   def create_correct_per_acceptance_rate_challenge
     @challenge_class.create!(
       user_id: @user_id,
