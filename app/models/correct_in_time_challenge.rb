@@ -29,4 +29,8 @@ class CorrectInTimeChallenge < Challenge
     time_in_minutes = self.time_limit / 60
     I18n.t("challenges.descriptions.correct_in_time", goal: self.goal, time_limit: time_in_minutes)
   end
+
+  def image
+    "challenge_time_image.svg"
+  end
 end

@@ -9,7 +9,6 @@ class Submission < ApplicationRecord
   before_validation :calculate_duration
   after_create :update_questions_attempts
   after_create :calculate_experience_points
-  after_commit :check_achievements, on: :create
 
   scope :correct, -> { joins(:choices).where(choices: { score: 1 }) }
 
@@ -45,7 +44,7 @@ class Submission < ApplicationRecord
   def subject
     question = Question.find_by(id: self.question_id)
     subject = question.tags.find_by(key: "subject")&.value
-
+    
     subject
   end
 
@@ -70,10 +69,6 @@ class Submission < ApplicationRecord
   end
 
   private
-
-  def check_achievements
-    AchievementService.new(self).call
-  end
 
   def update_challenges_progresses
     challenges = self.user.challenges.daily

@@ -1,0 +1,28 @@
+<div class="w-full divide-y divide-light-outline border border-light-outline dark:border-dark-outline rounded-lg mt-2">
+  <% current_user.challenges.daily.each do |challenge| %>
+    <div class=" border-light-outline dark:border-dark-outline">
+      <div class="py-2 px-4 gap-2 flex items-center">
+        <div>
+          <%= image_tag "https://laurea-public.s3.amazonaws.com/images/#{challenge.image}" %>
+        </div>
+        <div class="w-full">
+          <div class="p-2 text-left">
+            <p class="font-medium text-sm text-light-primary dark:text-dark-primary"><%= challenge.description %></p>
+          </div>
+          <div class="w-full bg-light-surface-dim dark:bg-dark-surface-container-high rounded-full h-4">
+            <div class="bg-light-primary dark:bg-dark-primary h-4 rounded-full transition-all duration-300" style="width: <%= challenge.progress_percentage %>%;"></div>
+          </div>
+          <div class="flex w-full h-full justify-end pt-1">
+            <% if challenge.completed? %>
+              <div class="text-light-success dark:text-dark-success">
+                <%= render "material_design/icons/icon", locals: { icon: "check_circle", size: 16 } %>
+              </div>
+            <% else %>
+              <p class="font-medium text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><%= challenge.progress.done %>/<%= challenge.goal %></p>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

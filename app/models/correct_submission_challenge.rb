@@ -12,4 +12,8 @@ class CorrectSubmissionChallenge < Challenge
   def description
     I18n.t("challenges.descriptions.correct_submission", goal: self.goal)
   end
+
+  def image
+    "challenge_quality_image.svg"
+  end
 end
