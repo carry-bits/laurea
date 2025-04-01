@@ -18,4 +18,8 @@ class StudyTimeChallenge < Challenge
   def description
     I18n.t("challenges.descriptions.study_time", goal: self.goal)
   end
+
+  def image
+    "challenge_time_image.svg"
+  end
 end

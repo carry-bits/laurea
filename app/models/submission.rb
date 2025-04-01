@@ -42,8 +42,8 @@ class Submission < ApplicationRecord
   end
 
   def subject
-    subject = Tag.where(question_id: self.question_id).find_by(key: "subject")&.value
-
+    question = Question.find_by(id: self.question_id)
+    subject = question.tags.find_by(key: "subject")&.value
     subject
   end
 

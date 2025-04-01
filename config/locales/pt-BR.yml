@@ -299,6 +299,11 @@ pt-BR:
         one: Solução
         other: Soluções
   user:
+    challenges:
+      index:
+        content: Complete os desafios para ganhar XP!
+        subtitle: Desafios diários
+        title: Desafios
     questions:
       favorite_questions_tab: Favoritas
       question_header: Questão
@@ -480,3 +485,6 @@ pt-BR:
       experience_gain: Ganhe %{goal} pontos de experiência.
       review_attempted: Resolva %{goal} questões erradas.
       study_time: Estude por %{goal} minutos.
+    remaining_time: restam
+      
+

@@ -25,4 +25,8 @@ class Challenge < ApplicationRecord
   def completed?
     self.progress.done.to_i >= self.goal
   end
+
+  def progress_percentage
+    100 * progress.done / goal
+  end
 end
