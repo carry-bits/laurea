@@ -8,7 +8,7 @@
   <% @achievements.group_by(&:type).each do |type, achievements| %>
     <div class="border rounded-lg drop-shadow-lg m-4 p-4">
       <h2 class="text-lg font-semibold text-light-on-surface-variant mb-2">
-        <%= t("activerecord.attributes.achievement.types.#{type.underscore}") %>
+        <%= t("activerecord.models.achievement/type.#{type.underscore}") %>
       </h2>
       <div class="grid grid-cols-3 gap-6" id="achievements">
         <% achievements.sort_by(&:level).each do |achievement| %>

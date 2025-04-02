@@ -5,9 +5,8 @@
   <div class="space-y-8 mt-8">
     <div class="space-y-8">
       <div class="relative flex-col">
-        <%= params[:type] %>
         <%= form.label :type, class: "input__label" %>
-        <%= form.select :type, Achievement.distinct.pluck(:type).map { |type| [t("activerecord.attributes.achievement.types.#{type.underscore}"), type] }, { selected: @achievement.type }, class: "input__text" %>
+        <%= form.select :type, @achievement_types, { selected: @achievement.type }, class: "input__text" %>
         <% @achievement.errors.full_messages_for(:type).each do |message| %>
           <div class= "error-message">
             <%= message %>
@@ -63,11 +62,7 @@
           </p>
         </div>
       <% end %>
-      <% if @achievement.new_record? %>
-        <%= md_button_to t("admin.achievements.new.save") %>
-      <% else %>
-        <%= md_button_to t("admin.achievements.edit.save") %>
-      <% end %>
+      <%= md_button_to t("admin.achievements.form.#{action_name}") %>
     </div>
   </div>
 <% end %>

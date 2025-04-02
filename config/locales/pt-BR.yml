@@ -297,6 +297,10 @@ pt-BR:
         password_confirmation: Confirmação de senha
         city: Minha localização
     models:
+      achievement/type:
+        exp_achievement: Conquista por experiência
+        question_achievement: Conquista por número de questões
+        review_achievement: Conquista por número de revisões
       question:
         one: Questão
         other: Questões
@@ -355,12 +359,10 @@ pt-BR:
     achievements:
       index:
         new_achievement: Nova Conquista
-      edit:
+      form:
         cancel: Cancelar
-        save: Editar
-      new: 
-        cancel: Cancelar
-        save: Salvar
+        edit: Editar
+        new: Salvar
     choices:
       edit:
         cancel: Cancelar
