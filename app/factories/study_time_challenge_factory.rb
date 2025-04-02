@@ -3,7 +3,7 @@ class StudyTimeChallengeFactory < ChallengeFactory
     StudyTimeChallenge.create!(
       user_id: user_id,
       date: date,
-      goal: rand(7..20),
+      goal: rand(9..20),
     )
   end
 end
