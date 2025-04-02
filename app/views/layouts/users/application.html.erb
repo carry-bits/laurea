@@ -16,7 +16,7 @@
     <%= yield :javascript_links %>
   </head>
   <body>
-    <%= turbo_stream_from current_user if current_user %>
+    <%= turbo_stream_from "notifications" %>
     <div id="achievement-modal"></div>
     <main class="background h-screen overflow-hidden pt-16 md:p-0">
       <%= render "shared/top_app_bar/top_app_bar" %>
