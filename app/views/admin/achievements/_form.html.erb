@@ -5,8 +5,9 @@
   <div class="space-y-8 mt-8">
     <div class="space-y-8">
       <div class="relative flex-col">
+        <%= params[:type] %>
         <%= form.label :type, class: "input__label" %>
-        <%= form.select :type, Achievement.distinct.pluck(:type).map { |type| [t("activerecord.attributes.achievement.types.#{type.underscore}"), type] }, { selected: params[:type] }, class: "input__text" %>
+        <%= form.select :type, Achievement.distinct.pluck(:type).map { |type| [t("activerecord.attributes.achievement.types.#{type.underscore}"), type] }, { selected: @achievement.type }, class: "input__text" %>
         <% @achievement.errors.full_messages_for(:type).each do |message| %>
           <div class= "error-message">
             <%= message %>
@@ -26,86 +27,47 @@
         <%= form.label :description, class: "input__label" %>
         <%= form.text_area :description, class: "input__text" %>
         <% @achievement.errors.full_messages_for(:description).each do |message| %>
-          <%= form.label :content, class: "input__label" do %>
-          <% end %>
-          <%= form.rich_text_area :content, data: { controller: "trix" } %>
-          <% @achievement.errors.full_messages_for(:content).each do |message| %>
-            <div class="error-message">
-              <%= message %>
-            </div>
-          <% end %>
-        </div>
-        <div class="relative flex-col">
-          <%= form.label :level, class: "input__label" %>
-          <%= form.number_field :level, min: 1, class: "input__text" %>
-          <% @achievement.errors.full_messages_for(:level).each do |message| %>
-            <div class="error-message">
-              <%= message %>
-            </div>
-          <% end %>
-        </div>
-        <div class="relative flex-col">
-          <%= form.label :score, class: "input__label" %>
-          <%= form.number_field :score, min: 0, class: "input__text" %>
-          <% @achievement.errors.full_messages_for(:score).each do |message| %>
-            <div class="error-message">
-              <%= message %>
-            </div>
-          <% end %>
-        </div>
+          <div class="error-message">
+            <%= message %>
+          </div>
+        <% end %>
       </div>
       <div class="relative flex-col">
-        <%= form.label :badge_image, class: "input__label" %>
-        <% if @achievement.badge_image.attached? %>
-          <%= image_tag @achievement.badge_image, class: "w-32 h-32" %>
+        <%= form.label :level, class: "input__label" %>
+        <%= form.number_field :level, min: 1, class: "input__text" %>
+        <% @achievement.errors.full_messages_for(:level).each do |message| %>
+          <div class="error-message">
+            <%= message %>
+          </div>
         <% end %>
-        <%= form.file_field :badge_image, class: "input__text" %>
       </div>
-      <div class="flex justify-end space-x-3">
-        <%= link_to :back, class: "button--container button__outlined--primary",  target: "_top" do %>
-          <div class="layer-state layer-state__outlined">
-            <p class="button--content">
-              <%= t("admin.achievements.edit.cancel") %>
-            </p>
+      <div class="relative flex-col">
+        <%= form.label :score, class: "input__label" %>
+        <%= form.number_field :score, min: 0, class: "input__text" %>
+        <% @achievement.errors.full_messages_for(:score).each do |message| %>
+          <div class="error-message">
+            <%= message %>
           </div>
-          <div class="relative flex-col">
-            <%= form.label :level, class: "input__label" %>
-            <%= form.number_field :level, class: "input__text" %>
-            <% @achievement.errors.full_messages_for(:level).each do |message| %>
-              <div class="error-message">
-                <%= message %>
-              </div>
-            <% end %>
-          </div>
-        </div>
-        <div class="relative flex-col">
-          <%= form.label :badge_image, class: "input__label" %>
-          <% if @achievement.badge_image.attached? %>
-            <%= image_tag @achievement.badge_image, class: "w-32 h-32" %>
-          <% end %>
-          <%= form.file_field :badge_image, class: "input__text" %>
-        </div>
-        <div class="flex justify-end space-x-3">
-          <%= link_to :back, class: "button--container button__outlined--primary",  target: "_top" do %>
-            <div class="layer-state layer-state__outlined">
-              <p class="button--content">
-                <%= t("admin.achievements.edit.cancel") %>
-              </p>
-            </div>
-          <% end %>
-          <%= md_button_to t("admin.achievements.edit.save") %>
-        </div>
+        <% end %>
       </div>
-    <% end %>
-    <%= t(".cancel") %>
-  </p>
-</div>
-<% end %>
-<%= md_button_to t("admin.achievements.edit.save") %>
-</div>
-</div>
-<% end %>
-<%= md_button_to t("admin.achievement.form.edit") %>
-</div>
-</div>
+    </div>
+    <div class="relative flex-col">
+      <%= form.label :badge_image, class: "input__label" %>
+      <%= form.file_field :badge_image, direct_upload: true, class: "input__text" %>
+    </div>
+    <div class="flex justify-end space-x-3">
+      <%= link_to :back, class: "button--container button__outlined--primary",  target: "_top" do %>
+        <div class="layer-state layer-state__outlined">
+          <p class="button--content">
+            <%= t("admin.achievements.edit.cancel") %>
+          </p>
+        </div>
+      <% end %>
+      <% if @achievement.new_record? %>
+        <%= md_button_to t("admin.achievements.new.save") %>
+      <% else %>
+        <%= md_button_to t("admin.achievements.edit.save") %>
+      <% end %>
+    </div>
+  </div>
 <% end %>

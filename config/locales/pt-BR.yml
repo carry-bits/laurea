@@ -240,6 +240,7 @@ pt-BR:
         type:
           question_achievement: Maratonista
           exp_achievement: Voz da Sabedoria
+          question_achievement: Maratonista
           review_achievement: Máquina de Revisão
       challenge:
         date: data
@@ -355,8 +356,11 @@ pt-BR:
       index:
         new_achievement: Nova Conquista
       edit:
-        save: Editar
         cancel: Cancelar
+        save: Editar
+      new: 
+        cancel: Cancelar
+        save: Salvar
     choices:
       edit:
         cancel: Cancelar
