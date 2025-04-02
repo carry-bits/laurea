@@ -9,7 +9,7 @@
         </p>
       </div>
       <div class="flex gap-2 pt-2">
-        <%= md_button_to "Voltar", "#", method: :get, data: { action: "modal#closeModal", turbo: false },
+        <%= md_button_tag "Voltar", "#", method: :get, data: { action: "modal#closeModal" },
                                         variant: "text", class: "font-semibold w-full justify-center" %>
         <%= md_button_to "Ver minhas conquistas", profile_path, method: :get, data: { turbo: false },
                                                                 class: "w-full justify-center" %>
