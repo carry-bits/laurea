@@ -1,5 +1,7 @@
 module Admin
   class AchievementsController < ApplicationController
+    before_action :set_achievement, only: [ :show,  :edit, :update ]
+    before_action :set_achievement_types, only: [ :new, :create, :edit, :update ]
     def index
       @achievements = Achievement.all
     end
@@ -35,6 +37,16 @@ module Admin
     end
 
     private
+
+    def set_achievement_types
+      @achievement_types = Achievement.distinct.pluck(:type).map do |type|
+        [ t("activerecord.models.achievement/type.#{type.underscore}"), type ]
+      end
+    end
+
+    def set_achievement
+      @achievement = Achievement.find(params[:id])
+    end
 
     def achievement_params
       params.require(:achievement).permit(:name, :badge_image, :type, :description, :level, :score)
