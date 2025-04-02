@@ -237,11 +237,7 @@ pt-BR:
       achievement:
         name: Nome
         description: Descrição
-        type:
-          question_achievement: Maratonista
-          exp_achievement: Voz da Sabedoria
-          question_achievement: Maratonista
-          review_achievement: Máquina de Revisão
+        type: Tipo de Conquista
       challenge:
         date: data
         goal: Objetivo
