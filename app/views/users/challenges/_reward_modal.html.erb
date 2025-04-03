@@ -1,0 +1,26 @@
+
+<div data-controller="modal" data-modal-target="overlay" class="overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 bg-stone-950/60 flex justify-center items-center w-full h-full md:inset-0 max-h-full">
+  <div class="bg-light-surface-container-high dark:bg-dark-surface-container-high rounded-[28px] p-6 space-y-6 m-6 xl:max-w-[33%]  text-light-on-surface dark:text-dark-on-surface" data-modal-target="content">
+    <h1 class="font-bold text-[22px] text-center">Você recebeu uma recompensa!</h1>
+
+    <div class="flex justify-center">
+     <div data-controller="lottie" data-lottie-path-value="/animations/party_popper.json" class="size-40"></div>
+    </div>
+
+    <div class="flex flex-col gap-4 items-center justify-center w-full">
+      <div class="flex items-center justify-center">
+        <span class="text-light-tertiary dark:text-dark-tertiary -ml-4">
+          <%= render "material_design/icons/icon", locals: { icon: "bolt", size: 36 } %>
+        </span>
+        <p class="font-medium">+100 XP</p>
+      </div>
+      <p class="text-sm md:max-w-[63%] px-4 text-center text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        Use sua experiência para subir no ranking e nas divisões
+      </p>
+    </div>
+    <div class="flex w-full justify-end">
+      <%= md_button_tag "Continuar", "", type: "button", data: { action: "modal#closeModal" } %> 
+    </div>
+  </div>
+</div>
+
