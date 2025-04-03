@@ -16,8 +16,8 @@
     <%= yield :javascript_links %>
   </head>
   <body>
-    <%= turbo_stream_from "notifications" %>
-    <div id="achievement-modal"></div>
+    <%= turbo_stream_from("notifications_#{current_user.id}") %>
+    <div id="notification_modal"></div>
     <main class="background h-screen overflow-hidden pt-16 md:p-0">
       <%= render "shared/top_app_bar/top_app_bar" %>
       <div class="h-full overflow-y-auto overflow-x-hidden md:overflow-y-hidden md:flex">
@@ -61,7 +61,7 @@
         } %>
         <div id="flash" class="fixed z-50 w-full p-4 bottom-0 md:right-4 space-y-2 lg:w-fit lg:max-w-[50%]">
           <%= render "layouts/flash" %>
-        </div>
+        </div>        
         <%= yield %>
       </div>
     </main>

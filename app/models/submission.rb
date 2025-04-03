@@ -9,6 +9,7 @@ class Submission < ApplicationRecord
   before_validation :calculate_duration
   after_create :update_questions_attempts
   after_create :calculate_experience_points
+  after_create :update_challenges_progresses
 
   scope :correct, -> { joins(:choices).where(choices: { score: 1 }) }
 
@@ -28,7 +29,6 @@ class Submission < ApplicationRecord
         )
       SQL
       ) }
-  after_create :update_challenges_progresses
 
   def calculate_duration
     return if started_at.nil?
@@ -63,18 +63,38 @@ class Submission < ApplicationRecord
     .where(user_id: user_id, question_id: question_id)
     .where("submissions.created_at < ?", created_at)
     .order("submissions.created_at DESC")
-    .limit(1)
+    .first
 
-    previous_submission.joins(:choices).where("choices.score = 0").exists?
+    return false if previous_submission.nil?
+
+    !previous_submission.correct?
   end
 
   private
 
   def update_challenges_progresses
     challenges = self.user.challenges.daily
+    challenges_status = challenges.map {|challenge| challenge.completed?}
 
     challenges.each do |challenge|
       challenge.update_progress(self.id)
+    end
+
+    challenges_new_status = challenges.map {|challenge| challenge.completed?}
+
+    if challenges_status != challenges_new_status
+      completed_challenges_count = completed_challenges_count = challenges_new_status.count(true)
+
+      case completed_challenges_count
+      when 1, 2
+        Turbo::StreamsChannel.broadcast_append_later_to("notifications_#{user_id}", target: "notification_modal", partial: "users/challenges/challenge_modal")
+      when 3
+        Turbo::StreamsChannel.broadcast_append_later_to("notifications_#{user_id}", target: "notification_modal", partial: "users/challenges/challenge_modal")
+      end
+    end
+
+    if challenges.all?(&:completed?)  
+      user.update!(total_experience: user.total_experience + 100)
     end
   end
 end

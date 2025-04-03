@@ -4,22 +4,17 @@ class DailyChallengeCompletionJob < ApplicationJob
 
     daily_challenges = user.challenges.daily
     completed_challenges_count = daily_challenges.select(&:completed?).count
-
+   
     case completed_challenges_count
-    when 1, 2
-      Turbo::StreamsChannel.broadcast_append_to(
-      "notifications_#{user_id}", # Canal único para cada usuário
-      target: "notifications_#{user_id}", # Adiciona dentro dessa div
-      partial: "challenges/challenge_modal",
-      # locals: { completed_count: completed_challenges_count }
-    )
-    when 3
-      Turbo::StreamsChannel.broadcast_append_to(
-      "notifications_#{user.id}", # Canal único para cada usuário
-      target: "notifications_#{user.id}", # Adiciona dentro dessa div
-      partial: "challenges/challenge_modal",
-      locals: { completed_count: completed_challenges_count }
-    )
+      when 1, 2
+        Turbo::StreamsChannel.broadcast_append_to("notifications_#{user_id}", target: "notification_modal", partial: "users/challenges/challenge_modal",
+      )
+      when 3
+        Turbo::StreamsChannel.broadcast_append_to(
+        "notifications_#{user_id}",
+        target: "notification_modal",
+        partial: "users/challenges/challenge_modal",
+      )
     end
 
     return unless daily_challenges.all?(&:completed?) 

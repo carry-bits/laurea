@@ -2,11 +2,11 @@ class ChallengeProgress < ApplicationRecord
   belongs_to :challenge, dependent: :destroy
   has_one :user, through: :challenge
 
-  after_save :check_user_rewards
+  # after_save :check_user_rewards
 
-  private
+  # private
 
-  def check_user_rewards
-    DailyChallengeCompletionJob.perform_later(challenge.user_id)
-  end
+  # def check_user_rewards
+  #   DailyChallengeCompletionJob.perform_later(challenge.user_id)
+  # end
 end
