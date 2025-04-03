@@ -4,10 +4,10 @@ class CorrectInSubjectChallenge < Challenge
   def update_progress(submission_id)
     return if self.completed?
 
-    challenge_subject = self.subject
     submission = Submission.find(submission_id)
 
-    if challenge_subject == submission.subject && submission.correct?
+
+    if submission.subjects.include?(self.subject) && submission.correct?
       self.progress.update!(done: [ self.progress.done + 1, self.goal ].min)
     end
   end
