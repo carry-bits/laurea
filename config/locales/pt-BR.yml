@@ -235,8 +235,11 @@ pt-BR:
   activerecord:
     attributes:
       achievement:
-        name: Nome
+        badge_image: Emblema da Conquista
         description: Descrição
+        level: Nível
+        name: Nome
+        score: Pontuação
         type: Tipo de Conquista
       challenge:
         date: data
@@ -245,11 +248,6 @@ pt-BR:
         min_acceptance_rate: Taxa de acerto mínima
         subject: Matéria
         time_limit: Limite de tempo
-        description:
-          question_achievement_message: Você respondeu 2 questões na Laurea. Continue assim!
-          review_achievement_message: Você corrigiu 2 questões na Laurea. Revisar é evoluir!
-          exp_achievement_message: Você alcançou 100 de XP na Laurea. Sabedoria é treino diário!
-        badge_image: Emblema da Conquista
       checkout/recurring/interval:
         month: mês
         year: ano

@@ -1,13 +1,13 @@
 module Admin
   class AchievementsController < ApplicationController
-    before_action :set_achievement, only: [ :show,  :edit, :update ]
+    before_action :set_achievement, only: [ :show, :edit, :update ]
     before_action :set_achievement_types, only: [ :new, :create, :edit, :update ]
+
     def index
       @achievements = Achievement.all
     end
 
     def show
-      @achievement = Achievement.find(params[:id])
     end
 
     def new
@@ -24,11 +24,9 @@ module Admin
     end
 
     def edit
-      @achievement = Achievement.find(params[:id])
     end
 
     def update
-      @achievement = Achievement.find(params[:id])
       if @achievement.update(achievement_params)
         redirect_to admin_achievement_path(@achievement)
       else

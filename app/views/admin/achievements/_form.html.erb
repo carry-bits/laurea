@@ -53,12 +53,15 @@
     <div class="relative flex-col">
       <%= form.label :badge_image, class: "input__label" %>
       <%= form.file_field :badge_image, direct_upload: true, class: "input__text" %>
+      <% if @achievement.badge_image.attached? %>
+        <%= image_tag @achievement.badge_image, class: "w-44 h-44" %>
+      <% end %>
     </div>
     <div class="flex justify-end space-x-3">
       <%= link_to :back, class: "button--container button__outlined--primary",  target: "_top" do %>
         <div class="layer-state layer-state__outlined">
           <p class="button--content">
-            <%= t("admin.achievements.edit.cancel") %>
+            <%= t("admin.achievements.form.cancel") %>
           </p>
         </div>
       <% end %>

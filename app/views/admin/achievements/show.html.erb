@@ -7,12 +7,21 @@
       <h1 class="text-xl md:text-[22px] ml-4"><%= @achievement.name %></h1>
     </div>
     <div class="flex flex-col items-center p-4 md:p-8">
-      <div class="w-full space-y-8 p-4">
+      <div class="w-full space-y-2 p-4">
         <div class="flex flex-col items-center text-light-on-surface-variant">
           <%= image_tag @achievement.badge_image, class: "w-42 h-42" if @achievement.badge_image.present? %>
         </div>
         <div class="text-center">
+          <span class="font-bold"><%= t("activerecord.attributes.achievement.description") %>:</span>
           <%= @achievement.description %>
+        </div>
+        <div class="text-center">
+          <span class="font-bold"><%= t("activerecord.attributes.achievement.level") %>:</span>
+          <%= @achievement.level %>
+        </div>
+        <div class="text-center">
+          <span class="font-bold"><%= t("activerecord.attributes.achievement.score") %>:</span>
+          <%= @achievement.score %>
         </div>
         <div class="flex space-x-2.5 justify-end">
           <%= md_button_to "Editar", edit_admin_achievement_path, method: :get %>
