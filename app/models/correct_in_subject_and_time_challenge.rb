@@ -26,9 +26,9 @@ class CorrectInSubjectAndTimeChallenge < Challenge
   end
 
   def update_done_count(submission)
-    if self.progress.duration <= self.time_limit && submission.subject == self.subject && submission.correct?
+    if self.progress.duration <= self.time_limit && submission.subjects.include?(self.subject) && submission.correct?
       self.progress.done = [ self.progress.done + 1, self.goal ].min
-    elsif self.progress.duration > self.time_limit && submission.subject == self.subject && submission.correct?
+    elsif self.progress.duration > self.time_limit && submission.subjects.include?(self.subject) && submission.correct?
       self.progress.duration = submission.duration
       self.progress.done = 1
     elsif self.progress.duration > self.time_limit

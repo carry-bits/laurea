@@ -41,9 +41,9 @@ class Submission < ApplicationRecord
     choices.where(score: 1).any?
   end
 
-  def subject
+  def subjects
     question = Question.find_by(id: self.question_id)
-    subject = question.tags.find_by(key: "subject")&.value
+    subject = question&.tags&.where(key: "subject")&.pluck(:value)
 
     subject
   end
@@ -63,9 +63,11 @@ class Submission < ApplicationRecord
     .where(user_id: user_id, question_id: question_id)
     .where("submissions.created_at < ?", created_at)
     .order("submissions.created_at DESC")
-    .limit(1)
+    .first
 
-    previous_submission.joins(:choices).where("choices.score = 0").exists?
+    return false if previous_submission.nil?
+
+    !previous_submission.correct?
   end
 
   private

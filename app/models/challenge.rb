@@ -4,7 +4,7 @@ class Challenge < ApplicationRecord
 
   validates :date, :goal, presence: true
 
-  scope :daily, -> { where(date: Date.today) }
+  scope :daily, -> { where(date: Date.today.in_time_zone) }
 
   enum subject: {
     art: 0,
