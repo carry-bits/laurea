@@ -21,6 +21,8 @@ class User < ApplicationRecord
   has_many :achievements, through: :user_achievements
   has_many :challenges
   has_many :challenge_progresses, through: :challenges
+  has_and_belongs_to_many :favorite_subjects
+
 
   after_create :create_stripe_customer
   after_create :notify_creation
@@ -149,4 +151,13 @@ class User < ApplicationRecord
     end
     word
   end
+
+  def total_questions_answered
+    submissions.select(:question_id).distinct.count
+  end
+
+  def total_study_days
+    submissions.select("DATE(created_at)").distinct.count
+  end
+
 end

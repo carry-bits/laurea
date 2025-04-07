@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2025_03_19_192108) do
+ActiveRecord::Schema[7.1].define(version: 2025_04_04_193033) do
   create_table "achievements", force: :cascade do |t|
     t.string "type", null: false
     t.string "name", null: false
@@ -120,6 +120,21 @@ ActiveRecord::Schema[7.1].define(version: 2025_03_19_192108) do
     t.datetime "updated_at", null: false
     t.index ["submission_id"], name: "index_experience_gains_on_submission_id"
     t.index ["user_id"], name: "index_experience_gains_on_user_id"
+  end
+
+  create_table "favorite_subjects", force: :cascade do |t|
+    t.string "name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "favorite_subjects_users", id: false, force: :cascade do |t|
+    t.integer "user_id"
+    t.integer "favorite_subject_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["favorite_subject_id"], name: "index_favorite_subjects_users_on_favorite_subject_id"
+    t.index ["user_id"], name: "index_favorite_subjects_users_on_user_id"
   end
 
   create_table "favorites", force: :cascade do |t|
@@ -321,6 +336,8 @@ ActiveRecord::Schema[7.1].define(version: 2025_03_19_192108) do
     t.integer "city_id"
     t.string "username"
     t.integer "total_experience", default: 0
+    t.text "about_me"
+    t.integer "streak_login_days"
     t.index ["city_id"], name: "index_users_on_city_id"
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
