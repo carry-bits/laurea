@@ -80,6 +80,6 @@ class Submission < ApplicationRecord
   end
 
   def check_streak
-    user.update_best_streak!
+    user.update_best_streak
   end
 end
