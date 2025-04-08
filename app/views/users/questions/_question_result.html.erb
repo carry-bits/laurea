@@ -1,0 +1,74 @@
+<%= turbo_frame_tag "question_card_content" do %>
+  <div class="secondary-tabs--container">
+    <%= link_to question_path(id: question.id, return_url: params[:return_url]), class: class_names('secondary-tabs--tab w-full', active: true) do %>
+      <%= render "material_design/typography/title_small", locals: { title: "Questão" } %>
+    <% end %>
+    <%= link_to question_solutions_path(id: question.id, submission_id: submission.id, return_url: params[:return_url]), class: class_names('secondary-tabs--tab w-full', active: false) do %>
+      <%= render "material_design/typography/title_small", locals: { title: "Soluções" } %>
+    <% end %>
+  </div>
+
+  <div class="flex-1 p-4 pt-8 rounded-b-lg overflow-y-auto space-y-4" data-controller="submission">
+    <div class="button--icon flex justify-end space-x-2" data-controller="clipboard">
+      <div data-clipboard-target="source" class="hidden">
+        <span>
+          <%= question_url(@question) %>
+        </span>
+      </div>
+
+      <div>
+        <button data-clipboard-target="button" data-action="clipboard#copy" type="button" class="h-7 w-7 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container rounded-full text-sm flex items-center justify-center mr-2">
+          <%= render "material_design/icons/icon", locals: { size: 24, icon: "link" } %>
+        </button>
+        <span class="hidden" data-clipboard-target="copied">
+          <div class="h-7 w-7 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container rounded-full text-sm flex items-center justify-center mr-2">
+            <%= render "material_design/icons/icon", locals: { size: 16, icon:"check" } %>
+          </div>
+        </span>
+      </div>
+    </div>
+
+    <div class="flex space-x-2 mb-4">
+      <% question.tags.each do |tag| %>
+        <%= render "material_design/chip", locals: { label: t("activerecord.attributes.tag/value.#{tag.value}") } %>
+      <% end %>
+    </div>
+
+    <div class="mb-4">
+      <p class="text-lg break-words"><%= question.content %></p>
+    </div>
+
+    <div class="grid gap-4">
+      <% question.choices.each do |choice| %>
+        <div class="<%= class_names("flex p-2.5 rounded-lg", "submission--container__correct": choice.identifier == selected_choice_identifier && selected_choice_identifier == correct_choice_identifier, "submission--container__incorrect": choice.identifier == selected_choice_identifier && selected_choice_identifier != correct_choice_identifier ) %>" data-submission-target="choice" data-submission-choice-value="<%= choice.identifier == correct_choice_identifier %>">
+          <div class="<%= class_names("h-7 w-7 rounded-full text-sm text-light-on-primary dark:text-dark-on-primary flex items-center justify-center mr-2 shrink-0", "submission--identifier__correct": choice.identifier == selected_choice_identifier && selected_choice_identifier == correct_choice_identifier, "submission--identifier__incorrect": choice.identifier == selected_choice_identifier && selected_choice_identifier != correct_choice_identifier, "bg-light-primary dark:bg-dark-primary": choice.identifier != selected_choice_identifier ) %>">
+            <%= choice.identifier %>
+          </div>
+          <p class="ml-2">
+            <%= choice.content %>
+          </p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+<% end %>
+       
+    
+    
+  
+
+        
+      
+      
+       
+        
+          
+        
+      
+    
+    
+    
+      
+        
+      
+    

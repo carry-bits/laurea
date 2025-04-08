@@ -4,6 +4,6 @@ export default class extends Controller {
   static targets = ["result"];
 
   connect() {
-    this.resultTarget.scrollIntoView({ behavior: "smooth" });
+    // this.resultTarget.scrollIntoView({ behavior: "smooth" });
   }
 }

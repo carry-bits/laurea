@@ -1,28 +1,28 @@
-<% if params[:submission_id] %>
-  <%= render "users/submissions/result", submission: @submission, question: @question, selected_choice_identifier: @selected_choice_identifier, correct_choice_identifier: @correct_choice_identifier %>
-<% else %>
-  <div class="w-screen h-fit md:h-screen overflow-hidden background">
-    <div class="md:flex md:overflow-y-auto overflow-hidden gap-6 h-full w-full">
-      <div class="h-fit md:min-h-screen md:w-2/3 p-6 md:pr-0">
-        <%= render "question_card", question: @question, started_at: @accessed_at %>
-      </div>
-      <div class="sticky top-0 h-fit hidden md:flex md:flex-col md:gap-5 md:w-1/3 p-6 md:pl-0">
-        <%= render "users/info/user_info" %>
-        <div class="space-y-2 text-sm">
-          <div class="flex flex-row items-center gap-2 p-4 rounded-xl bg-light-success/10 dark:bg-dark-success/10 text-light-success dark:text-dark-success">
-            <%= render "material_design/icons/icon", locals: { icon: "check_circle_outline" } %>
-            <%= t("user.questions.show.correct_attempts_label", count: @question.correct_attempts) %>
-          </div>
-          <div class="flex flex-row items-center gap-2 p-4 rounded-xl bg-light-error/10 dark:bg-dark-error/10 text-light-error dark:text-dark-error">
-            <%= render "material_design/icons/icon", locals: { icon: "cancel" } %>
-            <%= t("user.questions.show.incorrect_attempts_label", count: @question.incorrect_attempts) %>
-          </div>
+<div class="w-screen h-fit md:h-screen overflow-hidden background">
+  <div class="md:flex md:overflow-y-auto overflow-hidden gap-6 h-full w-full">
+    <div class="h-fit md:min-h-screen md:w-2/3 p-6 md:pr-0">
+      <%= render "question_card", question: @question, started_at: @accessed_at %>
+    </div>
+
+    <div class="sticky top-0 h-fit hidden md:flex md:flex-col md:gap-5 md:w-1/3 p-6 md:pl-0">
+      <%= render "users/info/user_info" %>
+      <div class="space-y-2 text-sm">
+        <div class="flex flex-row items-center gap-2 p-4 rounded-xl bg-light-success/10 dark:bg-dark-success/10 text-light-success dark:text-dark-success">
+          <%= render "material_design/icons/icon", locals: { icon: "check_circle_outline" } %>
+          <%= t("user.questions.show.correct_attempts_label", count: @question.correct_attempts) %>
         </div>
-        <%= turbo_frame_tag dom_id(current_user, :questions_summary), class: "rounded-xl h-screen aria-[busy=true]:dark:bg-stone-600 aria-[busy=true]:bg-stone-200 aria-[busy=true]:animate-pulse", src: summary_questions_path %>
+        <div class="flex flex-row items-center gap-2 p-4 rounded-xl bg-light-error/10 dark:bg-dark-error/10 text-light-error dark:text-dark-error">
+          <%= render "material_design/icons/icon", locals: { icon: "cancel" } %>
+          <%= t("user.questions.show.incorrect_attempts_label", count: @question.incorrect_attempts) %>
+        </div>
       </div>
+      <%= turbo_frame_tag dom_id(current_user, :questions_summary), class: "rounded-xl h-screen aria-[busy=true]:dark:bg-stone-600 aria-[busy=true]:bg-stone-200 aria-[busy=true]:animate-pulse", src: summary_questions_path %>
     </div>
   </div>
-<% end %>
+  <span id="result_container"></span>
+</div>
+
+
 <% if @new_achievements.present? %>
   <% @new_achievements.each do |achievement| %>
     <%= turbo_stream.append "achievement-modal" do %>

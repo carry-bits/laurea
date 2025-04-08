@@ -19,7 +19,6 @@
   <body>
     <%= turbo_stream_from("notifications_#{current_user.id}") %>
     <div id="notification_modal"></div>
-    <%= render "users/challenges/reward_modal" %>
     <main class="background h-screen overflow-hidden pt-16 md:p-0">
       <%= render "shared/top_app_bar/top_app_bar" %>
       <div class="h-full overflow-y-auto overflow-x-hidden md:overflow-y-hidden md:flex">

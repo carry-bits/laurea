@@ -1,5 +1,5 @@
 <div data-controller="modal" data-modal-target="overlay" class="overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 bg-stone-950/60 flex justify-center items-center w-full h-full md:inset-0 max-h-full">
-  <div class="bg-light-surface-container-high dark:bg-dark-surface-container-high rounded-[28px] p-6 space-y-6 m-6 max-w-[33%]" data-modal-target="content">
+  <div class="bg-light-surface-container-high dark:bg-dark-surface-container-high rounded-[28px] p-6 space-y-6 m-6 xl:max-w-[33%] animate-modal"  data-modal-target="content">
     <h1 class="font-bold text-[22px]">Desafios diários atualizados!</h1>
     <div>
      <%= turbo_frame_tag "challenges", src: challenges_path %>

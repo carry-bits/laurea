@@ -144,6 +144,27 @@ body {
   }
 }
 
+.animate-modal {
+  animation: modal-fade-in 0.5s ease-out forwards;
+}
+
+.cropper-canvas {
+  max-width: 100% !important;
+  max-height: 100% !important;
+}
+
+.cropper-container {
+  max-width: 100% !important;
+  max-height: 100% !important;
+  position: relative !important;
+}
+
+.cropper-view-box {
+  width: 600px;
+  height: 600px;
+  border-radius: 300px;
+}
+
 .inter-regular {
   font-family: "Inter", sans-serif;
   font-optical-sizing: auto;
@@ -182,19 +203,13 @@ body {
   font-style: normal;
 }
 
-.cropper-view-box {
-  width: 600px;
-  height: 600px;
-  border-radius: 300px;
-}
-
-.cropper-container {
-  max-width: 100% !important;
-  max-height: 100% !important;
-  position: relative !important;
-}
-
-.cropper-canvas {
-  max-width: 100% !important;
-  max-height: 100% !important;
+@keyframes modal-fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(2rem) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }

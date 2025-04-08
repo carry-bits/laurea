@@ -5,7 +5,7 @@
     <% end %>
     <h1 class="text-xl md:text-[22px] ml-4"><%= question.title %></h1>
   </div>
-  <%= turbo_frame_tag "card_content" do %>
+  <%= turbo_frame_tag "question_card_content" do %>
     <div>
       <div class="secondary-tabs--container">
         <%= link_to question_path(params[:id], return_url: params[:return_url]), class: class_names('secondary-tabs--tab w-full', active: true) do %>
@@ -16,7 +16,7 @@
         <% end %>
       </div>
     </div>
-    <div class="flex-1 p-4 rounded-b-lg">
+    <div class="flex-1 p-4 rounded-b-lg" data-controller="submission">
       <div class="button--icon flex justify-end space-x-2 py-4">
         <%= turbo_frame_tag dom_id(question, :favorite_button) do %>
           <% if current_user.favorites.exists?(favoritable: question) %>
