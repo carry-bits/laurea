@@ -124,6 +124,11 @@ class User < ApplicationRecord
     (correct_submissions_answered.to_f / total_submissions) * 100
   end
 
+  def update_best_streak
+    current_streak = streak
+    update(best_streak: current_streak) if current_streak > best_streak.to_i
+  end
+
   private
 
   def create_stripe_customer

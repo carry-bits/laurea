@@ -337,7 +337,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_04_04_193033) do
     t.string "username"
     t.integer "total_experience", default: 0
     t.text "about_me"
-    t.integer "streak_login_days"
+    t.integer "best_streak"
     t.index ["city_id"], name: "index_users_on_city_id"
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
