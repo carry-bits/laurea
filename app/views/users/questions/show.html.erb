@@ -22,7 +22,6 @@
   <span id="result_container"></span>
 </div>
 
-
 <% if @new_achievements.present? %>
   <% @new_achievements.each do |achievement| %>
     <%= turbo_stream.append "achievement-modal" do %>
