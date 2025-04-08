@@ -42,8 +42,7 @@ class Submission < ApplicationRecord
   end
 
   def subjects
-    question = Question.find_by(id: self.question_id)
-    subject = question&.tags&.where(key: "subject")&.pluck(:value)
+    subject = self.question&.tags&.where(key: "subject")&.pluck(:value)
     
     subject
   end
@@ -73,28 +72,6 @@ class Submission < ApplicationRecord
   private
 
   def update_challenges_progresses
-    challenges = self.user.challenges.daily
-    challenges_status = challenges.map {|challenge| challenge.completed?}
-
-    challenges.each do |challenge|
-      challenge.update_progress(self.id)
-    end
-
-    challenges_new_status = challenges.map {|challenge| challenge.completed?}
-
-    if challenges_status != challenges_new_status
-      completed_challenges_count = completed_challenges_count = challenges_new_status.count(true)
-
-      case completed_challenges_count
-      when 1, 2
-        Turbo::StreamsChannel.broadcast_append_later_to("notifications_#{user_id}", target: "notification_modal", partial: "users/challenges/progress_modal")
-      when 3
-        Turbo::StreamsChannel.broadcast_append_later_to("notifications_#{user_id}", target: "notification_modal", partial: "users/challenges/reward_modal")
-      end
-    end
-
-    if challenges.all?(&:completed?)  
-      user.update!(total_experience: user.total_experience + 100)
-    end
+    UpdateChallengesProgressJob.perform_now(id)
   end
 end
