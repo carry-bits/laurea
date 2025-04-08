@@ -103,6 +103,27 @@ class User < ApplicationRecord
       self.update(username: username)
   end
 
+  def total_questions_answered
+    submissions.select(:question_id).distinct.count
+  end
+
+  def total_study_days
+    submissions.select("DATE(created_at)").distinct.count
+  end
+
+  def total_submissions
+    submissions.count
+  end
+
+  def correct_submissions_answered
+    submissions.select(&:correct?).count
+  end
+  
+  def total_acceptance_rate
+    return 0 if total_submissions == 0
+    (correct_submissions_answered.to_f / total_submissions) * 100
+  end
+
   private
 
   def create_stripe_customer
@@ -151,13 +172,4 @@ class User < ApplicationRecord
     end
     word
   end
-
-  def total_questions_answered
-    submissions.select(:question_id).distinct.count
-  end
-
-  def total_study_days
-    submissions.select("DATE(created_at)").distinct.count
-  end
-
 end
