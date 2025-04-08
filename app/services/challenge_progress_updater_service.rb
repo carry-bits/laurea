@@ -19,9 +19,9 @@ class ChallengeProgressUpdaterService
 
       case completed_challenges_count
       when 1, 2
-        Turbo::StreamsChannel.broadcast_append_later_to("notifications_#{@user.id}", target: "notification_modal", partial: "users/challenges/progress_modal")
+        Turbo::StreamsChannel.broadcast_append_later_to("notifications_#{@user.id}", target: "notification-modal", partial: "users/challenges/progress_modal")
       when 3
-        Turbo::StreamsChannel.broadcast_append_later_to("notifications_#{@user.id}", target: "notification_modal", partial: "users/challenges/reward_modal")
+        Turbo::StreamsChannel.broadcast_append_later_to("notifications_#{@user.id}", target: "notification-modal", partial: "users/challenges/reward_modal")
       end
     end
 
