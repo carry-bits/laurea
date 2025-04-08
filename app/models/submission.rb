@@ -70,6 +70,6 @@ class Submission < ApplicationRecord
   private
 
   def update_challenges_progresses
-    UpdateChallengesProgressJob.perform_now(id)
+    UpdateChallengesProgressesJob.perform_now(id)
   end
 end
