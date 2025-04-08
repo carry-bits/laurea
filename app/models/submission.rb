@@ -41,9 +41,9 @@ class Submission < ApplicationRecord
     choices.where(score: 1).any?
   end
 
-  def subject
+  def subjects
     question = Question.find_by(id: self.question_id)
-    subject = question.tags.find_by(key: "subject")&.value
+    subject = question&.tags&.where(key: "subject")&.pluck(:value)
     
     subject
   end
