@@ -42,9 +42,7 @@ class Submission < ApplicationRecord
   end
 
   def subjects
-    subject = self.question&.tags&.where(key: "subject")&.pluck(:value)
-    
-    subject
+    self.question.tags.where(key: "subject").pluck(:value)
   end
 
   def update_questions_attempts
