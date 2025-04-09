@@ -55,7 +55,7 @@ class Users::RegistrationsController < Devise::RegistrationsController
 
   # If you have extra params to permit, append them to the sanitizer.
   def configure_account_update_params
-    devise_parameter_sanitizer.permit(:account_update, keys: %i[full_name city_id username avatar about_me favorite_subjects])
+    devise_parameter_sanitizer.permit(:account_update, keys: %i[full_name city_id username avatar about_me favorite_subjects best_streak])
   end
 
   # The path used after sign up.
