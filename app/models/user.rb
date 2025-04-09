@@ -125,9 +125,9 @@ class User < ApplicationRecord
   end
 
   def update_best_streak
-    return if submissions.where(created_at: Date.today.all_day).count >= 1
+    return if submissions.where(created_at: Date.today.all_day).count > 1
     current_streak = streak
-    update(best_streak: current_streak) if current_streak > best_streak.to_i
+    self.update!(best_streak: current_streak) if current_streak > best_streak.to_i
   end
 
   private
