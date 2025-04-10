@@ -9,6 +9,7 @@ class Submission < ApplicationRecord
   before_validation :calculate_duration
   after_create :update_questions_attempts
   after_create :calculate_experience_points
+  after_create :check_streak
 
   scope :correct, -> { joins(:choices).where(choices: { score: 1 }) }
 
@@ -78,5 +79,9 @@ class Submission < ApplicationRecord
     challenges.each do |challenge|
       challenge.update_progress(self.id)
     end
+  end
+
+  def check_streak
+    user.update_longest_streak
   end
 end

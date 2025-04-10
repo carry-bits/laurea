@@ -21,6 +21,8 @@ class User < ApplicationRecord
   has_many :achievements, through: :user_achievements
   has_many :challenges
   has_many :challenge_progresses, through: :challenges
+  has_and_belongs_to_many :favorite_subjects
+
 
   after_create :create_stripe_customer
   after_create :notify_creation
@@ -99,6 +101,33 @@ class User < ApplicationRecord
       end
 
       self.update(username: username)
+  end
+
+  def total_questions_answered
+    submissions.select(:question_id).distinct.count
+  end
+
+  def total_study_days
+    submissions.select("DATE(created_at)").distinct.count
+  end
+
+  def total_submissions
+    submissions.count
+  end
+
+  def correct_submissions_answered
+    submissions.select(&:correct?).count
+  end
+  
+  def total_acceptance_rate
+    return 0 if total_submissions == 0
+    (correct_submissions_answered.to_f / total_submissions) * 100
+  end
+
+  def update_longest_streak
+    return if submissions.order(id: :desc).second&.created_at&.to_date == Date.today
+    current_streak = streak
+    self.update!(longest_streak: current_streak) if current_streak > longest_streak
   end
 
   private
