@@ -6,29 +6,30 @@ export default class extends Controller {
   };
 
   connect() {
+    if (!this.listener) {
+      this.listener = this.initializeLottie.bind(this);
+      document.addEventListener("turbo:frame-load", this.listener);
+    }
     this.initializeLottie();
-    document.addEventListener(
-      "turbo:frame-load",
-      this.initializeLottie.bind(this)
-    );
   }
 
   disconnect() {
     if (this.animation) {
       this.animation.destroy();
+      this.animation = null;
     }
-    document.removeEventListener(
-      "turbo:frame-load",
-      this.initializeLottie.bind(this)
-    );
+    if (this.listener) {
+      document.removeEventListener("turbo:frame-load", this.listener);
+      this.listener = null;
+    }
   }
 
   initializeLottie() {
-    if (window.lottie) {
-      if (this.animation) {
-        this.animation.destroy();
-      }
+    if (this.animation) {
+      return;
+    }
 
+    if (window.lottie) {
       this.animation = window.lottie.loadAnimation({
         container: this.element,
         loop: false,

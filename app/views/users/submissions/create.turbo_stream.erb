@@ -1,0 +1,11 @@
+<%= turbo_stream.append "result_container" do %>
+  <%= render "users/submissions/result", submission: @submission, question: @question, selected_choice_identifier: @selected_choice_identifier, correct_choice_identifier: @correct_choice_identifier %>  
+<% end %>
+<%= turbo_stream.replace "challenges" do %>
+  <%= turbo_frame_tag "challenges", src: challenges_path do %>
+  <div class="h-[268px] w-full flex rounded-lg mt-2 dark:bg-stone-600 bg-stone-200 animate-pulse"></div>
+  <% end %>
+<% end %>
+<%= turbo_stream.replace "question_card_content" do %>
+  <%= render "users/questions/question_result", submission: @submission, question: @question, selected_choice_identifier: Choice.find(@submission.choice_ids.first).identifier, correct_choice_identifier: @question.choices.find_by(score: 1).identifier %>
+<% end %>

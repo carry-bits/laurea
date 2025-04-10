@@ -111,6 +111,22 @@
     @apply w-full h-14 border-0 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high px-5 placeholder:text-light-on-surface-variant placeholder:opacity-60 dark:placeholder:text-dark-on-surface-variant focus:ring-light-primary focus:ring-2 focus:ring-inset focus:dark:ring-dark-primary;
   }
 
+  .submission--identifier__correct {
+    @apply bg-light-success dark:bg-dark-success;
+  }
+
+  .submission--identifier__incorrect {
+    @apply bg-light-error dark:bg-dark-error;
+  }
+
+  .submission--container__correct {
+    @apply bg-light-success-container/60 dark:bg-dark-success-container/60;
+  }
+
+  .submission--container__incorrect {
+    @apply bg-light-error-container dark:bg-dark-error-container;
+  }
+
   .subtitle {
     @apply text-light-primary dark:text-dark-primary text-xl text-center;
   }

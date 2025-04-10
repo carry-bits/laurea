@@ -310,6 +310,14 @@ pt-BR:
         content: Complete os desafios para ganhar XP!
         subtitle: Desafios diários
         title: Desafios
+      progress_modal:
+        continue: Continuar
+        title: Desafios diários atualizados!
+      reward_modal:
+        continue: Continuar
+        reward_amount: +100 XP
+        reward_description: Use sua experiência para subir no ranking e nas divisões
+        title: Você recebeu uma recompensa!
     questions:
       favorite_questions_tab: Favoritas
       question_header: Questão

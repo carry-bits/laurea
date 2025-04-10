@@ -11,6 +11,7 @@ export default class extends Controller {
   clickOutside() {
     this.closeModal();
   }
+  
   openModal() {
     this.overlayTarget.classList.remove("hidden");
   }
