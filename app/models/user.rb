@@ -124,10 +124,10 @@ class User < ApplicationRecord
     (correct_submissions_answered.to_f / total_submissions) * 100
   end
 
-  def update_best_streak
-    return if submissions.where(created_at: Date.today.all_day).count > 1
+  def update_longest_streak
+    return if submissions.order(id: :desc).second&.created_at&.to_date == Date.today
     current_streak = streak
-    self.update!(best_streak: current_streak) if current_streak > best_streak.to_i
+    self.update!(longest_streak: current_streak) if current_streak > longest_streak
   end
 
   private
