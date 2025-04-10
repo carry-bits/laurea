@@ -25,6 +25,7 @@ Rails.application.routes.draw do
       resources :tags
       resources :choices
     end
+    resources :achievements
   end
 
   scope module: :users do

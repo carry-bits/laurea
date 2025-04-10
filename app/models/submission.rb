@@ -44,7 +44,7 @@ class Submission < ApplicationRecord
   def subjects
     question = Question.find_by(id: self.question_id)
     subject = question&.tags&.where(key: "subject")&.pluck(:value)
-    
+
     subject
   end
 
