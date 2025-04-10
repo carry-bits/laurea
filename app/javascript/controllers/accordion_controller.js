@@ -9,7 +9,6 @@ export default class extends Controller {
   
     const content = this.sectionContentTargets[index]
     const icon = this.sectionIconTargets[index]
-  console.log("content", content)
     const isOpen = content.style.maxHeight && content.style.maxHeight !== "0px"
 
     icon.classList.toggle("rotate-180")
