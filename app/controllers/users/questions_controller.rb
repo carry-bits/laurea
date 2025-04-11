@@ -3,6 +3,7 @@ module Users
     before_action :set_question, only: %i[show]
 
     def index
+      1 / 0
       sortable_columns = %w[question_id title total_attempts correct_attempts acceptance_rate created_at]
       sort_order = sortable_columns.include?(params[:order]) ? params[:order] : "year_tags.value"
       sort_direction = %w[asc desc].include?(params[:direction]) ? params[:direction] : "desc"
