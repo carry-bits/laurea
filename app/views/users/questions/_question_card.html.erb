@@ -60,15 +60,31 @@
       <%= form_with(model: @submission, url: question_submissions_path(question, return_url: params[:return_url]), method: :post, class: "grid gap-4", data: { controller: "choices", turbo_frame: "_top" }) do |form| %>
         <%= form.hidden_field "submission[started_at]", value: @accessed_at %>
         <% question.choices.each do |choice| %>
-          <div class="group">
-            <%= form.label "choice_#{choice.id}", class: "flex p-2.5 rounded-lg cursor-pointer group-has-[:checked]:dark:bg-dark-secondary-container/60 group-has-[:checked]:bg-light-secondary-container hover:dark:bg-dark-on-surface/5 hover:bg-light-on-surface/5" do %>
-              <%= form.radio_button "submission[choice_ids][]", choice.id, class: "hidden", id: "choice_#{choice.id}", data: { choices_target: "radio", action: "choices#toggleButtonState" } %>
-              <div class="h-7 w-7 bg-light-primary dark:bg-dark-primary rounded-full text-sm text-light-on-primary dark:text-dark-on-primary flex items-center justify-center mr-2 shrink-0">
-                <%= choice.identifier %>
+          <div class="group" data-controller="elimination-choice">
+            <%= form.label "choice_#{choice.id}", class: "flex justify-between items-start p-2.5 rounded-lg cursor-pointer w-full
+                                                        group-has-[:checked]:dark:bg-dark-secondary-container/60
+                                                        group-has-[:checked]:bg-light-secondary-container
+                                                        hover:dark:bg-dark-on-surface/5 hover:bg-light-on-surface/5
+                                                        data-[eliminated=true]:bg-light-on-surface-variant/20 data-[eliminated=true]:dark:bg-dark-on-surface-variant/10", 
+                                                  data: { elimination_choice_target: "option" } do %>
+              <%= form.radio_button "submission[choice_ids][]", choice.id, class: "hidden", id: "choice_#{choice.id}",
+                        data: { choices_target: "radio", elimination_choice_target: "input", action: "change->elimination-choice#updateAllStates choices#toggleButtonState" } %>
+              <div class="flex items-start">
+                <div class="h-7 w-7 bg-light-primary dark:bg-dark-primary rounded-full text-sm text-light-on-primary dark:text-dark-on-primary flex items-center justify-center mr-2 shrink-0 mt-1">
+                  <%= choice.identifier %>
+                </div>
+                <p class="ml-2 text-left break-words">
+                  <%= choice.content %>
+                </p>
               </div>
-              <p class="ml-2">
-                <%= choice.content %>
-              </p>
+              <button type="button" class="ml-2 shrink-0 mt-1" data-action="elimination-choice#toggle" data-elimination-choice-target="iconButton">
+                <span data-elimination-choice-target="closeIcon">
+                  <%= render "material_design/icons/icon", locals: { icon: "close", size: 18 } %>
+                </span>
+                <span class="hidden" data-elimination-choice-target="undoIcon">
+                  <%= render "material_design/icons/icon", locals: { icon: "undo", size: 18 } %>
+                </span>
+              </button>
             <% end %>
           </div>
         <% end %>
