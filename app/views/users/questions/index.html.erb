@@ -21,7 +21,7 @@
         <div class="flex flex-wrap justify-between items-center mt-4">
           <div class="flex flex-wrap gap-2">
             <%= md_filter_chip(params[:status] == "" ? "Todas" : (params[:status].present? ? t("user.questions.filters.statuses.#{params[:status]}") : "Status"),
-                              leading_icon: (params[:status].present? || params[:status] == "" ? "check" : nil),
+                              leading_icon: (params[:status].present? || params[:status] == "" ? "check" : nil), 
                               selected: params[:status].present? || params[:status] == "") do %>
               <%= md_menu menu_options: [
                 { onchange: "this.form.submit();", value: "", label: "Todas", checked: params[:status] == "" },
