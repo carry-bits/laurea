@@ -22,6 +22,7 @@ class ApplicationController < ActionController::Base
     <<~ERROR
       🚨 A new *#{exception.class}* has been raised!
       Message: #{exception.message}
+      User ID: #{current_user.id}
       Request UUID: #{request.uuid}
       Action: Investigate this error by running `$ kamal app logs -g '#{request.uuid}'`
       ```
