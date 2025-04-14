@@ -145,7 +145,15 @@ body {
 }
 
 mark {
-  background: yellow;
+  @media (prefers-color-scheme: light) {
+    background: rgb(var(--md-sys-light-secondary-container));
+    color: rgb(var(--md-sys-light-on-secondary-container));
+  }
+
+  @media (prefers-color-scheme: dark) {
+    background: rgb(var(--md-sys-dark-secondary-container));
+    color: rgb(var(--md-sys-dark-on-secondary-container));
+  }
 }
 
 .inter-regular {
