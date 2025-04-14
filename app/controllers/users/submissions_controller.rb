@@ -26,7 +26,9 @@ module Users
           achievements_creation.call
 
           session[:achievement_ids] = achievements_creation.new_achievements.map(&:id)
-          redirect_to question_path(@question, submission_id: @submission, return_url: params[:return_url])
+          respond_to do |format|
+            format.turbo_stream
+          end
         else
           render :new, status: :unprocessable_entity
         end

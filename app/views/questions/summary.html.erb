@@ -8,7 +8,9 @@
       <p><%= t "challenges.remaining_time" %> <%= distance_of_time_in_words_to_now(Date.tomorrow.in_time_zone)  %></p>
     </span>
   </div>
-  <%= turbo_frame_tag "challenges", src: challenges_path %>
+  <%= turbo_frame_tag "challenges", src: challenges_path do %>
+    <div class="h-[268px] w-full flex rounded-lg mt-2 dark:bg-stone-600 bg-stone-200 animate-pulse"></div>  
+  <% end %>
 
   <div class="flex flex-wrap justify-around gap-4 mt-4 bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-xl p-4">
     <div class="flex flex-col items-center w-40 bg-light-surface-container-high dark:bg-dark-surface-container-high p-4 rounded-md">

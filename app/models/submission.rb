@@ -9,6 +9,8 @@ class Submission < ApplicationRecord
   before_validation :calculate_duration
   after_create :update_questions_attempts
   after_create :calculate_experience_points
+  after_create :update_challenges_progresses
+  after_create :check_streak
 
   scope :correct, -> { joins(:choices).where(choices: { score: 1 }) }
 
@@ -28,7 +30,6 @@ class Submission < ApplicationRecord
         )
       SQL
       ) }
-  after_create :update_challenges_progresses
 
   def calculate_duration
     return if started_at.nil?
@@ -42,10 +43,7 @@ class Submission < ApplicationRecord
   end
 
   def subjects
-    question = Question.find_by(id: self.question_id)
-    subject = question&.tags&.where(key: "subject")&.pluck(:value)
-
-    subject
+    self.question.tags.where(key: "subject").pluck(:value)
   end
 
   def update_questions_attempts
@@ -73,10 +71,10 @@ class Submission < ApplicationRecord
   private
 
   def update_challenges_progresses
-    challenges = self.user.challenges.daily
+    UpdateChallengesProgressesJob.perform_now(id)
+  end
 
-    challenges.each do |challenge|
-      challenge.update_progress(self.id)
-    end
+  def check_streak
+    user.update_longest_streak
   end
 end
