@@ -3,17 +3,14 @@ import { Controller } from "@hotwired/stimulus"
 export default class extends Controller {
   static targets = ["checkbox", "text"]
 
-  connect(){
-    console.log("conectada", this.textTarget)
-  }
 
-  toggleHighlight(){
+  removeHighlightIfUnchecked(){
     if (!this.checkboxTarget.checked) {
-      this.removeHighlights()
+      this.removeHighlight()
     }
   }
 
-  highlightText() {
+  highlightSelection() {
     if (!this.checkboxTarget.checked) return;
 
     const selection = window.getSelection()
@@ -33,7 +30,7 @@ export default class extends Controller {
     }
   }
 
-  removeHighlights() {
+  removeHighlight() {
     const marks = this.textTarget.querySelectorAll("mark")
     marks.forEach(mark => {
       const textNode = document.createTextNode(mark.textContent)
