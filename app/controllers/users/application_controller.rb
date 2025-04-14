@@ -1,5 +1,5 @@
 module Users
-  class ApplicationController < ActionController::Base
+  class ApplicationController < ::ApplicationController
     include Pagy::Backend
 
     before_action :authenticate_user!
