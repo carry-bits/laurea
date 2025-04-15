@@ -65,7 +65,7 @@
                                                         group-has-[:checked]:dark:bg-dark-secondary-container/60
                                                         group-has-[:checked]:bg-light-secondary-container
                                                         hover:dark:bg-dark-on-surface/5 hover:bg-light-on-surface/5
-                                                        data-[eliminated=true]:bg-light-on-surface-variant/20 data-[eliminated=true]:dark:bg-dark-on-surface-variant/10", 
+                                                        data-[eliminated=true]:bg-light-on-surface-variant/20 data-[eliminated=true]:dark:bg-dark-on-surface-variant/10",
                                                   data: { elimination_choice_target: "option" } do %>
               <%= form.radio_button "submission[choice_ids][]", choice.id, class: "hidden", id: "choice_#{choice.id}",
                         data: { choices_target: "radio", elimination_choice_target: "input", action: "change->elimination-choice#updateAllStates choices#toggleButtonState" } %>
