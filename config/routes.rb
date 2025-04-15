@@ -1,4 +1,7 @@
 Rails.application.routes.draw do
+  namespace :users do
+    get 'users/show'
+  end
   get "up" => "rails/health#show", as: :rails_health_check
   mount MissionControl::Jobs::Engine, at: "/jobs"
 
@@ -47,6 +50,7 @@ Rails.application.routes.draw do
     get "/rank", to: "profiles#rank"
     get "/ranking", to: "rankings#show"
     get "sign_up/success", to: "sign_ups#success"
+    get "/users/:id", to: "users#show", as: :user_profile
   end
 
   devise_for :users, only: :omniauth_callbacks, controllers: { omniauth_callbacks: "users/omniauth_callbacks" }

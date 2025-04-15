@@ -1,0 +1,18 @@
+<div class="w-screen h-fit md:h-screen background overflow-hidden">
+  <div class="md:flex overflow-hidden md:overflow-y-scroll gap-6 h-full w-full">
+    <div class="h-fit md:min-h-screen md:w-2/3 p-6 md:pl-20 md:pr-0 space-y-6">
+      <div class="flex items-center gap-2 text-light-on-surface dark:text-dark-on-surface h-fit">
+        <h1 class="font-medium text-[22px]"><%= t "user.profiles.show.title" %></h1>
+      </div>
+        
+      <div class="p-6 md:p-4 rounded-xl border border-light-outline dark:border-dark-outline mx-auto space-y-6">
+        <%= render "users/info/users_info" %>
+        <hr class="horizontal-divider border-light-outline-variant dark:border-dark-outline-variant">
+        <%= render "users/info/users_achievements" %>
+        <hr class="horizontal-divider border-light-outline-variant dark:border-dark-outline-variant">
+        <%= render "users/info/users_about_me" %>
+        <%= render "users/info/users_favorite_subjects" %>
+      </div>        
+
+
+  

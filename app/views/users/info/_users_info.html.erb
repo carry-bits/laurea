@@ -1,0 +1,43 @@
+<div class="flex flex-col md:flex-row items-start md:items-center gap-4">
+  <!-- Foto -->
+  
+  <!-- Infos -->
+  <div class="flex-1">
+    <h2 class="text-[22px] roboto-bold text-light-on-surface dark:text-dark-on-surface">
+    <%= @user.full_name %></h2>
+    <p class="text-[14px] roboto-bold text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      @<%= @user.username %>
+    </p>
+
+    <div class="flex gap-2 mt-2 flex-wrap">
+      <% medal_image = case @user_rank.to_i - 1
+      when 0
+        image_tag("https://laurea-public.s3.amazonaws.com/images/Gold_Medal.svg", class: "size-5 lg:size-7")
+      when 1
+        image_tag("https://laurea-public.s3.amazonaws.com/images/Silver_Medal.svg", class: "size-5 lg:size-7")
+      when 2
+        image_tag("https://laurea-public.s3.amazonaws.com/images/Bronze_Medal.svg", class: "size-5 lg:size-7")
+      end %>
+      
+      <% rank_classes = class_names(
+      "text-[14px] roboto-medium text-light-inverse-surface dark:text-dark-inverse-surface px-3 py-1 rounded-md flex items-center gap-1",
+      "ranking-first-place": @user_rank.to_i == 1,
+      "ranking-second-place": @user_rank.to_i == 2,
+      "ranking-third-place": @user_rank.to_i == 3,
+      "ranking-default": @user_rank.to_i > 3) %>
+
+      <span class="<%= rank_classes %>">
+        <%= medal_image %>
+        <%= @user_rank %>º no ranking
+      </span>
+      
+    
+      <span class="bg-blue-100 text-blue-800 text-sm px-3 py-1 rounded-full">
+        Prata I
+      </span>
+      <span class="bg-gray-200 text-gray-600 text-sm px-2 py-1 rounded-full cursor-pointer">
+        ?
+      </span>
+    </div>
+  </div>
+</div>
