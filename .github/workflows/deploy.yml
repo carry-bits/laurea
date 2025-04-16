@@ -4,6 +4,9 @@ on:
     branches:
       - main
       - ey-main/feat/upgrade-to-kamal-2
+permissions:
+  id-token: write
+  contents: read
 jobs:
   deploy:
     runs-on: ubuntu-latest
