@@ -32,7 +32,7 @@ registry:
   username: AWS
 
   # Always use an access token rather than real password when possible.
-  password: <%= %x(aws ecr get-login-password --profile laurea) %>
+  password: <%= %x(aws ecr get-login-password) %>
 
 # Configure builder setup.
 builder:
