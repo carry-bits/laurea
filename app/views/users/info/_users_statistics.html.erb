@@ -13,9 +13,11 @@
     <div class="mb-4">
       <p class="text-[14px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">Minhas conquistas</p>
     </div>
-    <div class="grid grid-cols-2 gap-2">
-      <div class="flex items-center gap-2 bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-2xl border border-light-outline-variant dark:border-dark-outline-variant p-4">
-        <%= render "material_design/icons/icon", locals: { icon: "local_fire_department", size: 26 } %>
+    <div class="grid grid-cols-2 gap-3">
+      <div class="flex items-center gap-2 bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-2xl border border-light-outline-variant dark:border-dark-outline-variant p-2.5">
+        <div class="text-[#FF9900]">
+          <%= render "material_design/icons/icon", locals: { icon: "local_fire_department", size: 26 } %>
+        </div>  
         <div class="flex flex-col leading-tight">
           <span class="text-[14px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
             <%= @user.longest_streak %>
@@ -25,9 +27,11 @@
           </span>
         </div>
       </div>
-      <div class="flex items-center gap-2 bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-2xl border border-light-outline-variant dark:border-dark-outline-variant p-4">
-        <%= render "material_design/icons/icon", locals: { icon: "local_fire_department", size: 26 } %>
-        <div class="flex flex-col leading-tight">
+      <div class="flex items-center gap-2 bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-2xl border border-light-outline-variant dark:border-dark-outline-variant p-2.5">
+        <div class="text-light-tertiary dark:text-dark-tertiary">
+          <%= render "material_design/icons/icon", locals: { icon: "bolt", size: 26 } %>
+        </div>
+          <div class="flex flex-col leading-tight">
           <span class="text-[14px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
             <%= @user.total_experience %>
           </span>
@@ -40,9 +44,11 @@
     <div class="mt-4 mb-4">
       <p class="text-[14px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">Atividades</p>
     </div>
-    <div class="grid grid-cols-2 gap-4">
-      <div class="flex items-center gap-2 bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-2xl border border-light-outline-variant dark:border-dark-outline-variant p-4">
-        <%= render "material_design/icons/icon", locals: { icon: "local_fire_department", size: 26 } %>
+    <div class="grid grid-cols-2 gap-3">
+      <div class="flex items-center gap-2 bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-2xl border border-light-outline-variant dark:border-dark-outline-variant p-2.5">
+        <div class="text-light-primary dark:text-dark-primary">
+          <%= render "material_design/icons/icon", locals: { icon: "school", size: 26 } %>
+        </div>
         <div class="flex flex-col leading-tight">
           <span class="text-[14px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
             <%= @user.total_study_days %>
@@ -52,9 +58,11 @@
           </span>
         </div>
       </div>
-      <div class="flex items-center gap-2 bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-2xl border border-light-outline-variant dark:border-dark-outline-variant p-4">
-        <%= render "material_design/icons/icon", locals: { icon: "local_fire_department", size: 26 } %>
-        <div class="flex flex-col leading-tight">
+      <div class="flex items-center gap-2 bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-2xl border border-light-outline-variant dark:border-dark-outline-variant p-2.5">
+        <div class="text-[#FF9900]">
+          <%= render "material_design/icons/icon", locals: { icon: "local_fire_department", size: 26 } %>
+        </div>
+          <div class="flex flex-col leading-tight">
           <span class="text-[14px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
             <%= @user.streak %>
           </span>
@@ -63,8 +71,10 @@
           </span>
         </div>
       </div>
-      <div class="flex items-center gap-2 bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-2xl border border-light-outline-variant dark:border-dark-outline-variant p-4">
-        <%= render "material_design/icons/icon", locals: { icon: "local_fire_department", size: 26 } %>
+      <div class="flex items-center gap-2 bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-2xl border border-light-outline-variant dark:border-dark-outline-variant p-2.5">
+        <div class="text-light-on-secondary-fixed-variant dark:text-dark-on-secondary-fixed-variant">
+          <%= render "material_design/icons/icon", locals: { icon: "quiz", size: 26 } %>
+        </div>
         <div class="flex flex-col leading-tight">
           <span class="text-[14px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
             <%= @user.total_questions_answered %>

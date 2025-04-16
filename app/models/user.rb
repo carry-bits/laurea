@@ -130,6 +130,18 @@ class User < ApplicationRecord
     self.update!(longest_streak: current_streak) if current_streak > longest_streak
   end
 
+  def user_league
+    UsersLeague::LEAGUES.find { |league| total_experience.between?(league[:min_exp], league[:max_exp]) }
+  end
+
+  def league_name
+    user_league[:name]
+  end
+
+  def league_slug
+    user_league[:slug]
+  end
+
   private
 
   def create_stripe_customer
