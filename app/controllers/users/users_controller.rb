@@ -2,7 +2,7 @@ module Users
   class UsersController < ApplicationController
     def show
       @user = User.find(params[:id])
-      @user_rank = Rank.call(@user.id).first&.[]("rank")
+      @rank = Rank.call(@user.id)[0]["rank"]
     end
   end
 end
