@@ -1,0 +1,79 @@
+<div class=" p-6 rounded-xl border border-light-outline dark:border-dark-outline space-y-4">
+  <h3 class="text-[16px] roboto-bold text-light-on-background dark:text-dark-on-background">Estatísticas</h3>
+
+  <div>
+    <p class="text-[14px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">Meu desempenho</p>
+    <div class="w-full h-4 bg-gray-200 rounded-full overflow-hidden mt-1">
+      <div class="bg-green-500 h-full" style="width: 65%;"></div>
+    </div>
+    <p class="text-sm mt-1">65% de acerto</p>
+  </div>
+
+  <div>
+    <div class="mb-4">
+      <p class="text-[14px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">Minhas conquistas</p>
+    </div>
+    <div class="grid grid-cols-2 gap-2">
+      <div class="flex items-center gap-2 bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-2xl border border-light-outline-variant dark:border-dark-outline-variant p-4">
+        <%= render "material_design/icons/icon", locals: { icon: "local_fire_department", size: 26 } %>
+        <div class="flex flex-col leading-tight">
+          <span class="text-[14px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <%= @user.longest_streak %>
+          </span>
+          <span class="text-[11px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Maior sequência de estudo
+          </span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-2xl border border-light-outline-variant dark:border-dark-outline-variant p-4">
+        <%= render "material_design/icons/icon", locals: { icon: "local_fire_department", size: 26 } %>
+        <div class="flex flex-col leading-tight">
+          <span class="text-[14px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <%= @user.total_experience %>
+          </span>
+          <span class="text-[11px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Total de experiência
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="mt-4 mb-4">
+      <p class="text-[14px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">Atividades</p>
+    </div>
+    <div class="grid grid-cols-2 gap-4">
+      <div class="flex items-center gap-2 bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-2xl border border-light-outline-variant dark:border-dark-outline-variant p-4">
+        <%= render "material_design/icons/icon", locals: { icon: "local_fire_department", size: 26 } %>
+        <div class="flex flex-col leading-tight">
+          <span class="text-[14px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <%= @user.total_study_days %>
+          </span>
+          <span class="text-[11px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Dias totais de estudo
+          </span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-2xl border border-light-outline-variant dark:border-dark-outline-variant p-4">
+        <%= render "material_design/icons/icon", locals: { icon: "local_fire_department", size: 26 } %>
+        <div class="flex flex-col leading-tight">
+          <span class="text-[14px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <%= @user.streak %>
+          </span>
+          <span class="text-[11px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Sequência atual de estudo
+          </span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-2xl border border-light-outline-variant dark:border-dark-outline-variant p-4">
+        <%= render "material_design/icons/icon", locals: { icon: "local_fire_department", size: 26 } %>
+        <div class="flex flex-col leading-tight">
+          <span class="text-[14px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <%= @user.total_questions_answered %>
+          </span>
+          <span class="text-[11px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Questões respondidas
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
