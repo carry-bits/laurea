@@ -11,6 +11,8 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
+      - name: Check disk usage
+        run: df -h
       - name: Checkout code
         uses: actions/checkout@v4
       - name: Setup Ruby
