@@ -11,8 +11,6 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Prune docker
-        run: docker system prune --all --force
       - name: Checkout code
         uses: actions/checkout@v4
       - name: Setup Ruby
