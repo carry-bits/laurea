@@ -144,25 +144,16 @@ body {
   }
 }
 
-.animate-modal {
-  animation: modal-fade-in 0.5s ease-out forwards;
-}
+mark {
+  @media (prefers-color-scheme: light) {
+    background: rgb(var(--md-sys-light-secondary-container));
+    color: rgb(var(--md-sys-light-on-secondary-container));
+  }
 
-.cropper-canvas {
-  max-width: 100% !important;
-  max-height: 100% !important;
-}
-
-.cropper-container {
-  max-width: 100% !important;
-  max-height: 100% !important;
-  position: relative !important;
-}
-
-.cropper-view-box {
-  width: 600px;
-  height: 600px;
-  border-radius: 300px;
+  @media (prefers-color-scheme: dark) {
+    background: rgb(var(--md-sys-dark-secondary-container));
+    color: rgb(var(--md-sys-dark-on-secondary-container));
+  }
 }
 
 .inter-regular {
