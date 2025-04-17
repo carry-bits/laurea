@@ -37,6 +37,6 @@ jobs:
       - name: Print Identity
         run: aws sts get-caller-identity
       - name: Print secrets
-        run: kamal secrets fetch --adapter aws_secrets_manager --account default laurea
+        run: kamal secrets fetch --adapter aws_secrets_manager --account GitHubActions laurea
       - name: Kamal Deploy
         run: kamal deploy
