@@ -34,8 +34,7 @@
         <%= @rank %>º no ranking
       </span>
       
-    
-      <span class="text-[14px] roboto-medium bg-light-tertiary-container dark:bg-dark-tertiary-container px-3 py-1 rounded-md flex items-center gap-1"">
+      <span class="text-[14px] roboto-medium px-3 py-1 rounded-md flex items-center gap-1 <%= "league-#{@user.league_slug}" %>">
         <p><%= @user.league_name %></p>
       </span>
     </div>

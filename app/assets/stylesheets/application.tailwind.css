@@ -146,4 +146,22 @@
   .votes.active {
     @apply text-light-primary dark:text-dark-primary font-semibold;
   }
+
+  .league-gold_I,
+  .league-gold_II,
+  .league-gold_III {
+    @apply bg-light-ranking-gold/20 dark:bg-dark-ranking-gold;
+  }
+
+  .league-silver_I, 
+  .league-silver_II, 
+  .league-silver_III {
+    @apply bg-light-ranking-silver/20 dark:bg-dark-ranking-silver;
+  }
+
+  .league-bronze_I, 
+  .league-bronze_II,
+  .league-bronze_III {
+    @apply bg-light-ranking-bronze/20 dark:bg-dark-ranking-bronze;
+  }
 }

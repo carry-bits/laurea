@@ -121,7 +121,7 @@ class User < ApplicationRecord
   
   def total_acceptance_rate
     return 0 if total_submissions == 0
-    (correct_submissions_answered.to_f / total_submissions) * 100
+    ((correct_submissions_answered.to_f / total_submissions) * 100).round
   end
 
   def update_longest_streak
@@ -140,6 +140,14 @@ class User < ApplicationRecord
 
   def league_slug
     user_league[:slug]
+  end
+
+  def favorite_subject_icon
+    UsersFavoriteSubjects::SUBJECTS.icon_for(favorite_subject)
+  end
+
+  def favorite_subject_label
+    UsersFavoriteSubjects::SUBJECTS.label_for(favorite_subject)
   end
 
   private
