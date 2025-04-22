@@ -3,27 +3,32 @@ import { Controller } from "@hotwired/stimulus"
 export default class extends Controller {
   static targets = ["content"]
 
-  highlightSelection(event) {
+  highlightSelection() {
     const selection = window.getSelection()
 
     if (selection.rangeCount === 0 || selection.isCollapsed) return
 
     const range = selection.getRangeAt(0)
-    this.applyHighlight(range)
 
+    if (
+      !this.contentTarget.contains(range.startContainer) ||
+      !this.contentTarget.contains(range.endContainer)
+    ) {
+      return
+    }
+
+    this.applyHighlight(range)
     selection.removeAllRanges()
   }
 
   applyHighlight(range) {
     const { startContainer, endContainer } = range
 
-    // Caso simples: a seleção está inteiramente dentro de um só nó de texto
     if (
       startContainer === endContainer &&
       startContainer.nodeType === Node.TEXT_NODE
     ) {
       const mark = document.createElement("mark")
-      mark.style.backgroundColor = "yellow"
 
       const fragment = range.extractContents()
       mark.appendChild(fragment)
@@ -31,8 +36,7 @@ export default class extends Controller {
       return
     }
 
-    // Caso mais complexo: múltiplos nós
-    const walker = document.createTreeWalker(
+    const selectionTree = document.createTreeWalker(
       range.commonAncestorContainer,
       NodeFilter.SHOW_TEXT,
       {
@@ -47,18 +51,16 @@ export default class extends Controller {
     )
 
     const textNodes = []
-    while (walker.nextNode()) {
-      textNodes.push(walker.currentNode)
+    while (selectionTree.nextNode()) {
+      textNodes.push(selectionTree.currentNode)
     }
 
     textNodes.forEach((node) => {
       const mark = document.createElement("mark")
-      mark.style.backgroundColor = "yellow"
 
       const nodeRange = document.createRange()
       nodeRange.selectNodeContents(node)
 
-      // Ajusta o início e fim se for o primeiro ou último nó selecionado
       if (node === startContainer) {
         nodeRange.setStart(node, range.startOffset)
       }
@@ -72,27 +74,16 @@ export default class extends Controller {
     })
   }
 
-  removeHighlightIfUnchecked(event) {
-    const selection = window.getSelection()
+  removeHighlightIfUnchecked() {
+    const marks = this.contentTarget.querySelectorAll("mark")
 
-    if (selection.rangeCount > 0) {
-      const range = selection.getRangeAt(0)
-      const ancestor = range.commonAncestorContainer
-      const mark = ancestor.querySelector?.("mark")
-
-      if (mark) {
-        const parent = mark.parentNode
-        while (mark.firstChild) parent.insertBefore(mark.firstChild, mark)
-        parent.removeChild(mark)
+    marks.forEach((mark) => {
+      const fragment = document.createDocumentFragment()
+      while (mark.firstChild) {
+        fragment.appendChild(mark.firstChild)
       }
-    }
+      mark.replaceWith(fragment)
+    })
   }
 
-  prepareToRemoveHighlight(event) {
-    const selection = window.getSelection();
-    if (selection.rangeCount > 0) {
-      this.savedRange = selection.getRangeAt(0).cloneRange();
-    }
-  }
-  // falta remover a seleção
 }
