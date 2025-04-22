@@ -235,10 +235,12 @@ pt-BR:
   activerecord:
     attributes:
       achievement:
-        type: 
-          question_achievement: Maratonista
-          exp_achievement: Voz da Sabedoria
-          review_achievement: Máquina de Revisão
+        badge_image: Emblema da Conquista
+        description: Descrição
+        level: Nível
+        name: Nome
+        score: Pontuação
+        type: Tipo de Conquista
       challenge:
         date: data
         goal: Objetivo
@@ -289,6 +291,10 @@ pt-BR:
         password_confirmation: Confirmação de senha
         city: Minha localização
     models:
+      achievement/type:
+        exp_achievement: Conquista por experiência
+        question_achievement: Conquista por número de questões
+        review_achievement: Conquista por número de revisões
       question:
         one: Questão
         other: Questões
@@ -304,6 +310,14 @@ pt-BR:
         content: Complete os desafios para ganhar XP!
         subtitle: Desafios diários
         title: Desafios
+      progress_modal:
+        continue: Continuar
+        title: Desafios diários atualizados!
+      reward_modal:
+        continue: Continuar
+        reward_amount: +100 XP
+        reward_description: Use sua experiência para subir no ranking e nas divisões
+        title: Você recebeu uma recompensa!
     questions:
       favorite_questions_tab: Favoritas
       question_header: Questão
@@ -344,6 +358,13 @@ pt-BR:
         edit: Salvar alterações
         update: Salvar alterações
   admin:
+    achievements:
+      index:
+        new_achievement: Nova Conquista
+      form:
+        cancel: Cancelar
+        edit: Editar
+        new: Salvar
     choices:
       edit:
         cancel: Cancelar

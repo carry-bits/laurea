@@ -1,4 +1,4 @@
-<%= turbo_frame_tag "card_content" do %>
+<%= turbo_frame_tag "question_card_content" do %>
   <div class="secondary-tabs--container">
     <% if params[:submission_id] %>
       <%= link_to question_submission_path(params[:question_id], params[:submission_id]), class: class_names('secondary-tabs--tab w-full', active: false) do %>
