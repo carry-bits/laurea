@@ -19,7 +19,7 @@
     <div class="flex-1 p-4 rounded-b-lg" data-controller="submission highlight">
       <div class="button--icon flex justify-end space-x-2 py-4">
         <%= label_tag :highlight_mode, class: "cursor-pointer" do %>
-          <%= check_box_tag :highlight_mode, data: { highlight_target: "checkbox", action: "mousedown->highlight#prepareToRemoveHighlight input->highlight#removeHighlightIfUnchecked"}, class: "peer hidden" %>
+          <%= check_box_tag :highlight_mode, data: { highlight_target: "checkbox", action: "highlight#removeHighlightIfUnchecked"}, class: "peer hidden" %>
           <span class="h-7 w-7 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container rounded-full text-sm flex items-center justify-center mr-2 peer-checked:bg-light-primary peer-checked:dark:bg-dark-primary peer-checked:text-light-on-primary peer-checked:dark:text-dark-on-primary">
             <%= render "material_design/icons/icon", locals: { size: 20, icon: "highlight_alt" } %>
           </span>
