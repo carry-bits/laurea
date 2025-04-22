@@ -1,9 +1,11 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["content"]
+  static targets = ["checkbox", "content"]
 
   highlightSelection() {
+    if (!this.checkboxTarget.checked) return;
+
     const selection = window.getSelection()
 
     if (selection.rangeCount === 0 || selection.isCollapsed) return
@@ -75,15 +77,17 @@ export default class extends Controller {
   }
 
   removeHighlightIfUnchecked() {
-    const marks = this.contentTarget.querySelectorAll("mark")
+    if (!this.checkboxTarget.checked) {
+      const marks = this.contentTarget.querySelectorAll("mark")
 
-    marks.forEach((mark) => {
-      const fragment = document.createDocumentFragment()
-      while (mark.firstChild) {
-        fragment.appendChild(mark.firstChild)
-      }
-      mark.replaceWith(fragment)
-    })
+      marks.forEach((mark) => {
+        const fragment = document.createDocumentFragment()
+        while (mark.firstChild) {
+          fragment.appendChild(mark.firstChild)
+        }
+        mark.replaceWith(fragment)
+      })
+    }
   }
 
 }
