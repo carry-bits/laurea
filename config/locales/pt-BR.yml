@@ -510,5 +510,20 @@ pt-BR:
       review_attempted: Resolva %{goal} questões erradas.
       study_time: Estude por %{goal} minutos.
     remaining_time: restam
-      
-
+  leagues:
+    gold_I: Ouro I
+    gold_II: Ouro II
+    gold_III: Ouro III
+    silver_I: Prata I
+    silver_II: Prata II
+    silver_III: Prata III
+    bronze_I: Bronze I
+    bronze_II: Bronze II
+    bronze_III: Bronze III
+    platinum_I: Platina I
+    platinum_II: Platina II
+    platinum_III: Platina III
+    diamond_I: Diamante I
+    diamond_II: Diamante II
+    diamond_III: Diamante III
+    legend: Lenda 👑

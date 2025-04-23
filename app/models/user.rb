@@ -138,10 +138,6 @@ class User < ApplicationRecord
     user_league[:name]
   end
 
-  def league_slug
-    user_league[:slug]
-  end
-
   def favorite_subject_icon
     UsersFavoriteSubjects::SUBJECTS.icon_for(favorite_subject)
   end
