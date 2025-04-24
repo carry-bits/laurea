@@ -5,13 +5,41 @@
         <h1 class="font-medium text-[22px]"><%= t "user.profiles.show.title" %></h1>
       </div>
         
-      <div class="p-6 md:p-4 rounded-xl border border-light-outline dark:border-dark-outline mx-auto space-y-6">
+      <div class="p-0 md:p-4 rounded-xl md:border border-light-outline dark:border-dark-outline mx-auto space-y-6">
         <%= render "users/info/users_info" %>
         <hr class="horizontal-divider border-light-outline-variant dark:border-dark-outline-variant">
         <%= render "users/info/users_achievements" %>
         <hr class="horizontal-divider border-light-outline-variant dark:border-dark-outline-variant">
-        <%= render "users/info/users_about_me" %>
-        <%= render "users/info/users_favorite_subjects" %>
+        <div class="md:hidden">
+          <%= render "shared/accordion/accordion", 
+            locals: { 
+              sections: [
+                {
+                  title: "Sobre mim",
+                  content: render("users/info/users_about_me")
+                }
+              ]
+            }
+          %>
+        </div>
+        <div class="hidden md:block">
+          <%= render "users/info/users_about_me" %>
+        </div>
+        <div class="md:hidden">
+          <%= render "shared/accordion/accordion", 
+            locals: { 
+              sections: [
+                {
+                  title: "Disciplinas preferidas",
+                  content: render("users/info/users_favorite_subjects")
+                }
+              ]
+            }
+          %>
+        </div>
+        <div class="hidden md:block">
+          <%= render "users/info/users_favorite_subjects" %>
+        </div>
       </div>
     </div> 
       

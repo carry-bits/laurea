@@ -1,4 +1,4 @@
-<div class="flex flex-col md:flex-row items-start md:items-center gap-4">
+<div class="flex flex-col md:flex-row md:items-start items-center gap-4">
   <div class="relative flex items-center justify-center size-[140px] shrink-0">
   <%= render "shared/avatar_level_frame", experience: @user.total_experience %>
     <% if @user.avatar.attached? %>
@@ -9,42 +9,44 @@
       </div>
     <% end %>
   </div>
-  <div class="flex-1">
-    <h2 class="text-[22px] roboto-bold text-light-on-surface dark:text-dark-on-surface">
-    <%= @user.full_name %></h2>
-    <p class="text-[14px] roboto-bold text-light-on-surface-variant dark:text-dark-on-surface-variant">
-      @<%= @user.username %>
-    </p>
+  <div class=" h-full md:justify-center flex items-center">
+    <div class="flex md:flex-col md:items-start items-center md:justify-center h-full">
+      <h2 class="text-[22px] roboto-bold text-light-on-surface dark:text-dark-on-surface text-center md:text-start">
+      <%= @user.full_name %></h2>
+      <p class="text-[14px] roboto-bold text-light-on-surface-variant dark:text-dark-on-surface-variant text-center md:text-start">
+        @<%= @user.username %>
+      </p>
 
-    <div class="flex gap-2 mt-2 flex-wrap">
-      <span class="<%= class_names(
-        "text-[14px] roboto-medium text-light-inverse-surface dark:text-dark-inverse-surface px-3 py-1 rounded-md flex items-center gap-1",
-        "ranking-first-place": @rank == 1,
-        "ranking-second-place": @rank == 2,
-        "ranking-third-place": @rank  == 3,
-        "ranking-default": @rank > 3) %>">
-      <%= case @rank
-        when 1
-          image_tag("https://laurea-public.s3.amazonaws.com/images/Gold_Medal.svg", class: "size-5 lg:size-7")
-        when 2
-          image_tag("https://laurea-public.s3.amazonaws.com/images/Silver_Medal.svg", class: "size-5 lg:size-7")
-        when 3
-          image_tag("https://laurea-public.s3.amazonaws.com/images/Bronze_Medal.svg", class: "size-5 lg:size-7")
-        end %>
-        <%= @rank %>º no ranking
-      </span>
-      
-      <span class="text-[14px] roboto-medium px-3 py-1 rounded-md flex items-center gap-1 
-        <%= case @user.league_name
-        when "gold_I", "gold_II", "gold_III" then "league-gold"
-        when "silver_I", "silver_II", "silver_III" then "league-silver"
-        when "bronze_I", "bronze_II", "bronze_III" then "league-bronze"
-        when "platinum_I", "platinum_II", "platinum_III" then "league-platinum"
-        when "diamond_I", "diamond_II", "diamond_III" then "league-diamond"
-        when "legend" then "league-legend"
-        end %> ">
-        <p><%= t("leagues.#{@user.league_name}") %></p>
-      </span>
+      <div class="flex gap-2 mt-2 flex-wrap">
+        <span class="<%= class_names(
+          "text-[14px] roboto-medium text-light-inverse-surface dark:text-dark-inverse-surface px-3 py-1 rounded-md flex items-center gap-1",
+          "ranking-first-place": @rank == 1,
+          "ranking-second-place": @rank == 2,
+          "ranking-third-place": @rank  == 3,
+          "ranking-default": @rank > 3) %>">
+        <%= case @rank
+          when 1
+            image_tag("https://laurea-public.s3.amazonaws.com/images/Gold_Medal.svg", class: "size-5 lg:size-7")
+          when 2
+            image_tag("https://laurea-public.s3.amazonaws.com/images/Silver_Medal.svg", class: "size-5 lg:size-7")
+          when 3
+            image_tag("https://laurea-public.s3.amazonaws.com/images/Bronze_Medal.svg", class: "size-5 lg:size-7")
+          end %>
+          <%= @rank %>º no ranking
+        </span>
+        
+        <span class="text-[14px] roboto-medium px-3 py-1 rounded-md flex items-center gap-1 
+          <%= case @user.league_name
+          when "gold_I", "gold_II", "gold_III" then "league-gold"
+          when "silver_I", "silver_II", "silver_III" then "league-silver"
+          when "bronze_I", "bronze_II", "bronze_III" then "league-bronze"
+          when "platinum_I", "platinum_II", "platinum_III" then "league-platinum"
+          when "diamond_I", "diamond_II", "diamond_III" then "league-diamond"
+          when "legend" then "league-legend"
+          end %> ">
+          <p><%= t("leagues.#{@user.league_name}") %></p>
+        </span>
+      </div>
     </div>
   </div>
 </div>
