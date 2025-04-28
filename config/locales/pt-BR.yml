@@ -318,6 +318,9 @@ pt-BR:
         reward_amount: +100 XP
         reward_description: Use sua experiência para subir no ranking e nas divisões
         title: Você recebeu uma recompensa!
+    profiles:
+      profile:
+        title: Meu perfil
     questions:
       favorite_questions_tab: Favoritas
       question_header: Questão

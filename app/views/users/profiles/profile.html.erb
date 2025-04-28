@@ -3,16 +3,23 @@
   <%= stylesheet_link_tag "https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css" %>
   <%= stylesheet_link_tag "select2" %>
 <% end %>
-<div class="w-screen h-fit md:h-screen background overflow-hidden">
-  <div class="md:flex overflow-hidden md:overflow-y-scroll gap-6 h-full w-full">
-    <div class="flex flex-col h-fit md:min-h-screen md:w-1/3 p-6 md:pr-0 gap-6">
-      <%= render "users/info/user_info_profile" %>
-      <%= turbo_frame_tag dom_id(current_user, :questions_summary), class: "rounded-xl h-fit min-h-screen aria-[busy=true]:dark:bg-stone-600 aria-[busy=true]:bg-stone-200 aria-[busy=true]:animate-pulse", src: summary_questions_path %>
-    </div>
-    <div class="sticky top-0 h-fit md:min-h-screen md:w-2/3 p-6 md:pr-0 gap-6">
-      <div class="flex flex-col gap-4">
-        <%= render "users/favorites/favorites" %>
+
+<div class="w-screen h-fit md:h-screen overflow-hidden background">
+  <div class="md:flex md:overflow-y-auto overflow-hidden gap-6 h-full w-full">
+    <div class="h-fit md:min-h-screen md:w-2/3 p-6 md:pr-0">
+      <div class="flex w-full justify-between items-center">
+        <p class="font-medium text-[22px] text-light-on-surface dark:text-dark-on-surface">
+          <%= t "user.profiles.profile.title" %>
+        </p>
+        <div class="flex items-center gap-4">
+          <%= render "user_rank" %>
+          <%= render "streak_v2" %>
+        </div>
       </div>
+    </div>
+
+    <div class="sticky top-0 h-fit hidden md:flex md:flex-col md:gap-5 md:w-1/3 p-6 md:pl-0">
+      2
     </div>
   </div>
 </div>

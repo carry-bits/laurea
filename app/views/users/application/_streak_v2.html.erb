@@ -1,0 +1,8 @@
+<div class="flex items-center gap-1">
+  <span class="text-[#A2A2A2]">
+    <%= render "material_design/icons/icon", locals: { icon: "local_fire_department_filled", size: 26} %>
+  </span>
+  <span class="text-light-on-surface dark:text-dark-on-surface text-base font-bold">
+    <%= current_user.streak %>
+  </span>
+</div>
