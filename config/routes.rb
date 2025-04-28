@@ -1,7 +1,4 @@
 Rails.application.routes.draw do
-  namespace :users do
-    get 'users/show'
-  end
   get "up" => "rails/health#show", as: :rails_health_check
   mount MissionControl::Jobs::Engine, at: "/jobs"
 
