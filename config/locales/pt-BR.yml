@@ -318,9 +318,6 @@ pt-BR:
         reward_amount: +100 XP
         reward_description: Use sua experiência para subir no ranking e nas divisões
         title: Você recebeu uma recompensa!
-    profiles:
-      show:
-        title: Perfil
     questions:
       favorite_questions_tab: Favoritas
       question_header: Questão
@@ -360,6 +357,23 @@ pt-BR:
         create: Criar solução
         edit: Salvar alterações
         update: Salvar alterações
+    users:
+      profile:
+        infos:
+          about_me: Sobre mim
+          acceptance_rate: de acerto
+          achievements: Conquistas
+          activities: Atividades
+          current_streak: Sequência atual de estudo
+          favorite_subjects: Disciplinas preferidas
+          longest_streak: Maior sequência de estudo
+          performance: Desempenho
+          statistics: Estatísticas
+          total_experience: Total de experiência
+          total_questions_answered: Questões respondidas
+          total_study_days: Dias totais de estudo
+        show:
+          title: Perfil
   admin:
     achievements:
       index:

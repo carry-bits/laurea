@@ -138,14 +138,6 @@ class User < ApplicationRecord
     user_league[:name]
   end
 
-  def favorite_subject_icon
-    UsersFavoriteSubjects::SUBJECTS.icon_for(favorite_subject)
-  end
-
-  def favorite_subject_label
-    UsersFavoriteSubjects::SUBJECTS.label_for(favorite_subject)
-  end
-
   private
 
   def create_stripe_customer

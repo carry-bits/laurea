@@ -2,21 +2,25 @@
   <div class="md:flex overflow-hidden md:overflow-y-scroll gap-6 h-full w-full">
     <div class="h-fit md:min-h-screen md:w-2/3 p-6 md:pl-20 md:pr-0 space-y-6">
       <div class="flex items-center gap-2 text-light-on-surface dark:text-dark-on-surface h-fit">
-        <h1 class="font-medium text-[22px]"><%= t "user.profiles.show.title" %></h1>
+        <h1 class="font-medium text-[22px]"><%= t("user.users.profile.show.title") %></h1>
       </div>
         
       <div class="p-0 md:p-4 rounded-xl md:border border-light-outline dark:border-dark-outline mx-auto space-y-6">
         <%= render "users/info/users_info" %>
         <hr class="horizontal-divider border-light-outline-variant dark:border-dark-outline-variant">
         <%= render "users/info/users_achievements" %>
-        <hr class="horizontal-divider border-light-outline-variant dark:border-dark-outline-variant">
+        <hr class="hidden md:block horizontal-divider border-light-outline-variant dark:border-dark-outline-variant">
         <div class="md:hidden">
           <%= render "shared/accordion/accordion", 
             locals: { 
               sections: [
                 {
-                  title: "Sobre mim",
+                  title: t("user.users.profile.infos.about_me"),
                   content: render("users/info/users_about_me")
+                },
+                {
+                  title: t("user.users.profile.infos.favorite_subjects"),
+                  content: render("users/info/users_favorite_subjects")
                 }
               ]
             }
@@ -24,18 +28,6 @@
         </div>
         <div class="hidden md:block">
           <%= render "users/info/users_about_me" %>
-        </div>
-        <div class="md:hidden">
-          <%= render "shared/accordion/accordion", 
-            locals: { 
-              sections: [
-                {
-                  title: "Disciplinas preferidas",
-                  content: render("users/info/users_favorite_subjects")
-                }
-              ]
-            }
-          %>
         </div>
         <div class="hidden md:block">
           <%= render "users/info/users_favorite_subjects" %>

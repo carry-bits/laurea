@@ -1,7 +1,7 @@
 <div class=" p-0 md:p-6 rounded-xl md:border border-light-outline dark:border-dark-outline space-y-4">
-  <h3 class="text-[16px] roboto-bold text-light-on-background dark:text-dark-on-background">Estatísticas</h3>
+  <h3 class="text-[16px] roboto-bold text-light-on-background dark:text-dark-on-background"><%= t("user.users.profile.infos.statistics") %></h3>
   <div class="mb-4">
-      <p class="text-[14px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">Desempenho</p>
+      <p class="text-[14px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant"><%= t("user.users.profile.infos.performance") %></p>
   </div>
   <div class="flex items-center gap-3 bg-light-secondary-container dark:bg-dark-secondary-container rounded-2xl p-4 w-fit">
     <div class="relative w-[65px] h-[65px] rounded-full">
@@ -15,14 +15,14 @@
         <%= @user.total_acceptance_rate %>%
       </span>
       <span class="text-[14px] roboto-medium text-light-on-secondary-container dark:text-dark-on-secondary-container">
-        de acerto
+        <%= t("user.users.profile.infos.acceptance_rate") %>
       </span>
     </div>
   </div>
 
   <div>
     <div class="mb-4">
-      <p class="text-[14px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">Minhas conquistas</p>
+      <p class="text-[14px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant"><%= t("user.users.profile.infos.achievements") %></p>
     </div>
     <div class="grid grid-cols-2 gap-3">
       <div class="flex items-center gap-2 bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-2xl border border-light-outline-variant dark:border-dark-outline-variant p-2.5">
@@ -34,7 +34,7 @@
             <%= @user.longest_streak %>
           </span>
           <span class="text-[11px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
-            Maior sequência de estudo
+            <%= t("user.users.profile.infos.longest_streak") %>
           </span>
         </div>
       </div>
@@ -47,13 +47,13 @@
             <%= @user.total_experience %>
           </span>
           <span class="text-[11px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
-            Total de experiência
+            <%= t("user.users.profile.infos.total_experience") %>
           </span>
         </div>
       </div>
     </div>
     <div class="mt-4 mb-4">
-      <p class="text-[14px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">Atividades</p>
+      <p class="text-[14px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant"><%= t("user.users.profile.infos.activities") %></p>
     </div>
     <div class="grid grid-cols-2 gap-3">
       <div class="flex items-center gap-2 bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-2xl border border-light-outline-variant dark:border-dark-outline-variant p-2.5">
@@ -65,7 +65,7 @@
             <%= @user.total_study_days %>
           </span>
           <span class="text-[11px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
-            Dias totais de estudo
+            <%= t("user.users.profile.infos.total_study_days") %>
           </span>
         </div>
       </div>
@@ -78,7 +78,7 @@
             <%= @user.streak %>
           </span>
           <span class="text-[11px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
-            Sequência atual de estudo
+            <%= t("user.users.profile.infos.current_streak") %>
           </span>
         </div>
       </div>
@@ -91,7 +91,7 @@
             <%= @user.total_questions_answered %>
           </span>
           <span class="text-[11px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
-            Questões respondidas
+            <%= t("user.users.profile.infos.total_questions_answered") %>
           </span>
         </div>
       </div>
