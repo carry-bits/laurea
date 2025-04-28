@@ -121,13 +121,21 @@ class User < ApplicationRecord
   
   def total_acceptance_rate
     return 0 if total_submissions == 0
-    (correct_submissions_answered.to_f / total_submissions) * 100
+    ((correct_submissions_answered.to_f / total_submissions) * 100).round
   end
 
   def update_longest_streak
     return if submissions.order(id: :desc).second&.created_at&.to_date == Date.today
     current_streak = streak
     self.update!(longest_streak: current_streak) if current_streak > longest_streak
+  end
+
+  def user_league
+    UsersLeague::LEAGUES.find { |league| total_experience.between?(league[:min_exp], league[:max_exp]) }
+  end
+
+  def league_name
+    user_league[:name]
   end
 
   private
