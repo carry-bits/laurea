@@ -1,6 +1,6 @@
 module Users
   class UsersController < ApplicationController
-  before_action :set_user
+    before_action :set_user
     def show
       @rank = Rank.call(@user.id)[0]["rank"]
     end
