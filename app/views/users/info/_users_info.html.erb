@@ -25,11 +25,11 @@
         "ranking-default": @rank > 3) %>">
       <%= case @rank
         when 1
-          image_tag("https://laurea-public.s3.amazonaws.com/images/Gold_Medal.svg", class: "size-5 lg:size-7")
+          image_tag("https://laurea-public.s3.amazonaws.com/images/gold_medal.svg", class: "size-5 lg:size-7")
         when 2
-          image_tag("https://laurea-public.s3.amazonaws.com/images/Silver_Medal.svg", class: "size-5 lg:size-7")
+          image_tag("https://laurea-public.s3.amazonaws.com/images/silver_medal.svg", class: "size-5 lg:size-7")
         when 3
-          image_tag("https://laurea-public.s3.amazonaws.com/images/Bronze_Medal.svg", class: "size-5 lg:size-7")
+          image_tag("https://laurea-public.s3.amazonaws.com/images/bronze_medal.svg", class: "size-5 lg:size-7")
         end %>
         <%= @rank %>º no ranking
       </span>
