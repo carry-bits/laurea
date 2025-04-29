@@ -1,0 +1,13 @@
+<div class="<%= class_names("py-2.5 px-3 font-medium text-sm rounded-xl flex gap-1 items-center justify-center", "ranking-container-first-place": @rank == 1, "ranking-container-second-place": @rank == 2, "ranking-container-third-place": @rank == 3, "ranking-container": @rank >= 4) %>">
+  <%= case @rank
+  when 1
+    image_tag("https://laurea-public.s3.amazonaws.com/images/gold_medal.svg", class: "size-5 lg:size-7")
+  when 2
+    image_tag("https://laurea-public.s3.amazonaws.com/images/silver_medal.svg", class: "size-5 lg:size-7")
+  when 3
+    image_tag("https://laurea-public.s3.amazonaws.com/images/bronze_medal.svg", class: "size-5 lg:size-7")
+  else
+    image_tag("https://laurea-public.s3.amazonaws.com/images/medal.svg", class: "size-5 lg:size-7")
+  end %>
+  <p><%= @rank %>º no ranking</p>
+</div>

@@ -17,8 +17,11 @@
         </div>
       </div>
 
-      <div class="md:border md:border-light-outline-variant md:dark:border-dark-outline-variant md:p-4 rounded-xl">
-        <%= render "user_info" %>
+      <div class="flex flex-col md:border md:border-light-outline-variant md:dark:border-dark-outline-variant md:p-4 rounded-xl gap-4">
+        <span><%= render "user_info" %></span>
+        <hr class="border-light-outline-variant dark:border-dark-outline-variant">
+        <span><%= render "league_progress" %></span>
+        <%= render "users/info/users_achievements" %>
       </div>
     </div>
 

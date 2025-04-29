@@ -1,4 +1,4 @@
-<div class="flex flex-col md:flex-row items-center pt-4 gap-4">
+<div class="flex flex-col md:flex-row items-center md:items-start pt-4 gap-4">
   <div class="relative flex items-center justify-center size-[134px] shrink-0">
     <%= render "shared/avatar_level_frame", experience: @user.total_experience %>
     <% if @user.avatar.attached? %>
@@ -9,7 +9,7 @@
       </div>
     <% end %>
   </div>
-  <div class="space-y-4">
+  <div class="flex flex-col items-center md:items-start space-y-4">
     <span class="flex flex-col items-center md:items-start">
       <h2 class="text-[22px] font-bold text-light-on-surface dark:text-dark-on-surface">
         <%= @user.full_name %>
@@ -19,9 +19,9 @@
       </p>
     </span>
     <%= md_button_to "Editar perfil", root_path, method: :get, variant: "outlined", icon: "edit" %>
-    <span>
-      <div class="bg-light-surface-container-high">ranking</div>
-      <div class="bg-light-league-bronze" >liga</div>
+    <span class="flex gap-3">
+      <%= render "ranking_tag" %>
+      <%= render "league_tag" %>
     </span>
   </div>
 </div>

@@ -20,11 +20,11 @@
 
     <div class="flex gap-2 mt-2 flex-wrap">
       <span class="<%= class_names(
-        "text-[14px] roboto-medium text-light-inverse-surface dark:text-dark-inverse-surface px-3 py-1 rounded-md flex items-center gap-1",
-        "ranking-first-place": @rank == 1,
-        "ranking-second-place": @rank == 2,
-        "ranking-third-place": @rank  == 3,
-        "ranking-default": @rank > 3) %>">
+        "text-sm roboto-medium text-light-inverse-surface dark:text-dark-inverse-surface px-3 py-1 rounded-md flex items-center gap-1 ranking-container",
+        "ranking-container-first-place": @rank == 1,
+        "ranking-container-second-place": @rank == 2,
+        "ranking-container-third-place": @rank  == 3,
+        "ranking-container-default": @rank > 3) %>">
         <%= case @rank
         when 1
           image_tag("https://laurea-public.s3.amazonaws.com/images/gold_medal.svg", class: "size-5 lg:size-7")

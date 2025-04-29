@@ -118,7 +118,7 @@ class User < ApplicationRecord
   def correct_submissions_answered
     submissions.select(&:correct?).count
   end
-  
+
   def total_acceptance_rate
     return 0 if total_submissions == 0
     ((correct_submissions_answered.to_f / total_submissions) * 100).round
