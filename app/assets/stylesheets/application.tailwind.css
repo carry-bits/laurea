@@ -146,4 +146,28 @@
   .votes.active {
     @apply text-light-primary dark:text-dark-primary font-semibold;
   }
+
+  .league-gold {
+    @apply bg-light-league-gold/20 dark:bg-dark-league-gold text-light-inverse-surface dark:text-dark-inverse-surface;
+  }
+
+  .league-silver {
+    @apply bg-light-league-silver/20 dark:bg-dark-league-silver text-light-inverse-surface dark:text-dark-inverse-surface;
+  }
+
+  .league-bronze {
+    @apply bg-light-league-bronze/20 dark:bg-dark-league-bronze text-light-inverse-surface dark:text-dark-inverse-surface;
+  }
+
+  .league-platinum {
+    @apply bg-light-league-platinum dark:bg-dark-league-platinum text-light-inverse-on-surface dark:text-dark-inverse-on-surface;
+  }
+
+  .league-diamond {
+    @apply bg-light-league-diamond dark:bg-dark-league-diamond text-light-inverse-on-surface dark:text-dark-inverse-on-surface;
+  }
+
+  .league-legend {
+    @apply bg-light-league-legend dark:bg-dark-league-legend text-light-inverse-on-surface dark:text-dark-inverse-on-surface;
+  }
 }

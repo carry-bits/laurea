@@ -12,7 +12,7 @@
   <td class="w-2/4 xl:w-5/12 py-4">
     <div class="flex gap-1 items-center">
       <p>
-        @<%= line["username"] %>
+        <%= link_to "@#{line["username"]}", user_profile_path(line["user_id"]) %>
       </p>
       <% case index %>
       <% when 0 %>
