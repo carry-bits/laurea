@@ -152,11 +152,11 @@
   }
 
   .league-silver {
-    @apply bg-light-league-silver/20 dark:bg-dark-league-silver text-light-inverse-surface dark:text-dark-inverse-surface;
+    @apply bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-inverse-surface dark:text-dark-inverse-surface;
   }
 
   .league-bronze {
-    @apply bg-light-league-bronze/20 dark:bg-dark-league-bronze text-light-inverse-surface dark:text-dark-inverse-surface;
+    @apply bg-light-league-bronze dark:bg-dark-league-bronze text-light-inverse-surface dark:text-dark-inverse-surface;
   }
 
   .league-platinum {
