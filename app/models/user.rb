@@ -121,7 +121,7 @@ class User < ApplicationRecord
   
   def total_acceptance_rate
     return 0 if total_submissions == 0
-    ((correct_submissions_answered.to_f / total_submissions) * 100).round
+    100 * correct_submissions_answered / total_submissions
   end
 
   def update_longest_streak
