@@ -6,7 +6,6 @@ export default class extends Controller {
 
   connect() {
     this.countCharacters();
-    console.log("countMax", this.maxCountValue)
   }
 
   countCharacters() {
