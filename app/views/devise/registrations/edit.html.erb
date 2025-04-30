@@ -153,3 +153,20 @@
   </div>
 </div>
 <% end %>
+
+<%= turbo_frame_tag "about_me" do %>
+  <div class="flex flex-col border border-light-outline-variant dark:border-dark-outline-variant p-4 rounded-xl gap-4">
+    <%= form_for(@user, as: resource_name, url: user_registration_path, html: { method: :put, class: "flex flex-col gap-4" } ) do |f| %>
+      <div data-controller="character-counter" data-character-counter-max-count-value="350" class="flex flex-col items-end gap-2">
+        <%= f.text_area :about_me, class: "input__text resize-none", maxLength: 350, data: { character_counter_target: "input", action: "character-counter#countCharacters"}, placeholder: "Escreva sobre você para que outras pessoas te conheçam!" %>
+        <div class="text-[10px] text-light-primary dark:text-dark-primary" data-character-counter-target="display">
+          <span data-character-counter-target="count"></span>/350
+        </div>
+      </div>
+      <div class="flex w-full gap-4">
+        <div class="flex w-full"><%= md_button_to "Cancelar", profile_path, variant: "outlined", style: "width: 100%" %></div>
+        <div class="flex w-full"><%= md_button_tag t("devise.registrations.edit.save"), "", style: "width: 100%" %></div>
+      </div>
+    <% end %>
+  </div>
+<% end %>

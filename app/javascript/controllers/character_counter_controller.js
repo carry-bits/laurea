@@ -2,9 +2,11 @@ import { Controller } from "@hotwired/stimulus";
 
 export default class extends Controller {
   static targets = ["input", "display", "count"];
+  static values = { maxCount: Number}
 
   connect() {
     this.countCharacters();
+    console.log("countMax", this.maxCountValue)
   }
 
   countCharacters() {
@@ -12,7 +14,7 @@ export default class extends Controller {
 
     this.countTarget.innerText = count;
 
-    if (count === 255) {
+    if (count === this.maxCountValue) {
       this.displayTarget.classList.add(
         "text-light-error",
         "dark:text-dark-error"

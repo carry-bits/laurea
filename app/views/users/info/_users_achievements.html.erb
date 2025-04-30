@@ -2,8 +2,8 @@
   <div class="flex justify-between items-center">
     <h3 class="font-bold text-light-on-background dark:text-dark-on-background"><%= t("user.users.profile.infos.achievements") %></h3>
   </div>
-  <div class="flex justify-center items-start border border-light-outline-variant dark:border-dark-outline-variant w-full p-2 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low overflow-x-auto md:overflow-x-hidden">
-    <div class="flex flex-wrap justify-center">
+  <div class="flex justify-center items-start border border-light-outline-variant dark:border-dark-outline-variant w-full p-2 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low">
+    <div class="flex md:flex-wrap md:justify-center overflow-x-auto md:overflow-x-hidden">
       <% @user.achievements.each do |achievement| %>
         <span class="inline-flex w-fit h-fit shrink-0">
           <%= image_tag achievement.badge_image, class: "flex size-[150px] shrink-0" if achievement.badge_image.attached? %>
