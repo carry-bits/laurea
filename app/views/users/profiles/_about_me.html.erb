@@ -1,0 +1,18 @@
+<div class="space-y-4">
+  <div class="flex justify-between items-center">
+    <h3 class="font-bold text-light-on-background dark:text-dark-on-background"><%= t("user.users.profile.infos.about_me") %></h3>
+  </div>
+  <% if @user.about_me.present? %>
+    <div class="flex flex-col border border-light-outline-variant dark:border-dark-outline-variant p-4 rounded-xl gap-4">
+      <p class="text-light-on-surface-variant dark:text-dark-on-surface-variant text-sm">
+        <%= @user.about_me %>
+      </p>
+      <%= md_button_tag "Editar", "", icon: "edit", style: "align-self: flex-end" %>
+    </div>
+  <% else %>
+    <div class="flex flex-col border border-light-outline-variant dark:border-dark-outline-variant p-4 rounded-xl gap-4">
+      <p class="text-light-on-surface-variant dark:text-dark-on-surface-variant text-sm">Parece que você ainda não escreveu nada por aqui. Escreva sobre você para que outras pessoas te conheçam!</p>
+      <%= md_button_tag "Escrever sobre mim", "", icon: "edit", style: "align-self: flex-end" %>
+    </div>
+  <% end %>
+</div>
