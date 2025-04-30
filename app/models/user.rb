@@ -131,7 +131,8 @@ class User < ApplicationRecord
   end
 
   def user_league
-    UsersLeague::LEAGUES.find { |league| total_experience.between?(league[:min_exp], league[:max_exp]) }
+    exp = total_experience || 0
+    UsersLeague::LEAGUES.find { |league| exp.between?(league[:min_exp], league[:max_exp]) }
   end
 
   def league_name
