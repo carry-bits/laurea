@@ -20,31 +20,17 @@
 
     <div class="flex gap-2 mt-2 flex-wrap">
       <span class="<%= class_names(
-        "text-sm roboto-medium text-light-inverse-surface dark:text-dark-inverse-surface px-3 py-1 rounded-md flex items-center gap-1 ranking-container",
-        "ranking-container-first-place": @rank == 1,
-        "ranking-container-second-place": @rank == 2,
-        "ranking-container-third-place": @rank  == 3,
-        "ranking-container-default": @rank > 3) %>">
-        <%= case @rank
-        when 1
-          image_tag("https://laurea-public.s3.amazonaws.com/images/gold_medal.svg", class: "size-5 lg:size-7")
-        when 2
-          image_tag("https://laurea-public.s3.amazonaws.com/images/silver_medal.svg", class: "size-5 lg:size-7")
-        when 3
-          image_tag("https://laurea-public.s3.amazonaws.com/images/bronze_medal.svg", class: "size-5 lg:size-7")
-        end %>
+        "text-[14px] roboto-medium text-light-inverse-surface dark:text-dark-inverse-surface px-3 py-1 rounded-md flex items-center gap-1",
+        "ranking-first-place": @rank == 1,
+        "ranking-second-place": @rank == 2,
+        "ranking-third-place": @rank  == 3,
+        "ranking-default": @rank > 3) %>">
+        <%= medal_image(@rank) %>
         <%= @rank %>º no ranking
       </span>
 
-      <span class="text-[14px] roboto-medium px-3 py-1 rounded-md flex items-center gap-1 
-        <%= case @user.league_name
-        when "gold_I", "gold_II", "gold_III" then "league-gold"
-        when "silver_I", "silver_II", "silver_III" then "league-silver"
-        when "bronze_I", "bronze_II", "bronze_III" then "league-bronze"
-        when "platinum_I", "platinum_II", "platinum_III" then "league-platinum"
-        when "diamond_I", "diamond_II", "diamond_III" then "league-diamond"
-        when "legend" then "league-legend"
-        end %> ">
+      <span class="text-[14px] roboto-medium px-3 py-1 rounded-md flex items-center gap-1
+        <%= league_classes(@user) %> ">
         <p><%= t("leagues.#{@user.league_name}") %></p>
       </span>
     </div>

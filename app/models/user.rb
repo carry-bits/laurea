@@ -21,7 +21,7 @@ class User < ApplicationRecord
   has_many :achievements, through: :user_achievements
   has_many :challenges
   has_many :challenge_progresses, through: :challenges
-  has_and_belongs_to_many :favorite_subjects
+  has_and_belongs_to_many :favorite_subjects, uniqueness: :true
 
 
   after_create :create_stripe_customer
@@ -121,7 +121,7 @@ class User < ApplicationRecord
 
   def total_acceptance_rate
     return 0 if total_submissions == 0
-    ((correct_submissions_answered.to_f / total_submissions) * 100).round
+    100 * correct_submissions_answered / total_submissions
   end
 
   def update_longest_streak

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2025_04_04_193033) do
+ActiveRecord::Schema[7.1].define(version: 2025_05_05_122835) do
   create_table "achievements", force: :cascade do |t|
     t.string "type", null: false
     t.string "name", null: false
@@ -134,6 +134,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_04_04_193033) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["favorite_subject_id"], name: "index_favorite_subjects_users_on_favorite_subject_id"
+    t.index ["user_id", "favorite_subject_id"], name: "index_unique_fav_subjects_users", unique: true
     t.index ["user_id"], name: "index_favorite_subjects_users_on_user_id"
   end
 

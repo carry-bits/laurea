@@ -15,6 +15,7 @@ export default class extends Controller {
     this.inputTarget.disabled = !eliminated
 
     this.optionTarget.classList.toggle("line-through", !eliminated)
+    this.optionTarget.classList.toggle("cursor-pointer", eliminated)
     this.closeIconTarget.classList.toggle("hidden", !eliminated)
     this.undoIconTarget.classList.toggle("hidden", eliminated)
   }

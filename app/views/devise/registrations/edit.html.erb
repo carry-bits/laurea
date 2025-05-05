@@ -170,3 +170,17 @@
     <% end %>
   </div>
 <% end %>
+
+<%= turbo_frame_tag "favorite_subjects" do %>
+  <%= form_for(@user, as: resource_name, url: user_registration_path, html: { method: :put, class: "flex flex-col gap-4" } ) do |f| %>
+    <% FavoriteSubject.all.each do |subject| %>
+      <div class="flex items-center gap-2">
+        <%= f.check_box :favorite_subject_ids, { multiple: true, class: "", id: "favorite_subject_#{subject.id}" }, subject.id, nil %>
+        <%= f.label "favorite_subject_#{subject.id}", subject.name.humanize, class: "cursor-pointer" %>
+      </div>
+    <% end %>
+    <%= f.submit %>
+    <div class="flex w-full"><%= md_button_to "Cancelar", profile_path, variant: "outlined", style: "width: 100%" %></div>
+  <% end %>
+</div>
+<% end %>
