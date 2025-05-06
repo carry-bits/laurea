@@ -1,5 +1,5 @@
 <%= turbo_frame_tag "user_info" do %>
-  <div class="flex flex-col md:flex-row items-center md:items-start pt-4 gap-4">
+  <div class="flex flex-col md:flex-row items-center md:items-start md:pt-4 gap-4">
     <div class="relative flex items-center justify-center size-[134px] shrink-0">
       <%= render "shared/avatar_level_frame", league: @user.league_name %>
       <% if @user.avatar.attached? %>
@@ -19,12 +19,14 @@
           @<%= @user.username %>
         </p>
       </span>
-      <%= md_button_to "Editar perfil", edit_user_registration_path, method: :get, variant: "outlined", icon: "edit" %>
+
       <span class="flex gap-3 items-center">
         <%= render "shared/user/ranking_tag" %>
         <%= render "shared/user/league_tag" %>
         <div class="relative flex h-fit w-fit shrink-0" data-controller="tooltip" data-action="mouseenter->tooltip#show mouseleave->tooltip#hide">
-          <%= render "material_design/icons/icon", locals: { icon: "help_outline", size: 24 } %>
+          <span class="text-light-on-surface dark:text-dark-on-surface">
+            <%= render "material_design/icons/icon", locals: { icon: "help_outline", size: 24 } %>
+          </span>
           <div data-tooltip-target="tooltip" class="hidden absolute z-10 w-80 gap-1 flex flex-col bottom-0 right-0 translate-y-full rounded-xl -my-2 px-4 py-3 bg-light-surface-container dark:bg-dark-surface-container shadow-[0_1px_2px_0_rgba(0,0,0,0.30)] text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
             <p class="font-medium">Ranking e divisões disponíveis!</p>
             <p>Adquira novas divisões à medida que você ganha experiência! As divisões são: Bronze, Prata, Ouro, Platina, Diamante e Lenda.</p>

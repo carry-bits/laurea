@@ -1,11 +1,11 @@
-<div class="space-y-4">
+<div class="flex flex-col gap-4">
   <div class="flex justify-between items-center hidden md:flex">
     <h3 class="text-[16px] roboto-bold text-light-on-background dark:text-dark-on-background">
       <%= t("user.users.profile.infos.favorite_subjects") %></h3>
   </div>
 
-  <div class="flex gap-4 items-center bg-light-surface dark:bg-dark-surface rounded-xl border border-light-outline-variant dark:border-dark-outline-variant px-4 py-2">
-    <div class="flex gap-4 flex-wrap">
+  <div class="flex gap-4 items-center bg-light-surface dark:bg-dark-surface rounded-xl border border-light-outline-variant dark:border-dark-outline-variant p-4">
+    <div class="flex gap-2 md:gap-4 flex-wrap">
       <% if @user.favorite_subjects.present? %>
         <% @user.favorite_subjects.each do |subject| %>
           <div class="filter-chip__container group">
@@ -16,7 +16,7 @@
           </div>
         <% end %>
       <% else %>
-        <p class="italic text-light-on-surface-variant dark:text-dark-on-surface-variant text-sm py-4">
+        <p class="italic text-light-on-surface-variant dark:text-dark-on-surface-variant text-sm">
           Por enquanto, sem disciplinas favoritas por aqui.
         </p>
       <% end %>
