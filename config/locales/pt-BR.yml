@@ -304,6 +304,9 @@ pt-BR:
       solution:
         one: Solução
         other: Soluções
+      contest:
+        one: Simulado
+        other: Simulado
   user:
     challenges:
       index:
@@ -318,6 +321,10 @@ pt-BR:
         reward_amount: +100 XP
         reward_description: Use sua experiência para subir no ranking e nas divisões
         title: Você recebeu uma recompensa!
+    contests:
+      create:
+        success: Resposta enviada com sucesso.
+        error: Erro ao enviar a resposta.
     questions:
       favorite_questions_tab: Favoritas
       question_header: Questão
