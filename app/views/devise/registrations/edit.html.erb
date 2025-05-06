@@ -3,7 +3,7 @@
   <%= stylesheet_link_tag "https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css" %>
   <%= stylesheet_link_tag "select2" %>
 <% end %>
-<%= turbo_frame_tag(current_user, "profile") do %>
+<%= turbo_frame_tag "user_info" do %>
   <div class="flex flex-col gap-6 mb-6", data-controller="select2" data-select2-url-value="<%= cities_path %>">
     <div class="bg-light-surface-container dark:bg-dark-surface-container w-full flex flex-col gap-6 p-6 rounded-xl">
       <div class="w-full flex flex-col gap-4 items-center">
@@ -172,15 +172,20 @@
 <% end %>
 
 <%= turbo_frame_tag "favorite_subjects" do %>
-  <%= form_for(@user, as: resource_name, url: user_registration_path, html: { method: :put, class: "flex flex-col gap-4" } ) do |f| %>
+  <%= form_for(@user, as: resource_name, url: user_registration_path, html: { method: :put, class: "flex flex-wrap gap-4" } ) do |f| %>
     <% FavoriteSubject.all.each do |subject| %>
-      <div class="flex items-center gap-2">
-        <%= f.check_box :favorite_subject_ids, { multiple: true, class: "", id: "favorite_subject_#{subject.id}" }, subject.id, nil %>
-        <%= f.label "favorite_subject_#{subject.id}", subject.name.humanize, class: "cursor-pointer" %>
+      <div class="filter-chip__container group">
+        <%= f.label "favorite_subject_#{subject.id}", class: "filter-chip group-has-[:checked]:bg-light-secondary-container group-has-[:checked]:dark:bg-dark-secondary-container group-has-[:checked]:text-light-on-secondary-container group-has-[:checked]:dark:text-dark-on-secondary-container group-has-[:checked]:border-transparent" do %>
+          <%= render "material_design/icons/icon", locals: { icon: subject.icon, size: 18 } %>
+          <%= f.check_box :favorite_subject_ids, { multiple: true, class: "hidden", id: "user_favorite_subject_#{subject.id}" }, subject.id, nil %>
+          <p class="filter-chip__label"><%= t "subjects.#{subject.name}" %></p>
+        <% end %>
       </div>
     <% end %>
-    <%= f.submit %>
-    <div class="flex w-full"><%= md_button_to "Cancelar", profile_path, variant: "outlined", style: "width: 100%" %></div>
+
+    <div class="flex w-full gap-4">
+      <div class="flex w-full"><%= md_button_to "Cancelar", profile_path, variant: "outlined", style: "width: 100%" %></div>
+      <div class="flex w-full"><%= md_button_tag t("devise.registrations.edit.save"), "", style: "width: 100%" %></div>
+    </div>
   <% end %>
-</div>
 <% end %>

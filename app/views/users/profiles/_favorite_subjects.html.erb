@@ -4,17 +4,19 @@
       <%= t("user.users.profile.infos.favorite_subjects") %></h3>
   </div>
 
-  <%= turbo_frame_tag "favorite_subjects" do %>
-    <div class="flex flex-col gap-4 justify-center bg-light-surface dark:bg-dark-surface rounded-xl border border-light-outline-variant dark:border-dark-outline-variant p-4">
+  <div class="flex flex-col gap-4 justify-center bg-light-surface dark:bg-dark-surface rounded-xl border border-light-outline-variant dark:border-dark-outline-variant p-4">
+    <%= turbo_frame_tag "favorite_subjects" do %>
       <div class="flex gap-4 flex-wrap">
         <% FavoriteSubject.all.each do |subject| %>
-          <div class="<%= class_names("inline-flex items-center justify-center h-8 rounded-lg border px-2", "border-transparent bg-light-secondary-container text-light-on-secondary-container text-light-on-surface-variant dark:text-dark-on-surface-variant": @user.favorite_subjects.where(name: "#{subject.name}").present?, "border-light-outline-variant/30 dark:border-dark-outline-variant/30 text-light-on-surface-variant/30 dark:text-dark-on-surface-variant/30": !@user.favorite_subjects.where(name: "#{subject}").present?) %>">
-            <%= render "material_design/icons/icon", locals: { icon: "#{subject.icon}", size: 18 } %>
-            <p class="text-sm text-medium px-2"><%= t"subjects.#{subject.name}" %></p>
+          <div class="filter-chip__container group">
+            <div class="<%= class_names("inline-flex items-center h-8 rounded-lg border px-2", "border-transparent bg-light-secondary-container text-light-on-secondary-container dark:bg-dark-secondary-container dark:text-dark-on-secondary-container": @user.favorite_subjects.where(name: "#{subject.name}").present?, "border-light-outline-variant/30 dark:border-dark-outline-variant/30 text-light-on-surface-variant/30 dark:text-dark-on-surface-variant/30": !@user.favorite_subjects.where(name: "#{subject.name}").present?) %>">
+              <%= render "material_design/icons/icon", locals: { icon: "#{subject.icon}", size: 18 } %>
+              <p class="text-sm font-medium px-2"><%= t"subjects.#{subject.name}" %></p>
+            </div>
           </div>
         <% end %>
       </div>
-      <div class="flex justify-end"><%= md_button_to "Editar", edit_user_registration_path, method: :get, icon: "edit" %></div>
-    </div>
-  <% end %>
+      <div class="flex justify-end"><%= md_button_to "Editar", edit_user_registration_path, method: :get, icon: "edit", variant: "outlined" %></div>
+    <% end %>
+  </div>
 </div>

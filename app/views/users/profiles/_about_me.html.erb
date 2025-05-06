@@ -10,7 +10,7 @@
             <%= @user.about_me %>
           </p>
           <div class="flex justify-end">
-            <%= md_button_to "Editar", edit_user_registration_path, method: :get, icon: "edit", style: "align-self: flex-end" %>
+            <%= md_button_to "Editar", edit_user_registration_path, method: :get, icon: "edit", variant: "outlined", style: "align-self: flex-end" %>
           </div>
         </div>
       <% end %>
@@ -18,7 +18,7 @@
       <%= turbo_frame_tag "about_me" do %>
         <div class="flex flex-col border border-light-outline-variant dark:border-dark-outline-variant p-4 rounded-xl gap-4">
           <p class="text-light-on-surface-variant dark:text-dark-on-surface-variant text-sm">Parece que você ainda não escreveu nada por aqui. Escreva sobre você para que outras pessoas te conheçam!</p>
-          <div class="flex justify-end"><%= md_button_to "Escrever sobre mim", edit_user_registration_path, method: :get, icon: "edit" %></div>
+          <div class="flex justify-end"><%= md_button_to "Escrever sobre mim", edit_user_registration_path, method: :get, icon: "edit", variant: "outlined" %></div>
         </div>
       <% end %>
     <% end %>

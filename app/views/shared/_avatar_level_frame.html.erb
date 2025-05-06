@@ -1,34 +1,34 @@
-<% case experience %>
-<% when 0..200 %>
+<% case league %>
+<% when "bronze_I" %>
   <%= image_tag "https://laurea-public.s3.amazonaws.com/images/bronze_I_avatar_frame.svg", class:"avatar-frame" %>
-<% when 201..400 %>
+<% when "bronze_II" %>
   <%= image_tag "https://laurea-public.s3.amazonaws.com/images/bronze_II_avatar_frame.svg", class:"avatar-frame" %>
-<% when 401..600 %>
+<% when "bronze_III"%>
   <%= image_tag "https://laurea-public.s3.amazonaws.com/images/bronze_III_avatar_frame.svg", class:"avatar-frame" %>
-<% when 601..800 %>
+<% when "silver_I" %>
   <%= image_tag "https://laurea-public.s3.amazonaws.com/images/silver_I_avatar_frame.svg", class:"avatar-frame" %>
-<% when 801..1000 %>
+<% when "silver_II" %>
   <%= image_tag "https://laurea-public.s3.amazonaws.com/images/silver_II_avatar_frame.svg", class:"avatar-frame" %>
-<% when 1001..1200 %>
+<% when "silver_III" %>
   <%= image_tag "https://laurea-public.s3.amazonaws.com/images/silver_III_avatar_frame.svg", class:"avatar-frame" %>
-<% when 1201..1400 %>
+<% when "gold_I" %>
   <%= image_tag "https://laurea-public.s3.amazonaws.com/images/gold_I_avatar_frame.svg", class:"avatar-frame" %>
-<% when 1401..1600 %>
+<% when "gold_II" %>
   <%= image_tag "https://laurea-public.s3.amazonaws.com/images/gold_II_avatar_frame.svg", class:"avatar-frame" %>
-<% when 1601..1800 %>
+<% when "gold_III" %>
   <%= image_tag "https://laurea-public.s3.amazonaws.com/images/gold_III_avatar_frame.svg", class:"avatar-frame" %>
-<% when 1801..2000 %>
+<% when "platinum_I" %>
   <%= image_tag "https://laurea-public.s3.amazonaws.com/images/platinum_I_avatar_frame.svg", class:"avatar-frame" %>
-<% when 2001..2200 %>
+<% when "platinum_II" %>
   <%= image_tag "https://laurea-public.s3.amazonaws.com/images/platinum_II_avatar_frame.svg", class:"avatar-frame" %>
-<% when 2201..2400 %>
+<% when "platinum_III" %>
   <%= image_tag "https://laurea-public.s3.amazonaws.com/images/platinum_III_avatar_frame.svg", class:"avatar-frame" %>
-<% when 2401..2600 %>
+<% when "diamond_I" %>
   <%= image_tag "https://laurea-public.s3.amazonaws.com/images/diamond_I_avatar_frame.svg", class:"avatar-frame" %>
-<% when 2601..2800 %>
+<% when "diamond_II" %>
   <%= image_tag "https://laurea-public.s3.amazonaws.com/images/diamond_II_avatar_frame.svg", class:"avatar-frame" %>
-<% when 2801..3000 %>
+<% when "diamond_III" %>
   <%= image_tag "https://laurea-public.s3.amazonaws.com/images/diamond_III_avatar_frame.svg", class:"avatar-frame" %>
-<% when 3001..Float::INFINITY %>
+<% when "legend" %>
   <%= image_tag "https://laurea-public.s3.amazonaws.com/images/legend_avatar_frame.svg", class:"avatar-frame" %>
 <% end %>

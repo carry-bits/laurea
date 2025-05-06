@@ -8,11 +8,11 @@
     <div class="flex gap-4 flex-wrap">
       <% if @user.favorite_subjects.present? %>
         <% @user.favorite_subjects.each do |subject| %>
-          <div class="flex items-center gap-2 rounded-2xl border border-light-outline dark:border-dark-outline px-6 py-3">
-            <span class="flex gap-1 text-[14px] items-center font-medium text-light-on-surface-variant dark:text-dark-on-surface">
-              <%= render "material_design/icons/icon", locals: {icon: subject.icon, size: 16} %>
-              <p><%= t("subjects.#{subject.name}") %></p>
-            </span>
+          <div class="filter-chip__container group">
+            <div class="inline-flex items-center h-8 rounded-lg border px-2 border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <%= render "material_design/icons/icon", locals: { icon: "#{subject.icon}", size: 18 } %>
+              <p class="text-sm font-medium px-2"><%= t"subjects.#{subject.name}" %></p>
+            </div>
           </div>
         <% end %>
       <% else %>
