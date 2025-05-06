@@ -7,9 +7,9 @@ module Contests
       submission = Submission.new(contest: contest, question: question, user: current_user)
 
       if submission.save
-        flash[:notice] = t("activerecord.user.contests.success")
+        flash[:notice] = t("user.contests.success")
       else
-        flash[:error] = t("activerecord.user.contests.error")
+        flash[:error] = t("user.contests.error")
       end
     end
   end
