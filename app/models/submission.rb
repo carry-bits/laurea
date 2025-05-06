@@ -1,9 +1,12 @@
 class Submission < ApplicationRecord
   attr_accessor :started_at
   validates :choices, presence: true
+  validates :contest_id, presence: true
+  validates :questions_id, presence: true
 
   belongs_to :question
   belongs_to :user
+  belongs_to :contest, optional: true
 
   has_and_belongs_to_many :choices
   before_validation :calculate_duration
