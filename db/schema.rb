@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2025_05_05_132749) do
+ActiveRecord::Schema[7.1].define(version: 2025_05_06_150223) do
   create_table "achievements", force: :cascade do |t|
     t.string "type", null: false
     t.string "name", null: false
@@ -298,6 +298,8 @@ ActiveRecord::Schema[7.1].define(version: 2025_05_05_132749) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "duration"
+    t.integer "contest_id"
+    t.index ["contest_id"], name: "index_submissions_on_contest_id"
     t.index ["question_id"], name: "index_submissions_on_question_id"
     t.index ["user_id"], name: "index_submissions_on_user_id"
   end
@@ -391,6 +393,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_05_05_132749) do
   add_foreign_key "solid_queue_scheduled_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solutions", "questions"
   add_foreign_key "solutions", "users"
+  add_foreign_key "submissions", "contests"
   add_foreign_key "submissions", "questions"
   add_foreign_key "submissions", "users"
   add_foreign_key "user_achievements", "achievements"
