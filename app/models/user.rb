@@ -21,7 +21,7 @@ class User < ApplicationRecord
   has_many :achievements, through: :user_achievements
   has_many :challenges
   has_many :challenge_progresses, through: :challenges
-  has_and_belongs_to_many :favorite_subjects, uniqueness: :true
+  has_and_belongs_to_many :favorite_subjects
 
 
   after_create :create_stripe_customer

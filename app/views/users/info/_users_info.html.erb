@@ -4,7 +4,7 @@
     <% if @user.avatar.attached? %>
       <%= image_tag @user.avatar.variant(resize_to_limit: [105, 105]), class: "flex rounded-full size-[105px] shrink-0" %>
     <% else %>
-      <div class="size-[105px] shrink-0 bg-light-primary dark:bg-dark-primary rounded-full flex items-center text-3xl text-bold justify-center text-light-on-primary dark:text-dark-on-primary">
+      <div class="size-[110px] shrink-0 bg-light-primary dark:bg-dark-primary rounded-full flex items-center text-3xl text-bold justify-center text-light-on-primary dark:text-dark-on-primary">
         <%= @user.full_name.first %>
       </div>
     <% end %>
@@ -13,7 +13,7 @@
     <div class="flex flex-col items-center md:items-start">
       <h2 class="text-[22px] font-bold text-light-on-surface dark:text-dark-on-surface text-center md:text-start">
         <%= @user.full_name %></h2>
-      <p class="text-[14px] font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      <p class="text-sm font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
         @<%= @user.username %>
       </p>
     </div>

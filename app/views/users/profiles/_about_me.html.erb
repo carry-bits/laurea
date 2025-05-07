@@ -1,11 +1,11 @@
 <div class="flex flex-col gap-4">
-  <div class="flex justify-between items-center">
+  <div class="hidden md:flex justify-between items-center">
     <h3 class="font-bold text-light-on-background dark:text-dark-on-background"><%= t("user.users.profile.infos.about_me") %></h3>
   </div>
   <div>
     <% if @user.about_me.present? %>
       <%= turbo_frame_tag "about_me" do %>
-        <div class="flex flex-col border border-light-outline-variant dark:border-dark-outline-variant p-4 rounded-xl gap-4">
+        <div class="flex flex-col bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-4 rounded-xl gap-4">
           <p class="text-light-on-surface-variant dark:text-dark-on-surface-variant text-sm break-words">
             <%= @user.about_me %>
           </p>
