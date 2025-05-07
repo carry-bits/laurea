@@ -10,7 +10,8 @@
       <% if @user.about_me.present? %>
         <%= @user.about_me %>
       <% else %>
-        <span class="italic">Esse perfil ainda não tem uma descrição.</span>
+        <span class="italic">
+          <%= t("user.users.profile.infos.no_about_me_message") %></span>
       <% end %>
     </p>
   </div>
