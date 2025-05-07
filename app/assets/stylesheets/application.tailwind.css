@@ -107,6 +107,10 @@
     @apply text-light-primary space-y-4 dark:text-dark-primary;
   }
 
+  .ranking-container {
+    @apply bg-light-surface-container-high dark:bg-dark-surface-container-high;
+  }
+
   .ranking-container-first-place {
     @apply bg-light-ranking-gold dark:bg-dark-ranking-gold;
   }
@@ -117,10 +121,6 @@
 
   .ranking-container-third-place {
     @apply bg-light-ranking-bronze dark:bg-dark-ranking-bronze;
-  }
-
-  .ranking-container {
-    @apply bg-light-surface-container-high dark:bg-dark-surface-container-high;
   }
 
   .ranking-first-place {
