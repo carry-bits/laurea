@@ -18,13 +18,21 @@
       </div>
 
       <div class="flex flex-col md:border md:border-light-outline-variant md:dark:border-dark-outline-variant md:p-4 rounded-xl gap-4">
-        <span><%= render "user_info" %></span>
+        <span>
+          <%= render "user_info" %>
+        </span>
         <hr class="border-light-outline-variant dark:border-dark-outline-variant">
         <%= render "league_progress" %>
-        <span><%= render "users/info/users_achievements" %></span>
+        <span>
+          <%= render "users/info/users_achievements" %>
+        </span>
         <hr class="border-light-outline-variant dark:border-dark-outline-variant">
-        <span class="hidden md:block"><%= render "about_me" %></span>
-        <span class="hidden md:block"><%= render "favorite_subjects" %></span>
+        <span class="hidden md:block">
+          <%= render "about_me" %>
+        </span>
+        <span class="hidden md:block">
+          <%= render "favorite_subjects" %>
+        </span>
       </div>
 
       <div class="md:hidden">
@@ -32,11 +40,11 @@
           locals: {
             sections: [
               {
-                title: "Sobre mim",
+                title: t("user.profiles.profile.about_me"),
                 content: render("about_me")
               },
               {
-                title: "Disciplinas favoritas",
+                title: t("user.profiles.profile.favorite_subjects"),
                 content: render("favorite_subjects")
               },
             ]
@@ -49,12 +57,16 @@
       <%= render "users/info/users_statistics" %>
       <div>
         <div class="flex flex-col md:flex-row justify-between md:items-center text-light-on-surface-variant dark:text-dark-on-surface-variant">
-          <h3 class="font-bold text-base"><%= t "user.challenges.index.subtitle" %></h3>
+          <h3 class="font-bold text-base">
+            <%= t "user.challenges.index.subtitle" %>
+          </h3>
           <span class="text-sm font-medium text-light-warning dark:text-dark-warning flex items-center">
             <div class="mr-2">
               <%= render "material_design/icons/icon", locals: { icon: "schedule", size: 16 } %>
             </div>
-            <p><%= t "challenges.remaining_time" %> <%= distance_of_time_in_words_to_now(Date.tomorrow.in_time_zone)  %></p>
+            <p>
+              <%= t "challenges.remaining_time" %> <%= distance_of_time_in_words_to_now(Date.tomorrow.in_time_zone) %>
+            </p>
           </span>
         </div>
         <div>

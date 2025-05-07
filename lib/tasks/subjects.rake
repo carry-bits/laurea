@@ -7,6 +7,6 @@ namespace :subjects do
       FavoriteSubject.create!(name: subject_name)
     end
 
-    puts "✅ Matérias criadas com sucesso!"
+    puts "✅ Subjects successfully created"
   end
 end

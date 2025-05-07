@@ -320,7 +320,12 @@ pt-BR:
         title: Você recebeu uma recompensa!
     profiles:
       profile:
+        about_me: Sobre mim
+        about_me_instruction: Parece que você ainda não escreveu nada por aqui. Escreva sobre você para que outras pessoas te conheçam!
+        edit: Editar
+        favorite_subjects: Disciplinas preferidas
         title: Meu perfil
+        write_about_me: Escrever sobre mim
     questions:
       favorite_questions_tab: Favoritas
       question_header: Questão

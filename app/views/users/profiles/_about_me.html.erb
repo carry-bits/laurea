@@ -1,6 +1,8 @@
-<div class="flex flex-col gap-4">
+<div class="flex flex-col gap-4 w-full">
   <div class="hidden md:flex justify-between items-center">
-    <h3 class="font-bold text-light-on-background dark:text-dark-on-background"><%= t("user.users.profile.infos.about_me") %></h3>
+    <h3 class="font-bold text-light-on-background dark:text-dark-on-background">
+      <%= t("user.users.profile.infos.about_me") %>
+    </h3>
   </div>
   <div>
     <% if @user.about_me.present? %>
@@ -16,9 +18,13 @@
       <% end %>
     <% else %>
       <%= turbo_frame_tag "about_me" do %>
-        <div class="flex flex-col border border-light-outline-variant dark:border-dark-outline-variant p-4 rounded-xl gap-4">
-          <p class="text-light-on-surface-variant dark:text-dark-on-surface-variant text-sm">Parece que você ainda não escreveu nada por aqui. Escreva sobre você para que outras pessoas te conheçam!</p>
-          <div class="flex justify-end"><%= md_button_to "Escrever sobre mim", edit_user_registration_path, method: :get, icon: "edit", variant: "outlined" %></div>
+        <div class="flex flex-col border border-light-outline-variant dark:border-dark-outline-variant p-4 rounded-xl gap-4 w-full">
+          <p class="text-light-on-surface-variant dark:text-dark-on-surface-variant text-sm">
+            <%= t"user.profiles.profile.about_me_instruction" %>
+          </p>
+          <div class="flex justify-end">
+            <%= md_button_to t("user.profiles.profile.write_about_me"), edit_user_registration_path, method: :get, icon: "edit", variant: "outlined" %>
+          </div>
         </div>
       <% end %>
     <% end %>
