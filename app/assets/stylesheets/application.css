@@ -33,7 +33,7 @@
   --md-sys-light-on-warning-container: 44 22 0;
   --md-sys-light-background: 250 250 238;
   --md-sys-light-on-background: 26 28 22;
-  --md-sys-light-surface: 238 239 227;
+  --md-sys-light-surface: 250 250 238;
   --md-sys-light-on-surface: 26 28 22;
   --md-sys-light-surface-variant: 225 228 213;
   --md-sys-light-on-surface-variant: 69 72 61;
@@ -67,11 +67,11 @@
   --md-sys-light-on-success: 255 255 255;
   --md-sys-light-success-container: 188 240 180;
   --md-sys-light-on-success-container: 0 34 4;
-  --md-sys-light-ranking-gold: 240 229 139; /* 255 221 40 */
-  --md-sys-light-ranking-silver: 188 236 230; /* 199 212 216; */
-  --md-sys-light-ranking-bronze: 255 221 179; /* 247 186 130 */
-  --md-sys-light-league-gold: 240 229 139; /* 255 221 40 */
-  --md-sys-light-league-silver: 188 236 230; /* 199 212 216 */
+  --md-sys-light-ranking-gold: 240 229 139;
+  --md-sys-light-ranking-silver: 188 236 230;
+  --md-sys-light-ranking-bronze: 255 221 179;
+  --md-sys-light-league-gold: 240 229 139;
+  --md-sys-light-league-silver: 188 236 230;
   --md-sys-light-league-bronze: 255 221 179;
   --md-sys-light-league-platinum: 0 104 121;
   --md-sys-light-league-diamond: 113 105 201;
