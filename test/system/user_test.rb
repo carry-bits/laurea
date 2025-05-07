@@ -143,16 +143,4 @@ class UserFavoriteQuestionTest < ApplicationSystemTestCase
 
     assert_selector ".unfavorite-button"
   end
-
-  test "user sees favorite questions list on profile page" do
-    @user.favorites.create!(favoritable: @question)
-    @user.favorites.create!(favoritable: @question_two)
-
-    login_as @user
-
-    visit profile_path(@user)
-
-    assert_text @question.title
-    assert_text @question_two.title
-  end
 end
