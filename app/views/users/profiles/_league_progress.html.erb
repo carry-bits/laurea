@@ -2,17 +2,20 @@
   <div class="flex px-3 py-7 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
     <div class="flex gap-8 w-full">
       <span class="sticky flex gap-8 size-20 flex items-center justify-center shrink-0">
-        <span class="absolute inset-0 -top-[29px]"><%= render "shared/avatar_level_frame", league: @user.league[:next] %></span>
+        <span class="absolute inset-0 -top-[29px]">
+          <%= render "shared/avatar_level_frame", league: @user.league[:next] %>
+        </span>
       </span>
       <div class="flex flex-col gap-2 justify-center w-full">
         <p class="font-bold text-sm">
-          Evolua seu nivel
+          <%= t("user.users.profile.infos.evolve_your_level") %>
         </p>
         <div class="w-full bg-light-surface-dim dark:bg-dark-surface-container-high rounded-full h-4">
           <div class="bg-light-primary dark:bg-dark-primary h-4 rounded-full transition-all duration-300" style="width: <%= ((@user.total_experience - @user.league[:min_exp]).to_f / (@user.league[:max_exp] - @user.league[:min_exp]) * 100).round %>%;"></div>
         </div>
         <div class="self-end font-semibold text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
-          <%= @user.total_experience %>/<%= @user.league[:max_exp] %>XP</div>
+          <%= @user.total_experience %>/<%= @user.league[:max_exp] %>XP
+        </div>
       </div>
     </div>
   </div>

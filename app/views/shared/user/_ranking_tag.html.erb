@@ -9,5 +9,5 @@
   else
     image_tag("https://laurea-public.s3.amazonaws.com/images/medal.svg", class: "size-5 lg:size-7")
   end %>
-  <p><%= @rank %>º no ranking</p>
+  <p><%= @rank %><%= t"shared.user.ranking_tag.in_ranking" %></p>
 </div>

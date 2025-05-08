@@ -1,7 +1,10 @@
 <div class="space-y-4">
   <div class="flex justify-between items-center">
-    <h3 class="font-bold text-light-on-background dark:text-dark-on-background"><%= t("user.users.profile.infos.achievements") %></h3>
+    <h3 class="font-bold text-light-on-background dark:text-dark-on-background">
+      <%= t("user.users.profile.infos.achievements") %>
+    </h3>
   </div>
+
   <div class="flex justify-center items-start border border-light-outline-variant dark:border-dark-outline-variant w-full p-2 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low">
     <div class="flex md:flex-wrap md:justify-center overflow-x-auto md:overflow-x-hidden">
       <% if @user.achievements.present? %>
@@ -11,7 +14,9 @@
           </span>
         <% end %>
       <% else %>
-        <p class="text-light-on-surface-variant dark:text-dark-on-surface-variant text-sm py-4 italic">Ainda não há conquistas por aqui.</p>
+        <p class="text-light-on-surface-variant dark:text-dark-on-surface-variant text-sm py-4 italic">
+          <%= t("user.users.profile.infos.no_achievements_message") %>
+        </p>
       <% end %>
     </div>
   </div>
