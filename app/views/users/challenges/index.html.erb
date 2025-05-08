@@ -1,10 +1,16 @@
 <div class="w-screen h-fit md:h-screen background overflow-hidden">
   <div class="md:flex overflow-hidden md:overflow-y-scroll gap-6 h-full w-full">
-    <div class="h-fit md:min-h-screen md:w-2/3 p-6 md:pl-12 md:pr-0 space-y-6">
-      <div class="flex items-center gap-2 text-light-on-surface dark:text-dark-on-surface h-fit">
-        <h1 class="font-bold text-[22px]"><%= t "user.challenges.index.title" %></h1>
+    <div class="h-fit md:min-h-screen md:w-2/3 p-4 md:pl-12 md:pr-0 space-y-6">
+      <div class="flex w-full justify-between items-center md:py-4">
+        <p class="font-medium text-[22px] text-light-on-surface dark:text-dark-on-surface">
+          <%= t "user.challenges.index.title" %>
+        </p>
+        <div class="hidden md:flex items-center gap-4">
+          <%= turbo_frame_tag "rank", src: rank_path %>
+          <%= render "streak" %>
+        </div>
       </div>
-      <div class="bg-light-primary-fixed-dim dark:bg-dark-inverse-primary flex items-center justify-center p-4 gap-2">
+      <div class="bg-light-secondary-container dark:bg-dark-secondary-container flex items-center justify-center p-4 gap-2">
         <div class="text-light-on-secondary-container dark:text-dark-on-secondary-container text-left max-w-[251px]">
           <h2 class="text-[22px] font-bold"><%= t "user.challenges.index.content" %></h2>
         </div>
