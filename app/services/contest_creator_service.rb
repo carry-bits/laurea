@@ -15,6 +15,7 @@ class ContestCreatorService
 
   def call
     @questions_per_subject = @number_of_questions / @subjects.count
+    @order = 1
 
     ActiveRecord::Base.transaction do
       @contest = Contest.create!
@@ -23,7 +24,7 @@ class ContestCreatorService
         picked_questions = QuestionPicker.new(user_id: @user_id, subject: subject).pick(@questions_per_subject)
 
         picked_questions.each do |question|
-          ContestQuestion.create!(contest: contest, question: @question, order: @order)
+          ContestQuestion.create!(contest: contest, question: question, order: @order)
           @order += 1
           @number_of_questions -= 1
           break if @number_of_questions <= 0
