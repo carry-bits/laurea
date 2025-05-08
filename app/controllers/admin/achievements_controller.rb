@@ -37,7 +37,7 @@ module Admin
     private
 
     def set_achievement_types
-      @achievement_types = Achievement.distinct.pluck(:type).map do |type|
+      @achievement_types = Achievement.subclasses.map(&:name).map do |type|
         [ t("activerecord.models.achievement/type.#{type.underscore}"), type ]
       end
     end
