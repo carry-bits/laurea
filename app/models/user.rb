@@ -138,6 +138,10 @@ class User < ApplicationRecord
     league[:name]
   end
 
+  def rank
+    Rank.call(self.id)[0]["rank"]
+  end
+
   private
 
   def create_stripe_customer
