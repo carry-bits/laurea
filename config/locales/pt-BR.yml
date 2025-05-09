@@ -301,12 +301,12 @@ pt-BR:
       choice:
         one: Alternativa
         other: Alternativas
-      solution:
-        one: Solução
-        other: Soluções
       contest:
         one: Simulado
         other: Simulado
+      solution:
+        one: Solução
+        other: Soluções
   user:
     challenges:
       index:

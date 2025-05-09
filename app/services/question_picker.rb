@@ -1,6 +1,5 @@
 class QuestionPicker
-  def initialize(user_id:, subject:)
-    @user_id = user_id
+  def initialize(subject:)
     @subject = subject
   end
 
