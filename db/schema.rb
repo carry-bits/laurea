@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2025_04_04_193033) do
+ActiveRecord::Schema[7.1].define(version: 2025_05_08_124949) do
   create_table "achievements", force: :cascade do |t|
     t.string "type", null: false
     t.string "name", null: false
@@ -108,6 +108,16 @@ ActiveRecord::Schema[7.1].define(version: 2025_04_04_193033) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["state_id"], name: "index_cities_on_state_id"
+  end
+
+  create_table "coupons", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "code", null: false
+    t.string "stripe_coupon_id"
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["code"], name: "index_coupons_on_code", unique: true
   end
 
   create_table "experience_gains", force: :cascade do |t|
@@ -338,8 +348,10 @@ ActiveRecord::Schema[7.1].define(version: 2025_04_04_193033) do
     t.integer "total_experience", default: 0
     t.text "about_me"
     t.integer "longest_streak", default: 0
+    t.integer "coupon_id"
     t.index ["city_id"], name: "index_users_on_city_id"
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
+    t.index ["coupon_id"], name: "index_users_on_coupon_id"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
     t.index ["unlock_token"], name: "index_users_on_unlock_token", unique: true
@@ -378,6 +390,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_04_04_193033) do
   add_foreign_key "user_achievements", "achievements"
   add_foreign_key "user_achievements", "users"
   add_foreign_key "users", "cities"
+  add_foreign_key "users", "coupons"
   add_foreign_key "votes", "solutions"
   add_foreign_key "votes", "users"
 end

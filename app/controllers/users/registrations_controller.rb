@@ -50,7 +50,7 @@ class Users::RegistrationsController < Devise::RegistrationsController
 
   # If you have extra params to permit, append them to the sanitizer.
   def configure_sign_up_params
-    devise_parameter_sanitizer.permit(:sign_up, keys: %i[full_name city_id username avatar])
+    devise_parameter_sanitizer.permit(:sign_up, keys: %i[full_name city_id username avatar coupon])
   end
 
   # If you have extra params to permit, append them to the sanitizer.

@@ -5,19 +5,25 @@ module Users
     end
 
     def create
-      session = Stripe::Checkout::Session.create({
-        customer: current_user.stripe_customer_id,
-        mode: "subscription",
-        line_items: [ {
-          quantity: 1,
-          price: params[:price_id]
-        }],
-        success_url: questions_url,
-        cancel_url: questions_url,
-      })
-
+      session = Stripe::Checkout::Session.create(
+        {
+          customer: current_user.stripe_customer_id,
+          mode: "subscription",
+          line_items: [{
+            quantity: 1,
+            price: params[:price_id]
+          }],
+          success_url: questions_url,
+          cancel_url: questions_url
+        }.tap do |data|
+          if current_user.coupon&.stripe_coupon_id.present?
+            data[:discounts] = [{ coupon: current_user.coupon.stripe_coupon_id }]
+          end
+        end
+      )
+    
       redirect_to session.url, status: :see_other, allow_other_host: true
-    end
+    end    
 
     private
 

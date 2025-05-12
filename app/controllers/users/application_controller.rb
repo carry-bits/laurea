@@ -14,7 +14,7 @@ module Users
     end
 
     def free_trial?
-      current_user.created_at + 30.days > DateTime.current
+      current_user.created_at + 7.days > DateTime.current
     end
 
     def subscribed?
