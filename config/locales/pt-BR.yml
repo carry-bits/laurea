@@ -301,6 +301,9 @@ pt-BR:
       choice:
         one: Alternativa
         other: Alternativas
+      contest:
+        one: Simulado
+        other: Simulado
       solution:
         one: Solução
         other: Soluções
@@ -318,6 +321,10 @@ pt-BR:
         reward_amount: +100 XP
         reward_description: Use sua experiência para subir no ranking e nas divisões
         title: Você recebeu uma recompensa!
+    contests:
+      create:
+        success: Resposta enviada com sucesso.
+        error: Erro ao enviar a resposta.
     questions:
       favorite_questions_tab: Favoritas
       question_header: Questão
