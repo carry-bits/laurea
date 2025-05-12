@@ -304,6 +304,9 @@ pt-BR:
       choice:
         one: Alternativa
         other: Alternativas
+      contest:
+        one: Simulado
+        other: Simulado
       solution:
         one: Solução
         other: Soluções
@@ -321,6 +324,10 @@ pt-BR:
         reward_amount: +100 XP
         reward_description: Use sua experiência para subir no ranking e nas divisões
         title: Você recebeu uma recompensa!
+    contests:
+      create:
+        success: Resposta enviada com sucesso.
+        error: Erro ao enviar a resposta.
     questions:
       favorite_questions_tab: Favoritas
       question_header: Questão
@@ -360,6 +367,23 @@ pt-BR:
         create: Criar solução
         edit: Salvar alterações
         update: Salvar alterações
+    users:
+      profile:
+        infos:
+          about_me: Sobre mim
+          acceptance_rate: de acerto
+          achievements: Conquistas
+          activities: Atividades
+          current_streak: Sequência atual de estudo
+          favorite_subjects: Disciplinas preferidas
+          longest_streak: Maior sequência de estudo
+          performance: Desempenho
+          statistics: Estatísticas
+          total_experience: Total de experiência
+          total_questions_answered: Questões respondidas
+          total_study_days: Dias totais de estudo
+        show:
+          title: Perfil
   admin:
     achievements:
       index:
@@ -510,5 +534,20 @@ pt-BR:
       review_attempted: Resolva %{goal} questões erradas.
       study_time: Estude por %{goal} minutos.
     remaining_time: restam
-      
-
+  leagues:
+    gold_I: Ouro I
+    gold_II: Ouro II
+    gold_III: Ouro III
+    silver_I: Prata I
+    silver_II: Prata II
+    silver_III: Prata III
+    bronze_I: Bronze I
+    bronze_II: Bronze II
+    bronze_III: Bronze III
+    platinum_I: Platina I
+    platinum_II: Platina II
+    platinum_III: Platina III
+    diamond_I: Diamante I
+    diamond_II: Diamante II
+    diamond_III: Diamante III
+    legend: Lenda 👑

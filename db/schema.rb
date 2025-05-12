@@ -110,6 +110,22 @@ ActiveRecord::Schema[7.1].define(version: 2025_05_08_124949) do
     t.index ["state_id"], name: "index_cities_on_state_id"
   end
 
+  create_table "contest_questions", force: :cascade do |t|
+    t.integer "contest_id", null: false
+    t.integer "question_id", null: false
+    t.integer "order", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["contest_id", "question_id"], name: "index_contest_questions_on_contest_id_and_question_id", unique: true
+    t.index ["contest_id"], name: "index_contest_questions_on_contest_id"
+    t.index ["question_id"], name: "index_contest_questions_on_question_id"
+  end
+
+  create_table "contests", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "coupons", force: :cascade do |t|
     t.string "name", null: false
     t.string "code", null: false
@@ -292,6 +308,8 @@ ActiveRecord::Schema[7.1].define(version: 2025_05_08_124949) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "duration"
+    t.integer "contest_id"
+    t.index ["contest_id"], name: "index_submissions_on_contest_id"
     t.index ["question_id"], name: "index_submissions_on_question_id"
     t.index ["user_id"], name: "index_submissions_on_user_id"
   end
@@ -374,6 +392,8 @@ ActiveRecord::Schema[7.1].define(version: 2025_05_08_124949) do
   add_foreign_key "challenges", "users"
   add_foreign_key "choices", "questions"
   add_foreign_key "cities", "states"
+  add_foreign_key "contest_questions", "contests"
+  add_foreign_key "contest_questions", "questions"
   add_foreign_key "experience_gains", "submissions"
   add_foreign_key "experience_gains", "users"
   add_foreign_key "favorites", "users"
@@ -385,6 +405,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_05_08_124949) do
   add_foreign_key "solid_queue_scheduled_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solutions", "questions"
   add_foreign_key "solutions", "users"
+  add_foreign_key "submissions", "contests"
   add_foreign_key "submissions", "questions"
   add_foreign_key "submissions", "users"
   add_foreign_key "user_achievements", "achievements"

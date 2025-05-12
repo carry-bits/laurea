@@ -1,0 +1,36 @@
+<div class="h-full flex flex-col md:flex-row items-center md:items-center gap-4">
+  <div class="relative flex items-center justify-center size-[140px] shrink-0">
+  <%= render "shared/avatar_level_frame", experience: @user.total_experience %>
+    <% if @user.avatar.attached? %>
+      <%= image_tag @user.avatar.variant(resize_to_limit: [105, 105]), class: "flex rounded-full size-[105px] shrink-0" %>
+    <% else %>
+      <div class="size-[105px] shrink-0 bg-light-primary dark:bg-dark-primary rounded-full flex items-center text-3xl text-bold justify-center text-light-on-primary dark:text-dark-on-primary">
+        <%= @user.full_name.first %>
+      </div>
+    <% end %>
+  </div>
+  <div class="flex flex-col items-center md:items-start text-center md:text-left">
+    <h2 class="text-[22px] roboto-bold text-light-on-surface dark:text-dark-on-surface text-center md:text-start">
+    <%= @user.full_name %></h2>
+    <p class="text-[14px] roboto-bold text-light-on-surface-variant dark:text-dark-on-surface-variant text-center md:text-start">
+      @<%= @user.username %>
+    </p>
+
+    <div class="flex gap-2 mt-2 flex-wrap">
+      <span class="<%= class_names(
+        "text-[14px] roboto-medium text-light-inverse-surface dark:text-dark-inverse-surface px-3 py-1 rounded-md flex items-center gap-1",
+        "ranking-first-place": @rank == 1,
+        "ranking-second-place": @rank == 2,
+        "ranking-third-place": @rank  == 3,
+        "ranking-default": @rank > 3) %>">
+        <%= medal_image(@rank) %>
+        <%= @rank %>º no ranking
+      </span>
+      
+      <span class="text-[14px] roboto-medium px-3 py-1 rounded-md flex items-center gap-1 
+        <%= league_classes(@user) %> ">
+        <p><%= t("leagues.#{@user.league_name}") %></p>
+      </span>
+    </div>
+  </div>
+</div>

@@ -42,7 +42,7 @@
                         <td class="hidden lg:block sm:w-1/12 2xl:w-3/12 py-4"></td>
                         <td class="py-4 w-2/4 xl:w-5/12">
                           <p>
-                            @<%= line["username"] %>
+                            <%= link_to "@#{line["username"]}", user_profile_path(line["user_id"]) %>
                           </p>
                         </td>
                         <td class="w-1/4 md:w-2/12 py-4 text-center">

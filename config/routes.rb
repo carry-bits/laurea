@@ -31,6 +31,7 @@ Rails.application.routes.draw do
   scope module: :users do
     resources :billing_portals, only: :index
     resources :checkouts, only: [ :index, :create ]
+    resources :contests, only: [ :create ]
     resources :favorites, only: [ :create, :destroy ]
     resources :questions, only: [ :index, :show ] do
       collection do
@@ -47,6 +48,7 @@ Rails.application.routes.draw do
     get "/rank", to: "profiles#rank"
     get "/ranking", to: "rankings#show"
     get "sign_up/success", to: "sign_ups#success"
+    get "/users/:id", to: "users#show", as: :user_profile
   end
 
   devise_for :users, only: :omniauth_callbacks, controllers: { omniauth_callbacks: "users/omniauth_callbacks" }
