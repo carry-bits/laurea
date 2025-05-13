@@ -301,6 +301,9 @@ pt-BR:
       choice:
         one: Alternativa
         other: Alternativas
+      contest:
+        one: Simulado
+        other: Simulado
       solution:
         one: Solução
         other: Soluções
@@ -326,6 +329,10 @@ pt-BR:
         favorite_subjects: Disciplinas preferidas
         title: Meu perfil
         write_about_me: Escrever sobre mim
+    contests:
+      create:
+        success: Resposta enviada com sucesso.
+        error: Erro ao enviar a resposta.
     questions:
       favorite_questions_tab: Favoritas
       question_header: Questão
