@@ -13,7 +13,7 @@ class User < ApplicationRecord
   validates :full_name, :username, presence: true
   validates :username, uniqueness: true
   validates :username, length: { in: 3..25 }, format: { with: Regex::USERNAME_ALLOWED_CHARACTERS, message: I18n.t("errors.messages.invalid_character") }, unless: Proc.new { |u| u.username.blank? }
-  
+
   belongs_to :city, optional: true
   belongs_to :coupon, optional: true
   has_one_attached :avatar

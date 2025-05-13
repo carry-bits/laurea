@@ -23,7 +23,7 @@ module Users
       )
     
       redirect_to session.url, status: :see_other, allow_other_host: true
-    end    
+    end
 
     private
 

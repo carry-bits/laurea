@@ -129,7 +129,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_05_08_124949) do
   create_table "coupons", force: :cascade do |t|
     t.string "name", null: false
     t.string "code", null: false
-    t.string "stripe_coupon_id"
+    t.string "stripe_coupon_id", null: false
     t.boolean "active", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
