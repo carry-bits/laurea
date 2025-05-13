@@ -1,5 +1,5 @@
 module UsersFavoriteSubjects
-  SUBJECTS = [
+  SUBJECTS = {
     "art" => { icon: "palette" },
     "biology" => { icon: "microbiology" },
     "spanish" => { icon: "language" },
@@ -13,5 +13,5 @@ module UsersFavoriteSubjects
     "portuguese" => { icon: "abc" },
     "chemistry" => { icon: "science" },
     "sociology" => { icon: "diversity_3" }
-  ]
+  }
 end

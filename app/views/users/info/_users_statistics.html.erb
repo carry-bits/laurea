@@ -1,96 +1,105 @@
-<div class=" p-0 md:p-6 rounded-xl md:border border-light-outline dark:border-dark-outline space-y-4">
-  <h3 class="text-[16px] roboto-bold text-light-on-background dark:text-dark-on-background"><%= t("user.users.profile.infos.statistics") %></h3>
-  <div class="mb-4">
-      <p class="text-[14px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant"><%= t("user.users.profile.infos.performance") %></p>
-  </div>
-  <div class="flex items-center gap-3 bg-light-secondary-container dark:bg-dark-secondary-container rounded-2xl p-4 w-fit">
-    <div class="relative w-[65px] h-[65px] rounded-full">
-      <div 
-        class="absolute inset-0 rounded-full transition-all duration-300"
-        style="background: conic-gradient(#565c48 0% <%= @user.total_acceptance_rate %>%, #f9f9f0 <%= @user.total_acceptance_rate %>% 100%);">
+<div class="flex flex-col p-0 md:p-4 rounded-xl md:border border-light-outline-variant dark:border-dark-outline-variant gap-6">
+  <div class="flex flex-col gap-4">
+    <h3 class="font-bold text-light-on-background dark:text-dark-on-background">
+      <%= t("user.users.profile.infos.statistics") %>
+    </h3>
+
+    <p class="text-sm font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      <%= t("user.users.profile.infos.performance") %>
+    </p>
+
+    <div class="flex items-center gap-3 bg-light-secondary-container dark:bg-dark-secondary-container rounded-2xl p-4 w-fit">
+      <div class="relative w-[65px] h-[65px] rounded-full">
+        <div
+        class="absolute inset-0 rounded-full transition-all duration-300 [--secondary:#586249] dark:[--secondary:#C0CAAC] [--surface:#EEEFE3] dark:[--surface:#12140E]"
+        style="background: conic-gradient(var(--secondary) 0% <%= @user.total_acceptance_rate %>%, var(--surface) <%= @user.total_acceptance_rate %>% 100%);">
+        </div>
       </div>
-    </div>
-    <div class="flex flex-col leading-tight">
-      <span class="text-[28px] roboto-bold text-light-on-secondary-container dark:text-dark-on-secondary-container">
-        <%= @user.total_acceptance_rate %>%
-      </span>
-      <span class="text-[14px] roboto-medium text-light-on-secondary-container dark:text-dark-on-secondary-container">
-        <%= t("user.users.profile.infos.acceptance_rate") %>
-      </span>
+
+      <div class="flex flex-col leading-tight">
+        <span class="text-[28px] font-bold text-light-on-secondary-container dark:text-dark-on-secondary-container">
+          <%= @user.total_acceptance_rate %>%
+        </span>
+        <span class="text-sm font-medium text-light-on-secondary-container dark:text-dark-on-secondary-container">
+          <%= t("user.users.profile.infos.acceptance_rate") %>
+        </span>
+      </div>
     </div>
   </div>
 
-  <div>
-    <div class="mb-4">
-      <p class="text-[14px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant"><%= t("user.users.profile.infos.achievements") %></p>
-    </div>
-    <div class="grid grid-cols-2 gap-3">
-      <div class="flex items-center gap-2 bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-2xl border border-light-outline-variant dark:border-dark-outline-variant p-2.5">
+  <div class="flex flex-col gap-4">
+    <p class="text-sm font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      <%= t("user.users.profile.infos.achievements") %>
+    </p>
+    <div class="flex flex-row overflow-x-auto pb-2 md:pb-0 md:overflow-x-hidden md:flex-col xl:grid xl:grid-cols-2 gap-3">
+      <div class="flex items-center gap-2 bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-2xl border border-light-outline-variant dark:border-dark-outline-variant px-4 py-2">
         <div class="text-[#FF9900]">
           <%= render "material_design/icons/icon", locals: { icon: "local_fire_department_filled", size: 26 } %>
-        </div>  
+        </div>
         <div class="flex flex-col leading-tight">
-          <span class="text-[14px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="text-sm font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
             <%= @user.longest_streak %>
           </span>
-          <span class="text-[11px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="text-[11px] font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap md:whitespace-normal">
             <%= t("user.users.profile.infos.longest_streak") %>
           </span>
         </div>
       </div>
-      <div class="flex items-center gap-2 bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-2xl border border-light-outline-variant dark:border-dark-outline-variant p-2.5">
+      <div class="flex items-center gap-2 bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-2xl border border-light-outline-variant dark:border-dark-outline-variant px-4 py-2">
         <div class="text-light-tertiary dark:text-dark-tertiary">
           <%= render "material_design/icons/icon", locals: { icon: "bolt", size: 26 } %>
         </div>
-          <div class="flex flex-col leading-tight">
-          <span class="text-[14px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <div class="flex flex-col leading-tight">
+          <span class="text-sm font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
             <%= @user.total_experience %>
           </span>
-          <span class="text-[11px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="text-[11px] font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap md:whitespace-normal">
             <%= t("user.users.profile.infos.total_experience") %>
           </span>
         </div>
       </div>
     </div>
-    <div class="mt-4 mb-4">
-      <p class="text-[14px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant"><%= t("user.users.profile.infos.activities") %></p>
-    </div>
-    <div class="grid grid-cols-2 gap-3">
-      <div class="flex items-center gap-2 bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-2xl border border-light-outline-variant dark:border-dark-outline-variant p-2.5">
+  </div>
+
+  <div class="flex flex-col gap-4">
+    <p class="text-sm font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant"><%= t("user.users.profile.infos.activities") %></p>
+
+    <div class="flex flex-row overflow-x-auto md:overflow-x-hidden pb-2 md:pb-0 md:flex-col xl:grid xl:grid-cols-2 gap-3">
+      <div class="flex items-center gap-2 bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-2xl border border-light-outline-variant dark:border-dark-outline-variant px-4 py-2">
         <div class="text-light-primary dark:text-dark-primary">
           <%= render "material_design/icons/icon", locals: { icon: "school_filled", size: 26 } %>
         </div>
         <div class="flex flex-col leading-tight">
-          <span class="text-[14px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="text-sm font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
             <%= @user.total_study_days %>
           </span>
-          <span class="text-[11px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="text-[11px] font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap md:whitespace-normal">
             <%= t("user.users.profile.infos.total_study_days") %>
           </span>
         </div>
       </div>
-      <div class="flex items-center gap-2 bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-2xl border border-light-outline-variant dark:border-dark-outline-variant p-2.5">
+      <div class="flex items-center gap-2 bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-2xl border border-light-outline-variant dark:border-dark-outline-variant px-4 py-2">
         <div class="text-[#FF9900]">
           <%= render "material_design/icons/icon", locals: { icon: "local_fire_department", size: 26 } %>
         </div>
-          <div class="flex flex-col leading-tight">
-          <span class="text-[14px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <div class="flex flex-col leading-tight">
+          <span class="text-sm font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
             <%= @user.streak %>
           </span>
-          <span class="text-[11px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="text-[11px] font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap md:whitespace-normal">
             <%= t("user.users.profile.infos.current_streak") %>
           </span>
         </div>
       </div>
-      <div class="flex items-center gap-2 bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-2xl border border-light-outline-variant dark:border-dark-outline-variant p-2.5">
+      <div class="flex items-center gap-2 bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-2xl border border-light-outline-variant dark:border-dark-outline-variant px-4 py-2">
         <div class="text-light-on-secondary-fixed-variant dark:text-dark-secondary">
           <%= render "material_design/icons/icon", locals: { icon: "quiz_filled", size: 26 } %>
         </div>
         <div class="flex flex-col leading-tight">
-          <span class="text-[14px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="text-sm font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
             <%= @user.total_questions_answered %>
           </span>
-          <span class="text-[11px] roboto-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="text-[11px] font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap md:whitespace-normal">
             <%= t("user.users.profile.infos.total_questions_answered") %>
           </span>
         </div>

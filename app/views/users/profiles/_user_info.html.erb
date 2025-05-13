@@ -1,0 +1,29 @@
+<%= turbo_frame_tag "user_info" do %>
+  <div class="flex flex-col md:flex-row items-center md:items-start md:pt-4 gap-4">
+    <div class="relative flex items-center justify-center size-[134px] shrink-0">
+      <%= render "shared/avatar_level_frame", league: @user.league_name %>
+      <% if @user.avatar.attached? %>
+        <%= image_tag @user.avatar.variant(resize_to_limit: [105, 105]), class: "flex rounded-full size-[105px] shrink-0" %>
+      <% else %>
+        <div class="size-[110px] shrink-0 bg-light-primary dark:bg-dark-primary rounded-full flex items-center text-3xl text-bold justify-center text-light-on-primary dark:text-dark-on-primary">
+          <%= @user.full_name.first %>
+        </div>
+      <% end %>
+    </div>
+    <div class="flex flex-col items-center md:items-start space-y-4">
+      <span class="flex flex-col items-center md:items-start">
+        <h2 class="text-[22px] font-bold text-light-on-surface dark:text-dark-on-surface">
+          <%= @user.full_name %>
+        </h2>
+        <p class="text-sm font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          @<%= @user.username %>
+        </p>
+      </span>
+      <%= md_button_to "Editar perfil", edit_user_registration_path, method: :get, variant: "outlined", icon: "edit" %>
+      <span class="flex gap-3 items-center">
+        <%= render "shared/user/ranking_tag" %>
+        <%= render "shared/user/league_tag" %>
+      </span>
+    </div>
+  </div>
+<% end %>

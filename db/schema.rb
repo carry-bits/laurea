@@ -150,6 +150,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_05_06_150223) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["favorite_subject_id"], name: "index_favorite_subjects_users_on_favorite_subject_id"
+    t.index ["user_id", "favorite_subject_id"], name: "index_unique_fav_subjects_users", unique: true
     t.index ["user_id"], name: "index_favorite_subjects_users_on_user_id"
   end
 

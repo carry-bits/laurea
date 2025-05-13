@@ -118,7 +118,7 @@ class User < ApplicationRecord
   def correct_submissions_answered
     submissions.select(&:correct?).count
   end
-  
+
   def total_acceptance_rate
     return 0 if total_submissions == 0
     100 * correct_submissions_answered / total_submissions
@@ -130,12 +130,12 @@ class User < ApplicationRecord
     self.update!(longest_streak: current_streak) if current_streak > longest_streak
   end
 
-  def user_league
+  def league
     UsersLeague::LEAGUES.find { |league| total_experience.between?(league[:min_exp], league[:max_exp]) }
   end
 
   def league_name
-    user_league[:name]
+    league[:name]
   end
 
   private

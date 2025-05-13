@@ -4,7 +4,7 @@
       <%= form.hidden_field :user_id, value: current_user.id %>
       <div class="relative flex-col">
         <%= form.label :title, class: "input__label" %>
-        <div data-controller="character-counter">
+        <div data-controller="character-counter" data-character-counter-max-count-value="255">
           <%= form.text_field :title, class: "input__text ", maxLength: 255, placeholder: t("activerecord.attributes.solution.title"), data: { character_counter_target: "input", action: "character-counter#countCharacters"}  %>
           <div class="absolute bottom-1 right-2 text-[10px] text-light-primary dark:text-dark-primary" data-character-counter-target="display">
             <span data-character-counter-target="count"></span>/255

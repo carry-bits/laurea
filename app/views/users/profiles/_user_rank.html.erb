@@ -1,0 +1,15 @@
+<div class="flex items-center gap-1">
+  <% case @rank %>
+  <% when 1 %>
+    <%= image_tag "https://laurea-public.s3.amazonaws.com/images/gold_medal.svg", class:"size-6" %>
+  <% when 2 %>
+    <%= image_tag "https://laurea-public.s3.amazonaws.com/images/silver_medal.svg", class:"size-6" %>
+  <% when 3 %>
+    <%= image_tag "https://laurea-public.s3.amazonaws.com/images/bronze_medal.svg", class:"size-6" %>
+  <% else %>
+    <%= image_tag "https://laurea-public.s3.amazonaws.com/images/medal.svg", class:"size-6" %>
+  <% end %>
+  <span class="text-light-on-surface dark:text-dark-on-surface text-base font-bold">
+    <%= @rank %>º
+  </span>
+</div>
