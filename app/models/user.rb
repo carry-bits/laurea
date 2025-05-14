@@ -4,6 +4,10 @@ class User < ApplicationRecord
   devise :database_authenticatable, :registerable, :recoverable, :rememberable, :validatable,
          :trackable, :confirmable, :lockable, :omniauthable, omniauth_providers: [ :google_oauth2 ]
 
+  attr_accessor :coupon_code
+
+  before_validation :assign_coupon_by_code
+
   validate :strong_password
   validate :safe_username
   validates :full_name, :username, presence: true
@@ -11,6 +15,7 @@ class User < ApplicationRecord
   validates :username, length: { in: 3..25 }, format: { with: Regex::USERNAME_ALLOWED_CHARACTERS, message: I18n.t("errors.messages.invalid_character") }, unless: Proc.new { |u| u.username.blank? }
 
   belongs_to :city, optional: true
+  belongs_to :coupon, optional: true
   has_one_attached :avatar
   has_many :votes
   has_many :favorites, dependent: :destroy
@@ -22,7 +27,6 @@ class User < ApplicationRecord
   has_many :challenges
   has_many :challenge_progresses, through: :challenges
   has_and_belongs_to_many :favorite_subjects
-
 
   after_create :create_stripe_customer
   after_create :notify_creation
@@ -136,6 +140,16 @@ class User < ApplicationRecord
 
   def league_name
     league[:name]
+  end
+
+  def assign_coupon_by_code
+    return if coupon_code.blank?
+  
+    self.coupon = Coupon.find_by(code: coupon_code)
+  
+    if coupon.nil?
+      errors.add(:coupon_code, :invalid_or_expired)
+    end
   end
 
   private
