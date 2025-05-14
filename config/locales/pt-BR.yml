@@ -322,6 +322,29 @@ pt-BR:
         reward_description: Use sua experiência para subir no ranking e nas divisões
         title: Você recebeu uma recompensa!
     contests:
+      description:
+        contest_on_mobile: Sim! É possível fazer o simulado em smartphones, desktops e tablets conectados à internet.
+        customization_subjects: Sim! Por enquanto será possível escolher apenas o vestibular e a disciplina.
+        edit_submissions: Não. Quando seu simulado é enviado, nosso sistema computa suas respostas automaticamente, impedindo a edição.
+        frequency_test: Você pode fazer o simulado quantas vezes desejar.
+        internet_connection: Sim! Vamos mostrar suas estatísticas ao final do simulado, por isso é importante estar conectado à internet.
+        recovery_test: Não, mas você consegue visualizar as estatísticas e respostas do simulado na seção "Simulados" e depois em "Meu histórico".
+        results_test: Você consegue visualizar suas respostas na seção "Simulados" e depois em "Meu histórico". 
+        review_wrong_questions: Sim! Você conseguirá visualizar suas respostas na seção "Simulados" e depois em "Meu histórico". 
+        schedule_test: Não. Você pode testar seus conhecimentos quando desejar.
+        test_duration: Não, mas você poderá acompanhar o tempo gasto em cada questão enquanto a resolve.
+      help_section:
+        common_questions: Perguntas frequentes
+        contest_on_mobile: Posso fazer o simulado pelo celular?
+        customization_subjects: Posso escolher as disciplinas para fazer o simulado?
+        edit_submissions: Após o envio dos simulado, consigo editar as respostas? 
+        frequency_test: Quantas vezes posso fazer o simulado?
+        internet_connection: Preciso de internet o tempo todo para fazer o simulado?
+        recovery_test: Não enviei o simulado e saí da página. Consigo retomar da onde parei?
+        results_test: Como visualizo o resultado dos meus simulados?
+        review_wrong_questions: Como consigo revisar as questões que errei?
+        schedule_test: Preciso agendar para fazer o simulado?
+        test_duration: Tem limite de tempo para terminar o simulado?
       create:
         success: Resposta enviada com sucesso.
         error: Erro ao enviar a resposta.
