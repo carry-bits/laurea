@@ -322,6 +322,9 @@ pt-BR:
         reward_description: Use sua experiência para subir no ranking e nas divisões
         title: Você recebeu uma recompensa!
     contests:
+      create:
+        success: Resposta enviada com sucesso.
+        error: Erro ao enviar a resposta.
       description:
         contest_on_mobile: Sim! É possível fazer o simulado em smartphones, desktops e tablets conectados à internet.
         customization_subjects: Sim! Por enquanto será possível escolher apenas o vestibular e a disciplina.
@@ -335,6 +338,9 @@ pt-BR:
         test_duration: Não, mas você poderá acompanhar o tempo gasto em cada questão enquanto a resolve.
       header:
         title: Pratique para identificar áreas de melhoria
+        content: Com o simulado da Laurea.io, você pode testar seus conhecimentos sem precisar agendar!
+        start_contest: Começar
+        records: Meu histórico
       help_section:
         common_questions: Perguntas frequentes
         contest_on_mobile: Posso fazer o simulado pelo celular?
@@ -347,9 +353,6 @@ pt-BR:
         review_wrong_questions: Como consigo revisar as questões que errei?
         schedule_test: Preciso agendar para fazer o simulado?
         test_duration: Tem limite de tempo para terminar o simulado?
-      create:
-        success: Resposta enviada com sucesso.
-        error: Erro ao enviar a resposta.
     questions:
       favorite_questions_tab: Favoritas
       question_header: Questão
