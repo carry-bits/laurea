@@ -333,6 +333,8 @@ pt-BR:
         review_wrong_questions: Sim! Você conseguirá visualizar suas respostas na seção "Simulados" e depois em "Meu histórico". 
         schedule_test: Não. Você pode testar seus conhecimentos quando desejar.
         test_duration: Não, mas você poderá acompanhar o tempo gasto em cada questão enquanto a resolve.
+      header:
+        title: Pratique para identificar áreas de melhoria
       help_section:
         common_questions: Perguntas frequentes
         contest_on_mobile: Posso fazer o simulado pelo celular?

@@ -1,5 +1,9 @@
-<div class="bg-light-surface overflow-auto w-full">
-  <div class="text-center text-light-on-surface font-medium text-lg">
+<div class="overflow-auto w-full bg-light-surface">
+  <div class="m-8 font-medium text-light-on-surface text-lg"> <%= t("activerecord.models.contest.one") %> </div>
+  <div class="flex items-center justify-center m-8 h-24 bg-light-secondary-container text-light-on-surface text-lg font-bold">
+    <%= t("user.contests.header.title") %>
+  </div>
+  <div class="text-start text-light-on-surface font-medium text-lg p-8">
     <%= t("user.contests.help_section.common_questions") %>
     <div class="">
       <%= render "shared/accordion/accordion",
