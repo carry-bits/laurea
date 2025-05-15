@@ -1,19 +1,18 @@
-<div class="overflow-auto w-full bg-light-surface">
-  <div class="m-8 font-medium text-light-on-surface text-lg">
+<div class="overflow-auto bg-light-surface w-screen p-6 md:p-12">
+  <div class="font-medium text-light-on-surface text-xl mb-8">
     <%= t("activerecord.models.contest.one") %>
   </div>
-  <div class="flex items-center justify-center m-8 h-24 bg-light-secondary-container text-light-on-surface text-lg font-bold">
+  <div class="flex items-center justify-center p-8 md:p-0 h-24 bg-light-secondary-container text-light-on-surface text-base md:text-lg font-bold">
     <%= t("user.contests.header.title") %>
   </div>
-  <p class="m-8"><%= t("user.contests.header.content") %></p>
-  <div class="flex gap-4 m-8">
+  <p class="py-8"><%= t("user.contests.header.content") %></p>
+  <div class="flex gap-4">
     <%= md_button_to t("user.contests.header.records") %>
     <%= md_button_to t("user.contests.header.start_contest") %>
   </div>
-  <div class="text-start text-light-on-surface font-medium text-lg p-8">
-    <%= t("user.contests.help_section.common_questions") %>
-    <div class="">
-      <%= render "shared/accordion/accordion",
+  <p class="font-medium text-lg py-8"><%= t("user.contests.help_section.common_questions") %></p>
+  <div class="text-start text-light-on-surface text-base md:text-lg">
+    <%= render "shared/accordion/accordion",
                 locals: {
                   sections: [
                     {
@@ -56,9 +55,8 @@
                       title: t("user.contests.help_section.results_test"),
                       content: render("results_test")
                     }
-                  ]
+                  ],
                 }
           %>
-    </div>
   </div>
 </div>
