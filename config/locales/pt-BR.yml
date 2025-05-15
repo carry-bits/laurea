@@ -157,12 +157,13 @@ pt-BR:
         unhappy: Não está contente?
         update: Atualizar
       new:
-        password_must_have: Sua senha deve conter no mínimo
+        enter_coupon: Digite seu cupom, se houver (Opcional)
         enter_email: Digite seu e-mail
         enter_full_name: Digite seu nome completo
         enter_password: Digite sua senha
         enter_username: Digite seu username
         full_name: Nome completo
+        password_must_have: Sua senha deve conter no mínimo
         re_enter_password: Digite novamente sua senha
         sign_up: Cadastrar
         title: Cadastrar nova conta
@@ -218,6 +219,7 @@ pt-BR:
       inappropriate_username: contém linguagem inadequada
       invalid_character: aceita apenas letras, números, _ e .
       invalid: é inválido(a)
+      invalid_or_expired: é inválido ou expirado.
       less_than_or_equal_to: deve ser menor ou igual a %{count}
       not_found: não encontrado
       not_locked: não foi bloqueado
@@ -283,13 +285,14 @@ pt-BR:
         ufrgs: UFRGS
         unicamp: UNICAMP
       user:
+        city: Minha localização
+        coupon_code: Cupom
         current_password: Senha atual
         email: E-mail
         full_name: Nome completo
         new_password: Nova senha
-        password: Senha
         password_confirmation: Confirmação de senha
-        city: Minha localização
+        password: Senha
     models:
       achievement/type:
         exp_achievement: Conquista por experiência
@@ -321,6 +324,14 @@ pt-BR:
         reward_amount: +100 XP
         reward_description: Use sua experiência para subir no ranking e nas divisões
         title: Você recebeu uma recompensa!
+    profiles:
+      profile:
+        about_me: Sobre mim
+        about_me_instruction: Parece que você ainda não escreveu nada por aqui. Escreva sobre você para que outras pessoas te conheçam!
+        edit: Editar
+        favorite_subjects: Disciplinas preferidas
+        title: Meu perfil
+        write_about_me: Escrever sobre mim
     contests:
       create:
         success: Resposta enviada com sucesso.
@@ -400,8 +411,14 @@ pt-BR:
           achievements: Conquistas
           activities: Atividades
           current_streak: Sequência atual de estudo
-          favorite_subjects: Disciplinas preferidas
+          favorite_subjects: Disciplinas preferida
+          evolve_your_level: Evolua seu nível
+          league_tooltip_title: Ranking e divisões disponíveis!
+          league_tooltip_message: "Adquira novas divisões à medida que você ganha experiência! As divisões são: Bronze, Prata, Ouro, Platina, Diamante e Lenda."
           longest_streak: Maior sequência de estudo
+          no_achievements_message: Ainda não há conquistas por aqui.
+          no_about_me_message: Esse perfil ainda não tem uma descrição.
+          no_favorite_subjects_message: Por enquanto, sem disciplinas favoritas por aqui.
           performance: Desempenho
           statistics: Estatísticas
           total_experience: Total de experiência
@@ -534,6 +551,10 @@ pt-BR:
       contact: 8. Contato
       contact_description: Para perguntas sobre esta Política de Privacidade, entre em contato conosco em suporte@carrybits.com.
       last_update: "Última atualização:"
+  shared:
+    user:
+      ranking_tag:
+        in_ranking: º no ranking
   subjects:
     art: Arte
     biology: Biologia

@@ -1,18 +1,17 @@
 <div class="w-screen h-fit md:h-screen background overflow-hidden">
-  <div class="md:flex overflow-hidden md:overflow-y-scroll gap-6 h-full w-full">
-    <div class="h-fit md:min-h-screen md:w-2/3 p-6 md:pl-20 md:pr-0 space-y-6">
+  <div class="md:flex overflow-hidden md:overflow-y-auto gap-6 h-full w-full">
+    <div class="h-fit md:min-h-screen md:w-2/3 p-4 md:pl-12 md:pr-0 space-y-6">
       <div class="flex items-center gap-2 text-light-on-surface dark:text-dark-on-surface h-fit">
-        <h1 class="font-medium text-[22px]"><%= t("user.users.profile.show.title") %></h1>
+        <h1 class="font-medium text-[22px] md:py-4"><%= t("user.users.profile.show.title") %></h1>
       </div>
-        
-      <div class="p-0 md:p-4 rounded-xl md:border border-light-outline dark:border-dark-outline mx-auto space-y-6">
+
+      <div class="p-0 md:p-4 rounded-xl md:border border-light-outline-variant dark:border-dark-outline-variant mx-auto space-y-4">
         <%= render "users/info/users_info" %>
-        <hr class="horizontal-divider border-light-outline-variant dark:border-dark-outline-variant">
+        <hr class="border-light-outline-variant dark:border-dark-outline-variant">
         <%= render "users/info/users_achievements" %>
-        <hr class="hidden md:block horizontal-divider border-light-outline-variant dark:border-dark-outline-variant">
         <div class="md:hidden">
-          <%= render "shared/accordion/accordion", 
-            locals: { 
+          <%= render "shared/accordion/accordion",
+            locals: {
               sections: [
                 {
                   title: t("user.users.profile.infos.about_me"),
@@ -26,6 +25,7 @@
             }
           %>
         </div>
+        <hr class="hidden md:flex border-light-outline-variant dark:border-dark-outline-variant">
         <div class="hidden md:block">
           <%= render "users/info/users_about_me" %>
         </div>
@@ -33,9 +33,9 @@
           <%= render "users/info/users_favorite_subjects" %>
         </div>
       </div>
-    </div> 
-      
-    <div class="md:flex md:flex-col md:gap-5 sticky top-0 h-fit md:min-h-screen md:w-1/3 p-6 md:pl-0">
+    </div>
+
+    <div class="md:sticky md:top-0 h-fit flex flex-col md:w-1/3 p-4 md:pl-0 gap-4">
       <%= render "users/info/users_statistics" %>
     </div>
   </div>

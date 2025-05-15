@@ -50,7 +50,7 @@
           <div class="flex flex-col items-center gap-2">
             <div class="relative flex items-center justify-center size-[140px] shrink-0">
               <% if current_user.total_experience %>
-                <%= render "shared/avatar_level_frame", experience: current_user.total_experience %>
+                <%= render "shared/avatar_level_frame", league: current_user.league_name %>
               <% end %>
               <% if current_user.avatar.attached? %>
                 <%= image_tag current_user.avatar.variant(resize_to_limit: [105, 105]), class: "flex rounded-full size-[105px] shrink-0" %>
