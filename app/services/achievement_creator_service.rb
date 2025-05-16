@@ -1,10 +1,10 @@
 class AchievementCreatorService
-  attr_reader :new_achievements
+  # attr_reader :new_achievements
 
   def initialize(submission)
     @submission = submission
     @user = submission.user
-    @new_achievements = []
+    # @new_achievements = []
   end
 
   def call
@@ -51,6 +51,6 @@ class AchievementCreatorService
   def create_user_achievement(achievement)
     UserAchievement.create!(user_id: @user.id, achievement_id: achievement.id)
 
-    @new_achievements << achievement
+    Turbo::StreamsChannel.broadcast_append_later_to("notifications_#{@user.id}", target: "achievement-modal", partial: "users/achievements/modal", locals: { achievement: achievement })
   end
 end
