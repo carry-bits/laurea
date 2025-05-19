@@ -1,9 +1,22 @@
 <div class="overflow-auto bg-light-surface w-screen p-6 md:p-12">
-  <div class="font-medium text-light-on-surface text-xl mb-8">
+  <div class="flex w-full justify-between items-center font-medium text-light-on-surface text-xl mb-8">
     <%= t("activerecord.models.contest.one") %>
+    <div class="justify-items-end">
+      <%= case @rank
+        when 1
+          image_tag("https://laurea-public.s3.amazonaws.com/images/gold_medal.svg", class: "size-5 lg:size-7")
+        when 2
+          image_tag("https://laurea-public.s3.amazonaws.com/images/silver_medal.svg", class: "size-5 lg:size-7")
+        when 3
+          image_tag("https://laurea-public.s3.amazonaws.com/images/bronze_medal.svg", class: "size-5 lg:size-7")
+        else
+          image_tag("https://laurea-public.s3.amazonaws.com/images/medal.svg", class: "size-5 lg:size-7")
+        end %>
+    </div>
   </div>
   <div class="flex items-center justify-center p-8 md:p-0 h-24 bg-light-secondary-container text-light-on-surface text-base md:text-lg font-bold">
-    <%= t("user.contests.header.title") %>
+    <p class="text-left max-w-[250px]"><%= t("user.contests.header.title") %></p>
+    <%= image_tag "https://laurea-public.s3.amazonaws.com/images/challenge_performance_image.svg" %>
   </div>
   <p class="py-8"><%= t("user.contests.header.content") %></p>
   <div class="flex gap-4">
