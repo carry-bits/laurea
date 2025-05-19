@@ -38,13 +38,14 @@
       <div class="md:hidden">
         <%= render "shared/accordion/accordion",
           locals: {
+          label_type: "title",
             sections: [
               {
-                title: t("user.profiles.profile.about_me"),
+                label: t("user.profiles.profile.about_me"),
                 content: render("about_me")
               },
               {
-                title: t("user.profiles.profile.favorite_subjects"),
+                label: t("user.profiles.profile.favorite_subjects"),
                 content: render("favorite_subjects")
               },
             ]

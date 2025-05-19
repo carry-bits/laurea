@@ -324,6 +324,17 @@ pt-BR:
         reward_amount: +100 XP
         reward_description: Use sua experiência para subir no ranking e nas divisões
         title: Você recebeu uma recompensa!
+    contests:
+      create:
+        success: Resposta enviada com sucesso.
+        error: Erro ao enviar a resposta.
+      index:
+        banner:
+          message: Pratique para identificar áreas de melhoria
+        my_history: Meu histórico
+        start: Começar
+        subtitle: Com o simulado da Laurea.io, você pode testar seus conhecimentos sem precisar agendar!
+        title: Simulados
     profiles:
       profile:
         about_me: Sobre mim
@@ -332,10 +343,6 @@ pt-BR:
         favorite_subjects: Disciplinas preferidas
         title: Meu perfil
         write_about_me: Escrever sobre mim
-    contests:
-      create:
-        success: Resposta enviada com sucesso.
-        error: Erro ao enviar a resposta.
     questions:
       favorite_questions_tab: Favoritas
       question_header: Questão

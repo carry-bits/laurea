@@ -1,0 +1,41 @@
+<div class="w-screen h-fit md:h-screen background overflow-hidden">
+  <div class="md:flex overflow-hidden gap-6 h-full w-full">
+    <div class="h-fit md:min-h-screen md:overflow-y-auto w-full p-4 md:px-12 space-y-6">
+      <div class="flex w-full justify-between items-center md:py-4">
+        <p class="font-medium text-[22px] text-light-on-surface dark:text-dark-on-surface">
+          <%= t "user.contests.index.title" %>
+        </p>
+        <div class="hidden md:flex items-center gap-4">
+          <%= render "shared/user/user_rank" %>
+          <%= render "streak" %>
+        </div>
+      </div>
+      <div class="bg-light-secondary-container dark:bg-dark-secondary-container flex items-center justify-center p-4 gap-2">
+        <div class="text-light-on-secondary-container dark:text-dark-on-secondary-container text-left max-w-[270px]">
+          <h2 class="text-[22px] font-bold w-full"><%= t "user.contests.index.banner.message" %></h2>
+        </div>
+        <div>
+          <%= image_tag "https://laurea-public.s3.amazonaws.com/images/contest_banner_image.svg" %>
+        </div>
+      </div>
+      <div>
+        <p class="text-light-on-surface dark:text-dark-on-surface">
+          <%= t "user.contests.index.subtitle" %>
+        </p>
+      </div>
+      <div class="flex gap-4">
+        <%= md_button_to t("user.contests.index.my_history"), "#", variant: "outlined" %>
+        <%= md_button_to t("user.contests.index.start"), "#" %>
+      </div>
+      <div>
+        <%= render "shared/accordion/accordion", locals: {
+          sections: [
+            { label: "pergunta um",
+              content: content_tag("div", "oiiii"),
+            }
+          ]
+        } %>
+      </div>
+    </div>
+  </div>
+</div>

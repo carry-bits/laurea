@@ -13,12 +13,13 @@
           <%= render "shared/accordion/accordion",
             locals: {
               sections: [
+                label_type: "title",
                 {
-                  title: t("user.users.profile.infos.about_me"),
+                  label: t("user.users.profile.infos.about_me"),
                   content: render("users/info/users_about_me")
                 },
                 {
-                  title: t("user.users.profile.infos.favorite_subjects"),
+                  label: t("user.users.profile.infos.favorite_subjects"),
                   content: render("users/info/users_favorite_subjects")
                 }
               ]
