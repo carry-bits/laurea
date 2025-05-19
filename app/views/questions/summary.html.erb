@@ -1,134 +1,135 @@
 <%= turbo_frame_tag dom_id(current_user, :questions_summary) do %>
-  <div class="flex flex-col md:flex-row justify-between md:items-center text-light-on-surface-variant dark:text-dark-on-surface-variant">
-    <h3 class="font-bold text-base"><%= t "user.challenges.index.subtitle" %></h3>
-    <span class="text-sm font-medium text-light-warning dark:text-dark-warning flex items-center">
-      <div class="mr-2">
-        <%= render "material_design/icons/icon", locals: { icon: "schedule", size: 16 } %>
+  <div class="space-y-4 pb-4">
+    <div class="flex flex-wrap justify-around gap-4 bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-xl p-4">
+      <div class="flex flex-col items-center w-40 bg-light-surface-container-high dark:bg-dark-surface-container-high p-4 rounded-md">
+        <div class="flex gap-1 items-center text-red-400">
+          <%= render "material_design/icons/icon", locals: { icon: "palette", size: 18 } %>
+          <p>Artes</p>
+        </div>
+        <p class="text-light-on-surface-container dark:text-dark-on-surface-container">
+          <%= @summary[:art] %>
+        </p>
       </div>
-      <p><%= t "challenges.remaining_time" %> <%= distance_of_time_in_words_to_now(Date.tomorrow.in_time_zone)  %></p>
-    </span>
-  </div>
-  <%= turbo_frame_tag "challenges", src: challenges_path do %>
-    <div class="h-[268px] w-full flex rounded-lg mt-2 dark:bg-stone-600 bg-stone-200 animate-pulse"></div>
+      <div class="flex flex-col items-center w-40 bg-light-surface-container-high dark:bg-dark-surface-container-high p-4 rounded-md">
+        <div class="flex gap-1 items-center text-orange-400">
+          <%= render "material_design/icons/icon", locals: { icon: "microbiology", size: 18 } %>
+          <p>Biologia</p>
+        </div>
+        <p class="text-light-on-surface-container dark:text-dark-on-surface-container">
+          <%= @summary[:biology] %>
+        </p>
+      </div>
+      <div class="flex flex-col items-center w-40 bg-light-surface-container-high dark:bg-dark-surface-container-high p-4 rounded-md">
+        <div class="flex gap-1 items-center text-amber-400">
+          <%= render "material_design/icons/icon", locals: { icon: "language", size: 18 } %>
+          <p>Espanhol</p>
+        </div>
+        <p class="text-light-on-surface-container dark:text-dark-on-surface-container">
+          <%= @summary[:spanish] %>
+        </p>
+      </div>
+      <div class="flex flex-col items-center w-40 bg-light-surface-container-high dark:bg-dark-surface-container-high p-4 rounded-md">
+        <div class="flex gap-1 items-center text-green-500">
+          <%= render "material_design/icons/icon", locals: { icon: "rocket_launch", size: 18 } %>
+          <p>Física</p>
+        </div>
+        <p class="text-light-on-surface-container dark:text-dark-on-surface-container">
+          <%= @summary[:physics] %>
+        </p>
+      </div>
+      <div class="flex flex-col items-center w-40 bg-light-surface-container-high dark:bg-dark-surface-container-high p-4 rounded-md">
+        <div class="flex gap-1 items-center text-yellow-400">
+          <%= render "material_design/icons/icon", locals: { icon: "psychology_alt", size: 18 } %>
+          <p>Filosofia</p>
+        </div>
+        <p class="text-light-on-surface-container dark:text-dark-on-surface-container">
+          <%= @summary[:philosophy] %>
+        </p>
+      </div>
+      <div class="flex flex-col items-center w-40 bg-light-surface-container-high dark:bg-dark-surface-container-high p-4 rounded-md">
+        <div class="flex gap-1 items-center text-lime-400">
+          <%= render "material_design/icons/icon", locals: { icon: "public", size: 18 } %>
+          <p>Geografia</p>
+        </div>
+        <p class="text-light-on-surface-container dark:text-dark-on-surface-container">
+          <%= @summary[:geography] %>
+        </p>
+      </div>
+      <div class="flex flex-col items-center w-40 bg-light-surface-container-high dark:bg-dark-surface-container-high p-4 rounded-md">
+        <div class="flex gap-1 items-center text-green-400">
+          <%= render "material_design/icons/icon", locals: { icon: "history_edu", size: 18 } %>
+          <p>História</p>
+        </div>
+        <p class="text-light-on-surface-container dark:text-dark-on-surface-container">
+          <%= @summary[:history] %>
+        </p>
+      </div>
+      <div class="flex flex-col items-center w-40 bg-light-surface-container-high dark:bg-dark-surface-container-high p-4 rounded-md">
+        <div class="flex gap-1 items-center text-emerald-400">
+          <%= render "material_design/icons/icon", locals: { icon: "language", size: 18 } %>
+          <p>Inglês</p>
+        </div>
+        <p class="text-light-on-surface-container dark:text-dark-on-surface-container">
+          <%= @summary[:english] %>
+        </p>
+      </div>
+      <div class="flex flex-col items-center w-40 bg-light-surface-container-high dark:bg-dark-surface-container-high p-4 rounded-md">
+        <div class="flex gap-1 items-center text-teal-400">
+          <%= render "material_design/icons/icon", locals: { icon: "auto_stories", size: 18 } %>
+          <p>Literatura</p>
+        </div>
+        <p class="text-light-on-surface-container dark:text-dark-on-surface-container">
+          <%= @summary[:literature] %>
+        </p>
+      </div>
+      <div class="flex flex-col items-center w-40 bg-light-surface-container-high dark:bg-dark-surface-container-high p-4 rounded-md">
+        <div class="flex gap-1 items-center text-cyan-400 dark:text-blue-300">
+          <%= render "material_design/icons/icon", locals: { icon: "calculate", size: 18 } %>
+          <p>Matemática</p>
+        </div>
+        <p class="text-light-on-surface-container dark:text-dark-on-surface-container">
+          <%= @summary[:math] %>
+        </p>
+      </div>
+      <div class="flex flex-col items-center w-40 bg-light-surface-container-high dark:bg-dark-surface-container-high p-4 rounded-md">
+        <div class="flex gap-1 items-center text-sky-400">
+          <%= render "material_design/icons/icon", locals: { icon: "abc", size: 18 } %>
+          <p>Português</p>
+        </div>
+        <p class="text-light-on-surface-container dark:text-dark-on-surface-container">
+          <%= @summary[:portuguese] %>
+        </p>
+      </div>
+      <div class="flex flex-col items-center w-40 bg-light-surface-container-high dark:bg-dark-surface-container-high p-4 rounded-md">
+        <div class="flex gap-1 items-center text-blue-400">
+          <%= render "material_design/icons/icon", locals: { icon: "science", size: 18 } %>
+          <p>Química</p>
+        </div>
+        <p class="text-light-on-surface-container dark:text-dark-on-surface-container">
+          <%= @summary[:chemistry] %>
+        </p>
+      </div>
+      <div class="flex flex-col items-center w-40 bg-light-surface-container-high dark:bg-dark-surface-container-high p-4 rounded-md">
+        <div class="flex gap-1 items-center text-indigo-400">
+          <%= render "material_design/icons/icon", locals: { icon: "diversity_3", size: 18 } %>
+          <p>Sociologia</p>
+        </div>
+        <p class="text-light-on-surface-container dark:text-dark-on-surface-container">
+          <%= @summary[:sociology] %>
+        </p>
+      </div>
+    </div>
+    <div class="flex flex-col md:flex-row justify-between md:items-center text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      <h3 class="font-bold text-base"><%= t "user.challenges.index.subtitle" %></h3>
+      <span class="text-sm font-medium text-light-warning dark:text-dark-warning flex items-center">
+        <div class="mr-2">
+          <%= render "material_design/icons/icon", locals: { icon: "schedule", size: 16 } %>
+        </div>
+        <p><%= t "challenges.remaining_time" %> <%= distance_of_time_in_words_to_now(Date.tomorrow.in_time_zone)  %></p>
+      </span>
+    </div>
+    <%= turbo_frame_tag "challenges", src: challenges_path do %>
+      <div class="h-[268px] w-full flex rounded-lg mt-2 dark:bg-stone-600 bg-stone-200 animate-pulse"></div>
+    </div>
   <% end %>
-
-  <div class="flex flex-wrap justify-around gap-4 mt-4 bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-xl p-4">
-    <div class="flex flex-col items-center w-40 bg-light-surface-container-high dark:bg-dark-surface-container-high p-4 rounded-md">
-      <div class="flex gap-1 items-center text-red-400">
-        <%= render "material_design/icons/icon", locals: { icon: "palette", size: 18 } %>
-        <p>Artes</p>
-      </div>
-      <p class="text-light-on-surface-container dark:text-dark-on-surface-container">
-        <%= @summary[:art] %>
-      </p>
-    </div>
-    <div class="flex flex-col items-center w-40 bg-light-surface-container-high dark:bg-dark-surface-container-high p-4 rounded-md">
-      <div class="flex gap-1 items-center text-orange-400">
-        <%= render "material_design/icons/icon", locals: { icon: "microbiology", size: 18 } %>
-        <p>Biologia</p>
-      </div>
-      <p class="text-light-on-surface-container dark:text-dark-on-surface-container">
-        <%= @summary[:biology] %>
-      </p>
-    </div>
-    <div class="flex flex-col items-center w-40 bg-light-surface-container-high dark:bg-dark-surface-container-high p-4 rounded-md">
-      <div class="flex gap-1 items-center text-amber-400">
-        <%= render "material_design/icons/icon", locals: { icon: "language", size: 18 } %>
-        <p>Espanhol</p>
-      </div>
-      <p class="text-light-on-surface-container dark:text-dark-on-surface-container">
-        <%= @summary[:spanish] %>
-      </p>
-    </div>
-    <div class="flex flex-col items-center w-40 bg-light-surface-container-high dark:bg-dark-surface-container-high p-4 rounded-md">
-      <div class="flex gap-1 items-center text-green-500">
-        <%= render "material_design/icons/icon", locals: { icon: "rocket_launch", size: 18 } %>
-        <p>Física</p>
-      </div>
-      <p class="text-light-on-surface-container dark:text-dark-on-surface-container">
-        <%= @summary[:physics] %>
-      </p>
-    </div>
-    <div class="flex flex-col items-center w-40 bg-light-surface-container-high dark:bg-dark-surface-container-high p-4 rounded-md">
-      <div class="flex gap-1 items-center text-yellow-400">
-        <%= render "material_design/icons/icon", locals: { icon: "psychology_alt", size: 18 } %>
-        <p>Filosofia</p>
-      </div>
-      <p class="text-light-on-surface-container dark:text-dark-on-surface-container">
-        <%= @summary[:philosophy] %>
-      </p>
-    </div>
-    <div class="flex flex-col items-center w-40 bg-light-surface-container-high dark:bg-dark-surface-container-high p-4 rounded-md">
-      <div class="flex gap-1 items-center text-lime-400">
-        <%= render "material_design/icons/icon", locals: { icon: "public", size: 18 } %>
-        <p>Geografia</p>
-      </div>
-      <p class="text-light-on-surface-container dark:text-dark-on-surface-container">
-        <%= @summary[:geography] %>
-      </p>
-    </div>
-    <div class="flex flex-col items-center w-40 bg-light-surface-container-high dark:bg-dark-surface-container-high p-4 rounded-md">
-      <div class="flex gap-1 items-center text-green-400">
-        <%= render "material_design/icons/icon", locals: { icon: "history_edu", size: 18 } %>
-        <p>História</p>
-      </div>
-      <p class="text-light-on-surface-container dark:text-dark-on-surface-container">
-        <%= @summary[:history] %>
-      </p>
-    </div>
-    <div class="flex flex-col items-center w-40 bg-light-surface-container-high dark:bg-dark-surface-container-high p-4 rounded-md">
-      <div class="flex gap-1 items-center text-emerald-400">
-        <%= render "material_design/icons/icon", locals: { icon: "language", size: 18 } %>
-        <p>Inglês</p>
-      </div>
-      <p class="text-light-on-surface-container dark:text-dark-on-surface-container">
-        <%= @summary[:english] %>
-      </p>
-    </div>
-    <div class="flex flex-col items-center w-40 bg-light-surface-container-high dark:bg-dark-surface-container-high p-4 rounded-md">
-      <div class="flex gap-1 items-center text-teal-400">
-        <%= render "material_design/icons/icon", locals: { icon: "auto_stories", size: 18 } %>
-        <p>Literatura</p>
-      </div>
-      <p class="text-light-on-surface-container dark:text-dark-on-surface-container">
-        <%= @summary[:literature] %>
-      </p>
-    </div>
-    <div class="flex flex-col items-center w-40 bg-light-surface-container-high dark:bg-dark-surface-container-high p-4 rounded-md">
-      <div class="flex gap-1 items-center text-cyan-400 dark:text-blue-300">
-        <%= render "material_design/icons/icon", locals: { icon: "calculate", size: 18 } %>
-        <p>Matemática</p>
-      </div>
-      <p class="text-light-on-surface-container dark:text-dark-on-surface-container">
-        <%= @summary[:math] %>
-      </p>
-    </div>
-    <div class="flex flex-col items-center w-40 bg-light-surface-container-high dark:bg-dark-surface-container-high p-4 rounded-md">
-      <div class="flex gap-1 items-center text-sky-400">
-        <%= render "material_design/icons/icon", locals: { icon: "abc", size: 18 } %>
-        <p>Português</p>
-      </div>
-      <p class="text-light-on-surface-container dark:text-dark-on-surface-container">
-        <%= @summary[:portuguese] %>
-      </p>
-    </div>
-    <div class="flex flex-col items-center w-40 bg-light-surface-container-high dark:bg-dark-surface-container-high p-4 rounded-md">
-      <div class="flex gap-1 items-center text-blue-400">
-        <%= render "material_design/icons/icon", locals: { icon: "science", size: 18 } %>
-        <p>Química</p>
-      </div>
-      <p class="text-light-on-surface-container dark:text-dark-on-surface-container">
-        <%= @summary[:chemistry] %>
-      </p>
-    </div>
-    <div class="flex flex-col items-center w-40 bg-light-surface-container-high dark:bg-dark-surface-container-high p-4 rounded-md">
-      <div class="flex gap-1 items-center text-indigo-400">
-        <%= render "material_design/icons/icon", locals: { icon: "diversity_3", size: 18 } %>
-        <p>Sociologia</p>
-      </div>
-      <p class="text-light-on-surface-container dark:text-dark-on-surface-container">
-        <%= @summary[:sociology] %>
-      </p>
-    </div>
-  </div>
 <% end %>
