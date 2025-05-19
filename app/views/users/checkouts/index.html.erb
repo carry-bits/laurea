@@ -12,7 +12,7 @@
           Teste grátis
         </p>
         <p class="text-xl roboto-regular">
-          1 mês por nossa conta
+          7 dias por nossa conta
         </p>
         <p class="text-base roboto-regular">
           1 assinatura
@@ -38,7 +38,7 @@
           </p>
         </div>
         <p class="text-3xl roboto-bold">
-          <%= number_to_currency(price.unit_amount / 100, unit: "R$", separator: ",", delimiter: ".") %>/<%= t "activerecord.attributes.checkout/recurring/interval.#{price.recurring.interval}" %>
+          <%= number_to_currency(price.unit_amount / 100.0, unit: "R$", separator: ",", delimiter: ".") %>/<%= t "activerecord.attributes.checkout/recurring/interval.#{price.recurring.interval}" %>
         </p>
         <%= button_to "Continuar", checkouts_path(price_id: price.id), class: "flex w-full justify-center shadow-[0_4px_4px_0_rgba(0,0,0,0.25)] py-3 px-11 bg-[#FED100] rounded-2xl text-xl text-[#323232] roboto-bold", data: { turbo: false } %>
       </div>
