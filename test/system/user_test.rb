@@ -66,6 +66,17 @@ class UserRegistrationTest < ApplicationSystemTestCase
   end
 end
 
+class UserInitalDaillyChallengesTest < ApplicationSystemTestCase
+  test "create 3 daily challenges after user creation" do
+    user = User.create!(email: "pri@gmail.com", full_name: "priscila.sabino", username: "priscila.teste", password: "ValidPassword123.")
+    user.confirm
+    assert_not_nil user
+
+    daily_challenges = Challenge.where(user_id: user.id, date: Date.today)
+    assert_equal 3, daily_challenges.count
+  end
+end
+
 class UserRoutesTest < ApplicationSystemTestCase
   def setup
     @stripe_customer_mock = Minitest::Mock.new

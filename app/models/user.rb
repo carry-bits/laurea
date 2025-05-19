@@ -30,6 +30,7 @@ class User < ApplicationRecord
 
   after_create :create_stripe_customer
   after_create :notify_creation
+  after_create :create_initial_daily_challenges
 
   def admin?
     email.include?("@carrybits.com")
@@ -144,9 +145,9 @@ class User < ApplicationRecord
 
   def assign_coupon_by_code
     return if coupon_code.blank?
-  
+
     self.coupon = Coupon.find_by(code: coupon_code)
-  
+
     if coupon.nil?
       errors.add(:coupon_code, :invalid_or_expired)
     end
@@ -156,6 +157,14 @@ class User < ApplicationRecord
 
   def create_stripe_customer
     Stripe::Customer.create(email: email)
+  end
+
+  def create_initial_daily_challenges
+    challenge_factories = CreateDailyChallengesJob::CHALLENGE_FACTORIES.sample(3)
+    challenge_date = Date.today
+    challenge_factories.each do |factory|
+      ChallengeCreatorService.new(factory, id, challenge_date).call
+    end
   end
 
   def notify_creation
