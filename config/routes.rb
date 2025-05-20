@@ -31,7 +31,11 @@ Rails.application.routes.draw do
   scope module: :users do
     resources :billing_portals, only: :index
     resources :checkouts, only: [ :index, :create ]
-    resources :contests, only: [ :index, :create ]
+    resources :contests, only: [ :index, :create ] do
+      collection do
+        get :select
+      end
+    end
     resources :favorites, only: [ :create, :destroy ]
     resources :questions, only: [ :index, :show ] do
       collection do
