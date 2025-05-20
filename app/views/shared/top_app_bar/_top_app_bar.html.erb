@@ -26,6 +26,7 @@
       } %>
     </span>
     <div class="flex gap-4">
+      <%= render "shared/user/user_rank" %>
       <%= render "streak" %>
       <button class="size-9" data-action="modal#openModal" id="top-bar-avatar">
         <% if current_user.avatar.attached? %>
