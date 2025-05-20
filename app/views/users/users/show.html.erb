@@ -12,8 +12,8 @@
         <div class="md:hidden">
           <%= render "shared/accordion/accordion",
             locals: {
+              label_type: "title",
               sections: [
-                label_type: "title",
                 {
                   label: t("user.users.profile.infos.about_me"),
                   content: render("users/info/users_about_me")

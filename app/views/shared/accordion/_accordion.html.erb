@@ -1,7 +1,7 @@
 <div class="border-y border-light-outline-variant dark:border-dark-outline-variant divide-y divide-light-outline-variant dark:divide-dark-outline-variant gap-4" data-controller="accordion">
   <% locals[:sections].each do |section| %>
     <div class="flex flex-col items-center justify-between" data-accordion-target="sectionHeader" >
-      <div class="<%= class_names("flex w-full justify-between py-6", "font-bold": locals[:label_type] == "title") %>" data-action="click->accordion#toggleSection">
+      <div class="<%= class_names("flex w-full justify-between py-6 cursor-pointer", "font-bold": locals[:label_type] == "title") %>" data-action="click->accordion#toggleSection">
         <%= section[:label] %>
         <div data-accordion-target="sectionIcon">
           <%= render "material_design/icons/icon", locals: { icon: "arrow_drop_down", size: 24 } %>
