@@ -19,7 +19,10 @@
           @<%= @user.username %>
         </p>
       </span>
-      <%= md_button_to "Editar perfil", edit_user_registration_path, method: :get, variant: "outlined", icon: "edit" %>
+      <div class="flex items-center space-x-2">
+        <%= md_button_to "Editar perfil", edit_user_registration_path, method: :get, variant: "outlined", icon: "edit" %>
+        <%= md_button_to "Gerenciar assinatura", billing_portals_path, method: :get, data: { turbo: false }, style: "width: 100%", variant: "outlined", icon: "credit_card" %>
+      </div>
       <span class="flex gap-3 items-center">
         <%= render "shared/user/ranking_tag" %>
         <%= render "shared/user/league_tag" %>
