@@ -1,7 +1,7 @@
 class ContestCreatorService
   attr_reader :contest
 
-  def initialize(size, subjects)
+  def initialize(size:, subjects:)
     @size = size
     @subjects = subjects
     @number_of_questions = get_number_of_questions_from_size(size)
@@ -18,7 +18,7 @@ class ContestCreatorService
         picked_questions = QuestionPicker.new(subject: subject).pick(@questions_per_subject)
 
         picked_questions.each do |question|
-          ContestQuestion.create!(contest: contest, question: question, order: @order)
+          ContestQuestion.create!(contest: @contest, question: question, order: @order)
           @order += 1
           @number_of_questions -= 1
         end
@@ -26,6 +26,8 @@ class ContestCreatorService
         break if @number_of_questions <= 0
       end
     end
+
+    @contest
   end
 
   private

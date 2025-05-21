@@ -1,0 +1,79 @@
+<%= turbo_frame_tag "new_contest" do %>
+  <div class="flex h-full overflow-y-auto">
+    <%= form_with model:@contest, class: "flex w-full h-full overflow-y-auto", data: { turbo_frame: "_top"} do |form| %>
+      <div class="flex flex-col gap-6 w-full" data-custom-contest-form-target="sizeSelection">
+        <h2 class="md:text-[18px] font-medium">Qual o tamanho do simulado que deseja fazer?</h2>
+        <div class="grid gap-4">
+          <div class="flex items-center justify-between pl-4 pr-6">
+            <div class="flex items-center gap-4">
+              <%= form.radio_button :size, "small" %>
+              <%= form.label "size_small", class: "flex flex-col" do %>
+                <p class="text-light-on-surface dark:text-dark-on-surface">Curto</p>
+                <p class="text-light-on-surface-variant dark:text-dark-on-surface-variant text-sm">30 questões</p>
+              <% end %>
+            </div>
+            <p class="text-light-on-surface-variant dark:text-dark-on-surface-variant text-sm"> 1h 30min</p>
+          </div>
+          <hr>
+          <div class="flex items-center justify-between pl-4 pr-6">
+            <div class="flex items-center gap-4">
+              <%= form.radio_button :size, "medium" %>
+              <%= form.label "size_medium", class: "flex flex-col" do %>
+                <p class="text-light-on-surface dark:text-dark-on-surface">Médio</p>
+                <p class="text-light-on-surface-variant dark:text-dark-on-surface-variant text-sm">60 questões</p>
+              <% end %>
+            </div>
+            <p class="text-light-on-surface-variant dark:text-dark-on-surface-variant text-sm">3h</p>
+          </div>
+          <hr>
+          <div class="flex items-center justify-between pl-4 pr-6">
+            <div class="flex items-center gap-4">
+              <%= form.radio_button :size, "large" %>
+              <%= form.label "size_large", class: "flex flex-col" do %>
+                <p class="text-light-on-surface dark:text-dark-on-surface">Longo</p>
+                <p class="text-light-on-surface-variant dark:text-dark-on-surface-variant text-sm">90 questões</p>
+              <% end %>
+            </div>
+            <p class="text-light-on-surface-variant dark:text-dark-on-surface-variant text-sm"> 4h 30min</p>
+          </div>
+          <hr>
+        </div>
+        <div class="w-full md:w-[220px]">
+          <%= md_button_tag "Continuar", "#", type: "button", data: { action: "custom-contest-form#showSubjectsSelection" }, style: "width: 100%" %>
+        </div>
+      </div>
+      <div class="flex flex-col gap-6 w-full hidden" data-custom-contest-form-target="subjectsSelection">
+        <div class="flex flex-col gap-4">
+          <h2 class="text-base md:text-[18px] font-medium">Selecione as matérias que deseja praticar</h2>
+          <% FavoriteSubject.all.each do |subject| %>
+            <div class="flex items-center gap-4 py-2 pl-4 pr-6">
+              <%= form.check_box :subjects, { multiple: true, class: "", id: "contest_subject_#{subject.name}" }, subject.name, nil %>
+              <%= form.label "subject_#{subject.name}", class: "" do %>
+                <p>
+                  <%= t "subjects.#{subject.name}" %>
+                </p>
+              <% end %>
+            </div>
+            <hr>
+          <% end %>
+        </div>
+        <div class="flex w-full md:w-fit gap-4">
+          <%= md_button_tag "Voltar", "#", type: "button", data: { action: "custom-contest-form#showSizeSelection" }, variant: "outlined", style: "width: 100%" %>
+          <%= md_button_tag "Continuar", "#", type: "button", data: { action: "custom-contest-form#showCreateContest" }, style: "width: 100%" %>
+        </div>
+      </div>
+      <div class="flex flex-col space-y-6 hidden" data-custom-contest-form-target="createContest">
+        <h2 class="text-base md:text-[18px] font-medium">Avisos importantes</h2>
+        <ul class="ml-6 list-disc list-outside grid gap-4 text-sm md:text-base">
+          <li>Você pode fazer o simulado quantas vezes desejar.</li>
+          <li>Um cronômetro na tela mostrará o tempo que falta para a conclusão da prova;</li>
+          <li>Após finalizar o simulado, não será possível retomá-lo.</li>
+          <li>Assim que finalizar o simulado, mostraremos seu resultado</li>
+        </ul>
+        <div class="w-full md:w-[220px]">
+          <%= md_button_to "Começar agora", {}, style: "width: 100%" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% end %>

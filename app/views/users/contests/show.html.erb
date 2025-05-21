@@ -1,0 +1,5 @@
+<div>
+  <% @contest.contest_questions.each do |contest_question| %>
+    <%= contest_question.order %>. <%= contest_question.question.content %>
+  <% end %>
+</div>

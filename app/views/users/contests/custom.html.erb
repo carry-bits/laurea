@@ -1,0 +1,31 @@
+<div class="w-screen h-fit md:h-screen background overflow-hidden">
+  <div class="md:flex overflow-hidden gap-6 h-full w-full">
+    <div class="flex flex-col h-fit md:h-screen w-full p-4 md:px-12 space-y-6">
+      <div class="flex w-full justify-between items-center md:py-4">
+        <p class="font-medium text-[22px] text-light-on-surface dark:text-dark-on-surface">
+          <%= t "user.contests.index.title" %>
+        </p>
+
+        <div class="hidden md:flex items-center gap-4">
+          <%= render "shared/user/user_rank" %>
+          <%= render "streak" %>
+        </div>
+      </div>
+
+      <div class="bg-light-secondary-container dark:bg-dark-secondary-container flex items-center justify-center p-4 gap-2">
+        <div class="text-light-on-secondary-container dark:text-dark-on-secondary-container text-left max-w-[270px]">
+          <p class="md:text-[22px] font-bold w-full"><%= t "user.contests.index.banner.message" %></p>
+        </div>
+
+        <div>
+          <%= image_tag "https://laurea-public.s3.amazonaws.com/images/contest_banner_image.svg", class: "h-[70px] w-auto" %>
+        </div>
+      </div>
+
+      <div class="grid gap-6 h-full overflow-y-auto w-full" data-controller="custom-contest-form">
+        <%= turbo_frame_tag "new_contest", src: new_contest_path %>
+      </div>
+
+    </div>
+  </div>
+</div>

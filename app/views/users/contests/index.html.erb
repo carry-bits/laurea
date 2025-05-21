@@ -19,13 +19,13 @@
         </div>
       </div>
       <div>
-        <p class="text-light-on-surface dark:text-dark-on-surface">
+        <p class="text-sm md:text-base text-light-on-surface dark:text-dark-on-surface">
           <%= t "user.contests.index.subtitle" %>
         </p>
       </div>
-      <div class="flex gap-4">
-        <%= md_button_to t("user.contests.index.my_history"), "#", variant: "outlined" %>
-        <%= md_button_to t("user.contests.index.start"), select_contests_path, method: :get %>
+      <div class="md:flex grid grid-cols-2 gap-4">
+        <div class="md:flex md:w-fit"><%= md_button_to t("user.contests.index.my_history"), "#", variant: "outlined", style: "width: 100%" %></div>
+        <div class="md:flex md:w-fit"><%= md_button_to t("user.contests.index.start"), select_contests_path, method: :get, style: "width: 100%" %></div>
       </div>
       <div>
         <%= render "shared/accordion/accordion", locals: {
