@@ -11,11 +11,11 @@
   </div>
   <p class="py-8"><%= t("user.contests.header.content") %></p>
   <div class="flex gap-4">
-    <%= md_button_to t("user.contests.header.records") %>
+    <%= md_button_to t("user.contests.header.records"), "#", type: "button", variant: "outlined" %>
     <%= md_button_to t("user.contests.header.start_contest") %>
   </div>
   <p class="font-medium text-lg py-8"><%= t("user.contests.help_section.common_questions") %></p>
-  <div class="text-start text-light-on-surface dark:text-dark-on-surface text-base md:text-lg">
+  <div class="text-start dark:text-dark-on-surface text-base md:text-lg">
     <%= render "shared/accordion/accordion",
                 locals: {
                   sections: [
