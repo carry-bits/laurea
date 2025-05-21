@@ -1,0 +1,66 @@
+<div class="overflow-auto bg-light-surface dark:bg-dark-surface w-screen p-6 md:p-12">
+  <div class="flex w-full justify-between items-center font-medium text-light-on-surface dark:text-dark-on-surface text-xl mb-8">
+    <%= t("activerecord.models.contest.one") %>
+    <div class="hidden md:flex items-center gap-4">
+      <%= render "shared/user/user_rank" %>
+    </div>
+  </div>
+  <div class="flex items-center justify-center p-8 md:p-0 h-24 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-surface dark:text-dark-on-surface text-base md:text-lg md:font-bold">
+    <p class="text-left max-w-[260px] dark:text-dark-on-surface"><%= t("user.contests.header.title") %></p>
+    <%= image_tag "https://laurea-public.s3.amazonaws.com/images/challenge_performance_image.svg", class: "w-30 h-20" %>
+  </div>
+  <p class="py-8"><%= t("user.contests.header.content") %></p>
+  <div class="flex gap-4">
+    <%= md_button_to t("user.contests.header.records"), "#", type: "button", variant: "outlined" %>
+    <%= md_button_to t("user.contests.header.start_contest") %>
+  </div>
+  <p class="font-medium text-lg py-8"><%= t("user.contests.help_section.common_questions") %></p>
+  <div class="text-start dark:text-dark-on-surface text-base md:text-lg">
+    <%= render "shared/accordion/accordion",
+                locals: {
+                  sections: [
+                    {
+                      title: t("user.contests.help_section.review_wrong_questions"),
+                      content: render("review_wrong_questions")
+                    },
+                    {
+                      title: t("user.contests.help_section.contest_on_mobile"),
+                      content: render("contest_on_mobile")
+                    },
+                    {
+                      title: t("user.contests.help_section.schedule_test"),
+                      content: render("schedule_test")
+                    },
+                    {
+                      title: t("user.contests.help_section.frequency_test"),
+                      content: render("frequency_test")
+                    },
+                    {
+                      title: t("user.contests.help_section.internet_connection"),
+                      content: render("internet_connection")
+                    },
+                    {
+                      title: t("user.contests.help_section.test_duration"),
+                      content: render("test_duration")
+                    },
+                    {
+                      title: t("user.contests.help_section.customization_subjects"),
+                      content: render("customization_subjects")
+                    },
+                    {
+                      title: t("user.contests.help_section.edit_submissions"),
+                      content: render("edit_submissions")
+                    },
+                    {
+                      title: t("user.contests.help_section.recovery_test"),
+                      content: render("recovery_test")
+                    },
+                    {
+                      title: t("user.contests.help_section.results_test"),
+                      content: render("results_test")
+                    }
+                  ],
+                }
+          %>
+  </div>
+</div>
