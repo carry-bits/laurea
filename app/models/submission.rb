@@ -13,6 +13,7 @@ class Submission < ApplicationRecord
   after_create :calculate_experience_points
   after_create :update_challenges_progresses
   after_create :check_streak
+  after_commit :check_achievements, on: :create
 
   scope :correct, -> { joins(:choices).where(choices: { score: 1 }) }
 
@@ -78,5 +79,9 @@ class Submission < ApplicationRecord
 
   def check_streak
     user.update_longest_streak
+  end
+
+  def check_achievements
+    AchievementCreatorService.new(self).call
   end
 end
