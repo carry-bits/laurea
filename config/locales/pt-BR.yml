@@ -335,6 +335,8 @@ pt-BR:
         start: Começar
         subtitle: Com o simulado da Laurea.io, você pode testar seus conhecimentos sem precisar agendar!
         title: Simulados
+      show:
+        title: Simulado
     profiles:
       profile:
         about_me: Sobre mim

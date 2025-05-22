@@ -3,6 +3,7 @@ class Contest < ApplicationRecord
   has_many :questions, through: :contest_questions
   has_many :tags, as: :taggable, dependent: :destroy
 
-    scope :default, -> { where(date: Date.current) }
-    scope :custom, -> { where(date: Date.current) }
+  def first_question
+    @first_question = self.contest_questions.find_by(order: 1)
+  end
 end

@@ -1,11 +1,25 @@
-<%= turbo_stream.append "result_container" do %>
-  <%= render "users/submissions/result", submission: @submission, question: @question, selected_choice_identifier: @selected_choice_identifier, correct_choice_identifier: @correct_choice_identifier %>  
-<% end %>
-<%= turbo_stream.replace "challenges" do %>
-  <%= turbo_frame_tag "challenges", src: challenges_path do %>
-  <div class="h-[268px] w-full flex rounded-lg mt-2 dark:bg-stone-600 bg-stone-200 animate-pulse"></div>
+<% if @submission.contest_id.present? %>
+  <% question = Question.find(@submission.question_id)  %>
+  <% contest_question = ContestQuestion.find_by(question_id: @submission.question_id, contest_id: @submission.contest_id) %>
+  <% contest_question_order = contest_question.order %>
+  <% next_question = ContestQuestion.find_by(contest_id: @submission.contest_id, order: contest_question_order + 1) %>
+
+  <%= turbo_stream.update contest_question do %>
+    <%= turbo_frame_tag next_question, src: contest_contest_question_path(@submission.contest_id, next_question) %>
   <% end %>
-<% end %>
-<%= turbo_stream.replace "question_card_content" do %>
-  <%= render "users/questions/question_result", submission: @submission, question: @question, selected_choice_identifier: Choice.find(@submission.choice_ids.first).identifier, correct_choice_identifier: @question.choices.find_by(score: 1).identifier %>
+  <%= turbo_stream.update "answer-key" do %>
+    <%= render "users/contests/answer_key", contest: Contest.find(@submission.contest_id) %>
+  <% end %>
+<% else %>
+  <%= turbo_stream.append "result_container" do %>
+    <%= render "users/submissions/result", submission: @submission, question: @question, selected_choice_identifier: @selected_choice_identifier, correct_choice_identifier: @correct_choice_identifier %>
+  <% end %>
+  <%= turbo_stream.replace "challenges" do %>
+    <%= turbo_frame_tag "challenges", src: challenges_path do %>
+    <div class="h-[268px] w-full flex rounded-lg mt-2 dark:bg-stone-600 bg-stone-200 animate-pulse"></div>
+    <% end %>
+  <% end %>
+  <%= turbo_stream.replace "question_card_content" do %>
+    <%= render "users/questions/question_result", submission: @submission, question: @question, selected_choice_identifier: Choice.find(@submission.choice_ids.first).identifier, correct_choice_identifier: @question.choices.find_by(score: 1).identifier %>
+  <% end %>
 <% end %>

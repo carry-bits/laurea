@@ -32,6 +32,7 @@ Rails.application.routes.draw do
     resources :billing_portals, only: :index
     resources :checkouts, only: [ :index, :create ]
     resources :contests, only: [ :new, :index, :create, :show ] do
+      resources :contest_questions, only: [:show ]
       collection do
         get :select
         get :custom

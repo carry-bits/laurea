@@ -46,7 +46,7 @@ module Users
     end
 
     def submission_params
-      params.require(:submission).permit(:duration, :started_at, choice_ids: []).merge(user_id: current_user.id)
+      params.require(:submission).permit(:duration, :started_at, :contest_id, choice_ids: []).merge(user_id: current_user.id)
     end
   end
 end

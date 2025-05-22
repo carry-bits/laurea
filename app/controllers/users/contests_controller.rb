@@ -9,8 +9,6 @@ module Users
 
     def create
       @contest = ContestCreatorService.new(size: contest_params[:size], subjects: contest_params[:subjects]).call
-
-      p "no create ❤️❤️❤️❤️❤️❤️", @contest
       redirect_to contest_path(@contest)
     end
 
@@ -22,10 +20,9 @@ module Users
     end
 
     def show
-      p "❤️❤️❤️❤️❤️", params.inspect
       @contest = Contest.find(params[:id])
     end
-
+    
     private
 
     def contest_params

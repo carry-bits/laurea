@@ -1,0 +1,40 @@
+<%= turbo_frame_tag @contest_question do %>
+  <div class="flex flex-col w-full h-full gap-4 p-4 rounded-lg border border-light-outline-variant dark:border-dark-outline-variant">
+    <p class="text-[22px] font-bold text-light-on-surface dark:text-dark-on-surface">Questão <%= @contest_question.order %></p>
+    <%= @contest_question.question.content %>
+    <%= form_with(model: @submission, url: question_submissions_path(@contest_question.question, return_url: params[:return_url]), method: :post, class: "grid gap-4", data: { controller: "choices", turbo_frame: "_top" }) do |form| %>
+      <%= form.hidden_field "submission[started_at]", value: @accessed_at %>
+      <%= form.hidden_field "submission[contest_id]", value: params[:contest_id] %>
+      <% @contest_question.question.choices.each do |choice| %>
+        <div class="group" data-controller="elimination-choice">
+          <%= form.label "choice_#{choice.id}", class: "flex justify-between items-start p-2.5 rounded-lg cursor-pointer w-full
+                                                        group-has-[:checked]:dark:bg-dark-secondary-container/60
+                                                        group-has-[:checked]:bg-light-secondary-container
+                                                        hover:dark:bg-dark-on-surface/5 hover:bg-light-on-surface/5
+                                                        data-[eliminated=true]:bg-light-on-surface-variant/20 data-[eliminated=true]:dark:bg-dark-on-surface-variant/10",
+                                                  data: { elimination_choice_target: "option" } do %>
+            <%= form.radio_button "submission[choice_ids][]", choice.id, class: "hidden", id: "choice_#{choice.id}",
+                        data: { choices_target: "radio", elimination_choice_target: "input", action: "change->elimination-choice#updateAllStates choices#toggleButtonState" } %>
+            <div class="flex items-center">
+              <div class="h-7 w-7 bg-light-primary dark:bg-dark-primary rounded-full text-sm text-light-on-primary dark:text-dark-on-primary flex items-center justify-center mr-2 shrink-0 mt-1">
+                <%= choice.identifier %>
+              </div>
+              <p class="ml-2 text-left break-words">
+                <%= choice.content %>
+              </p>
+            </div>
+            <button type="button" class="ml-2 shrink-0 mt-1" data-action="elimination-choice#toggle" data-elimination-choice-target="iconButton">
+              <span data-elimination-choice-target="closeIcon">
+                <%= render "material_design/icons/icon", locals: { icon: "close", size: 18 } %>
+              </span>
+              <span class="hidden" data-elimination-choice-target="undoIcon">
+                <%= render "material_design/icons/icon", locals: { icon: "undo", size: 18 } %>
+              </span>
+            </button>
+          <% end %>
+        </div>
+      <% end %>
+      <%= md_button_to "Responder", {}, data: { choices_target: "button" } %>
+    <% end %>
+  </div>
+<% end %>
