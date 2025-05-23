@@ -19,6 +19,10 @@ module Users
     def custom
     end
 
+    def result
+      @contest = Contest.find(params[:contest_id])
+    end
+
     def show
       @contest = Contest.find(params[:id])
     end

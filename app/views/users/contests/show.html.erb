@@ -1,6 +1,6 @@
 <div class="w-screen h-fit md:h-screen background overflow-hidden">
   <div class="md:flex overflow-hidden gap-6 h-full w-full">
-    <div class="h-fit md:min-h-screen md:overflow-y-auto md:w-2/3 p-4 md:pl-12 md:pr-0 space-y-6">
+    <div class="flex flex-col h-full md:h-full md:w-2/3 p-4 md:pl-12 md:pr-0 space-y-6">
       <div class="flex w-full justify-between items-center md:py-4">
         <p class="font-medium text-[22px] text-light-on-surface dark:text-dark-on-surface">
           <%= t "user.contests.show.title" %>
@@ -12,8 +12,8 @@
         </div>
       </div>
 
-      <div class="flex flex-col w-full h-full md:flex-row justify-between md:items-center text-light-on-surface-variant dark:text-dark-on-surface-variant border-2 border-emerald-400">
-        <%= turbo_frame_tag "contest_question_#{@contest.first_question.id}", src: contest_contest_question_path(@contest, @contest.first_question.id) %>
+      <div class="relative h-full w-full overflow-y-auto">
+        <%= turbo_frame_tag "contest_question", src: contest_contest_question_path(@contest, @contest.first_question.id) %>
       </div>
     </div>
 

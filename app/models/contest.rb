@@ -6,4 +6,8 @@ class Contest < ApplicationRecord
   def first_question
     @first_question = self.contest_questions.find_by(order: 1)
   end
+
+  def size
+    contest_questions.count
+  end
 end

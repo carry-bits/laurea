@@ -33,6 +33,7 @@ Rails.application.routes.draw do
     resources :checkouts, only: [ :index, :create ]
     resources :contests, only: [ :new, :index, :create, :show ] do
       resources :contest_questions, only: [:show ]
+      get :result
       collection do
         get :select
         get :custom

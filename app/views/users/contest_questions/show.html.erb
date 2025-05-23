@@ -1,6 +1,6 @@
-<%= turbo_frame_tag @contest_question do %>
-  <div class="flex flex-col w-full h-full gap-4 p-4 rounded-lg border border-light-outline-variant dark:border-dark-outline-variant">
-    <p class="text-[22px] font-bold text-light-on-surface dark:text-dark-on-surface">Questão <%= @contest_question.order %></p>
+<%= turbo_frame_tag "contest_question" do %>
+  <div class="flex flex-col w-full flex-grow h-fit min-h-full gap-4 p-4 rounded-lg border border-light-outline-variant dark:border-dark-outline-variant">
+    <p class="text-[22px] font-bold text-light-on-surface dark:text-dark-on-surface w-full">Questão <%= @contest_question.order %></p>
     <%= @contest_question.question.content %>
     <%= form_with(model: @submission, url: question_submissions_path(@contest_question.question, return_url: params[:return_url]), method: :post, class: "grid gap-4", data: { controller: "choices", turbo_frame: "_top" }) do |form| %>
       <%= form.hidden_field "submission[started_at]", value: @accessed_at %>
@@ -34,7 +34,17 @@
           <% end %>
         </div>
       <% end %>
-      <%= md_button_to "Responder", {}, data: { choices_target: "button" } %>
+      <% next_question = ContestQuestion.find_by(contest_id: @contest_question.contest_id, order: @contest_question.order + 1) %>
+      <div class="flex gap-4">
+        <%= link_to @contest_question.order == @contest_question.contest.size ? "#" : contest_contest_question_path(@contest_question.contest_id, next_question), class: class_names("button--container button__outlined--primary", "hidden": @contest_question.order == @contest_question.contest.size ), data: { turbo_frame: "contest_question" } do %>
+          <div class="layer-state layer-state__outlined">
+            <p class="button--content">
+              Pular questão
+            </p>
+          </div>
+        <% end %>
+        <%= md_button_to "Responder", {}, data: { choices_target: "button" } %>
+      </div>
     <% end %>
   </div>
 <% end %>
