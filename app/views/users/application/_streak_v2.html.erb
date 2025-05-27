@@ -1,5 +1,5 @@
 <div class="flex items-center gap-1">
-  <span class="<%= current_user.submissions.last.present? && current_user.submissions.last.created_at > Date.today ? "text-[#FF9900]" : "text-[#A2A2A2]" %>">
+  <span class="<%= current_user.submissions.last.present? && current_user.submissions.last.created_at > Date.today.in_time_zone ? "text-[#FF9900]" : "text-[#A2A2A2]" %>">
     <%= render "material_design/icons/icon", locals: { icon: "local_fire_department_filled", size: 26} %>
   </span>
   <span class="text-light-on-surface dark:text-dark-on-surface text-base font-bold">
