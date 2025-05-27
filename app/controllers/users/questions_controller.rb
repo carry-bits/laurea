@@ -48,10 +48,6 @@ module Users
         @selected_choice_identifier = Choice.find(@submission.choice_ids.first).identifier
         @correct_choice_identifier = @question.choices.find_by(score: 1).identifier
       end
-
-      if session[:achievement_ids].present?
-        @new_achievements = Achievement.where(id: session.delete(:achievement_ids))
-      end
     end
 
     def summary

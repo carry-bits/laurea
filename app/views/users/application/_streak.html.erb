@@ -1,18 +1,8 @@
-<div class="w-fit h-fit relative">
-  <div class="<%= current_user.submissions.last.present? && current_user.submissions.last.created_at > Date.today ? "bg-[#FFD390] text-[#FF9900]" : "bg-[#E3E3E3] text-[#A2A2A2]" %> w-fit h-fit md:h-20 md:w-24 flex items-center justify-center rounded-lg md:rounded-xl p-2 md:px-7">
-    <div class="hidden md:flex">
-      <%= render "material_design/icons/icon", locals: { icon: "local_fire_department", size: 26 } %>
-    </div>
-    <div class="md:hidden">
-      <%= render "material_design/icons/icon", locals: { icon: "local_fire_department", size: 20 } %>
-    </div>
-    <p class="text-sm md:text-xl font-medium">
-      <%= current_user.streak %>
-    </p>
-  </div>
-  <% if current_user.submissions.last.present? && current_user.submissions.last.created_at < Date.today %>
-    <div class="absolute -top-1 -right-1 flex items-center justify-center rounded-full text-[10px] h-4 w-4 bg-[#BA1A1A] text-white">
-    !
-    </div>
-  <% end %>
+<div class="flex items-center gap-1">
+  <span class="<%= current_user.submissions.last.present? && current_user.submissions.last.created_at > Date.today ? "text-[#FF9900]" : "text-[#A2A2A2]" %>">
+    <%= render "material_design/icons/icon", locals: { icon: "local_fire_department_filled", size: 26} %>
+  </span>
+  <span class="text-light-on-surface dark:text-dark-on-surface text-base font-bold">
+    <%= current_user.streak %>
+  </span>
 </div>

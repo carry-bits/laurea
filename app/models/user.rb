@@ -142,11 +142,15 @@ class User < ApplicationRecord
     league[:name]
   end
 
+  def rank
+    Rank.call(self.id)[0]["rank"]
+  end
+
   def assign_coupon_by_code
     return if coupon_code.blank?
-  
+
     self.coupon = Coupon.find_by(code: coupon_code)
-  
+
     if coupon.nil?
       errors.add(:coupon_code, :invalid_or_expired)
     end
