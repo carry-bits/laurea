@@ -1,0 +1,112 @@
+<% content_for :javascript_links do %>
+  <%= stylesheet_link_tag "https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" %>
+  <%= stylesheet_link_tag "https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css" %>
+  <%= stylesheet_link_tag "select2" %>
+<% end %>
+
+<div class="w-screen h-fit md:h-screen overflow-hidden bg-light-background dark:bg-dark-surface-container-lowest">
+  <div class="md:flex md:overflow-y-auto overflow-hidden gap-6 h-full w-full">
+    <div class="h-fit md:min-h-screen md:w-full md:pr-6 p-4 md:pl-12 space-y-6">
+      <div class="flex w-full justify-between items-center md:py-4">
+        <p class="font-medium text-[22px] text-light-on-surface dark:text-dark-on-surface">
+          <%= t "admin.dashboards.title" %>
+        </p>
+      </div>
+      <div class="flex flex-col border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-6 rounded-xl gap-4">
+        <div class="flex items-center gap-4 text-light-primary dark:text-dark-primary roboto-regular text-[14px] md:text-[16px]">
+          <div class="flex items-center gap-2">
+            <%= render "material_design/icons/icon", locals: { icon: "calendar_today", size: 16 } %>
+            <span>Últimos</span>
+          </div>
+
+          <%= form_with url: admin_dashboards_path, method: :get, local: true, data: { controller: "filter", filter_target: "form" } do |form| %>
+            <div class="flex items-center gap-2 md:gap-4">
+              <label class="flex items-center gap-2">
+                <%= form.radio_button :date_filter, 7, checked: (params[:date_filter].blank? || params[:date_filter] == "7"), data: { action: "change->filter#submit" } %>
+                <span>7 dias</span>
+              </label>
+
+              <label class="flex items-center gap-2">
+                <%= form.radio_button :date_filter, 30, checked: params[:date_filter] == "30", data: { action: "change->filter#submit" } %>                <span>30 dias</span>
+              </label>
+
+              <label class="flex items-center gap-2">
+                <%= form.radio_button :date_filter, 90, checked: params[:date_filter] == "90", data: { action: "change->filter#submit" } %>
+                <span>90 dias</span>
+              </label>
+
+            </div>
+          <% end %>
+        </div>
+      </div>
+      <div class="grid md:grid-cols-4 gap-4">
+        <div class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-secondary-container dark:bg-dark-secondary-container p-6 flex gap-6 shadow">
+          <div>
+            <h2 class="text-light-on-primary-container dark:text-dark-on-primary-container md:inter-regular inter-medium text-[14px] md:text-[16px]">
+              Novos cadastros
+            </h2>
+            <p class="text-light-primary dark:text-dark-primary md:inter-bold inter-medium text-[24px] md:text-[28px]">
+              <%= @registrations_by_day.count %>
+            </p>
+          </div>
+        </div>
+        <div class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-secondary-container dark:bg-dark-secondary-container p-6 flex gap-6 shadow">
+          <div>
+            <h2 class="text-light-on-primary-container dark:text-dark-on-primary-container md:inter-regular inter-medium text-[14px] md:text-[16px]">
+              Novas assinaturas
+            </h2>
+            <p class="text-light-primary dark:text-dark-primary md:inter-bold inter-medium text-[24px] md:text-[28px]">
+              <%= @registrations_by_day.count %>
+            </p>
+          </div>
+        </div>
+        <div class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-secondary-container dark:bg-dark-secondary-container p-6 flex gap-6 shadow">
+          <div>
+            <h2 class="text-light-on-primary-container dark:text-dark-on-primary-container md:inter-regular inter-medium text-[14px] md:text-[16px]">
+              Questões Respondidas
+            </h2>
+            <p class="text-light-primary dark:text-dark-primary md:inter-bold inter-medium text-[24px] md:text-[28px]">
+              <%= @questions_answered_by_day.count %>
+            </p>
+          </div>
+        </div>
+        <div class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-highest dark:bg-dark-secondary-container p-6 flex gap-6 shadow">
+          <div>
+            <h2 class="text-light-on-primary-container dark:text-dark-on-primary-container md:inter-regular inter-medium text-[14px] md:text-[16px]">
+              Login nos últimos 7 dias
+            </h2>
+            <p class="text-light-primary dark:text-dark-primary md:inter-bold inter-medium text-[24px] md:text-[28px]">
+              <%= User.where("last_sign_in_at >= ?", 7.days.ago).count %>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-5 rounded-xl shadow">
+        <h3 class="text-light-primary dark:text-dark-primary roboto-medium text-[20px] mb-2">Novos cadastros</h3>
+        <%= column_chart @registrations_by_day, colors: ["#386662"] %>
+      </div>
+      <div class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-5 rounded-xl shadow">
+        <h3 class="text-light-primary dark:text-dark-primary roboto-medium text-[20px] mb-2">Usuários ativos</h3>
+        <%= column_chart @active_users, colors: ["#386662"] %>
+      </div>
+      <div class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-5 rounded-xl shadow">
+        <h3 class="text-light-primary dark:text-dark-primary roboto-medium text-[20px] mb-2">Assinaturas</h3>
+        <%= column_chart @registrations_by_day, colors: ["#386662"] %>
+      </div>
+      <div class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-5 rounded-xl shadow">
+        <h3 class="text-light-primary dark:text-dark-primary roboto-medium text-[20px] mb-2">Conquistas recebidas</h3>
+        <%= column_chart @achievements_by_day, colors: ["#386662"] %>
+      </div>
+      <div class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-5 rounded-xl shadow">
+        <h3 class="text-light-primary dark:text-dark-primary roboto-medium text-[20px] mb-2">Desafios diários finalizados</h3>
+        <%= column_chart @challenges_done_by_day, colors: ["#386662"] %>
+      </div>
+      <div class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-5 rounded-xl shadow">
+        <h3 class="text-light-primary dark:text-dark-primary roboto-medium text-[20px] mb-2">Questões respondidas</h3>
+        <%= column_chart @questions_answered_by_day, colors: ["#386662"] %>
+      </div>
+
+    </div>
+  </div>
+</div>

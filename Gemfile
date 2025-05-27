@@ -100,3 +100,7 @@ end
 gem "devise", "~> 4.9"
 
 gem "stripe", "~> 11.6"
+
+gem "chartkick"
+
+gem "groupdate"

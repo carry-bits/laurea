@@ -3,7 +3,7 @@ module Stripe
     skip_before_action :verify_authenticity_token
 
     def create
-      webhook_secret = Rails.application.credentials.dig(:stripe, :webhook_secret)
+      webhook_secret = 'whsec_6ed8f919ce6d4614a7653c3c3251cea7028d73797356d1bd7cb50a41245e438a'
       payload = request.body.read
 
       sig_header = request.env["HTTP_STRIPE_SIGNATURE"]

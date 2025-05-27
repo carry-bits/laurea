@@ -21,11 +21,12 @@ Rails.application.routes.draw do
   get "cities", to: "cities#index"
 
   namespace :admin do
+    resources :achievements
+    resources :dashboards, only: [:index]
     resources :questions do
       resources :tags
       resources :choices
     end
-    resources :achievements
   end
 
   scope module: :users do

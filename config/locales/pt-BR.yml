@@ -420,6 +420,8 @@ pt-BR:
       show:
         delete: Deletar
         edit: Editar
+    dashboards:
+      title: Dados
     questions:
       index:
         new_question: Nova questão
