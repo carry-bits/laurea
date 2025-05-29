@@ -1,10 +1,23 @@
 <%= turbo_frame_tag "contest_question" do %>
   <div class="flex flex-col w-full flex-grow h-fit min-h-full gap-4 p-4 rounded-lg border border-light-outline-variant dark:border-dark-outline-variant">
-    <p class="text-[22px] font-bold text-light-on-surface dark:text-dark-on-surface w-full">Questão <%= @contest_question.order %></p>
-    <%= @contest_question.question.content %>
+    <div class="space-y-4" data-controller="highlight">
+      <div class="flex justify-between items-center">
+        <p class="text-[22px] font-bold text-light-on-surface dark:text-dark-on-surface w-full">
+          Questão <%= @contest_question.order %>
+        </p>
+        <%= label_tag :highlight_mode, class: "cursor-pointer" do %>
+          <%= check_box_tag :highlight_mode, data: { highlight_target: "checkbox", action: "highlight#removeHighlightIfUnchecked"}, class: "peer hidden" %>
+          <span class="h-7 w-7 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container rounded-full text-sm flex items-center justify-center mr-2 peer-checked:bg-light-primary peer-checked:dark:bg-dark-primary peer-checked:text-light-on-primary peer-checked:dark:text-dark-on-primary">
+            <%= render "material_design/icons/icon", locals: { size: 20, icon: "highlight_alt" } %>
+          </span>
+        <% end %>
+      </div>
+      <%= @contest_question.question.content %>
+    </div>
     <%= form_with(model: @submission, url: question_submissions_path(@contest_question.question, return_url: params[:return_url]), method: :post, class: "grid gap-4", data: { controller: "choices", turbo_frame: "_top" }) do |form| %>
       <%= form.hidden_field "submission[started_at]", value: @accessed_at %>
-      <%= form.hidden_field "submission[contest_id]", value: params[:contest_id] %>
+      <%= form.hidden_field "submission[contest_attempt_id]", value: @contest_attempt.id %>
+      <%= form.hidden_field "submission[contest_id]", value: @contest_attempt.contest_id %>
       <% @contest_question.question.choices.each do |choice| %>
         <div class="group" data-controller="elimination-choice">
           <%= form.label "choice_#{choice.id}", class: "flex justify-between items-start p-2.5 rounded-lg cursor-pointer w-full

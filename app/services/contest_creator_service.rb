@@ -1,9 +1,10 @@
 class ContestCreatorService
   attr_reader :contest
 
-  def initialize(size:, subjects:)
+  def initialize(size:, subjects:, user_id:)
     @size = size
     @subjects = subjects
+    @user_id = user_id
     @number_of_questions = get_number_of_questions_from_size(size)
   end
 
@@ -12,19 +13,22 @@ class ContestCreatorService
     @order = 1
 
     ActiveRecord::Base.transaction do
-      @contest = Contest.create!
-
+      @contest = Contest.create!(user_id: @user_id)
+      
       @subjects.each do |subject|
         picked_questions = QuestionPicker.new(subject: subject).pick(@questions_per_subject)
-
+        
         picked_questions.each do |question|
           ContestQuestion.create!(contest: @contest, question: question, order: @order)
           @order += 1
           @number_of_questions -= 1
         end
-
+        
         break if @number_of_questions <= 0
       end
+      
+      ContestAttempt.create!(user_id: @user_id, contest_id: @contest.id)
+
     end
 
     @contest

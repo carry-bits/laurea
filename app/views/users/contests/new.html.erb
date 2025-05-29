@@ -1,6 +1,7 @@
 <%= turbo_frame_tag "new_contest" do %>
   <div class="flex h-full overflow-y-auto">
     <%= form_with model:@contest, class: "flex w-full h-full overflow-y-auto", data: { turbo_frame: "_top"} do |form| %>
+      <%= form.hidden_field :user_id, value: current_user.id %>
       <div class="flex flex-col gap-6 w-full" data-custom-contest-form-target="sizeSelection">
         <h2 class="md:text-[18px] font-medium">Qual o tamanho do simulado que deseja fazer?</h2>
         <div class="grid gap-4">

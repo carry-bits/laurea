@@ -8,7 +8,7 @@ module Users
     end
 
     def create
-      @contest = ContestCreatorService.new(size: contest_params[:size], subjects: contest_params[:subjects]).call
+      @contest = ContestCreatorService.new(size: contest_params[:size], subjects: contest_params[:subjects], user_id: contest_params[:user_id] || nil).call
       redirect_to contest_path(@contest)
     end
 
@@ -21,12 +21,23 @@ module Users
 
     def result
       @contest = Contest.find(params[:contest_id])
+      @contest_attempt = ContestAttempt.find_by(user: current_user, contest: @contest)
+      @contest_questions_correction = @contest.contest_questions.map do |contest_question|
+        question = contest_question.question
+        question_contest_submission = question.submissions.find_by(contest_attempt_id: @contest_attempt.id)
+
+        question_contest_submission.correct?
+      end
     end
 
     def show
       @contest = Contest.find(params[:id])
+      @contest_attempt = current_user.contest_attempts.find_by(contest_id: @contest.id)
     end
-    
+
+    def faq
+    end
+
     private
 
     def contest_params

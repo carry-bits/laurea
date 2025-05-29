@@ -3,7 +3,7 @@
     <div class="h-full md:min-h-screen md:overflow-y-auto w-full p-4 md:px-12 space-y-6">
       <div class="flex w-full justify-between items-center md:py-4">
         <p class="font-medium text-[22px] text-light-on-surface dark:text-dark-on-surface">
-          <%= t "user.contests.index.title" %>
+          Meu histórico
         </p>
         <div class="hidden md:flex items-center gap-4">
           <%= render "shared/user/user_rank" %>
@@ -11,8 +11,8 @@
         </div>
       </div>
       <div class="bg-light-secondary-container dark:bg-dark-secondary-container flex items-center justify-center p-4 gap-2">
-        <div class="text-light-on-secondary-container dark:text-dark-on-secondary-container text-left max-w-[270px]">
-          <h2 class="md:text-[22px] font-bold w-full"><%= t "user.contests.index.banner.message" %></h2>
+        <div class="text-light-on-secondary-container dark:text-dark-on-secondary-container text-left max-w-[320px]">
+          <h2 class="md:text-[22px] font-bold w-full">Visualize seus pontos de melhoria sempre que desejar</h2>
         </div>
         <div>
           <%= image_tag "https://laurea-public.s3.amazonaws.com/images/contest_banner_image.svg", class: "h-[70px] w-auto" %>
@@ -20,49 +20,14 @@
       </div>
       <div>
         <p class="text-sm md:text-base text-light-on-surface dark:text-dark-on-surface">
-          <%= t "user.contests.index.subtitle" %>
+          Escolha um simulado para ver as estatísticas
         </p>
       </div>
-      <div class="md:flex grid grid-cols-2 gap-4">
-        <div class="md:flex md:w-fit"><%= md_button_to t("user.contests.index.my_history"), "#", variant: "outlined", style: "width: 100%" %></div>
-        <div class="md:flex md:w-fit"><%= md_button_to t("user.contests.index.start"), select_contests_path, method: :get, style: "width: 100%" %></div>
-      </div>
-      <div>
-        <%= render "shared/accordion/accordion", locals: {
-          sections: [
-            { label: "Consigo revisar as questões que errei?",
-              content: render("faq_card", locals: { text: 'Sim! Você conseguirá visualizar suas respostas na seção "Simulados" e depois em "Meu histórico".' } ),
-            },
-            { label: "Posso fazer o simulado pelo celular?",
-              content: render("faq_card", locals: { text: "Sim! É possível fazer o simulado em smartphones, desktops e tablets conectados à internet." } ),
-            },
-            { label: "Preciso agendar para fazer o simulado?",
-              content: render("faq_card", locals: { text: "Não. Você pode testar seus conhecimentos quando desejar." } ),
-            },
-            { label: "Quantas vezes posso fazer o simulado?",
-              content: render("faq_card", locals: { text: "Você pode fazer o simulado quantas vezes desejar." } ),
-            },
-            { label: "Preciso de internet o tempo todo para fazer o simulado?",
-              content: render("faq_card", locals: { text: "Sim! Vamos mostrar suas estatísticas ao final do simulado, por isso é importante estar conectado à internet." } ),
-            },
-            { label: "Tem limite de tempo para terminar o simulado?",
-              content: render("faq_card", locals: { text: "Não, mas você poderá acompanhar o tempo gasto em cada questão enquanto a resolve." } ),
-            },
-            { label: "Posso escolher as disciplinas para fazer o simulado?",
-              content: render("faq_card", locals: { text: "Sim! Por enquanto será possível escolher apenas o vestibular e a disciplina." } ),
-            },
-            { label: "Após o envio dos simulado, consigo editar as respostas?",
-              content: render("faq_card", locals: { text: "Não. Quando seu simulado é enviado, nosso sistema computa suas respostas automaticamente, impedindo a edição." } ),
-            },
-            { label: "Não enviei o simulado e saí da página. Consigo retomar da onde parei?",
-              content: render("faq_card", locals: { text: 'Não, mas você consegue visualizar as estatísticas e respostas do simulado na seção "Simulados" e depois em "Meu histórico".' } ),
-            },
-            { label: "Como visualizo o resultado dos meus simulados?",
-              content: render("faq_card", locals: { text: 'Você consegue visualizar suas respostas na seção "Simulados" e depois em "Meu histórico".' } ),
-            },
-          ]
-        } %>
-      </div>
+      <% current_user.contest_attempts.each_with_index do |contest_attempt, index| %>
+        <%= link_to contest_result_path(contest_attempt.contest) do %>
+          Simulado Personalizado <%= index + 1 %>
+        <% end %>
+      <% end %>
     </div>
   </div>
 </div>

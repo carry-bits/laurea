@@ -1,0 +1,15 @@
+<div class="flex h-full overflow-y-auto" id="answer-key">
+  <div class="grid grid-cols-5 gap-2 h-fit text-light-on-surface dark:text-dark-on-surface">
+    <% contest.contest_questions.order(:order).each do |contest_question| %>
+      <% last_submission = contest_question.question&.submissions.find_by(contest_attempt_id: ContestAttempt.find_by(contest_id: contest_question.contest.id)) %>
+      <% choice_ids = last_submission&.choice_ids if last_submission&.contest_attempt_id == @contest_attempt.id %>
+      <% choice = choice_ids&.first && Choice.find_by(id: choice_ids.first) %>
+      <div class="<%= class_names("flex flex-col items-center justify-center size-[70px] border border-light-outline-variant rounded-lg p-2 gap-1", "bg-light-surface-container-high dark:bg-dark-surface-container-high": !choice.present?, "bg-light-success-container dark:bg-dark-success-container": last_submission.correct?, "bg-light-error-container dark:bg-dark-error-container": !last_submission.correct?) %>" do %>
+        <div class="flex justify-center bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest rounded-lg w-full font-medium">
+          <%= contest_question.order %>
+        </div>
+        <p class="text-sm h-5"><%= choice&.identifier || "" %></p>
+      </div>
+    <% end %>
+  </div>
+</div>

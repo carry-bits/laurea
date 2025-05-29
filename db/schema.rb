@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2025_05_08_124949) do
+ActiveRecord::Schema[7.1].define(version: 2025_05_27_184809) do
   create_table "achievements", force: :cascade do |t|
     t.string "type", null: false
     t.string "name", null: false
@@ -110,6 +110,15 @@ ActiveRecord::Schema[7.1].define(version: 2025_05_08_124949) do
     t.index ["state_id"], name: "index_cities_on_state_id"
   end
 
+  create_table "contest_attempts", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "contest_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["contest_id"], name: "index_contest_attempts_on_contest_id"
+    t.index ["user_id"], name: "index_contest_attempts_on_user_id"
+  end
+
   create_table "contest_questions", force: :cascade do |t|
     t.integer "contest_id", null: false
     t.integer "question_id", null: false
@@ -124,6 +133,8 @@ ActiveRecord::Schema[7.1].define(version: 2025_05_08_124949) do
   create_table "contests", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "user_id"
+    t.index ["user_id"], name: "index_contests_on_user_id"
   end
 
   create_table "coupons", force: :cascade do |t|
@@ -310,6 +321,8 @@ ActiveRecord::Schema[7.1].define(version: 2025_05_08_124949) do
     t.datetime "updated_at", null: false
     t.integer "duration"
     t.integer "contest_id"
+    t.integer "contest_attempt_id"
+    t.index ["contest_attempt_id"], name: "index_submissions_on_contest_attempt_id"
     t.index ["contest_id"], name: "index_submissions_on_contest_id"
     t.index ["question_id"], name: "index_submissions_on_question_id"
     t.index ["user_id"], name: "index_submissions_on_user_id"
@@ -393,8 +406,11 @@ ActiveRecord::Schema[7.1].define(version: 2025_05_08_124949) do
   add_foreign_key "challenges", "users"
   add_foreign_key "choices", "questions"
   add_foreign_key "cities", "states"
+  add_foreign_key "contest_attempts", "contests"
+  add_foreign_key "contest_attempts", "users"
   add_foreign_key "contest_questions", "contests"
   add_foreign_key "contest_questions", "questions"
+  add_foreign_key "contests", "users"
   add_foreign_key "experience_gains", "submissions"
   add_foreign_key "experience_gains", "users"
   add_foreign_key "favorites", "users"
@@ -406,6 +422,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_05_08_124949) do
   add_foreign_key "solid_queue_scheduled_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solutions", "questions"
   add_foreign_key "solutions", "users"
+  add_foreign_key "submissions", "contest_attempts"
   add_foreign_key "submissions", "contests"
   add_foreign_key "submissions", "questions"
   add_foreign_key "submissions", "users"

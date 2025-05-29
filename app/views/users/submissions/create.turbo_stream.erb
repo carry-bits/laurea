@@ -1,20 +1,20 @@
-<% if @submission.contest_id.present? %>
+<% if @submission.contest_attempt_id.present? %>
   <% question = Question.find(@submission.question_id)  %>
-  <% contest_question = ContestQuestion.find_by(question_id: @submission.question_id, contest_id: @submission.contest_id) %>
+  <% contest_question = ContestQuestion.find_by(question_id: @submission.question_id, contest_id: @submission.contest_attempt.contest_id) %>
   <% contest_question_order = contest_question.order %>
-  <% next_question = ContestQuestion.find_by(contest_id: @submission.contest_id, order: contest_question_order + 1) %>
+  <% next_question = ContestQuestion.find_by(contest_id: @submission.contest_attempt.contest_id, order: contest_question_order + 1) %>
 
   <%= turbo_stream.update "contest_question" do %>
-    <% if contest_question_order == @submission.contest.size %>
+    <% if contest_question_order == @submission.contest_attempt.contest.size %>
         <p>Você chegou ao final das questões, deseja revisar ou finalizar o simulado?</p>
-        <%= md_button_to "Revisar", contest_contest_question_path(@submission.contest_id, Contest.find(@submission.contest_id).first_question), method: :get %>
-        <%= md_button_to "Finalizar", contest_result_path(@submission.contest), method: :get, data: { turbo_frame: "_top"} %>
+        <%= md_button_to "Revisar", contest_contest_question_path(@submission.contest_attempt.contest_id, Contest.find(@submission.contest_attempt.contest_id).first_question), method: :get %>
+        <%= md_button_to "Finalizar", contest_result_path(contest_id: @submission.contest_attempt.contest_id), method: :get, data: { turbo_frame: "_top"} %>
     <% else %>
-      <%= turbo_frame_tag "contest_question", src: contest_contest_question_path(@submission.contest_id, next_question) %>
+      <%= turbo_frame_tag "contest_question", src: contest_contest_question_path(@submission.contest_attempt.contest_id, next_question) %>
     <% end %>
   <% end %>
   <%= turbo_stream.update "answer-key" do %>
-    <%= render "users/contests/answer_key", contest: Contest.find(@submission.contest_id) %>
+    <%= render "users/contests/answer_key", contest: Contest.find(@submission.contest_attempt.contest_id), contest_attempt: @submission.contest_attempt %>
   <% end %>
 <% else %>
   <%= turbo_stream.append "result_container" do %>

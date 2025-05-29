@@ -31,7 +31,7 @@
 
               <div class="relative flex-col leading-tight">
                 <span class="text-[28px] font-bold text-light-on-secondary-container dark:text-dark-on-secondary-container">
-                  <%= current_user.total_acceptance_rate %>%
+                  <%= @contest_questions_correction.count(true) %> de <%= @contest.size %>
                 </span>
                 <span class="text-sm font-medium text-light-on-secondary-container dark:text-dark-on-secondary-container">
                   <%= t("user.users.profile.infos.acceptance_rate") %>
@@ -60,8 +60,8 @@
 
       </div>
     </div>
-    <div class="hidden md:flex md:flex-col md:gap-5 sticky top-0 h-fit md:min-h-screen md:w-1/3 p-6 md:pl-0">
-      <%= render "answer_key", contest: @contest %>
+    <div class="hidden md:flex md:flex-col md:gap-5 sticky top-0 h-fit md:h-screen md:w-1/3 p-6 md:pl-0">
+      <%= render "result_answer_key", contest: @contest %>
     </div>
   </div>
 </div>

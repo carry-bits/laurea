@@ -6,6 +6,7 @@ class Submission < ApplicationRecord
   belongs_to :question
   belongs_to :user
   belongs_to :contest, optional: true
+  belongs_to :contest_attempt, optional: true
 
   has_and_belongs_to_many :choices
   before_validation :calculate_duration

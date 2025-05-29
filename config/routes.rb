@@ -35,6 +35,7 @@ Rails.application.routes.draw do
       resources :contest_questions, only: [:show ]
       get :result
       collection do
+        get :faq
         get :select
         get :custom
       end
